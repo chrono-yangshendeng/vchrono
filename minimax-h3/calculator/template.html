@@ -897,7 +897,7 @@ details.cal-details summary::-webkit-details-marker { display: none; }
   <header class="topbar">
     <div class="brand">
       <h1>MiniMax H3 Serving Calculator</h1>
-      <span class="sub">Calibrated on 56 Measured Runs (GB200 / H20 96G / PRO 6000) + 34 Public Anchors</span>
+      <span class="sub">Analytical VRAM Calculator · 56 Real Measured Multi-GPU Runs (GB200 / H20 96G / PRO 6000)</span>
     </div>
     <div class="top-actions">
       <button class="btn btn-accent-outline" id="btnPin" type="button">+ Pin 对比 (<span id="pinCount">0</span>/4)</button>
@@ -911,8 +911,8 @@ details.cal-details summary::-webkit-details-marker { display: none; }
   <!-- Primary View Tabs -->
   <nav class="mode-tabs" id="modeTabs">
     <div class="mode-tab-btns">
-      <button type="button" class="mode-tab" data-tab="measured">真机实测曲线（56 组）</button>
-      <button type="button" class="mode-tab active" data-tab="calculator">交互式计算器 &amp; 同配置跨 GPU Scaling</button>
+      <button type="button" class="mode-tab" data-tab="measured">真机实测曲线（56 组 · 吞吐 &amp; 显存）</button>
+      <button type="button" class="mode-tab active" data-tab="calculator">交互式显存计算器（纯显存解析）</button>
     </div>
     <span class="panel-meta" id="topCountBadge">56 measured · 34 public anchors</span>
   </nav>
@@ -1016,10 +1016,9 @@ details.cal-details summary::-webkit-details-marker { display: none; }
                 <th>卡数 / 并行</th>
                 <th>配置（精度 / 注意力 / Offload / 规格）</th>
                 <th class="num">实测显存</th>
-                <th class="num">预测显存</th>
+                <th class="num">解析显存</th>
                 <th class="num">实测 frame/s</th>
-                <th class="num">预测 frame/s</th>
-                <th class="num">E2E (s)</th>
+                <th class="num">实测 E2E (s)</th>
               </tr>
             </thead>
             <tbody id="empAllTbody"></tbody>
@@ -1187,7 +1186,7 @@ details.cal-details summary::-webkit-details-marker { display: none; }
       <!-- Validation Banner -->
       <div id="bannerSlot"></div>
 
-      <!-- 4 KPI Cards -->
+      <!-- 4 KPI Cards (VRAM & Geometry Only — No Analytical Throughput) -->
       <section class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-head"><span>单卡峰值显存</span><span class="badge ok" id="kpiVramBadge">OK</span></div>
@@ -1195,18 +1194,18 @@ details.cal-details summary::-webkit-details-marker { display: none; }
           <div class="kpi-sub" id="kpiVramSub">--</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-head"><span>估算吞吐 (总 / 单卡)</span><span class="badge neutral" id="kpiFpsBadge">Analytical</span></div>
-          <div class="kpi-val" id="kpiFps">--</div>
-          <div class="kpi-sub" id="kpiFpsSub">--</div>
+          <div class="kpi-head"><span>静态权重 / 动态峰值</span><span class="badge neutral" id="kpiStageBadge">--</span></div>
+          <div class="kpi-val" id="kpiWeightDyn">--</div>
+          <div class="kpi-sub" id="kpiWeightSub">--</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-head"><span>估算端到端延迟</span><span class="badge neutral" id="kpiLatStage">--</span></div>
-          <div class="kpi-val" id="kpiLat">--</div>
-          <div class="kpi-sub" id="kpiLatSub">--</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-head"><span>序列与宿主机 RAM</span><span class="badge neutral" id="kpiBotBadge">--</span></div>
+          <div class="kpi-head"><span>宿主机 RAM 需求</span><span class="badge neutral" id="kpiOffBadge">--</span></div>
           <div class="kpi-val" id="kpiHostRam">--</div>
+          <div class="kpi-sub" id="kpiHostSub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-head"><span>序列长度与注意力</span><span class="badge neutral" id="kpiFrameBadge">--</span></div>
+          <div class="kpi-val" id="kpiTok">--</div>
           <div class="kpi-sub" id="kpiTokSub">--</div>
         </div>
       </section>
@@ -1224,21 +1223,21 @@ details.cal-details summary::-webkit-details-marker { display: none; }
         <div class="legend-row" id="stackLegend"></div>
       </section>
 
-      <!-- Chart Toolbar & Cross-GPU Compare Bar -->
+      <!-- Chart Toolbar & Cross-GPU Compare Bar (VRAM Only) -->
       <div class="chart-toolbar">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <div class="inline-pills" id="metricPills">
-            <button type="button" data-metric="fps" class="active">吞吐曲线 (frame/s)</button>
-            <button type="button" data-metric="vram">显存曲线 (GiB / GPU)</button>
+            <button type="button" data-metric="vram_pct" class="active">显存占比 (% of VRAM)</button>
+            <button type="button" data-metric="vram">绝对显存 (GiB / GPU)</button>
           </div>
           <div class="inline-pills" id="calcScalePills">
             <button type="button" data-cscale="linear" class="active">线性</button>
             <button type="button" data-cscale="log">对数 Y 轴</button>
           </div>
-          <button type="button" class="btn sm btn-accent-outline" id="btnCompareGpus">同配置跨 GPU 对比：开</button>
+          <button type="button" class="btn sm btn-accent-outline" id="btnCompareGpus">同配置跨 GPU 显存对比：开</button>
           <label class="check-item" style="font-size:12px;color:var(--c-muted)">
             <input type="checkbox" id="chkShowAnchors" checked>
-            <span>叠加实测点</span>
+            <span>叠加实测显存点</span>
           </label>
         </div>
         <div class="pin-chips" id="pinChips"></div>
@@ -1247,7 +1246,7 @@ details.cal-details summary::-webkit-details-marker { display: none; }
       <!-- Cross-GPU Same-Config Selector Strip -->
       <section class="gpu-cmp-bar" id="gpuCmpBar">
         <div class="gpu-cmp-head">
-          <span><strong>同配置跨 GPU Scaling 对比</strong>（锁定左侧引擎 / 模型 / 精度 / 稀疏 / Offload / 视频规格，同图画不同卡曲线）</span>
+          <span><strong>同配置跨 GPU 显存对比</strong>（锁定左侧引擎 / 模型 / 精度 / 稀疏 / Offload / 视频规格，直观对比各卡显存压力与 OOM 边界）</span>
           <span class="panel-meta" id="gpuCmpHint">勾选要对比的 GPU</span>
         </div>
         <div class="gpu-chip-list" id="gpuChipList"></div>
@@ -1314,9 +1313,10 @@ details.cal-details summary::-webkit-details-marker { display: none; }
                 <th>引擎 / 算法 / 精度</th>
                 <th>并行 / Offload</th>
                 <th class="num">峰值显存</th>
-                <th class="num">余量</th>
-                <th class="num">frame/s (当前)</th>
-                <th class="num">E2E (s)</th>
+                <th class="num">显存占比</th>
+                <th class="num">显存余量</th>
+                <th class="num">宿主机 RAM</th>
+                <th class="num">实测显存</th>
               </tr>
             </thead>
             <tbody id="compareTbody"></tbody>
@@ -1446,7 +1446,7 @@ let state = {
   cfg: normalizeConfig(PRESETS[0].cfg),
   activePreset: PRESETS[0].id,
   includeSingleGpu: true,
-  metric: 'fps',           // 'fps' | 'vram'
+  metric: 'vram_pct',      // 'vram_pct' | 'vram' (VRAM ONLY — no analytical throughput!)
   videoAxis: 'duration',   // 'duration' | 'resolution'
   showAnchors: true,
   pinned: [],              // up to 4: { id, label, cfg }
@@ -1892,10 +1892,10 @@ function bindEvents() {
     render();
   });
 
-  // Export config JSON
+  // Export config JSON (VRAM & tokens only — no analytical throughput)
   $('btnExportCfg').addEventListener('click', () => {
     const evalRes = evaluateConfig(state.cfg, calibrationData);
-    const payload = { exported_at: new Date().toISOString(), config: evalRes.config, summary: { tokens: evalRes.tokens, vram: evalRes.vram, perf: evalRes.perf }, cli: evalRes.cli_command };
+    const payload = { exported_at: new Date().toISOString(), config: evalRes.config, summary: { tokens: evalRes.tokens, vram: evalRes.vram }, cli: evalRes.cli_command };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -2062,8 +2062,11 @@ function findMatchingAnchors(curveType, cfg) {
   calibrationData.records.forEach((rec) => {
     const rc = rec.config;
     if (!rc || !rec.metrics) return;
-    const yVal = state.metric === 'vram' ? rec.metrics.vram_gib : rec.metrics.total_fps;
-    if (yVal == null || !Number.isFinite(yVal)) return;
+    const rawVram = rec.metrics.vram_gib;
+    if (rawVram == null || !Number.isFinite(rawVram)) return;
+    const gpuObj = getGpu(rc.gpu_id);
+    const usableGib = gpuObj ? gpuObj.usable_gib : 100;
+    const yVal = state.metric === 'vram_pct' ? (rawVram / usableGib) * 100 : rawVram;
 
     // Strict matching on GPU + engine + model + precision + attention + cache + offload + adaln
     if (rc.gpu_id !== cfg.gpu_id) return;
@@ -2348,7 +2351,7 @@ function renderLineChart(containerId, opts) {
       circle.setAttribute('cx', px);
       circle.setAttribute('cy', py);
       circle.setAttribute('r', opts.multiMeasured ? '4.0' : (isCurrent ? '4.8' : (si === 0 ? '3.2' : '2.6')));
-      circle.setAttribute('fill', p.oom && state.metric === 'vram' && !opts.multiMeasured ? 'var(--c-red)' : color);
+      circle.setAttribute('fill', p.oom && !opts.multiMeasured ? 'var(--c-red)' : color);
       circle.setAttribute('stroke', 'var(--c-bg)');
       circle.setAttribute('stroke-width', isCurrent ? '2' : '1.4');
       svg.appendChild(circle);
@@ -2448,9 +2451,9 @@ function renderLineChart(containerId, opts) {
       if (!pt || pt.y == null || !Number.isFinite(pt.y)) return '';
       const valStr = opts.formatY
         ? opts.formatY(pt)
-        : (state.metric === 'vram'
-          ? `${pt.y.toFixed(1)} GiB${pt.oom ? ' (OOM)' : ''}`
-          : `${pt.y.toFixed(2)} f/s (${pt.e2e_latency_s.toFixed(1)}s)`);
+        : (state.metric === 'vram_pct'
+          ? `${pt.y.toFixed(1)}% (${pt.vram_gib.toFixed(1)} / ${pt.usable_gib.toFixed(0)}G)${pt.oom ? ' OOM' : ''}`
+          : `${pt.y.toFixed(1)} GiB${pt.oom ? ' (OOM)' : ''}`);
       return `<div class="tt-row"><span style="display:inline-flex;align-items:center;gap:5px"><span class="swatch" style="background:${s.color || SERIES_COLORS[si % SERIES_COLORS.length]}"></span>${escapeHtml(s.shortLabel)}</span><strong>${valStr}</strong></div>`;
     });
     if (opts.tooltipExtra && p0) {
@@ -2460,9 +2463,9 @@ function renderLineChart(containerId, opts) {
     // Check anchors at this x
     const matchedA = (anchors || []).filter((a) => a.x === xValues[bestIdx]);
     matchedA.forEach((a) => {
-      const tag = a.source === 'measured' ? '实测' : '公开锚点';
-      const valStr = state.metric === 'vram' ? `${a.y.toFixed(1)} GiB` : `${a.y.toFixed(2)} f/s`;
-      rows.push(`<div class="tt-row" style="color:#93c5fd"><span>◆ ${tag} (${escapeHtml(a.detail)})</span><strong>${valStr}</strong></div>`);
+      const tag = a.source === 'measured' ? '实测显存' : '公开显存锚点';
+      const valStr = state.metric === 'vram_pct' ? `${a.y.toFixed(1)}%` : `${a.y.toFixed(1)} GiB`;
+      rows.push(`<div class="tt-row" style="color:#93c5fd"><span>● ${tag} (${escapeHtml(a.detail)})</span><strong>${valStr}</strong></div>`);
     });
 
     tooltip.innerHTML = `<div class="tt-head">${escapeHtml(headTxt)}</div>${rows.join('')}`;
@@ -2539,6 +2542,20 @@ function renderPinnedSection(currentEval, crossGpuItems = null) {
   rows.forEach((r) => {
     const c = r.ev.config;
     const g = getGpu(c.gpu_id);
+    const pct = (r.ev.vram.peak_gib / r.ev.vram.usable_gib) * 100;
+    const matchedMeas = getMeasuredRecords().find((rec) =>
+      rec.config.gpu_id === c.gpu_id &&
+      (rec.config.engine || 'sglang') === c.engine &&
+      (rec.config.precision || 'bf16') === c.precision &&
+      (rec.config.attention || 'dense') === c.attention &&
+      Boolean(rec.config.cache_dit) === Boolean(c.cache_dit) &&
+      (rec.config.offload_mode || 'O0_resident') === c.offload_mode &&
+      rec.config.total_gpus === c.total_gpus &&
+      rec.config.width === c.width &&
+      Math.abs((rec.config.duration_sec || 5) - c.duration_sec) <= 0.6 &&
+      (rec.config.dp || 1) === c.dp &&
+      (rec.config.concurrency || 1) === c.concurrency
+    );
     const tr = document.createElement('tr');
     const headroomCls = r.ev.vram.oom ? 'color:var(--c-red);font-weight:600' : (r.ev.vram.oom_margin_pct < 8 ? 'color:var(--c-amber);font-weight:600' : 'color:var(--c-accent)');
     tr.innerHTML = `
@@ -2547,9 +2564,10 @@ function renderPinnedSection(currentEval, crossGpuItems = null) {
       <td>${escapeHtml(c.engine)} / ${escapeHtml(c.attention)} / ${c.precision.toUpperCase()}</td>
       <td>DP${c.dp}·TP${c.tp}·U${c.ulysses}${c.ring > 1 ? '·R' + c.ring : ''}${c.fsdp_hsdp ? '+FSDP' : ''} / ${escapeHtml(c.offload_mode.slice(0, 2))}</td>
       <td class="num">${r.ev.vram.peak_gib.toFixed(1)} / ${r.ev.vram.usable_gib.toFixed(0)} G</td>
+      <td class="num" style="${headroomCls}">${pct.toFixed(1)}%${r.ev.vram.oom ? ' OOM' : ''}</td>
       <td class="num" style="${headroomCls}">${r.ev.vram.headroom_gib >= 0 ? '+' : ''}${r.ev.vram.headroom_gib.toFixed(1)} G</td>
-      <td class="num">${r.ev.perf.total_fps.toFixed(2)}</td>
-      <td class="num">${r.ev.perf.e2e_latency_s.toFixed(1)}s</td>
+      <td class="num">${r.ev.vram.host_ram_gib.toFixed(0)} G</td>
+      <td class="num" style="color:var(--c-blue)">${matchedMeas ? matchedMeas.metrics.vram_gib.toFixed(1) + ' G' : '—'}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -2711,7 +2729,6 @@ function renderMeasuredTable() {
         <td class="num"><strong>${r.metrics.vram_gib.toFixed(1)} G</strong></td>
         <td class="num" style="color:var(--c-muted)">${ev.vram.peak_gib.toFixed(1)} G</td>
         <td class="num"><strong>${r.metrics.total_fps.toFixed(3)}</strong></td>
-        <td class="num" style="color:var(--c-muted)">${ev.perf.total_fps.toFixed(3)}</td>
         <td class="num">${r.metrics.e2e_latency_s.toFixed(1)}s</td>
       </tr>
     `;
@@ -2832,8 +2849,12 @@ function render() {
   // Banner
   renderBanner(evalRes.validation);
 
-  // KPI cards
+  // KPI cards (VRAM & Geometry Only — Zero Analytical Throughput!)
+  const bd = evalRes.vram.breakdown;
+  const staticWeightGib = bd.dit_core + bd.adaln + bd.text_encoder + bd.vae_weights + bd.extra_branch;
+  const dynamicPeakGib = Math.max(0, evalRes.vram.peak_gib - staticWeightGib);
   const utilPct = (evalRes.vram.peak_gib / evalRes.vram.usable_gib) * 100;
+
   $('kpiVram').textContent = `${evalRes.vram.peak_gib.toFixed(1)} GiB`;
   $('kpiVramSub').textContent = `上限 ${evalRes.vram.usable_gib.toFixed(0)}G (${utilPct.toFixed(0)}%) · 余 ${evalRes.vram.headroom_gib >= 0 ? '+' : ''}${evalRes.vram.headroom_gib.toFixed(1)}G`;
   const vBadge = $('kpiVramBadge');
@@ -2841,25 +2862,17 @@ function render() {
   else if (utilPct >= 92) { vBadge.className = 'badge warn'; vBadge.textContent = '紧张'; }
   else { vBadge.className = 'badge ok'; vBadge.textContent = 'OK'; }
 
-  $('kpiFps').textContent = `${evalRes.perf.total_fps.toFixed(2)} f/s`;
-  $('kpiFpsSub').textContent = `单卡 ${evalRes.perf.per_gpu_fps.toFixed(2)} f/s · ${evalRes.perf.vsec_per_gpu_hr.toFixed(0)} vsec/GPU·h`;
-  const fBadge = $('kpiFpsBadge');
-  if (evalRes.perf.calibrated_from_anchors) {
-    fBadge.className = 'badge ok';
-    fBadge.textContent = `Anchored (${evalRes.perf.matching_anchor_count})`;
-  } else {
-    fBadge.className = 'badge neutral';
-    fBadge.textContent = 'Roofline';
-  }
-
-  $('kpiLat').textContent = `${evalRes.perf.e2e_latency_s.toFixed(1)} s`;
-  const st = evalRes.perf.stage_s;
-  $('kpiLatStage').textContent = `${evalRes.tokens.F_aligned}f @ 24fps`;
-  $('kpiLatSub').textContent = `DiT ${st.denoise_compute.toFixed(1)}s · Comm ${st.denoise_comm.toFixed(1)}s · VAE ${st.vae_decode.toFixed(1)}s${st.offload_stall > 0.2 ? ' · Off ' + st.offload_stall.toFixed(1) + 's' : ''}`;
+  $('kpiWeightDyn').textContent = `${staticWeightGib.toFixed(1)}G / ${dynamicPeakGib.toFixed(1)}G`;
+  $('kpiStageBadge').textContent = evalRes.vram.dominant_stage;
+  $('kpiWeightSub').textContent = `DiT ${bd.dit_core.toFixed(1)}G · TE ${bd.text_encoder.toFixed(1)}G · VAE+Act ${(bd.vae_weights + bd.vae_decode + bd.dit_activations).toFixed(1)}G`;
 
   $('kpiHostRam').textContent = `${evalRes.vram.host_ram_gib.toFixed(0)} GiB RAM`;
-  $('kpiBotBadge').textContent = evalRes.perf.bottleneck.split(' ')[0];
-  $('kpiTokSub').textContent = `N=${(evalRes.tokens.N_total / 1000).toFixed(1)}K · Attn ${(evalRes.tokens.attn_flops_share * 100).toFixed(1)}% · ${evalRes.perf.bottleneck.replace(/\s*\([^)]*\)/, '')}`;
+  $('kpiOffBadge').textContent = c.offload_mode.slice(0, 2);
+  $('kpiHostSub').textContent = `${c.total_gpus}× ${g ? g.short_name : ''} · DP${c.dp}·TP${c.tp}·U${c.ulysses}${c.ring > 1 ? '·R' + c.ring : ''}`;
+
+  $('kpiTok').textContent = `${(evalRes.tokens.N_total / 1000).toFixed(1)}K tok`;
+  $('kpiFrameBadge').textContent = `${evalRes.tokens.F_aligned}f @ 24fps`;
+  $('kpiTokSub').textContent = `${evalRes.tokens.F_lat} 潜帧 · Attn FLOPs 占比 ${(evalRes.tokens.attn_flops_share * 100).toFixed(1)}%`;
 
   // Stacked VRAM bar
   renderStackedBar(evalRes.vram);
@@ -2872,7 +2885,7 @@ function render() {
 
   // Cross-GPU Same-Config Compare Bar
   const cmpBtn = $('btnCompareGpus');
-  cmpBtn.textContent = state.compareGpusMode ? '同配置跨 GPU 对比：开' : '同配置跨 GPU 对比：关';
+  cmpBtn.textContent = state.compareGpusMode ? '同配置跨 GPU 显存对比：开' : '同配置跨 GPU 显存对比：关';
   cmpBtn.classList.toggle('btn-accent-outline', state.compareGpusMode);
   $('gpuCmpBar').classList.toggle('hidden', !state.compareGpusMode);
 
@@ -2927,11 +2940,14 @@ function render() {
         })),
       ];
 
-  const isVram = state.metric === 'vram';
-  const yLabel = isVram ? 'Peak VRAM (GiB / GPU)' : 'Total Throughput (frame/s)';
-  const limitLines = isVram && !state.compareGpusMode
-    ? [{ y: evalRes.vram.usable_gib, label: `${g ? g.short_name : ''} 上限 ${evalRes.vram.usable_gib.toFixed(1)} GiB` }]
-    : [];
+  const isPct = state.metric === 'vram_pct';
+  const yLabel = isPct ? 'VRAM Utilization (% of Usable VRAM)' : 'Peak VRAM (GiB / GPU)';
+  const toVramPts = (pts) => (isPct ? pts.map((p) => ({ ...p, y: (p.vram_gib / p.usable_gib) * 100 })) : pts);
+  const limitLines = isPct
+    ? [{ y: 100, label: '100% OOM 红线' }]
+    : (!state.compareGpusMode
+        ? [{ y: evalRes.vram.usable_gib, label: `${g ? g.short_name : ''} 上限 ${evalRes.vram.usable_gib.toFixed(1)} GiB` }]
+        : []);
   const collectAnchors = (curveType) => {
     if (!state.compareGpusMode) return findMatchingAnchors(curveType, c);
     return selectedGpuItems.flatMap((item) =>
@@ -2943,21 +2959,22 @@ function render() {
     );
   };
   const useCalcLog = state.calcScale === 'log';
+  const metricTitleWord = isPct ? '显存占比 (%)' : '显存 (GiB/GPU)';
 
-  // Curve 1: Concurrency
+  // Curve 2: Concurrency
   const modeDesc = {
     dp_replicas: '固定总卡池按 2 的幂拆分 DP 副本：并发升高 → 单副本卡数减少 → 单卡显存阶梯抬升',
     vllm_step_cobatch: 'vLLM --step-execution 打包合批：DiT 激活与通信缓冲随并发数 C 线性爬升',
-    fifo_queue: '单副本 FIFO 排队（SGLang 默认）：显存持平，等待延迟随队列深度线性累加',
+    fifo_queue: '单副本 FIFO 排队（SGLang 默认）：单卡显存保持平稳',
   }[c.concurrency_mode];
-  $('c1Title').textContent = `曲线 2 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. 并发请求数 (C = 1–16)`;
+  $('c1Title').textContent = `曲线 2 · ${metricTitleWord} vs. 并发请求数 (C = 1–16)`;
   $('c1Sub').textContent = modeDesc;
   const concCats = [1, 2, 4, 6, 8, 12, 16];
   renderLineChart('chartConc', {
     series: allConfigs.map((item) => ({
       shortLabel: item.shortLabel,
       color: item.color,
-      points: isVram ? item.curves.vram_vs_concurrency : item.curves.fps_vs_concurrency,
+      points: toVramPts(item.curves.vram_vs_concurrency),
     })),
     categories: concCats,
     isCategorical: true,
@@ -2973,16 +2990,16 @@ function render() {
     tooltipExtra: (pt) => `单副本 ${pt.per_replica_gpus} 卡 · 模式 ${pt.mode}`,
   });
 
-  // Curve 2: Video Size (Duration or Resolution)
+  // Curve 3: Video Size (Duration or Resolution)
   if (state.videoAxis === 'duration') {
-    $('c2Title').textContent = `曲线 3 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. 视频时长（4s–20s @ ${c.width}×${c.height}）`;
+    $('c2Title').textContent = `曲线 3 · ${metricTitleWord} vs. 视频时长（4s–20s @ ${c.width}×${c.height}）`;
     $('c2Sub').textContent = '按 H3 精确时间对齐 F_aligned = 17n+5, F_lat = 5n+2 与立体声 80 tok/s 计算';
     const durCats = [4, 5, 6, 8, 10, 12, 14.375, 15, 18, 20];
     renderLineChart('chartVideo', {
       series: allConfigs.map((item) => ({
         shortLabel: item.shortLabel,
         color: item.color,
-        points: isVram ? item.curves.vram_vs_duration : item.curves.fps_vs_duration,
+        points: toVramPts(item.curves.vram_vs_duration),
       })),
       categories: durCats,
       isCategorical: false,
@@ -2998,7 +3015,7 @@ function render() {
       tooltipExtra: (pt) => `总序列 N = ${pt.N_total.toLocaleString()} tok · Attn FLOPs ${(pt.attn_flops_share * 100).toFixed(1)}%`,
     });
   } else {
-    $('c2Title').textContent = `曲线 3 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. 分辨率（480p–2K @ ${c.duration_sec}s）`;
+    $('c2Title').textContent = `曲线 3 · ${metricTitleWord} vs. 分辨率（480p–2K @ ${c.duration_sec}s）`;
     $('c2Sub').textContent = '32×32 有效空间压缩；高分辨率同时推高 DiT 激活、Ulysses 缓冲与 Video VAE RGB 拼接峰值';
     const resCats = RESOLUTION_PRESETS.map((r) => r.id);
     const activeResObj = RESOLUTION_PRESETS.find((r) => r.width === c.width && r.height === c.height);
@@ -3006,7 +3023,7 @@ function render() {
       series: allConfigs.map((item) => ({
         shortLabel: item.shortLabel,
         color: item.color,
-        points: isVram ? item.curves.vram_vs_resolution : item.curves.fps_vs_resolution,
+        points: toVramPts(item.curves.vram_vs_resolution),
       })),
       categories: resCats,
       isCategorical: true,
@@ -3023,20 +3040,20 @@ function render() {
     });
   }
 
-  // Curve 3 (Shown FIRST!): Multi-GPU Scaling [1, 2, 4, 8, 16]
+  // Curve 1 (Shown FIRST!): Multi-GPU VRAM Scaling [1, 2, 4, 8, 16]
   const gpuCats = state.includeSingleGpu ? [1, 2, 4, 8, 16] : [2, 4, 8, 16];
   $('c3Title').textContent = state.compareGpusMode
-    ? `曲线 1 · 同配置跨 GPU Scaling（${isVram ? '峰值显存' : '总吞吐 frame/s'} vs. ${gpuCats.join(' / ')} 卡）`
-    : `曲线 1 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. GPU 个数（${gpuCats.join(' / ')} 卡）`;
+    ? `曲线 1 · 同配置跨 GPU ${metricTitleWord} vs. 卡数（${gpuCats.join(' / ')} 卡）`
+    : `曲线 1 · ${metricTitleWord} vs. GPU 个数（${gpuCats.join(' / ')} 卡）`;
   $('c3Sub').textContent = state.compareGpusMode
-    ? '实线 = 校正后各卡 Scaling 曲线 · 实心圆点 = 同配置真机实测点 · 8→16 卡跨机自动切换 400Gbps RDMA'
+    ? '实线 = 解析显存曲线（仅保留显存解析，吞吐请看顶部「真机实测曲线」）· 实心圆点 = 真机实测显存'
     : '2–8 卡为机内互联（NVLink / PRO 6000 PCIe5），16 卡自动切换 2×8 跨机 400Gbps RDMA（禁用单机 Encoder Fold）';
   $('c3Meta').textContent = c.interconnect === 'rdma_400g_shared' ? '16 卡: 400G RDMA 共享 NIC' : '16 卡: 400G RDMA 8-Rail';
   renderLineChart('chartGpus', {
     series: allConfigs.map((item) => ({
       shortLabel: item.shortLabel,
       color: item.color,
-      points: isVram ? item.curves.vram_vs_gpus : item.curves.fps_vs_gpus,
+      points: toVramPts(item.curves.vram_vs_gpus),
     })),
     categories: gpuCats,
     isCategorical: true,
