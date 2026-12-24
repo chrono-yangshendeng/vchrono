@@ -91,11 +91,117 @@ body {
 .app {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 10px 4px 20px;
+  padding: 10px 12px 22px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
+
+/* Primary Mode Tabs */
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+}
+.mode-tab-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--c-muted);
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.mode-tab:hover { color: var(--c-fg); }
+.mode-tab.active {
+  background: var(--c-fg);
+  color: var(--c-bg);
+}
+
+/* Empirical Dashboard Grid */
+.emp-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.emp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.emp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .emp-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.emp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 11.5px;
+  color: var(--c-muted);
+}
+.ablation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.abl-row {
+  display: grid;
+  grid-template-columns: minmax(145px, 195px) 1fr 124px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .abl-row { grid-template-columns: minmax(110px, 140px) 1fr 104px; font-size: 11px; }
+}
+.abl-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.abl-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.abl-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  overflow: hidden;
+}
+.abl-fill-fps { height: 100%; background: var(--c-accent); border-radius: 3px; }
+.abl-fill-vram { height: 100%; background: var(--c-blue); border-radius: 3px; opacity: 0.78; }
+.abl-nums {
+  text-align: right;
+  font-family: var(--c-mono);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.abl-nums .fps-v { color: var(--c-fg); font-weight: 600; }
+.abl-nums .vram-v { color: var(--c-muted); }
 
 /* Header */
 .topbar {
@@ -754,6 +860,118 @@ details.cal-details summary::-webkit-details-marker { display: none; }
     </div>
   </header>
 
+  <!-- Primary View Tabs -->
+  <nav class="mode-tabs" id="modeTabs">
+    <div class="mode-tab-btns">
+      <button type="button" class="mode-tab active" data-tab="measured">真机实测曲线（56 组 · GB200 / H20 96G / PRO 6000）</button>
+      <button type="button" class="mode-tab" data-tab="calculator">交互式显存与吞吐计算器（解析 + 匹配实测连线）</button>
+    </div>
+    <span class="panel-meta" id="topCountBadge">56 measured · 34 public anchors</span>
+  </nav>
+
+  <!-- VIEW 1: Dedicated Step 2 Multi-GPU Measured Curves -->
+  <section class="emp-view" id="viewMeasured">
+    <div class="emp-toolbar">
+      <div class="inline-pills" id="empMetricPills">
+        <button type="button" data-emetric="total_fps" class="active">实测吞吐 (frame/s)</button>
+        <button type="button" data-emetric="vram_gib">实测显存 (GiB / GPU)</button>
+        <button type="button" data-emetric="per_gpu_fps">单卡效率 (frame/s/GPU)</button>
+        <button type="button" data-emetric="e2e_latency_s">端到端延迟 (s)</button>
+      </div>
+      <span class="panel-meta">InferenceX h3-v2 release-v2 · 49 NFE · 24fps + 32kHz 立体声 · 100ms NVML 采样</span>
+    </div>
+
+    <div class="emp-grid">
+      <!-- Empirical Chart 1: vs GPU Count -->
+      <section class="chart-card">
+        <div class="chart-head">
+          <div class="chart-title-wrap">
+            <div class="chart-title" id="empC1Title">实测曲线 1 · 跨硬件多卡扩展 (1× / 2× / 4× / 8×)</div>
+            <div class="chart-sub">768p 5s (124f) · GB200 (SGLang/vLLM) vs H20 96G vs RTX PRO 6000</div>
+          </div>
+        </div>
+        <div class="emp-legend" id="empC1Legend"></div>
+        <div class="svg-box" id="empChartGpus"></div>
+      </section>
+
+      <!-- Empirical Chart 2: vs Video Size -->
+      <section class="chart-card">
+        <div class="chart-head">
+          <div class="chart-title-wrap">
+            <div class="chart-title" id="empC2Title">实测曲线 2 · 视频规格扫描 (480p 5s · 768p 5s / 10s / 15s)</div>
+            <div class="chart-sub">GB200 4× (Dense / SubBlock / Cache-DiT / 联合) vs H20 96G 8× FP8</div>
+          </div>
+        </div>
+        <div class="emp-legend" id="empC2Legend"></div>
+        <div class="svg-box" id="empChartVideo"></div>
+      </section>
+
+      <!-- Empirical Chart 3: vs Concurrency -->
+      <section class="chart-card">
+        <div class="chart-head">
+          <div class="chart-title-wrap">
+            <div class="chart-title" id="empC3Title">实测曲线 3 · 并发请求数 (C = 1 / 2 / 4)</div>
+            <div class="chart-sub">768p 5s · 对比单副本 FIFO 排队与固定卡池 DP 多副本拆分</div>
+          </div>
+        </div>
+        <div class="emp-legend" id="empC3Legend"></div>
+        <div class="svg-box" id="empChartConc"></div>
+      </section>
+
+      <!-- Empirical Chart 4: Optimization Combo Ablation -->
+      <section class="chart-card">
+        <div class="chart-head">
+          <div class="chart-title-wrap">
+            <div class="chart-title">实测对比 4 · 优化排列组合消融 (frame/s 与 峰值显存)</div>
+            <div class="chart-sub">绿条 = 实测 frame/s（越高越快） · 蓝条 = 峰值显存 GiB（越低越省）</div>
+          </div>
+          <div class="inline-pills" id="empAblPills">
+            <button type="button" data-abl="gb200" class="active">GB200 4×</button>
+            <button type="button" data-abl="h20">H20 96G</button>
+            <button type="button" data-abl="pro6000">PRO 6000</button>
+          </div>
+        </div>
+        <div class="ablation-list" id="empAblList"></div>
+      </section>
+    </div>
+
+    <!-- Expandable Full 56-Case Table -->
+    <details class="cal-details">
+      <summary>
+        <span>查看全部 56 组真机实测明细表（可按硬件筛选）</span>
+        <span class="panel-meta">点击展开 ▾</span>
+      </summary>
+      <div class="cal-body">
+        <div class="inline-pills" id="empTableFilter" style="align-self:flex-start">
+          <button type="button" data-tgpu="all" class="active">全部 (56)</button>
+          <button type="button" data-tgpu="gb200_185g">GB200 (34)</button>
+          <button type="button" data-tgpu="h20_96g">H20 96G (18)</button>
+          <button type="button" data-tgpu="pro6000">PRO 6000 (4)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>硬件</th>
+                <th>引擎</th>
+                <th>卡数 / 并行</th>
+                <th>配置（精度 / 注意力 / Offload / 规格）</th>
+                <th class="num">实测显存</th>
+                <th class="num">预测显存</th>
+                <th class="num">实测 frame/s</th>
+                <th class="num">预测 frame/s</th>
+                <th class="num">E2E (s)</th>
+              </tr>
+            </thead>
+            <tbody id="empAllTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- VIEW 2: Interactive Calculator -->
+  <div id="viewCalculator" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
   <!-- Quick Presets -->
   <div class="preset-bar" id="presetBar">
     <span class="preset-label">快捷基线</span>
@@ -1055,6 +1273,7 @@ details.cal-details summary::-webkit-details-marker { display: none; }
       </details>
     </main>
   </div>
+  </div>
 </div>
 
 <script>
@@ -1096,13 +1315,13 @@ const PRESETS = [
   },
   {
     id: 'h20_96g_fp8',
-    label: 'H20 96G FP8+AdaLN',
-    cfg: { gpu_id: 'h20_96g', engine: 'sglang', model_id: 'h3_base', precision: 'fp8', attention: 'subblock_75', offload_mode: 'O0_resident', adaln_online: true, encoder_fold: true, fsdp_hsdp: false, quantize_text_encoder: true, total_gpus: 4, dp: 1, tp: 1, ulysses: 4, ring: 1, allgather_kv: 1, interconnect: 'intra_nvlink', width: 1344, height: 768, duration_sec: 5, modality: 'T2VA', concurrency: 1, concurrency_mode: 'dp_replicas' },
+    label: 'H20 96G 8× FP8 实测',
+    cfg: { gpu_id: 'h20_96g', engine: 'sglang', model_id: 'h3_base', precision: 'fp8', attention: 'dense', offload_mode: 'O0_resident', adaln_online: true, encoder_fold: true, fsdp_hsdp: false, quantize_text_encoder: false, total_gpus: 8, dp: 1, tp: 1, ulysses: 8, ring: 1, allgather_kv: 1, interconnect: 'intra_nvlink', width: 1344, height: 768, duration_sec: 5, modality: 'T2VA', concurrency: 1, concurrency_mode: 'dp_replicas' },
   },
   {
     id: 'pro6000_4x_pcie',
-    label: 'PRO 6000 4× PCIe',
-    cfg: { gpu_id: 'pro6000_server_96g', engine: 'vllm_omni', model_id: 'h3_base', precision: 'bf16', attention: 'dense', offload_mode: 'O0_resident', adaln_online: true, encoder_fold: true, fsdp_hsdp: false, total_gpus: 4, dp: 1, tp: 2, ulysses: 2, ring: 1, allgather_kv: 1, interconnect: 'intra_nvlink', pcie_topology: 'cross_root', width: 1344, height: 768, duration_sec: 5, modality: 'T2VA', concurrency: 1, concurrency_mode: 'dp_replicas' },
+    label: 'PRO 6000 1× FP8 实测',
+    cfg: { gpu_id: 'pro6000_server_96g', engine: 'sglang', model_id: 'h3_base', precision: 'fp8', attention: 'dense', offload_mode: 'O0_resident', adaln_online: true, encoder_fold: true, fsdp_hsdp: false, total_gpus: 1, dp: 1, tp: 1, ulysses: 1, ring: 1, allgather_kv: 1, interconnect: 'intra_nvlink', pcie_topology: 'switch', width: 1344, height: 768, duration_sec: 5, modality: 'T2VA', concurrency: 1, concurrency_mode: 'fifo_queue' },
   },
   {
     id: 'b300_8x_vdn',
@@ -1131,13 +1350,17 @@ const ATTN_GROUP_LABELS = {
 
 // Reactive UI state
 let state = {
+  activeTab: 'measured', // 'measured' | 'calculator'
+  empMetric: 'total_fps',// 'total_fps' | 'vram_gib' | 'per_gpu_fps' | 'e2e_latency_s'
+  empAblGpu: 'gb200',    // 'gb200' | 'h20' | 'pro6000'
+  empTableGpu: 'all',    // 'all' | 'gb200_185g' | 'h20_96g' | 'pro6000'
   cfg: normalizeConfig(PRESETS[0].cfg),
   activePreset: PRESETS[0].id,
-  includeSingleGpu: false,
-  metric: 'vram',       // 'vram' | 'fps'
-  videoAxis: 'duration',// 'duration' | 'resolution'
+  includeSingleGpu: true,
+  metric: 'fps',         // 'fps' | 'vram'
+  videoAxis: 'duration', // 'duration' | 'resolution'
   showAnchors: true,
-  pinned: [],           // up to 4: { id, label, cfg }
+  pinned: [],            // up to 4: { id, label, cfg }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -1449,6 +1672,40 @@ function bindEvents() {
   $('rngConcurrency').addEventListener('input', (e) => { state.activePreset = null; state.cfg.concurrency = Number(e.target.value); render(); });
   $('selConcMode').addEventListener('change', (e) => { state.activePreset = null; state.cfg.concurrency_mode = e.target.value; syncControlsFromState(); render(); });
 
+  // Primary view tabs
+  $('modeTabs').querySelectorAll('.mode-tab').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.activeTab = b.dataset.tab;
+      $('modeTabs').querySelectorAll('.mode-tab').forEach((x) => x.classList.toggle('active', x.dataset.tab === state.activeTab));
+      $('viewMeasured').classList.toggle('hidden', state.activeTab !== 'measured');
+      $('viewCalculator').classList.toggle('hidden', state.activeTab !== 'calculator');
+      render();
+    });
+  });
+
+  // Empirical dashboard controls
+  $('empMetricPills').querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.empMetric = b.dataset.emetric;
+      $('empMetricPills').querySelectorAll('button').forEach((x) => x.classList.toggle('active', x.dataset.emetric === state.empMetric));
+      renderMeasuredDashboard();
+    });
+  });
+  $('empAblPills').querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.empAblGpu = b.dataset.abl;
+      $('empAblPills').querySelectorAll('button').forEach((x) => x.classList.toggle('active', x.dataset.abl === state.empAblGpu));
+      renderMeasuredAblation();
+    });
+  });
+  $('empTableFilter').querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.empTableGpu = b.dataset.tgpu;
+      $('empTableFilter').querySelectorAll('button').forEach((x) => x.classList.toggle('active', x.dataset.tgpu === state.empTableGpu));
+      renderMeasuredTable();
+    });
+  });
+
   // Metric pills
   $('metricPills').querySelectorAll('button').forEach((b) => {
     b.addEventListener('click', () => {
@@ -1605,6 +1862,9 @@ function syncControlsFromState() {
   $('c1ModePills').querySelectorAll('button').forEach((b) => {
     b.classList.toggle('active', b.dataset.cmode === c.concurrency_mode);
   });
+  $('metricPills').querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('active', b.dataset.metric === state.metric);
+  });
   $('presetBar').querySelectorAll('.preset-pill').forEach((b) => {
     b.classList.toggle('active', b.dataset.preset === state.activePreset);
   });
@@ -1683,37 +1943,73 @@ function renderStackedBar(vram) {
 
 function findMatchingAnchors(curveType, cfg) {
   if (!state.showAnchors || !calibrationData || !Array.isArray(calibrationData.records)) return [];
-  const res = [];
+  const byX = new Map();
   calibrationData.records.forEach((rec) => {
     const rc = rec.config;
     if (!rc || !rec.metrics) return;
     const yVal = state.metric === 'vram' ? rec.metrics.vram_gib : rec.metrics.total_fps;
     if (yVal == null || !Number.isFinite(yVal)) return;
-    // Match GPU (or exact family) + model + precision
-    if (rc.gpu_id !== cfg.gpu_id) return;
-    if (rc.model_id !== cfg.model_id) return;
-    if (rc.precision !== cfg.precision) return;
 
+    // Strict matching on GPU + engine + model + precision + attention + cache + offload + adaln
+    if (rc.gpu_id !== cfg.gpu_id) return;
+    if ((rc.engine || 'sglang') !== cfg.engine) return;
+    if ((rc.model_id || 'h3_base') !== cfg.model_id) return;
+    if ((rc.precision || 'bf16') !== cfg.precision) return;
+    if ((rc.attention || 'dense') !== cfg.attention) return;
+    if (Boolean(rc.cache_dit) !== Boolean(cfg.cache_dit)) return;
+    if ((rc.offload_mode || 'O0_resident') !== cfg.offload_mode) return;
+    if (rc.adaln_online !== undefined && Boolean(rc.adaln_online) !== Boolean(cfg.adaln_online)) return;
+
+    let xKey = null;
+    let detail = '';
     if (curveType === 'gpus') {
-      if (Math.abs((rc.duration_sec || 5) - cfg.duration_sec) <= 1.0 && rc.width === cfg.width && rc.height === cfg.height) {
-        res.push({ x: rc.total_gpus, y: yVal, source: rec.source, id: rec.id, origin: rec.origin, detail: `${rc.total_gpus}×GPU ${rc.engine}` });
+      if ((rc.dp || 1) !== 1 || (rc.concurrency || 1) !== 1) return;
+      if ((rc.tp || 1) !== (cfg.tp <= rc.total_gpus ? cfg.tp : 1)) return;
+      if (Math.abs((rc.duration_sec || 5) - cfg.duration_sec) <= 0.6 && rc.width === cfg.width && rc.height === cfg.height) {
+        xKey = rc.total_gpus;
+        detail = `${rc.total_gpus}×GPU ${rc.engine}`;
       }
     } else if (curveType === 'duration') {
+      if ((rc.dp || 1) !== cfg.dp || (rc.tp || 1) !== cfg.tp || (rc.concurrency || 1) !== 1) return;
       if (rc.total_gpus === cfg.total_gpus && rc.width === cfg.width && rc.height === cfg.height) {
-        res.push({ x: rc.duration_sec, y: yVal, source: rec.source, id: rec.id, origin: rec.origin, detail: `${rc.duration_sec}s ${rc.engine}` });
+        xKey = rc.duration_sec;
+        detail = `${rc.duration_sec}s ${rc.engine}`;
       }
     } else if (curveType === 'concurrency') {
-      if (rc.total_gpus === cfg.total_gpus && Math.abs((rc.duration_sec || 5) - cfg.duration_sec) <= 1.0) {
-        res.push({ x: rc.concurrency || 1, y: yVal, source: rec.source, id: rec.id, origin: rec.origin, detail: `C=${rc.concurrency || 1} ${rc.engine}` });
+      if (rc.total_gpus !== cfg.total_gpus || rc.width !== cfg.width || rc.height !== cfg.height || Math.abs((rc.duration_sec || 5) - cfg.duration_sec) > 0.6) return;
+      const C = rc.concurrency || 1;
+      const rDp = rc.dp || 1;
+      if (cfg.concurrency_mode === 'fifo_queue') {
+        if (rDp !== 1 || rc.concurrency_mode === 'vllm_step_cobatch') return;
+      } else if (cfg.concurrency_mode === 'dp_replicas') {
+        let expDp = 1;
+        while (expDp * 2 <= Math.min(C, cfg.total_gpus) && cfg.total_gpus % (expDp * 2) === 0) expDp *= 2;
+        if (rDp !== expDp || rc.concurrency_mode === 'vllm_step_cobatch') return;
+      } else if (cfg.concurrency_mode === 'vllm_step_cobatch') {
+        if (C > 1 && rc.concurrency_mode !== 'vllm_step_cobatch') return;
       }
+      xKey = C;
+      detail = `C=${C} DP${rDp} ${rc.engine}`;
     } else if (curveType === 'resolution') {
-      if (rc.total_gpus === cfg.total_gpus && Math.abs((rc.duration_sec || 5) - cfg.duration_sec) <= 1.0) {
+      if ((rc.dp || 1) !== cfg.dp || (rc.tp || 1) !== cfg.tp || (rc.concurrency || 1) !== 1) return;
+      if (rc.total_gpus === cfg.total_gpus && Math.abs((rc.duration_sec || 5) - cfg.duration_sec) <= 0.6) {
         const rp = RESOLUTION_PRESETS.find((p) => p.width === rc.width && p.height === rc.height);
-        if (rp) res.push({ x: rp.id, y: yVal, source: rec.source, id: rec.id, origin: rec.origin, detail: `${rp.id} ${rc.engine}` });
+        if (rp) {
+          xKey = rp.id;
+          detail = `${rp.id} ${rc.engine}`;
+        }
+      }
+    }
+
+    if (xKey !== null) {
+      // Prefer Step 2 'measured' over 'public_anchor' if both exist at same x
+      const prev = byX.get(xKey);
+      if (!prev || (prev.source !== 'measured' && rec.source === 'measured')) {
+        byX.set(xKey, { x: xKey, y: yVal, source: rec.source, id: rec.id, origin: rec.origin, detail });
       }
     }
   });
-  return res;
+  return Array.from(byX.values());
 }
 
 /**
@@ -1733,11 +2029,11 @@ function renderLineChart(containerId, opts) {
   const { series, categories, isCategorical, yLabel, yUnit, limitLines, rdmaBandIndex, anchors, activeX } = opts;
 
   // Compute Y domain
-  let yMax = 10;
-  series.forEach((s) => s.points.forEach((p) => { if (Number.isFinite(p.y)) yMax = Math.max(yMax, p.y); }));
+  let yMax = 0;
+  series.forEach((s) => s.points.forEach((p) => { if (p && p.y != null && Number.isFinite(p.y)) yMax = Math.max(yMax, p.y); }));
   (limitLines || []).forEach((l) => { if (Number.isFinite(l.y)) yMax = Math.max(yMax, l.y); });
   (anchors || []).forEach((a) => { if (Number.isFinite(a.y)) yMax = Math.max(yMax, a.y); });
-  yMax = niceMax(yMax * 1.12);
+  yMax = niceMax(Math.max(yMax, 0.2) * 1.12);
 
   // X mapping
   const xValues = categories;
@@ -1864,26 +2160,32 @@ function renderLineChart(containerId, opts) {
     svg.appendChild(txt);
   });
 
-  // Draw series paths + points
+  // Draw series paths + points (skip null gaps cleanly for partial empirical series!)
   series.forEach((s, si) => {
     const color = s.color || SERIES_COLORS[si % SERIES_COLORS.length];
-    const dParts = s.points.map((p, idx) => {
+    const validPts = s.points
+      .map((p, idx) => ({ p, idx }))
+      .filter(({ p }) => p && p.y != null && Number.isFinite(p.y));
+    if (validPts.length === 0) return;
+
+    const dParts = validPts.map(({ p, idx }, vi) => {
       const px = isCategorical ? xAtIdx(idx) : xAtVal(p.x);
       const py = yAt(p.y);
-      return `${idx === 0 ? 'M' : 'L'}${px.toFixed(1)},${py.toFixed(1)}`;
+      return `${vi === 0 ? 'M' : 'L'}${px.toFixed(1)},${py.toFixed(1)}`;
     });
     const path = document.createElementNS(ns, 'path');
     path.setAttribute('d', dParts.join(' '));
     path.setAttribute('fill', 'none');
     path.setAttribute('stroke', color);
-    path.setAttribute('stroke-width', si === 0 ? '2.2' : '1.6');
-    if (si > 0) path.setAttribute('stroke-dasharray', si % 2 === 1 ? '5 3' : '2 2');
+    path.setAttribute('stroke-width', opts.multiMeasured ? '2.2' : (si === 0 ? '2.2' : '1.6'));
+    if (!opts.multiMeasured && si > 0) path.setAttribute('stroke-dasharray', si % 2 === 1 ? '5 3' : '2 2');
+    if (s.dashed) path.setAttribute('stroke-dasharray', '5 3');
     svg.appendChild(path);
 
-    // Subtle area fill for primary series
-    if (si === 0 && s.points.length > 1) {
-      const firstX = isCategorical ? xAtIdx(0) : xAtVal(s.points[0].x);
-      const lastX = isCategorical ? xAtIdx(s.points.length - 1) : xAtVal(s.points[s.points.length - 1].x);
+    // Subtle area fill for single primary analytical series only
+    if (!opts.multiMeasured && si === 0 && validPts.length > 1) {
+      const firstX = isCategorical ? xAtIdx(validPts[0].idx) : xAtVal(validPts[0].p.x);
+      const lastX = isCategorical ? xAtIdx(validPts[validPts.length - 1].idx) : xAtVal(validPts[validPts.length - 1].p.x);
       const area = document.createElementNS(ns, 'path');
       area.setAttribute('d', `${dParts.join(' ')} L${lastX.toFixed(1)},${(pad.top + plotH).toFixed(1)} L${firstX.toFixed(1)},${(pad.top + plotH).toFixed(1)} Z`);
       area.setAttribute('fill', color);
@@ -1891,33 +2193,48 @@ function renderLineChart(containerId, opts) {
       svg.appendChild(area);
     }
 
-    s.points.forEach((p, idx) => {
+    validPts.forEach(({ p, idx }) => {
       const px = isCategorical ? xAtIdx(idx) : xAtVal(p.x);
       const py = yAt(p.y);
-      const isCurrent = si === 0 && p.x === activeX;
+      const isCurrent = !opts.multiMeasured && si === 0 && p.x === activeX;
       const circle = document.createElementNS(ns, 'circle');
       circle.setAttribute('cx', px);
       circle.setAttribute('cy', py);
-      circle.setAttribute('r', isCurrent ? '4.8' : (si === 0 ? '3.2' : '2.6'));
-      circle.setAttribute('fill', p.oom && state.metric === 'vram' ? 'var(--c-red)' : color);
+      circle.setAttribute('r', opts.multiMeasured ? '4.0' : (isCurrent ? '4.8' : (si === 0 ? '3.2' : '2.6')));
+      circle.setAttribute('fill', p.oom && state.metric === 'vram' && !opts.multiMeasured ? 'var(--c-red)' : color);
       circle.setAttribute('stroke', 'var(--c-bg)');
-      circle.setAttribute('stroke-width', isCurrent ? '2' : '1.2');
+      circle.setAttribute('stroke-width', isCurrent ? '2' : '1.4');
       svg.appendChild(circle);
     });
   });
 
-  // Draw empirical/public anchor markers
+  // Draw empirical/public anchor markers — connect >=2 matched Step 2 measured points into a solid blue curve!
+  const measuredAnchors = (anchors || [])
+    .filter((a) => a.source === 'measured' && (isCategorical ? xValues.includes(a.x) : true))
+    .sort((a, b) => (isCategorical ? xValues.indexOf(a.x) - xValues.indexOf(b.x) : a.x - b.x));
+
+  if (measuredAnchors.length >= 2) {
+    const mdParts = measuredAnchors.map((a, idx) => `${idx === 0 ? 'M' : 'L'}${xAtVal(a.x).toFixed(1)},${yAt(a.y).toFixed(1)}`);
+    const mPath = document.createElementNS(ns, 'path');
+    mPath.setAttribute('d', mdParts.join(' '));
+    mPath.setAttribute('fill', 'none');
+    mPath.setAttribute('stroke', 'var(--c-blue)');
+    mPath.setAttribute('stroke-width', '2.4');
+    svg.appendChild(mPath);
+  }
+
   (anchors || []).forEach((a) => {
+    if (isCategorical && !xValues.includes(a.x)) return;
     const px = xAtVal(a.x);
     const py = yAt(a.y);
     if (a.source === 'measured') {
       const c = document.createElementNS(ns, 'circle');
       c.setAttribute('cx', px);
       c.setAttribute('cy', py);
-      c.setAttribute('r', '4.5');
+      c.setAttribute('r', '4.6');
       c.setAttribute('fill', 'var(--c-blue)');
-      c.setAttribute('stroke', '#ffffff');
-      c.setAttribute('stroke-width', '1.4');
+      c.setAttribute('stroke', 'var(--c-bg)');
+      c.setAttribute('stroke-width', '1.6');
       svg.appendChild(c);
     } else {
       const poly = document.createElementNS(ns, 'polygon');
@@ -1971,13 +2288,15 @@ function renderLineChart(containerId, opts) {
     crosshair.style.display = 'block';
 
     const p0 = series[0].points[bestIdx];
-    const headTxt = opts.tooltipTitle ? opts.tooltipTitle(p0) : String(xValues[bestIdx]);
+    const headTxt = opts.tooltipTitle ? opts.tooltipTitle(p0, xValues[bestIdx]) : String(xValues[bestIdx]);
     const rows = series.map((s, si) => {
       const pt = s.points[bestIdx];
-      if (!pt) return '';
-      const valStr = state.metric === 'vram'
-        ? `${pt.y.toFixed(1)} GiB${pt.oom ? ' (OOM)' : ''}`
-        : `${pt.y.toFixed(2)} f/s (${pt.e2e_latency_s.toFixed(1)}s)`;
+      if (!pt || pt.y == null || !Number.isFinite(pt.y)) return '';
+      const valStr = opts.formatY
+        ? opts.formatY(pt)
+        : (state.metric === 'vram'
+          ? `${pt.y.toFixed(1)} GiB${pt.oom ? ' (OOM)' : ''}`
+          : `${pt.y.toFixed(2)} f/s (${pt.e2e_latency_s.toFixed(1)}s)`);
       return `<div class="tt-row"><span style="display:inline-flex;align-items:center;gap:5px"><span class="swatch" style="background:${s.color || SERIES_COLORS[si % SERIES_COLORS.length]}"></span>${escapeHtml(s.shortLabel)}</span><strong>${valStr}</strong></div>`;
     });
     if (opts.tooltipExtra && p0) {
@@ -2079,10 +2398,248 @@ function renderCalibrationInfo() {
   const pubCnt = recs.filter((r) => r.source === 'public_anchor').length;
   const measCnt = recs.filter((r) => r.source === 'measured').length;
   $('calSummaryText').textContent = `公开锚点 ${pubCnt} 条 · Step 2 实测 ${measCnt} 条`;
-  $('calRecordStats').textContent = `Schema v${calibrationData.$schema_version || '1.0'} · Updated ${calibrationData.updated || '2026-12-24'} · ◇ 空心菱形 = 公开实测锚点 · ● 实心蓝点 = Step 2 本机实测`;
+  $('topCountBadge').textContent = `${measCnt} 组真机实测 · ${pubCnt} 条公开锚点`;
+  $('calRecordStats').textContent = `Schema v${calibrationData.$schema_version || '1.0'} · Updated ${calibrationData.updated || '2026-12-24'} · — 绿线 = 校正解析曲线 · ●— 蓝线 = 精确匹配真机实测曲线 · ◇ 空心菱形 = 公开锚点`;
+}
+
+const EMP_PALETTE = ['#10a37f', '#2563eb', '#d97706', '#7c3aed', '#ec4899', '#0891b2'];
+
+function getMeasuredRecords() {
+  return ((calibrationData && Array.isArray(calibrationData.records)) ? calibrationData.records : [])
+    .filter((r) => r.source === 'measured' && r.config && r.metrics);
+}
+
+function empMetricMeta() {
+  const map = {
+    total_fps: { label: 'Measured Total Throughput (frame/s)', unit: 'f/s', fmt: (pt) => `${pt.y.toFixed(2)} f/s (${pt.vram.toFixed(1)}G)` },
+    vram_gib: { label: 'Measured Peak VRAM (GiB / GPU)', unit: 'GiB', fmt: (pt) => `${pt.y.toFixed(1)} GiB (${pt.fps.toFixed(2)} f/s)` },
+    per_gpu_fps: { label: 'Measured Per-GPU Throughput (frame/s/GPU)', unit: 'f/s/G', fmt: (pt) => `${pt.y.toFixed(3)} f/s/G` },
+    e2e_latency_s: { label: 'Measured Mean E2E Latency (s)', unit: 's', fmt: (pt) => `${pt.y.toFixed(1)} s (${pt.fps.toFixed(2)} f/s)` },
+  };
+  return map[state.empMetric] || map.total_fps;
+}
+
+function pickEmpVal(rec) {
+  const m = rec.metrics;
+  if (state.empMetric === 'vram_gib') return m.vram_gib;
+  if (state.empMetric === 'per_gpu_fps') return m.per_gpu_fps != null ? m.per_gpu_fps : (m.total_fps / (rec.config.total_gpus || 1));
+  if (state.empMetric === 'e2e_latency_s') return m.e2e_latency_s;
+  return m.total_fps;
+}
+
+function renderLegend(elId, seriesList) {
+  const el = $(elId);
+  el.innerHTML = seriesList.map((s) =>
+    `<span class="legend-item"><span class="swatch" style="background:${s.color}"></span>${escapeHtml(s.shortLabel)}</span>`
+  ).join('');
+}
+
+function buildEmpSeries(recs, categories, defs) {
+  return defs.map((def, idx) => {
+    const color = def.color || EMP_PALETTE[idx % EMP_PALETTE.length];
+    const points = categories.map((cat) => {
+      const hit = recs.find((r) => def.match(r, cat));
+      if (!hit) return { x: cat, y: null };
+      return {
+        x: cat,
+        y: pickEmpVal(hit),
+        fps: hit.metrics.total_fps,
+        vram: hit.metrics.vram_gib,
+        e2e_latency_s: hit.metrics.e2e_latency_s,
+        id: hit.id,
+      };
+    });
+    return { shortLabel: def.label, color, dashed: Boolean(def.dashed), points };
+  }).filter((s) => s.points.some((p) => p.y != null));
+}
+
+function renderMeasuredAblation() {
+  const recs = getMeasuredRecords();
+  let rows = [];
+  let baseFps = 1.0;
+
+  if (state.empAblGpu === 'gb200') {
+    const defs = [
+      { id: 'gb200_e_sg_u4', label: 'SGLang Dense BF16 (AdaLN on)' },
+      { id: 'gb200_e_sg_u4_control', label: 'SGLang Dense BF16 (AdaLN off)' },
+      { id: 'gb200_e_sg_u4_fp8', label: 'SGLang Online MXFP8' },
+      { id: 'gb200_e_sg_u4_te', label: 'SGLang BF16 + O1 TE Offload' },
+      { id: 'gb200_e_sg_u4_r20', label: 'SGLang BF16 + O2 Layerwise r=20' },
+      { id: 'gb200_e_sg_u4_sparse_5s', label: 'SGLang BF16 + SubBlock 0.75' },
+      { id: 'gb200_e_sg_u4_skip_5s', label: 'SGLang BF16 + Skip-Softmax' },
+      { id: 'gb200_e_sg_u4_cache_5s', label: 'SGLang BF16 + Cache-DiT' },
+      { id: 'gb200_e_sg_u4_both_5s', label: 'SGLang SubBlock + Cache-DiT' },
+      { id: 'gb200_e_om_u4_dense', label: 'vLLM-Omni Dense BF16' },
+      { id: 'gb200_e_om_u4_fp8', label: 'vLLM-Omni FP8 (DiT+TE)' },
+      { id: 'gb200_e_om_u4_skip', label: 'vLLM-Omni TRTLLM Skip-Softmax' },
+    ];
+    rows = defs.map((d) => ({ label: d.label, rec: recs.find((r) => r.id === d.id) })).filter((x) => x.rec);
+    const base = recs.find((r) => r.id === 'gb200_e_sg_u4');
+    baseFps = base ? base.metrics.total_fps : 3.651;
+  } else if (state.empAblGpu === 'h20') {
+    const defs = [
+      { id: 'h20_96g_sglang_4x_bf16_tp1_u4_a0_o0_768p_5s_dp1_c1', label: '4× SGLang BF16 (AdaLN off · 贴墙)' },
+      { id: 'h20_96g_sglang_4x_bf16_tp1_u4_a1_o0_768p_5s_dp1_c1', label: '4× SGLang BF16 (Online AdaLN)' },
+      { id: 'h20_96g_sglang_4x_bf16_tp2_u2_a1_o0_768p_5s_dp1_c1', label: '4× SGLang BF16 TP2×U2' },
+      { id: 'h20_96g_sglang_4x_bf16_tp1_u4_a0_o2_768p_5s_dp1_c1', label: '4× SGLang BF16 O2 Layerwise r=20' },
+      { id: 'h20_96g_sglang_4x_fp8_tp1_u4_a1_o0_768p_5s_dp1_c1', label: '4× SGLang Online FP8' },
+      { id: 'h20_96g_vllm_omni_4x_fp8_tp2_u2_a0_o0_768p_5s_dp1_c1', label: '4× vLLM-Omni FP8 TP2×U2 (DiT+TE)' },
+      { id: 'h20_96g_sglang_8x_bf16_tp1_u8_a1_o0_768p_5s_dp1_c1', label: '8× SGLang Dense BF16 U8' },
+      { id: 'h20_96g_sglang_8x_bf16_tp2_u4_a1_o0_768p_5s_dp1_c1', label: '8× SGLang BF16 TP2×U4' },
+      { id: 'h20_96g_sglang_8x_fp8_tp1_u8_a1_o0_768p_5s_dp1_c1', label: '8× SGLang Online FP8 U8' },
+      { id: 'h20_96g_sglang_8x_bf16_tp1_u8_a1_o0_768p_5s_sb75_dp1_c1', label: '8× SGLang BF16 SubBlock 0.75' },
+      { id: 'h20_96g_sglang_8x_bf16_tp1_u8_a1_o0_768p_5s_sb75_cache_dp1_c1', label: '8× SGLang SubBlock + Cache-DiT' },
+    ];
+    rows = defs.map((d) => ({ label: d.label, rec: recs.find((r) => r.id === d.id) })).filter((x) => x.rec);
+    const base = recs.find((r) => r.id === 'h20_96g_sglang_8x_bf16_tp1_u8_a1_o0_768p_5s_dp1_c1');
+    baseFps = base ? base.metrics.total_fps : 0.783;
+  } else {
+    const defs = [
+      { id: 'sglang_1xpro6000_server_single_fp8_tp1u1_adaln_768p5s', label: '1× Server 600W · FP8 + AdaLN' },
+      { id: 'sglang_1xpro6000_server_single_bf16_tp1u1_o2r20_768p5s', label: '1× Server 600W · BF16 O2 r=20' },
+      { id: 'sglang_2xpro6000_maxq_pix_bf16_tp2u1_768p5s', label: '2× Max-Q 300W PIX · BF16 TP2' },
+      { id: 'sglang_2xpro6000_maxq_pix_fp8_tp1u2_adaln_768p5s', label: '2× Max-Q 300W PIX · FP8 U2' },
+    ];
+    rows = defs.map((d) => ({ label: d.label, rec: recs.find((r) => r.id === d.id) })).filter((x) => x.rec);
+    const base = recs.find((r) => r.id === 'sglang_1xpro6000_server_single_fp8_tp1u1_adaln_768p5s');
+    baseFps = base ? base.metrics.total_fps : 0.278;
+  }
+
+  const maxFps = Math.max(0.1, ...rows.map((x) => x.rec.metrics.total_fps));
+  const maxVram = Math.max(10, ...rows.map((x) => x.rec.metrics.vram_gib));
+  const list = $('empAblList');
+  list.innerHTML = rows.map(({ label, rec }) => {
+    const fps = rec.metrics.total_fps;
+    const vram = rec.metrics.vram_gib;
+    const ratio = (fps / baseFps).toFixed(2);
+    return `
+      <div class="abl-row">
+        <span class="abl-name" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
+        <div class="abl-bars">
+          <div class="abl-track"><div class="abl-fill-fps" style="width:${(fps / maxFps) * 100}%"></div></div>
+          <div class="abl-track"><div class="abl-fill-vram" style="width:${(vram / maxVram) * 100}%"></div></div>
+        </div>
+        <div class="abl-nums">
+          <div class="fps-v">${fps.toFixed(2)} f/s <span style="color:var(--c-accent);font-weight:500">(${ratio}×)</span></div>
+          <div class="vram-v">${vram.toFixed(1)} GiB · ${rec.metrics.e2e_latency_s.toFixed(0)}s</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderMeasuredTable() {
+  const recs = getMeasuredRecords().filter((r) => {
+    if (state.empTableGpu === 'all') return true;
+    if (state.empTableGpu === 'pro6000') return r.config.gpu_id.startsWith('pro6000');
+    return r.config.gpu_id === state.empTableGpu;
+  });
+  const tbody = $('empAllTbody');
+  tbody.innerHTML = recs.map((r) => {
+    const c = r.config;
+    const g = getGpu(c.gpu_id);
+    const ev = evaluateConfig(c, calibrationData);
+    const spec = `${c.precision.toUpperCase()} · ${c.attention}${c.cache_dit ? '+Cache' : ''} · ${c.offload_mode.slice(0, 2)}${c.adaln_online ? '' : '·AdaOFF'} · ${c.width === 864 ? '480p' : '768p'} ${c.duration_sec}s`;
+    return `
+      <tr>
+        <td><strong>${escapeHtml(g ? g.short_name : c.gpu_id)}</strong></td>
+        <td>${escapeHtml(c.engine)}</td>
+        <td>${c.total_gpus}× (DP${c.dp || 1}·TP${c.tp || 1}·U${c.ulysses || 1}${c.concurrency > 1 ? ' C=' + c.concurrency : ''})</td>
+        <td>${escapeHtml(spec)}</td>
+        <td class="num"><strong>${r.metrics.vram_gib.toFixed(1)} G</strong></td>
+        <td class="num" style="color:var(--c-muted)">${ev.vram.peak_gib.toFixed(1)} G</td>
+        <td class="num"><strong>${r.metrics.total_fps.toFixed(3)}</strong></td>
+        <td class="num" style="color:var(--c-muted)">${ev.perf.total_fps.toFixed(3)}</td>
+        <td class="num">${r.metrics.e2e_latency_s.toFixed(1)}s</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderMeasuredDashboard() {
+  const recs = getMeasuredRecords();
+  const meta = empMetricMeta();
+
+  // Empirical Chart 1: Multi-GPU scaling [1, 2, 4, 8] @ 768p 5s
+  const gpuCats = [1, 2, 4, 8];
+  const isBase5s = (r) => r.config.width === 1344 && r.config.height === 768 && Math.abs((r.config.duration_sec || 5) - 5) <= 0.5 && (r.config.dp || 1) === 1 && (r.config.concurrency || 1) === 1 && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident';
+  const c1Series = buildEmpSeries(recs, gpuCats, [
+    { label: 'GB200 · SGLang BF16', color: '#10a37f', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+    { label: 'GB200 · vLLM FP8', color: '#2563eb', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'fp8' && r.config.total_gpus === g },
+    { label: 'GB200 · vLLM BF16', color: '#60a5fa', dashed: true, match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'bf16' && r.config.total_gpus === g },
+    { label: 'H20 96G · SGLang FP8', color: '#d97706', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+    { label: 'H20 96G · SGLang BF16', color: '#f59e0b', dashed: true, match: (r, g) => isBase5s(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+    { label: 'PRO 6000 · SGLang FP8 (1×Srv/2×MaxQ)', color: '#7c3aed', match: (r, g) => isBase5s(r) && r.config.gpu_id.startsWith('pro6000') && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.total_gpus === g },
+  ]);
+  renderLegend('empC1Legend', c1Series);
+  renderLineChart('empChartGpus', {
+    series: c1Series,
+    categories: gpuCats,
+    isCategorical: true,
+    multiMeasured: true,
+    yLabel: meta.label,
+    formatX: (x) => `${x}× GPU`,
+    formatY: meta.fmt,
+    tooltipTitle: (_, xv) => `${xv}× GPU · 768p 5s (124f) 实测`,
+  });
+
+  // Empirical Chart 2: Video Size [480p 5s, 768p 5s, 768p 10s, 768p 15s]
+  const vidCats = ['480p 5s', '768p 5s', '768p 10s', '768p 15s'];
+  const matchVid = (r, cat) => {
+    if (cat === '480p 5s') return r.config.width === 864 && Math.abs(r.config.duration_sec - 5) <= 0.5;
+    if (cat === '768p 5s') return r.config.width === 1344 && Math.abs(r.config.duration_sec - 5) <= 0.5;
+    if (cat === '768p 10s') return r.config.width === 1344 && Math.abs(r.config.duration_sec - 10) <= 0.5;
+    if (cat === '768p 15s') return r.config.width === 1344 && Math.abs(r.config.duration_sec - 15) <= 0.5;
+    return false;
+  };
+  const c2Series = buildEmpSeries(recs, vidCats, [
+    { label: 'GB200 4× · BF16 Dense', color: '#10a37f', match: (r, cat) => matchVid(r, cat) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.total_gpus === 4 && r.config.precision === 'bf16' && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident' && r.config.adaln_online && (r.config.dp || 1) === 1 && (r.config.concurrency || 1) === 1 },
+    { label: 'GB200 4× · SubBlock 0.75', color: '#2563eb', match: (r, cat) => matchVid(r, cat) && r.config.gpu_id === 'gb200_185g' && r.config.total_gpus === 4 && r.config.attention === 'subblock_75' && !r.config.cache_dit },
+    { label: 'GB200 4× · Cache-DiT', color: '#7c3aed', dashed: true, match: (r, cat) => matchVid(r, cat) && r.config.gpu_id === 'gb200_185g' && r.config.total_gpus === 4 && r.config.attention === 'dense' && r.config.cache_dit },
+    { label: 'GB200 4× · SubBlock + Cache', color: '#ec4899', match: (r, cat) => matchVid(r, cat) && r.config.gpu_id === 'gb200_185g' && r.config.total_gpus === 4 && r.config.attention === 'subblock_75' && r.config.cache_dit },
+    { label: 'H20 96G 8× · FP8 Dense', color: '#d97706', match: (r, cat) => matchVid(r, cat) && r.config.gpu_id === 'h20_96g' && r.config.total_gpus === 8 && r.config.precision === 'fp8' && (r.config.dp || 1) === 1 && (r.config.concurrency || 1) === 1 },
+  ]);
+  renderLegend('empC2Legend', c2Series);
+  renderLineChart('empChartVideo', {
+    series: c2Series,
+    categories: vidCats,
+    isCategorical: true,
+    multiMeasured: true,
+    yLabel: meta.label,
+    formatX: (x) => x,
+    formatY: meta.fmt,
+    tooltipTitle: (_, xv) => `视频规格 ${xv} 实测`,
+  });
+
+  // Empirical Chart 3: Concurrency [1, 2, 4] @ 768p 5s
+  const cCats = [1, 2, 4];
+  const c3Series = buildEmpSeries(recs, cCats, [
+    { label: 'GB200 4× · DP1×U4 FIFO', color: '#10a37f', match: (r, C) => r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.total_gpus === 4 && r.config.precision === 'bf16' && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident' && r.config.adaln_online && r.config.width === 1344 && Math.abs(r.config.duration_sec - 5) <= 0.5 && (r.config.dp || 1) === 1 && (r.config.concurrency || 1) === C },
+    { label: 'GB200 4× · DP 多副本 (DP1→2→4)', color: '#2563eb', match: (r, C) => r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.total_gpus === 4 && r.config.precision === 'bf16' && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident' && r.config.adaln_online && r.config.width === 1344 && Math.abs(r.config.duration_sec - 5) <= 0.5 && (r.config.dp || 1) === C && (r.config.concurrency || 1) === C },
+    { label: 'H20 96G 8× · DP 多副本 FP8 (DP1→2→4)', color: '#d97706', match: (r, C) => r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.total_gpus === 8 && r.config.precision === 'fp8' && r.config.width === 1344 && Math.abs(r.config.duration_sec - 5) <= 0.5 && (r.config.dp || 1) === C && (r.config.concurrency || 1) === C },
+  ]);
+  renderLegend('empC3Legend', c3Series);
+  renderLineChart('empChartConc', {
+    series: c3Series,
+    categories: cCats,
+    isCategorical: true,
+    multiMeasured: true,
+    yLabel: meta.label,
+    formatX: (x) => `C = ${x}`,
+    formatY: meta.fmt,
+    tooltipTitle: (_, xv) => `并发请求数 C = ${xv} 实测`,
+  });
+
+  renderMeasuredAblation();
+  renderMeasuredTable();
 }
 
 function render() {
+  renderCalibrationInfo();
+  if (state.activeTab === 'measured') {
+    renderMeasuredDashboard();
+    return;
+  }
   const evalRes = evaluateConfig(state.cfg, calibrationData);
   const c = evalRes.config;
   const g = getGpu(c.gpu_id);
