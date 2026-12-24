@@ -5433,7 +5433,7 @@ function render() {
 
   // Curve 2: Video Size (Duration or Resolution)
   if (state.videoAxis === 'duration') {
-    $('c2Title').textContent = `曲线 2 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. 视频时长（4s–20s @ ${c.width}×${c.height}）`;
+    $('c2Title').textContent = `曲线 3 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. 视频时长（4s–20s @ ${c.width}×${c.height}）`;
     $('c2Sub').textContent = '按 H3 精确时间对齐 F_aligned = 17n+5, F_lat = 5n+2 与立体声 80 tok/s 计算';
     const durCats = [4, 5, 6, 8, 10, 12, 14.375, 15, 18, 20];
     renderLineChart('chartVideo', {
@@ -5456,7 +5456,7 @@ function render() {
       tooltipExtra: (pt) => `总序列 N = ${pt.N_total.toLocaleString()} tok · Attn FLOPs ${(pt.attn_flops_share * 100).toFixed(1)}%`,
     });
   } else {
-    $('c2Title').textContent = `曲线 2 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. 分辨率（480p–2K @ ${c.duration_sec}s）`;
+    $('c2Title').textContent = `曲线 3 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. 分辨率（480p–2K @ ${c.duration_sec}s）`;
     $('c2Sub').textContent = '32×32 有效空间压缩；高分辨率同时推高 DiT 激活、Ulysses 缓冲与 Video VAE RGB 拼接峰值';
     const resCats = RESOLUTION_PRESETS.map((r) => r.id);
     const activeResObj = RESOLUTION_PRESETS.find((r) => r.width === c.width && r.height === c.height);
