@@ -841,6 +841,54 @@ details.cal-details summary::-webkit-details-marker { display: none; }
   line-height: 1;
 }
 .pin-chip button:hover { color: var(--c-red); }
+.gpu-cmp-bar {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--c-radius);
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.gpu-cmp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+}
+.gpu-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gpu-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--c-border);
+  background: var(--c-bg);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.12s ease;
+}
+.gpu-chip.active {
+  border-color: var(--c-fg);
+  background: var(--c-surface-2);
+}
+.gpu-chip.invalid {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.gpu-chip .inv-tag {
+  font-size: 10px;
+  color: var(--c-red);
+}
 </style>
 </head>
 <body>
@@ -863,22 +911,33 @@ details.cal-details summary::-webkit-details-marker { display: none; }
   <!-- Primary View Tabs -->
   <nav class="mode-tabs" id="modeTabs">
     <div class="mode-tab-btns">
-      <button type="button" class="mode-tab active" data-tab="measured">真机实测曲线（56 组 · GB200 / H20 96G / PRO 6000）</button>
-      <button type="button" class="mode-tab" data-tab="calculator">交互式显存与吞吐计算器（解析 + 匹配实测连线）</button>
+      <button type="button" class="mode-tab" data-tab="measured">真机实测曲线（56 组）</button>
+      <button type="button" class="mode-tab active" data-tab="calculator">交互式计算器 &amp; 同配置跨 GPU Scaling</button>
     </div>
     <span class="panel-meta" id="topCountBadge">56 measured · 34 public anchors</span>
   </nav>
 
   <!-- VIEW 1: Dedicated Step 2 Multi-GPU Measured Curves -->
-  <section class="emp-view" id="viewMeasured">
+  <section class="emp-view hidden" id="viewMeasured">
     <div class="emp-toolbar">
-      <div class="inline-pills" id="empMetricPills">
-        <button type="button" data-emetric="total_fps" class="active">实测吞吐 (frame/s)</button>
-        <button type="button" data-emetric="vram_gib">实测显存 (GiB / GPU)</button>
-        <button type="button" data-emetric="per_gpu_fps">单卡效率 (frame/s/GPU)</button>
-        <button type="button" data-emetric="e2e_latency_s">端到端延迟 (s)</button>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <div class="inline-pills" id="empMetricPills">
+          <button type="button" data-emetric="total_fps" class="active">实测吞吐 (frame/s)</button>
+          <button type="button" data-emetric="vram_gib">实测显存 (GiB / GPU)</button>
+          <button type="button" data-emetric="per_gpu_fps">单卡效率 (frame/s/GPU)</button>
+          <button type="button" data-emetric="e2e_latency_s">端到端延迟 (s)</button>
+        </div>
+        <div class="inline-pills" id="empScalePills">
+          <button type="button" data-escale="linear" class="active">线性 Y 轴</button>
+          <button type="button" data-escale="log">对数 Y 轴</button>
+        </div>
       </div>
-      <span class="panel-meta">InferenceX h3-v2 release-v2 · 49 NFE · 24fps + 32kHz 立体声 · 100ms NVML 采样</span>
+      <div class="inline-pills" id="empCfgFilterPills">
+        <button type="button" data-ecfg="all" class="active">全部实测</button>
+        <button type="button" data-ecfg="sg_bf16">同配置: SGLang BF16</button>
+        <button type="button" data-ecfg="sg_fp8">同配置: SGLang FP8</button>
+        <button type="button" data-ecfg="vllm">同配置: vLLM-Omni</button>
+      </div>
     </div>
 
     <div class="emp-grid">
@@ -971,7 +1030,7 @@ details.cal-details summary::-webkit-details-marker { display: none; }
   </section>
 
   <!-- VIEW 2: Interactive Calculator -->
-  <div id="viewCalculator" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+  <div id="viewCalculator" style="display:flex;flex-direction:column;gap:12px;">
   <!-- Quick Presets -->
   <div class="preset-bar" id="presetBar">
     <span class="preset-label">快捷基线</span>
@@ -1165,20 +1224,34 @@ details.cal-details summary::-webkit-details-marker { display: none; }
         <div class="legend-row" id="stackLegend"></div>
       </section>
 
-      <!-- Chart Toolbar & Pinned Chips -->
+      <!-- Chart Toolbar & Cross-GPU Compare Bar -->
       <div class="chart-toolbar">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <div class="inline-pills" id="metricPills">
-            <button type="button" data-metric="vram" class="active">显存曲线 (GiB / GPU)</button>
-            <button type="button" data-metric="fps">吞吐曲线 (frame/s · Roofline)</button>
+            <button type="button" data-metric="fps" class="active">吞吐曲线 (frame/s)</button>
+            <button type="button" data-metric="vram">显存曲线 (GiB / GPU)</button>
           </div>
+          <div class="inline-pills" id="calcScalePills">
+            <button type="button" data-cscale="linear" class="active">线性</button>
+            <button type="button" data-cscale="log">对数 Y 轴</button>
+          </div>
+          <button type="button" class="btn sm btn-accent-outline" id="btnCompareGpus">同配置跨 GPU 对比：开</button>
           <label class="check-item" style="font-size:12px;color:var(--c-muted)">
             <input type="checkbox" id="chkShowAnchors" checked>
-            <span>叠加公开/实测锚点</span>
+            <span>叠加实测点</span>
           </label>
         </div>
         <div class="pin-chips" id="pinChips"></div>
       </div>
+
+      <!-- Cross-GPU Same-Config Selector Strip -->
+      <section class="gpu-cmp-bar" id="gpuCmpBar">
+        <div class="gpu-cmp-head">
+          <span><strong>同配置跨 GPU Scaling 对比</strong>（锁定左侧引擎 / 模型 / 精度 / 稀疏 / Offload / 视频规格，同图画不同卡曲线）</span>
+          <span class="panel-meta" id="gpuCmpHint">勾选要对比的 GPU</span>
+        </div>
+        <div class="gpu-chip-list" id="gpuChipList"></div>
+      </section>
 
       <!-- 3 Core Interactive Curves -->
       <div class="charts-stack">
@@ -1226,23 +1299,23 @@ details.cal-details summary::-webkit-details-marker { display: none; }
         </section>
       </div>
 
-      <!-- Pinned Comparison Table -->
+      <!-- Pinned / Cross-GPU Comparison Table -->
       <section class="panel hidden" id="comparePanel">
         <div class="panel-head">
-          <span class="panel-title">多配置对比表（当前 + 已 Pin 配置）</span>
+          <span class="panel-title" id="comparePanelTitle">同配置跨 GPU Scaling 对比表</span>
           <button class="btn sm ghost" id="btnClearPins" type="button">清空 Pin</button>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>配置</th>
-                <th>硬件 / 互联</th>
+                <th>GPU / 配置</th>
+                <th>互联 / 规格</th>
                 <th>引擎 / 算法 / 精度</th>
                 <th>并行 / Offload</th>
                 <th class="num">峰值显存</th>
                 <th class="num">余量</th>
-                <th class="num">估算 frame/s</th>
+                <th class="num">frame/s (当前)</th>
                 <th class="num">E2E (s)</th>
               </tr>
             </thead>
@@ -3807,18 +3880,34 @@ const ATTN_GROUP_LABELS = {
 };
 
 // Reactive UI state
+const GPU_COLORS = {
+  b300_288g: '#0891b2',
+  gb200_185g: '#10a37f',
+  b200_180g: '#2563eb',
+  h800_80g: '#7c3aed',
+  pro6000_server_96g: '#ec4899',
+  pro6000_ws_96g: '#f43f5e',
+  h20_3e_141g: '#ea580c',
+  h20_96g: '#d97706',
+};
+
 let state = {
-  activeTab: 'measured', // 'measured' | 'calculator'
-  empMetric: 'total_fps',// 'total_fps' | 'vram_gib' | 'per_gpu_fps' | 'e2e_latency_s'
-  empAblGpu: 'gb200',    // 'gb200' | 'h20' | 'pro6000'
-  empTableGpu: 'all',    // 'all' | 'gb200_185g' | 'h20_96g' | 'pro6000'
+  activeTab: 'calculator', // Default directly to Calculator + Same-Config Cross-GPU Scaling view
+  empMetric: 'total_fps',  // 'total_fps' | 'vram_gib' | 'per_gpu_fps' | 'e2e_latency_s'
+  empScale: 'linear',      // 'linear' | 'log'
+  empCfgFilter: 'all',     // 'all' | 'sg_bf16' | 'sg_fp8' | 'vllm'
+  empAblGpu: 'gb200',      // 'gb200' | 'h20' | 'pro6000'
+  empTableGpu: 'all',      // 'all' | 'gb200_185g' | 'h20_96g' | 'pro6000'
+  compareGpusMode: true,   // Same-config multi-GPU scaling mode ON by default!
+  compareGpus: ['b300_288g', 'gb200_185g', 'b200_180g', 'h800_80g', 'pro6000_server_96g', 'h20_96g'],
+  calcScale: 'linear',     // 'linear' | 'log'
   cfg: normalizeConfig(PRESETS[0].cfg),
   activePreset: PRESETS[0].id,
   includeSingleGpu: true,
-  metric: 'fps',         // 'fps' | 'vram'
-  videoAxis: 'duration', // 'duration' | 'resolution'
+  metric: 'fps',           // 'fps' | 'vram'
+  videoAxis: 'duration',   // 'duration' | 'resolution'
   showAnchors: true,
-  pinned: [],            // up to 4: { id, label, cfg }
+  pinned: [],              // up to 4: { id, label, cfg }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -4164,6 +4253,32 @@ function bindEvents() {
     });
   });
 
+  $('empScalePills').querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.empScale = b.dataset.escale;
+      $('empScalePills').querySelectorAll('button').forEach((x) => x.classList.toggle('active', x.dataset.escale === state.empScale));
+      renderMeasuredDashboard();
+    });
+  });
+  $('empCfgFilterPills').querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.empCfgFilter = b.dataset.ecfg;
+      $('empCfgFilterPills').querySelectorAll('button').forEach((x) => x.classList.toggle('active', x.dataset.ecfg === state.empCfgFilter));
+      renderMeasuredDashboard();
+    });
+  });
+  $('calcScalePills').querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.calcScale = b.dataset.cscale;
+      $('calcScalePills').querySelectorAll('button').forEach((x) => x.classList.toggle('active', x.dataset.cscale === state.calcScale));
+      render();
+    });
+  });
+  $('btnCompareGpus').addEventListener('click', () => {
+    state.compareGpusMode = !state.compareGpusMode;
+    render();
+  });
+
   // Metric pills
   $('metricPills').querySelectorAll('button').forEach((b) => {
     b.addEventListener('click', () => {
@@ -4484,14 +4599,42 @@ function renderLineChart(containerId, opts) {
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
 
-  const { series, categories, isCategorical, yLabel, yUnit, limitLines, rdmaBandIndex, anchors, activeX } = opts;
+  const { series, categories, isCategorical, yLabel, yUnit, limitLines, rdmaBandIndex, anchors, activeX, logScale } = opts;
 
-  // Compute Y domain
+  // Compute Y domain (linear or log10)
   let yMax = 0;
-  series.forEach((s) => s.points.forEach((p) => { if (p && p.y != null && Number.isFinite(p.y)) yMax = Math.max(yMax, p.y); }));
-  (limitLines || []).forEach((l) => { if (Number.isFinite(l.y)) yMax = Math.max(yMax, l.y); });
-  (anchors || []).forEach((a) => { if (Number.isFinite(a.y)) yMax = Math.max(yMax, a.y); });
-  yMax = niceMax(Math.max(yMax, 0.2) * 1.12);
+  let yMinPos = Infinity;
+  const trackVal = (v) => {
+    if (v != null && Number.isFinite(v) && v > 0) {
+      yMax = Math.max(yMax, v);
+      yMinPos = Math.min(yMinPos, v);
+    }
+  };
+  series.forEach((s) => s.points.forEach((p) => { if (p) trackVal(p.y); }));
+  (limitLines || []).forEach((l) => trackVal(l.y));
+  (anchors || []).forEach((a) => trackVal(a.y));
+
+  const useLog = Boolean(logScale) && yMinPos < Infinity && yMax > 0;
+  let logMin = 0, logMax = 1, yTickVals = [];
+  if (useLog) {
+    const rawMin = Math.max(0.05, yMinPos * 0.75);
+    const rawMax = Math.max(rawMin * 2, yMax * 1.25);
+    const candidates = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
+    const loIdx = Math.max(0, candidates.findIndex((c) => c >= rawMin) - 1);
+    const hiIdx = candidates.findIndex((c) => c >= rawMax);
+    const loVal = candidates[loIdx] || 0.1;
+    const hiVal = hiIdx >= 0 ? candidates[hiIdx] : niceMax(rawMax);
+    logMin = Math.log10(loVal);
+    logMax = Math.log10(hiVal);
+    yTickVals = candidates.filter((c) => c >= loVal && c <= hiVal);
+    if (yTickVals.length > 6) {
+      // Keep powers of 10 and 2/5 steps cleanly
+      yTickVals = yTickVals.filter((_, i) => i === 0 || i === yTickVals.length - 1 || i % 2 === 0);
+    }
+  } else {
+    yMax = niceMax(Math.max(yMax, 0.2) * 1.12);
+    for (let i = 0; i <= 4; i++) yTickVals.push((yMax / 4) * i);
+  }
 
   // X mapping
   const xValues = categories;
@@ -4509,7 +4652,13 @@ function renderLineChart(containerId, opts) {
     if (maxX === minX) return pad.left + plotW / 2;
     return pad.left + ((val - minX) / (maxX - minX)) * plotW;
   };
-  const yAt = (val) => pad.top + plotH - (Math.max(0, val) / yMax) * plotH;
+  const yAt = (val) => {
+    if (useLog) {
+      const lv = Math.log10(Math.max(Math.pow(10, logMin), val));
+      return pad.top + plotH - ((lv - logMin) / Math.max(1e-6, logMax - logMin)) * plotH;
+    }
+    return pad.top + plotH - (Math.max(0, val) / yMax) * plotH;
+  };
 
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
@@ -4539,9 +4688,7 @@ function renderLineChart(containerId, opts) {
   }
 
   // Horizontal grid + Y ticks
-  const ticks = 4;
-  for (let i = 0; i <= ticks; i++) {
-    const val = (yMax / ticks) * i;
+  yTickVals.forEach((val) => {
     const y = yAt(val);
     const line = document.createElementNS(ns, 'line');
     line.setAttribute('x1', pad.left);
@@ -4559,9 +4706,9 @@ function renderLineChart(containerId, opts) {
     txt.setAttribute('font-size', '10.5');
     txt.setAttribute('font-family', 'var(--c-mono)');
     txt.setAttribute('fill', 'var(--c-muted)');
-    txt.textContent = val >= 100 ? val.toFixed(0) : (val >= 10 ? val.toFixed(0) : val.toFixed(1));
+    txt.textContent = val >= 10 ? val.toFixed(0) : (val >= 1 ? (Number.isInteger(val) ? val.toFixed(0) : val.toFixed(1)) : val.toFixed(2).replace(/0$/, ''));
     svg.appendChild(txt);
-  }
+  });
 
   // Y-axis unit label
   const yLbl = document.createElementNS(ns, 'text');
@@ -4666,31 +4813,38 @@ function renderLineChart(containerId, opts) {
     });
   });
 
-  // Draw empirical/public anchor markers — connect >=2 matched Step 2 measured points into a solid blue curve!
-  const measuredAnchors = (anchors || [])
-    .filter((a) => a.source === 'measured' && (isCategorical ? xValues.includes(a.x) : true))
-    .sort((a, b) => (isCategorical ? xValues.indexOf(a.x) - xValues.indexOf(b.x) : a.x - b.x));
+  // Draw empirical/public anchor markers — connect >=2 matched Step 2 measured points per series color!
+  const anchorGroups = new Map();
+  (anchors || []).forEach((a) => {
+    if (isCategorical && !xValues.includes(a.x)) return;
+    const key = (a.source === 'measured' ? 'm:' : 'p:') + (a.color || 'var(--c-blue)');
+    if (!anchorGroups.has(key)) anchorGroups.set(key, []);
+    anchorGroups.get(key).push(a);
+  });
 
-  if (measuredAnchors.length >= 2) {
-    const mdParts = measuredAnchors.map((a, idx) => `${idx === 0 ? 'M' : 'L'}${xAtVal(a.x).toFixed(1)},${yAt(a.y).toFixed(1)}`);
+  anchorGroups.forEach((pts, key) => {
+    if (!key.startsWith('m:') || pts.length < 2 || opts.skipAnchorConnect) return;
+    const sorted = [...pts].sort((a, b) => (isCategorical ? xValues.indexOf(a.x) - xValues.indexOf(b.x) : a.x - b.x));
+    const mdParts = sorted.map((a, idx) => `${idx === 0 ? 'M' : 'L'}${xAtVal(a.x).toFixed(1)},${yAt(a.y).toFixed(1)}`);
     const mPath = document.createElementNS(ns, 'path');
     mPath.setAttribute('d', mdParts.join(' '));
     mPath.setAttribute('fill', 'none');
-    mPath.setAttribute('stroke', 'var(--c-blue)');
+    mPath.setAttribute('stroke', sorted[0].color || 'var(--c-blue)');
     mPath.setAttribute('stroke-width', '2.4');
     svg.appendChild(mPath);
-  }
+  });
 
   (anchors || []).forEach((a) => {
     if (isCategorical && !xValues.includes(a.x)) return;
     const px = xAtVal(a.x);
     const py = yAt(a.y);
+    const col = a.color || 'var(--c-blue)';
     if (a.source === 'measured') {
       const c = document.createElementNS(ns, 'circle');
       c.setAttribute('cx', px);
       c.setAttribute('cy', py);
       c.setAttribute('r', '4.6');
-      c.setAttribute('fill', 'var(--c-blue)');
+      c.setAttribute('fill', col);
       c.setAttribute('stroke', 'var(--c-bg)');
       c.setAttribute('stroke-width', '1.6');
       svg.appendChild(c);
@@ -4699,7 +4853,7 @@ function renderLineChart(containerId, opts) {
       const r = 4.6;
       poly.setAttribute('points', `${px},${py - r} ${px + r},${py} ${px},${py + r} ${px - r},${py}`);
       poly.setAttribute('fill', 'var(--c-bg)');
-      poly.setAttribute('stroke', 'var(--c-blue)');
+      poly.setAttribute('stroke', col);
       poly.setAttribute('stroke-width', '1.8');
       svg.appendChild(poly);
     }
@@ -4801,7 +4955,7 @@ function niceMax(v) {
   return step * 4;
 }
 
-function renderPinnedSection(currentEval) {
+function renderPinnedSection(currentEval, crossGpuItems = null) {
   $('pinCount').textContent = String(state.pinned.length);
   const chips = $('pinChips');
   chips.innerHTML = '';
@@ -4819,18 +4973,26 @@ function renderPinnedSection(currentEval) {
   });
 
   const panel = $('comparePanel');
-  if (state.pinned.length === 0) {
+  const isCrossGpu = Array.isArray(crossGpuItems) && crossGpuItems.length > 0;
+  if (!isCrossGpu && state.pinned.length === 0) {
     panel.classList.add('hidden');
     return;
   }
   panel.classList.remove('hidden');
+  $('comparePanelTitle').textContent = isCrossGpu
+    ? `同配置跨 GPU 对比表（${currentEval.config.total_gpus}× 卡 · ${currentEval.config.engine} / ${currentEval.config.precision.toUpperCase()} / ${currentEval.config.attention}）`
+    : '多配置对比表（当前 + 已 Pin 配置）';
+  $('btnClearPins').classList.toggle('hidden', isCrossGpu);
+
   const tbody = $('compareTbody');
   tbody.innerHTML = '';
 
-  const rows = [
-    { label: '当前配置', color: SERIES_COLORS[0], ev: currentEval },
-    ...state.pinned.map((p, idx) => ({ label: p.label, color: SERIES_COLORS[(idx + 1) % SERIES_COLORS.length], ev: evaluateConfig(p.cfg, calibrationData) })),
-  ];
+  const rows = isCrossGpu
+    ? crossGpuItems.map((item) => ({ label: item.gpuObj.short_name, color: item.color, ev: evaluateConfig(item.cfg, calibrationData) }))
+    : [
+        { label: '当前配置', color: SERIES_COLORS[0], ev: currentEval },
+        ...state.pinned.map((p, idx) => ({ label: p.label, color: SERIES_COLORS[(idx + 1) % SERIES_COLORS.length], ev: evaluateConfig(p.cfg, calibrationData) })),
+      ];
 
   rows.forEach((r) => {
     const c = r.ev.config;
@@ -5018,23 +5180,28 @@ function renderMeasuredDashboard() {
   const recs = getMeasuredRecords();
   const meta = empMetricMeta();
 
-  // Empirical Chart 1: Multi-GPU scaling [1, 2, 4, 8] @ 768p 5s
+  // Empirical Chart 1: Multi-GPU scaling [1, 2, 4, 8] @ 768p 5s (with same-config filter & log scale!)
   const gpuCats = [1, 2, 4, 8];
   const isBase5s = (r) => r.config.width === 1344 && r.config.height === 768 && Math.abs((r.config.duration_sec || 5) - 5) <= 0.5 && (r.config.dp || 1) === 1 && (r.config.concurrency || 1) === 1 && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident';
-  const c1Series = buildEmpSeries(recs, gpuCats, [
-    { label: 'GB200 · SGLang BF16', color: '#10a37f', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
-    { label: 'GB200 · vLLM FP8', color: '#2563eb', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'fp8' && r.config.total_gpus === g },
-    { label: 'GB200 · vLLM BF16', color: '#60a5fa', dashed: true, match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'bf16' && r.config.total_gpus === g },
-    { label: 'H20 96G · SGLang FP8', color: '#d97706', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
-    { label: 'H20 96G · SGLang BF16', color: '#f59e0b', dashed: true, match: (r, g) => isBase5s(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
-    { label: 'PRO 6000 · SGLang FP8 (1×Srv/2×MaxQ)', color: '#7c3aed', match: (r, g) => isBase5s(r) && r.config.gpu_id.startsWith('pro6000') && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.total_gpus === g },
-  ]);
+  const allC1Defs = [
+    { group: 'sg_bf16', label: 'GB200 · SGLang BF16', color: '#10a37f', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+    { group: 'sg_bf16', label: 'H20 96G · SGLang BF16', color: '#f59e0b', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+    { group: 'sg_fp8',  label: 'GB200 · SGLang MXFP8 (4×)', color: '#059669', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+    { group: 'sg_fp8',  label: 'H20 96G · SGLang FP8', color: '#d97706', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+    { group: 'sg_fp8',  label: 'PRO 6000 · SGLang FP8 (1×Srv/2×MaxQ)', color: '#7c3aed', match: (r, g) => isBase5s(r) && r.config.gpu_id.startsWith('pro6000') && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.total_gpus === g },
+    { group: 'vllm',    label: 'GB200 · vLLM FP8', color: '#2563eb', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'fp8' && r.config.total_gpus === g },
+    { group: 'vllm',    label: 'GB200 · vLLM BF16', color: '#60a5fa', dashed: true, match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'bf16' && r.config.total_gpus === g },
+    { group: 'vllm',    label: 'H20 96G · vLLM FP8 (4× TP2)', color: '#ea580c', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'vllm_omni' && r.config.precision === 'fp8' && r.config.total_gpus === g },
+  ];
+  const filteredC1Defs = state.empCfgFilter === 'all' ? allC1Defs : allC1Defs.filter((d) => d.group === state.empCfgFilter);
+  const c1Series = buildEmpSeries(recs, gpuCats, filteredC1Defs);
   renderLegend('empC1Legend', c1Series);
   renderLineChart('empChartGpus', {
     series: c1Series,
     categories: gpuCats,
     isCategorical: true,
     multiMeasured: true,
+    logScale: state.empScale === 'log',
     yLabel: meta.label,
     formatX: (x) => `${x}× GPU`,
     formatY: meta.fmt,
@@ -5063,6 +5230,7 @@ function renderMeasuredDashboard() {
     categories: vidCats,
     isCategorical: true,
     multiMeasured: true,
+    logScale: state.empScale === 'log',
     yLabel: meta.label,
     formatX: (x) => x,
     formatY: meta.fmt,
@@ -5082,6 +5250,7 @@ function renderMeasuredDashboard() {
     categories: cCats,
     isCategorical: true,
     multiMeasured: true,
+    logScale: state.empScale === 'log',
     yLabel: meta.label,
     formatX: (x) => `C = ${x}`,
     formatY: meta.fmt,
@@ -5153,21 +5322,85 @@ function render() {
   // Stacked VRAM bar
   renderStackedBar(evalRes.vram);
 
-  // Generate curves for current + pinned configs
+  // Move GPU Scaling Chart to FIRST position in Calculator stack so cross-GPU scaling is immediately visible!
+  const cStack = document.querySelector('.charts-stack');
+  if (cStack && $('chartGpus') && $('chartGpus').closest('.chart-card') && cStack.firstElementChild !== $('chartGpus').closest('.chart-card')) {
+    cStack.prepend($('chartGpus').closest('.chart-card'));
+  }
+
+  // Cross-GPU Same-Config Compare Bar
+  const cmpBtn = $('btnCompareGpus');
+  cmpBtn.textContent = state.compareGpusMode ? '同配置跨 GPU 对比：开' : '同配置跨 GPU 对比：关';
+  cmpBtn.classList.toggle('btn-accent-outline', state.compareGpusMode);
+  $('gpuCmpBar').classList.toggle('hidden', !state.compareGpusMode);
+
+  const gpuOrder = ['b300_288g', 'gb200_185g', 'b200_180g', 'h800_80g', 'pro6000_server_96g', 'h20_3e_141g', 'h20_96g', 'pro6000_ws_96g'];
+  const chipBox = $('gpuChipList');
+  chipBox.innerHTML = '';
+  const selectedGpuItems = [];
+  gpuOrder.forEach((gid) => {
+    const gpuObj = GPUS[gid];
+    if (!gpuObj) return;
+    const active = state.compareGpus.includes(gid);
+    const testCfg = normalizeConfig({ ...c, gpu_id: gid });
+    const vCheck = validateConfig(testCfg);
+    const hardInvalid = !vCheck.valid && vCheck.errors.some((e) => !['H800_1GPU_BF16_RESIDENT_OOM'].includes(e.code));
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'gpu-chip' + (active ? ' active' : '') + (hardInvalid ? ' invalid' : '');
+    const col = GPU_COLORS[gid] || SERIES_COLORS[0];
+    chip.innerHTML = `<span class="swatch" style="background:${col}"></span><span>${escapeHtml(gpuObj.short_name)}</span>${hardInvalid ? '<span class="inv-tag">不兼容</span>' : ''}`;
+    chip.title = hardInvalid ? vCheck.errors.map((e) => e.message).join(' | ') : `${gpuObj.name} (${gpuObj.usable_gib.toFixed(0)} GiB)`;
+    chip.addEventListener('click', () => {
+      if (state.compareGpus.includes(gid)) {
+        if (state.compareGpus.length > 1) state.compareGpus = state.compareGpus.filter((x) => x !== gid);
+      } else {
+        state.compareGpus = [...state.compareGpus, gid];
+      }
+      render();
+    });
+    chipBox.appendChild(chip);
+    if (active && !hardInvalid) {
+      selectedGpuItems.push({ gid, gpuObj, cfg: testCfg, color: col });
+    }
+  });
+  $('gpuCmpHint').textContent = `当前对比 ${selectedGpuItems.length} 款卡 · ${c.engine} / ${c.precision.toUpperCase()} / ${c.attention}${c.cache_dit ? '+Cache' : ''} / ${c.width === 864 ? '480p' : (c.width === 1344 ? '768p' : c.width + 'px')} ${c.duration_sec}s`;
+
+  // Generate curves: EITHER Same-Config Cross-GPU mode OR Single + Pinned mode
   const curveOpts = { includeSingleGpuAnchor: state.includeSingleGpu };
-  const allConfigs = [
-    { shortLabel: '当前', color: SERIES_COLORS[0], cfg: c, curves: generateCurves(c, calibrationData, curveOpts) },
-    ...state.pinned.map((p, idx) => ({
-      shortLabel: p.label,
-      color: SERIES_COLORS[(idx + 1) % SERIES_COLORS.length],
-      cfg: p.cfg,
-      curves: generateCurves(p.cfg, calibrationData, curveOpts),
-    })),
-  ];
+  const allConfigs = state.compareGpusMode
+    ? selectedGpuItems.map((item) => ({
+        shortLabel: item.gpuObj.short_name,
+        color: item.color,
+        cfg: item.cfg,
+        curves: generateCurves(item.cfg, calibrationData, curveOpts),
+      }))
+    : [
+        { shortLabel: '当前', color: SERIES_COLORS[0], cfg: c, curves: generateCurves(c, calibrationData, curveOpts) },
+        ...state.pinned.map((p, idx) => ({
+          shortLabel: p.label,
+          color: SERIES_COLORS[(idx + 1) % SERIES_COLORS.length],
+          cfg: p.cfg,
+          curves: generateCurves(p.cfg, calibrationData, curveOpts),
+        })),
+      ];
 
   const isVram = state.metric === 'vram';
   const yLabel = isVram ? 'Peak VRAM (GiB / GPU)' : 'Total Throughput (frame/s)';
-  const limitLines = isVram ? [{ y: evalRes.vram.usable_gib, label: `${g ? g.short_name : ''} 上限 ${evalRes.vram.usable_gib.toFixed(1)} GiB` }] : [];
+  const limitLines = isVram && !state.compareGpusMode
+    ? [{ y: evalRes.vram.usable_gib, label: `${g ? g.short_name : ''} 上限 ${evalRes.vram.usable_gib.toFixed(1)} GiB` }]
+    : [];
+  const collectAnchors = (curveType) => {
+    if (!state.compareGpusMode) return findMatchingAnchors(curveType, c);
+    return selectedGpuItems.flatMap((item) =>
+      findMatchingAnchors(curveType, item.cfg).map((a) => ({
+        ...a,
+        color: item.color,
+        detail: `${item.gpuObj.short_name} · ${a.detail}`,
+      }))
+    );
+  };
+  const useCalcLog = state.calcScale === 'log';
 
   // Curve 1: Concurrency
   const modeDesc = {
@@ -5175,7 +5408,7 @@ function render() {
     vllm_step_cobatch: 'vLLM --step-execution 打包合批：DiT 激活与通信缓冲随并发数 C 线性爬升',
     fifo_queue: '单副本 FIFO 排队（SGLang 默认）：显存持平，等待延迟随队列深度线性累加',
   }[c.concurrency_mode];
-  $('c1Title').textContent = `曲线 1 · ${isVram ? '显存' : '估算吞吐 (frame/s)'} vs. 并发请求数 (C = 1–16)`;
+  $('c1Title').textContent = `曲线 2 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. 并发请求数 (C = 1–16)`;
   $('c1Sub').textContent = modeDesc;
   const concCats = [1, 2, 4, 6, 8, 12, 16];
   renderLineChart('chartConc', {
@@ -5186,9 +5419,12 @@ function render() {
     })),
     categories: concCats,
     isCategorical: true,
+    multiMeasured: state.compareGpusMode,
+    skipAnchorConnect: state.compareGpusMode,
+    logScale: useCalcLog,
     yLabel,
     limitLines,
-    anchors: findMatchingAnchors('concurrency', c),
+    anchors: collectAnchors('concurrency'),
     activeX: c.concurrency,
     formatX: (x) => `C=${x}`,
     tooltipTitle: (pt) => `并发 C=${pt.concurrency} (${pt.topology})`,
@@ -5197,7 +5433,7 @@ function render() {
 
   // Curve 2: Video Size (Duration or Resolution)
   if (state.videoAxis === 'duration') {
-    $('c2Title').textContent = `曲线 2 · ${isVram ? '显存' : '估算吞吐 (frame/s)'} vs. 视频时长（4s–20s @ ${c.width}×${c.height}）`;
+    $('c2Title').textContent = `曲线 2 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. 视频时长（4s–20s @ ${c.width}×${c.height}）`;
     $('c2Sub').textContent = '按 H3 精确时间对齐 F_aligned = 17n+5, F_lat = 5n+2 与立体声 80 tok/s 计算';
     const durCats = [4, 5, 6, 8, 10, 12, 14.375, 15, 18, 20];
     renderLineChart('chartVideo', {
@@ -5208,16 +5444,19 @@ function render() {
       })),
       categories: durCats,
       isCategorical: false,
+      multiMeasured: state.compareGpusMode,
+      skipAnchorConnect: state.compareGpusMode,
+      logScale: useCalcLog,
       yLabel,
       limitLines,
-      anchors: findMatchingAnchors('duration', c),
+      anchors: collectAnchors('duration'),
       activeX: c.duration_sec,
       formatX: (x) => (x === 14.375 ? '14.4s' : `${x}s`),
       tooltipTitle: (pt) => `时长 ${pt.duration_sec}s (${pt.F_aligned} 帧 / ${pt.F_lat} 潜帧)`,
       tooltipExtra: (pt) => `总序列 N = ${pt.N_total.toLocaleString()} tok · Attn FLOPs ${(pt.attn_flops_share * 100).toFixed(1)}%`,
     });
   } else {
-    $('c2Title').textContent = `曲线 2 · ${isVram ? '显存' : '估算吞吐 (frame/s)'} vs. 分辨率（480p–2K @ ${c.duration_sec}s）`;
+    $('c2Title').textContent = `曲线 2 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. 分辨率（480p–2K @ ${c.duration_sec}s）`;
     $('c2Sub').textContent = '32×32 有效空间压缩；高分辨率同时推高 DiT 激活、Ulysses 缓冲与 Video VAE RGB 拼接峰值';
     const resCats = RESOLUTION_PRESETS.map((r) => r.id);
     const activeResObj = RESOLUTION_PRESETS.find((r) => r.width === c.width && r.height === c.height);
@@ -5229,9 +5468,12 @@ function render() {
       })),
       categories: resCats,
       isCategorical: true,
+      multiMeasured: state.compareGpusMode,
+      skipAnchorConnect: state.compareGpusMode,
+      logScale: useCalcLog,
       yLabel,
       limitLines,
-      anchors: findMatchingAnchors('resolution', c),
+      anchors: collectAnchors('resolution'),
       activeX: activeResObj ? activeResObj.id : '768p',
       formatX: (x) => x,
       tooltipTitle: (pt) => `${pt.label} (${pt.F_aligned} 帧)`,
@@ -5239,10 +5481,14 @@ function render() {
     });
   }
 
-  // Curve 3: Even GPU Count (2, 4, 8, 16 + optional 1)
+  // Curve 3 (Shown FIRST!): Multi-GPU Scaling [1, 2, 4, 8, 16]
   const gpuCats = state.includeSingleGpu ? [1, 2, 4, 8, 16] : [2, 4, 8, 16];
-  $('c3Title').textContent = `曲线 3 · ${isVram ? '显存' : '估算吞吐 (frame/s)'} vs. GPU 个数（${gpuCats.join(' / ')} 卡）`;
-  $('c3Sub').textContent = '2–8 卡为机内互联（NVLink / PRO 6000 PCIe5），16 卡自动切换 2×8 跨机 400Gbps RDMA（禁用单机 Encoder Fold）';
+  $('c3Title').textContent = state.compareGpusMode
+    ? `曲线 1 · 同配置跨 GPU Scaling（${isVram ? '峰值显存' : '总吞吐 frame/s'} vs. ${gpuCats.join(' / ')} 卡）`
+    : `曲线 1 · ${isVram ? '显存' : '吞吐 (frame/s)'} vs. GPU 个数（${gpuCats.join(' / ')} 卡）`;
+  $('c3Sub').textContent = state.compareGpusMode
+    ? '实线 = 校正后各卡 Scaling 曲线 · 实心圆点 = 同配置真机实测点 · 8→16 卡跨机自动切换 400Gbps RDMA'
+    : '2–8 卡为机内互联（NVLink / PRO 6000 PCIe5），16 卡自动切换 2×8 跨机 400Gbps RDMA（禁用单机 Encoder Fold）';
   $('c3Meta').textContent = c.interconnect === 'rdma_400g_shared' ? '16 卡: 400G RDMA 共享 NIC' : '16 卡: 400G RDMA 8-Rail';
   renderLineChart('chartGpus', {
     series: allConfigs.map((item) => ({
@@ -5252,20 +5498,22 @@ function render() {
     })),
     categories: gpuCats,
     isCategorical: true,
+    multiMeasured: state.compareGpusMode,
+    skipAnchorConnect: state.compareGpusMode,
+    logScale: useCalcLog,
     yLabel,
     limitLines,
     rdmaBandIndex: gpuCats.indexOf(16),
-    anchors: findMatchingAnchors('gpus', c),
+    anchors: collectAnchors('gpus'),
     activeX: c.total_gpus,
     formatX: (x) => `${x}×`,
     tooltipTitle: (pt) => `${pt.total_gpus}× GPU (${pt.topology})`,
     tooltipExtra: (pt) => `${pt.cross_node_rdma ? '2 节点 400Gbps RDMA' : '单机互联'}${pt.cross_node_dense_fallback ? ' · 跨机 Ring 自动回退 Dense' : ''}`,
   });
 
-  // Comparison table & CLI & Calibration status
-  renderPinnedSection(evalRes);
+  // Comparison table & CLI
+  renderPinnedSection(evalRes, state.compareGpusMode ? selectedGpuItems : null);
   $('cliBox').textContent = evalRes.cli_command;
-  renderCalibrationInfo();
 }
 
 // Re-render charts cleanly on resize
