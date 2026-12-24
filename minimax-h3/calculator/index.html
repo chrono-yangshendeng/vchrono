@@ -166,7 +166,7 @@ body {
 }
 .abl-row {
   display: grid;
-  grid-template-columns: minmax(145px, 195px) 1fr 124px;
+  grid-template-columns: minmax(175px, 245px) 1fr 124px;
   align-items: center;
   gap: 8px;
   font-size: 12px;
@@ -5210,10 +5210,10 @@ function renderMeasuredAblation() {
     baseFps = base ? base.metrics.total_fps : 0.783;
   } else {
     const defs = [
-      { id: 'sglang_1xpro6000_server_single_fp8_tp1u1_adaln_768p5s', label: '1× Server 600W · FP8 + AdaLN' },
-      { id: 'sglang_1xpro6000_server_single_bf16_tp1u1_o2r20_768p5s', label: '1× Server 600W · BF16 O2 r=20' },
-      { id: 'sglang_2xpro6000_maxq_pix_bf16_tp2u1_768p5s', label: '2× Max-Q 300W PIX · BF16 TP2' },
-      { id: 'sglang_2xpro6000_maxq_pix_fp8_tp1u2_adaln_768p5s', label: '2× Max-Q 300W PIX · FP8 U2' },
+      { id: 'sglang_1xpro6000_server_single_fp8_tp1u1_adaln_768p5s', label: 'SGLang · 1× Server(600W) · FP8 + AdaLN' },
+      { id: 'sglang_1xpro6000_server_single_bf16_tp1u1_o2r20_768p5s', label: 'SGLang · 1× Server(600W) · BF16 O2(r=20)' },
+      { id: 'sglang_2xpro6000_maxq_pix_bf16_tp2u1_768p5s', label: 'SGLang · 2× Max-Q(300W PIX) · BF16 TP2' },
+      { id: 'sglang_2xpro6000_maxq_pix_fp8_tp1u2_adaln_768p5s', label: 'SGLang · 2× Max-Q(300W PIX) · FP8 U2' },
     ];
     rows = defs.map((d) => ({ label: d.label, rec: recs.find((r) => r.id === d.id) })).filter((x) => x.rec);
     const base = recs.find((r) => r.id === 'sglang_1xpro6000_server_single_fp8_tp1u1_adaln_768p5s');
