@@ -1,0 +1,162 @@
+{
+  "id": "gb200_e_om_u2_step2",
+  "source": "measured",
+  "origin": "GB200-E / InferenceX h3-v2 release-v2",
+  "config": {
+    "gpu_id": "gb200_185g",
+    "engine": "vllm_omni",
+    "model_id": "h3_base",
+    "precision": "bf16",
+    "attention": "dense",
+    "offload_mode": "O0_resident",
+    "resident_layers": 50,
+    "adaln_online": false,
+    "encoder_fold": true,
+    "fsdp_hsdp": false,
+    "vae_tiling": true,
+    "cache_dit": false,
+    "dual_partition": false,
+    "interconnect": "intra_nvlink",
+    "total_gpus": 2,
+    "dp": 1,
+    "tp": 1,
+    "ulysses": 2,
+    "ring": 1,
+    "allgather_kv": 1,
+    "width": 1344,
+    "height": 768,
+    "duration_sec": 5,
+    "frames": 124,
+    "prompt_tokens": 256,
+    "modality": "T2VA",
+    "concurrency": 2,
+    "concurrency_mode": "vllm_step_cobatch"
+  },
+  "metrics": {
+    "vram_gib": 105.4970703125,
+    "raw_vram": {
+      "value": 108029,
+      "unit": "MiB",
+      "note": "100 ms NVML maximum per GPU including init and warmup"
+    },
+    "timed_vram_gib": 105.4970703125,
+    "per_rank_peak_mib": [
+      108029,
+      108029
+    ],
+    "e2e_latency_s": 114.05450731298576,
+    "e2e_p50_s": 136.71414045698475,
+    "e2e_mean_s": 114.05450731298576,
+    "e2e_p90_s": 136.7298235146096,
+    "total_fps": 1.8106636661552067,
+    "per_gpu_fps": 0.9053318330776033,
+    "wall_s": 205.44953044201247,
+    "denoise_latency_s": 110.8475726278654,
+    "vae_decode_latency_s": 1.3911043719854206,
+    "host_rss_peak_gib": 25.36444091796875,
+    "gpu_power_avg_w": 1156.3769191820838,
+    "frames_per_kwh": 2818.4535206605738,
+    "nvml_max_gap_ms": 308.89153480529785,
+    "nvml_timed_max_gap_ms": 110.06760597229004,
+    "nvml_timed_mean_ms": 99.99999556376537,
+    "nvml_timed_samples_per_node": [
+      2054
+    ]
+  },
+  "requests": [
+    {
+      "prompt": "pottery-wheel",
+      "seed": 11,
+      "e2e_s": 136.7337442790158,
+      "stages": {
+        "MiniMaxH3Pipeline.encode_prompt": 0.12393225496634841,
+        "MiniMaxH3Pipeline._encode_local_media": 0.0014600419672206044,
+        "MiniMaxH3Pipeline.prepare_encode": 0.1570939989760518,
+        "MiniMaxH3Pipeline.diffuse": 132.8703549010679,
+        "MiniMaxH3Pipeline.video_vae.decode_latent": 1.3275465470505878,
+        "MiniMaxH3Pipeline.audio_vae.decode_latent": 0.06282461399678141,
+        "MiniMaxH3Pipeline.decode": 1.396773223998025,
+        "MiniMaxH3Pipeline.post_decode": 1.4390770810423419,
+        "queue_wait_ms": 0.5609650397673249,
+        "stage_0_gen_ms": 136507.72021408193
+      }
+    },
+    {
+      "prompt": "night-market-wok",
+      "seed": 23,
+      "e2e_s": 136.71414045698475,
+      "stages": {
+        "MiniMaxH3Pipeline.encode_prompt": 0.07100352097768337,
+        "MiniMaxH3Pipeline._encode_local_media": 0.0013055129675194621,
+        "MiniMaxH3Pipeline.prepare_encode": 0.1038298369385302,
+        "MiniMaxH3Pipeline.diffuse": 132.8703549010679,
+        "MiniMaxH3Pipeline.video_vae.decode_latent": 1.3171084891073406,
+        "MiniMaxH3Pipeline.audio_vae.decode_latent": 0.06167919700965285,
+        "MiniMaxH3Pipeline.decode": 1.3792675290023908,
+        "MiniMaxH3Pipeline.post_decode": 1.383564839954488,
+        "queue_wait_ms": 0.4965149564668536,
+        "stage_0_gen_ms": 136507.95781705528
+      }
+    },
+    {
+      "prompt": "surfer-aerial",
+      "seed": 29,
+      "e2e_s": 68.71563720295671,
+      "stages": {
+        "MiniMaxH3Pipeline.encode_prompt": 0.12171476799994707,
+        "MiniMaxH3Pipeline._encode_local_media": 0.0013789539225399494,
+        "MiniMaxH3Pipeline.prepare_encode": 0.15496191894635558,
+        "MiniMaxH3Pipeline.diffuse": 66.80200808146037,
+        "MiniMaxH3Pipeline.video_vae.decode_latent": 1.3305547289783135,
+        "MiniMaxH3Pipeline.audio_vae.decode_latent": 0.06303703098092228,
+        "MiniMaxH3Pipeline.decode": 1.397272362955846,
+        "MiniMaxH3Pipeline.post_decode": 1.4018066040007398,
+        "queue_wait_ms": 0.34748984035104513,
+        "stage_0_gen_ms": 68518.69354012888
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0",
+    "flashinfer": "0.7.6.post1",
+    "cudnn": 92400,
+    "nccl": [
+      2,
+      30,
+      7
+    ],
+    "driver": "580.159.03",
+    "gpu": "NVIDIA GB200",
+    "architecture": "sm_100",
+    "gpu_memory_mib": 189471,
+    "nodes": 1,
+    "local_topology": "NV18",
+    "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+    "vllm_omni": "22978fca0e6479906f9c451e94813e62530c495d",
+    "vllm": "0.35.0"
+  },
+  "protocol": {
+    "model": "MiniMaxAI/MiniMax-H3",
+    "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+    "partition": "FL2VA",
+    "nfe": 49,
+    "fps": 24,
+    "audio_hz": 32000,
+    "channels": 2,
+    "codec": "libx264",
+    "preset": "ultrafast",
+    "crf": 18,
+    "conditioning_cache": false,
+    "warmup": "bike-repair",
+    "warmup_seed": 11,
+    "nvml_period_ms": 100,
+    "flow_shift": 12,
+    "audio_flow_shift": 3,
+    "backend": "FLASH_ATTN",
+    "max_num_seqs": 2,
+    "step_execution": true
+  },
+  "notes": "AsyncOmni, synchronized native pipeline profiler, wall time includes MP4 encoding. Process tree RSS summed. Power averaged across GPUs during timed requests."
+}

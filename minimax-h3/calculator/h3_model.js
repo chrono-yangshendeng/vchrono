@@ -260,6 +260,36 @@ export const GPUS = Object.freeze({
     supports_int8_tc: true,
     supports_spark_h3: false,
   }),
+  gb200_185g: Object.freeze({
+    id: 'gb200_185g',
+    name: 'NVIDIA GB200 Grace Blackwell (185 GiB, NVLink-C2C)',
+    short_name: 'GB200 185G',
+    family: 'GB200',
+    arch: 'Grace Blackwell',
+    sm_cc: 'sm_100',
+    sm_numeric: 100,
+    mfu_profile: 'sm_100',
+    advertised_gb: 189,
+    usable_gib: 185.03,
+    mem_type: 'HBM3e',
+    mem_bw_tb_s: 8.00,
+    tflops_bf16: 2420.0,
+    tflops_fp8: 4840.0,
+    tflops_fp4: 9680.0,
+    tops_int8: 4840.0,
+    softmax_ex2_mult: 1.0,
+    has_nvlink: true,
+    nvlink_gen: 'nvlink_gen5',
+    intra_uni_gb_s: 900.0,
+    intra_bi_gb_s: 1800.0,
+    pcie_h2d_gb_s: 450.0, // Grace NVLink-C2C (900 GB/s bidir / 450 GB/s unidir)
+    tdp_w: 1200,
+    is_blackwell: true,
+    supports_nvfp4: true,
+    supports_trtllm_attn: true,
+    supports_int8_tc: true,
+    supports_spark_h3: false,
+  }),
   b300_288g: Object.freeze({
     id: 'b300_288g',
     name: 'NVIDIA B300 SXM (288 GB, Blackwell Ultra)',
@@ -711,8 +741,8 @@ export const ATTENTION_BACKENDS = Object.freeze({
     is_sparse: true,
     is_trtllm: true,
     sparsity: 0.65,
-    attn_compute_factor: 0.48,
-    routing_overhead_ms_per_layer_per_step: 0.05,
+    attn_compute_factor: 0.88, // Calibrated on GB200-E: vLLM +3-7%, SGLang slower due to non-pipelined Ulysses
+    routing_overhead_ms_per_layer_per_step: 0.08,
     sglang_flag: "--attention-backend trtllm_skip_softmax --attention-backend-config '{\"skip_softmax_params\":{\"threshold_scale_factor\":0.05,\"min_keep_ratio\":0.97}}'",
     vllm_flag: "--diffusion-attention-backend TRTLLM_ATTN --diffusion-attention-config '{\"skip_softmax_threshold_scale\":0.05,\"min_keep_ratio\":0.97}'",
   }),
@@ -896,8 +926,8 @@ export const DEFAULT_CALIBRATION = Object.freeze({
         sm_90_full: { attn_bf16: 0.67, linear_bf16: 0.61, linear_fp8: 0.45, linear_int8: 0.43, linear_fp4: 0.0 },
         sm_90_h20: { attn_bf16: 0.96, linear_bf16: 0.93, linear_fp8: 0.72, linear_int8: 0.68, linear_fp4: 0.0 },
         sm_120: { attn_bf16: 0.85, linear_bf16: 0.81, linear_fp8: 0.56, linear_int8: 0.50, linear_fp4: 0.42 },
-        sm_100: { attn_bf16: 0.60, linear_bf16: 0.58, linear_fp8: 0.36, linear_int8: 0.36, linear_fp4: 0.38 },
-        sm_103: { attn_bf16: 0.65, linear_bf16: 0.58, linear_fp8: 0.36, linear_int8: 0.05, linear_fp4: 0.40 },
+        sm_100: { attn_bf16: 0.60, linear_bf16: 0.58, linear_fp8: 0.44, linear_int8: 0.36, linear_fp4: 0.38 },
+        sm_103: { attn_bf16: 0.65, linear_bf16: 0.58, linear_fp8: 0.44, linear_int8: 0.05, linear_fp4: 0.40 },
       },
       engine_efficiency: {
         sglang: 1.00,
@@ -1519,7 +1549,11 @@ function computeVram(cfg, gpu, model, tokens, vramCal) {
   }
 
   // 2. Text Encoder (Qwen3-VL-32B pruned 50L; T2VA omits ViT = 46.40 GiB, FL2VA/Ref2VA = 47.97 GiB)
-  const teBaseFull = cfg.quantize_text_encoder && cfg.precision !== 'bf16'
+  // Empirical Step 2 calibration: vLLM-Omni `--quantization fp8` quantizes BOTH DiT and Qwen3-VL by default
+  // (confirmed on GB200-E 1x/2x/4x FP8: 75.2/61.7/52.9 GiB & H20 4x FP8: 36.2 GiB).
+  const teIsQuantized = (cfg.quantize_text_encoder && cfg.precision !== 'bf16')
+    || (cfg.engine === 'vllm_omni' && cfg.precision === 'fp8');
+  const teBaseFull = teIsQuantized
     ? W.text_encoder_fp8
     : (cfg.modality === 'T2VA' ? W.text_encoder_t2va_bf16 : W.text_encoder_vit_bf16);
 
@@ -1767,8 +1801,18 @@ function computePerf(cfg, gpu, model, attn, tokens, perfCal, calibrationData) {
   const N = tokens.N_total;
   const bActive = cfg.concurrency_mode === 'vllm_step_cobatch' ? cfg.concurrency : 1;
 
-  // Effective NFE (Cache-DiT conservative skips ~22% of denoising steps on 49-step models)
-  const effectiveNfe = cfg.cache_dit ? Math.max(2, model.nfe * 0.78) : model.nfe;
+  // Effective NFE (Calibrated on GB200-E & SGLang/vLLM anchors:
+  //   SGLang Cache-DiT conservative: ~0.43x NFE dense (2.32x speedup), ~0.52x stacked with SubBlock;
+  //   vLLM-Omni Cache-DiT quality=high: ~0.74x NFE (1.35x speedup))
+  let cacheNfeMult = 1.0;
+  if (cfg.cache_dit) {
+    if (cfg.engine === 'sglang') {
+      cacheNfeMult = attn.is_sparse ? 0.54 : 0.43;
+    } else {
+      cacheNfeMult = 0.74;
+    }
+  }
+  const effectiveNfe = cfg.cache_dit ? Math.max(2, model.nfe * cacheNfeMult) : model.nfe;
 
   // 1. Exact per-layer FLOPs (in TFLOPs, 10^12)
   let attnFlopPerLayerT = (4 * N * N * A) / 1e12;
@@ -1778,7 +1822,10 @@ function computePerf(cfg, gpu, model, attn, tokens, perfCal, calibrationData) {
 
   // Apply attention sparsity / linear complexity model
   let attnFactor = attn.attn_compute_factor ?? 1.0;
-  if (attn.id === 'vsa_h3') {
+  if (attn.id === 'trtllm_skip_softmax' && cfg.engine === 'sglang') {
+    // SGLang Skip-Softmax disables pipelined Ulysses exchange and incurs fallback overhead (GB200-E measured 0.93x vs dense)
+    attnFactor = 1.12;
+  } else if (attn.id === 'vsa_h3') {
     const spRate = model.vsa_sparsity ?? 0.90;
     // 90% VSA-64 empirical factor ~0.27; 80% VSA-64 ~0.36
     attnFactor = spRate >= 0.88 ? 0.27 : 0.36;

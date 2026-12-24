@@ -1080,6 +1080,11 @@ const STACK_ITEMS = [
 
 const PRESETS = [
   {
+    id: 'gb200_4x_measured',
+    label: 'GB200 4× 实测',
+    cfg: { gpu_id: 'gb200_185g', engine: 'sglang', model_id: 'h3_base', precision: 'bf16', attention: 'dense', offload_mode: 'O0_resident', adaln_online: true, encoder_fold: true, fsdp_hsdp: false, total_gpus: 4, dp: 1, tp: 1, ulysses: 4, ring: 1, allgather_kv: 1, interconnect: 'intra_nvlink', width: 1344, height: 768, duration_sec: 5, modality: 'T2VA', concurrency: 1, concurrency_mode: 'dp_replicas' },
+  },
+  {
     id: 'b200_4x_base',
     label: 'B200 4× Base',
     cfg: { gpu_id: 'b200_180g', engine: 'sglang', model_id: 'h3_base', precision: 'bf16', attention: 'dense', offload_mode: 'O0_resident', adaln_online: true, encoder_fold: true, fsdp_hsdp: false, total_gpus: 4, dp: 1, tp: 1, ulysses: 4, ring: 1, allgather_kv: 1, interconnect: 'intra_nvlink', width: 1344, height: 768, duration_sec: 5, modality: 'T2VA', concurrency: 1, concurrency_mode: 'dp_replicas' },

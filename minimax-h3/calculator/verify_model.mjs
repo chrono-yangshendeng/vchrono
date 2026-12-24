@@ -382,7 +382,7 @@ console.log('[6/6] Curve Generators & CLI Command Verification');
 // Verify all required catalogs exist and have expected keys
 assert.deepEqual(
   Object.keys(GPUS).sort(),
-  ['b200_180g', 'b300_288g', 'h20_3e_141g', 'h20_96g', 'h800_80g', 'pro6000_server_96g', 'pro6000_ws_96g'].sort(),
+  ['b200_180g', 'b300_288g', 'gb200_185g', 'h20_3e_141g', 'h20_96g', 'h800_80g', 'pro6000_server_96g', 'pro6000_ws_96g'].sort(),
   'GPUS catalog keys mismatch'
 );
 assert.deepEqual(

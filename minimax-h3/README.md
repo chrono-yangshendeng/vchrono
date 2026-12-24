@@ -8,7 +8,8 @@
 
 | 模块 | 文件 | 说明 |
 | --- | --- | --- |
-| **OpenAI 风格显存与吞吐计算器** | [`calculator/index.html`](calculator/index.html)<br>[`calculator/h3_model.js`](calculator/h3_model.js)<br>[`calculator/calibration_data.json`](calculator/calibration_data.json) | 支持 H800 / H20(96G & 141G) / RTX PRO 6000 / B200 / B300 × NVLink / 400Gbps RDMA × 算法/蒸馏/并行/Offload 组合，内置 3 类核心显存/吞吐曲线、多配置 Pin 对比与 Step 2 实测 JSON 校准接口（VRAM MAPE `2.85%` / FPS MAPE `3.47%`） |
+| **第 2 步多卡实测结果** | [`benchmarks/gb200_e.md`](benchmarks/gb200_e.md)<br>[`benchmarks/results/gb200_e/`](benchmarks/results/gb200_e/) | **GB200-E 34 组实测报告与 JSON**（24 组 SGLang Diffusion + 10 组 vLLM-Omni，105 条计时请求，含 100ms NVML 显存与 `frame/s` 曲线，已合入计算器校准集） |
+| **OpenAI 风格显存与吞吐计算器** | [`calculator/index.html`](calculator/index.html)<br>[`calculator/h3_model.js`](calculator/h3_model.js)<br>[`calculator/calibration_data.json`](calculator/calibration_data.json) | 支持 H800 / H20(96G & 141G) / RTX PRO 6000 / B200 / **GB200** / B300 × NVLink / 400Gbps RDMA × 算法/蒸馏/并行/Offload 组合，内置 3 类核心显存/吞吐曲线、多配置 Pin 对比与 Step 2 实测校准叠加 |
 | **Baseline 配置文件与矩阵校验** | [`configs/baselines.yaml`](configs/baselines.yaml)<br>[`configs/checkpoints.yaml`](configs/checkpoints.yaml)<br>[`configs/validate_matrix.py`](configs/validate_matrix.py) | 锁定 8 个 `third_party/` Submodule、15 个活跃 HuggingFace 权重与 7 维排列组合实验矩阵；内置 30 条规则自检与 OOM 预剪枝（3,262 候选 → 2,395 可执行用例） |
 | **多卡 Serving 调研与计算器计划** | [`docs/serving-benchmark-plan.md`](docs/serving-benchmark-plan.md) | 第 0–2 步执行路线图：官方 Baseline 与 SOTA 魔改 Submodule 确认清单、7 维排列组合实验矩阵、OpenAI 风格显存计算器设计及多卡 `frame/s` 实测校正方案 |
 | **终稿交互式 Survey** | [`survey/index.html`](survey/index.html) | 《MiniMax H3 快了 14 倍，多少功劳属于稀疏注意力？》完整图文交互版（已内嵌 Spark-H3 图 5 原图，支持离线打开、交互示意图、跨硬件 Pareto 切换与组合对照） |
