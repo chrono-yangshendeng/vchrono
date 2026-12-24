@@ -8,6 +8,7 @@
 
 | 模块 | 文件 | 说明 |
 | --- | --- | --- |
+| **多卡 Serving 调研与计算器计划** | [`docs/serving-benchmark-plan.md`](docs/serving-benchmark-plan.md) | 第 0–2 步执行路线图：官方 Baseline 与 SOTA 魔改 Submodule 确认清单、7 维排列组合实验矩阵、OpenAI 风格显存计算器设计及多卡 `frame/s` 实测校正方案 |
 | **终稿交互式 Survey** | [`survey/index.html`](survey/index.html) | 《MiniMax H3 快了 14 倍，多少功劳属于稀疏注意力？》完整图文交互版（已内嵌 Spark-H3 图 5 原图，支持离线打开、交互示意图、跨硬件 Pareto 切换与组合对照） |
 | **架构与算子优化分析** | [`docs/architecture-and-operator-analysis.md`](docs/architecture-and-operator-analysis.md) | 33B Dense DiT 架构参数、第一性原理 FLOPs 推导（27K 拐点）、官方稀疏边界核对，以及三大算子数学优化方向（Cube 前缀和 / Fused Exact Top-P / Error-Bounded PV） |
 | **交互式架构图（官方开源版）** | [`diagrams/minimax-h3.html`](diagrams/minimax-h3.html)<br>[`diagrams/h3-operators.html`](diagrams/h3-operators.html) | 使用 Archify 绘制的官方开源 H3-Base 整体架构图与单层算子（$N=65,536$）计算瓶颈图，两张 HTML 支持离线互相点击跳转 |
