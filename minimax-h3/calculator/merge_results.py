@@ -47,8 +47,11 @@ def main() -> None:
             added += 1
 
     cal["records"] = [records_by_id[rid] for rid in order]
-    # Sync calibrated sm_100 / sm_103 linear_fp8 MFU from GB200-E empirical results
+    # Sync calibrated MFU values from Step 2 GB200-E & H20 96G empirical results
     arch_mfu = cal.get("model_calibration", {}).get("perf", {}).get("arch_mfu", {})
+    if "sm_90_h20" in arch_mfu:
+        arch_mfu["sm_90_h20"]["linear_fp8"] = 0.85
+        arch_mfu["sm_90_h20"]["note"] = "H20 / H20-3e compute-capped at 148 BF16 / 296 FP8 TFLOPS (calibrated on 18 H20 96G measured points)"
     if "sm_100" in arch_mfu:
         arch_mfu["sm_100"]["linear_fp8"] = 0.44
         arch_mfu["sm_100"]["note"] = "B200 / GB200 Blackwell (calibrated on 34 GB200-E measured points + InferenceX)"

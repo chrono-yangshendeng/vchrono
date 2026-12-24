@@ -63,10 +63,10 @@
         "sm_90_h20": {
           "attn_bf16": 0.96,
           "linear_bf16": 0.93,
-          "linear_fp8": 0.72,
+          "linear_fp8": 0.85,
           "linear_int8": 0.68,
           "linear_fp4": 0.0,
-          "note": "H20 / H20-3e is compute-capped at 148 BF16 TFLOPS with 4.0-4.8 TB/s HBM, sustaining ~94% MFU"
+          "note": "H20 / H20-3e compute-capped at 148 BF16 / 296 FP8 TFLOPS (calibrated on 18 H20 96G measured points)"
         },
         "sm_120": {
           "attn_bf16": 0.85,
@@ -10137,6 +10137,1180 @@
             "MiniMaxH3TimestepPreparationStage": 0.0002,
             "MiniMaxH3DenoisingStage": 245.7642,
             "MiniMaxH3DecodingStage": 4.1327
+          }
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_1x_fp8_tp1_u1_a1_o0_768p_5s_dp1_c1",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "fp8",
+        "attention": "dense",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": false,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 1,
+        "dp": 1,
+        "tp": 1,
+        "ulysses": 1,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue",
+        "frames": 124,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 89.2959,
+        "raw_vram": {
+          "value": 91439.0,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 990.6691,
+        "total_fps": 0.125168,
+        "per_gpu_fps": 0.125168,
+        "denoise_latency_s": 955.8641,
+        "vae_decode_latency_s": 14.662,
+        "host_rss_peak_gib": 40.6404,
+        "gpu_power_avg_w": 313.29,
+        "e2e_p50_s": 990.6691410318017,
+        "e2e_mean_s": 990.6691410318017,
+        "wall_s": 990.6695547290146,
+        "timed_vram_gib": 86.80181884765625,
+        "per_rank_peak_mib": [
+          91439.0
+        ],
+        "nvml_timed_samples_per_node": [
+          9907
+        ],
+        "nvml_max_gap_ms": 1821.5710818767548,
+        "nvml_timed_mean_ms": 99.5712566252886
+      },
+      "notes": "49 NFE, 124 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [990.669] s, p50 990.669 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 990.6691410318017,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0001,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0796,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.0265,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 955.8641,
+            "MiniMaxH3DecodingStage": 14.662
+          }
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_4x_bf16_tp1_u4_a0_o2_768p_5s_dp1_c1",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "bf16",
+        "attention": "dense",
+        "offload_mode": "O2_layerwise_dlo",
+        "adaln_online": false,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 4,
+        "dp": 1,
+        "tp": 1,
+        "ulysses": 4,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue",
+        "resident_layers": 20,
+        "frames": 124
+      },
+      "metrics": {
+        "vram_gib": 40.10522,
+        "raw_vram": {
+          "value": 41067.75,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 315.1566,
+        "total_fps": 0.393455,
+        "per_gpu_fps": 0.098364,
+        "denoise_latency_s": 310.526,
+        "vae_decode_latency_s": 4.1509,
+        "host_rss_peak_gib": 346.4921,
+        "gpu_power_avg_w": 333.35,
+        "e2e_p50_s": 315.1565645933151,
+        "e2e_mean_s": 315.1565645933151,
+        "wall_s": 315.156951431185,
+        "timed_vram_gib": 40.105224609375,
+        "per_rank_peak_mib": [
+          40413.75,
+          41067.75,
+          41067.75,
+          41067.75
+        ],
+        "nvml_timed_samples_per_node": [
+          3152
+        ],
+        "nvml_max_gap_ms": 497.8645630180836,
+        "nvml_timed_mean_ms": 100.00307029819572
+      },
+      "notes": "49 NFE, 124 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [315.157] s, p50 315.157 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 315.1565645933151,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0001,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.2539,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.0165,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 310.526,
+            "MiniMaxH3DecodingStage": 4.1509
+          }
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_4x_bf16_tp2_u2_a1_o0_768p_5s_dp1_c1",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "bf16",
+        "attention": "dense",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 4,
+        "dp": 1,
+        "tp": 2,
+        "ulysses": 2,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue",
+        "frames": 124,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 52.93964,
+        "raw_vram": {
+          "value": 54210.1875,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 316.3428,
+        "total_fps": 0.39198,
+        "per_gpu_fps": 0.097995,
+        "denoise_latency_s": 307.9739,
+        "vae_decode_latency_s": 4.1328,
+        "host_rss_peak_gib": 93.9884,
+        "gpu_power_avg_w": 338.81,
+        "e2e_p50_s": 316.34281028434634,
+        "e2e_mean_s": 316.34281028434634,
+        "wall_s": 316.3431444838643,
+        "timed_vram_gib": 52.93963623046875,
+        "per_rank_peak_mib": [
+          54080.1875,
+          53906.1875,
+          54210.1875,
+          54210.1875
+        ],
+        "nvml_timed_samples_per_node": [
+          3164
+        ],
+        "nvml_max_gap_ms": 11218.378752470016,
+        "nvml_timed_mean_ms": 99.99868013800943
+      },
+      "notes": "49 NFE, 124 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [316.343] s, p50 316.343 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 316.34281028434634,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.07,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.0183,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 307.9739,
+            "MiniMaxH3DecodingStage": 4.1328
+          }
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_8x_bf16_tp1_u8_a1_o0_768p_5s_sb75_cache_dp1_c1",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "bf16",
+        "attention": "subblock_75",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": true,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 8,
+        "dp": 1,
+        "tp": 1,
+        "ulysses": 8,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue",
+        "frames": 124,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 67.38861,
+        "raw_vram": {
+          "value": 69005.9375,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 49.727,
+        "total_fps": 2.493617,
+        "per_gpu_fps": 0.311702,
+        "denoise_latency_s": 47.028,
+        "vae_decode_latency_s": 2.3106,
+        "host_rss_peak_gib": 285.0932,
+        "gpu_power_avg_w": 343.15,
+        "e2e_p50_s": 49.7269707582891,
+        "e2e_mean_s": 49.7269707582891,
+        "wall_s": 99.45467865094543,
+        "timed_vram_gib": 67.38861083984375,
+        "per_rank_peak_mib": [
+          69005.9375,
+          68827.9375,
+          68827.9375,
+          68827.9375,
+          68829.9375,
+          68829.9375,
+          68829.9375,
+          68829.9375
+        ],
+        "nvml_timed_samples_per_node": [
+          994
+        ],
+        "nvml_max_gap_ms": 696.9090811908245,
+        "nvml_timed_mean_ms": 100.31393513248526
+      },
+      "notes": "49 NFE, 124 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [49.729, 49.725] s, p50 49.727 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 49.72895136848092,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0001,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0626,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.0253,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 47.0534,
+            "MiniMaxH3DecodingStage": 2.2897
+          }
+        },
+        {
+          "prompt": "night-market-wok",
+          "seed": 23,
+          "e2e_s": 49.72499014809728,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0001,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0639,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.022,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 47.0026,
+            "MiniMaxH3DecodingStage": 2.3316
+          }
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_8x_bf16_tp1_u8_a1_o0_768p_5s_sb75_dp1_c1",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "bf16",
+        "attention": "subblock_75",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 8,
+        "dp": 1,
+        "tp": 1,
+        "ulysses": 8,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue",
+        "frames": 124,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 67.38861,
+        "raw_vram": {
+          "value": 69005.9375,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 109.1088,
+        "total_fps": 1.13648,
+        "per_gpu_fps": 0.14206,
+        "denoise_latency_s": 106.3674,
+        "vae_decode_latency_s": 2.3175,
+        "host_rss_peak_gib": 286.3188,
+        "gpu_power_avg_w": 346.71,
+        "e2e_p50_s": 109.10882935859263,
+        "e2e_mean_s": 109.10882935859263,
+        "wall_s": 218.2184340544045,
+        "timed_vram_gib": 67.38861083984375,
+        "per_rank_peak_mib": [
+          69005.9375,
+          68827.9375,
+          68827.9375,
+          68827.9375,
+          68829.9375,
+          68829.9375,
+          68829.9375,
+          68829.9375
+        ],
+        "nvml_timed_samples_per_node": [
+          2182
+        ],
+        "nvml_max_gap_ms": 628.7935450673103,
+        "nvml_timed_mean_ms": 100.13322442161933
+      },
+      "notes": "49 NFE, 124 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [109.094, 109.124] s, p50 109.109 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 109.09411047026515,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0657,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.0184,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 106.3568,
+            "MiniMaxH3DecodingStage": 2.285
+          }
+        },
+        {
+          "prompt": "night-market-wok",
+          "seed": 23,
+          "e2e_s": 109.12354824692011,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0001,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0608,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.022,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 106.3779,
+            "MiniMaxH3DecodingStage": 2.35
+          }
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_8x_fp8_tp1_u2_a1_o0_768p_5s_dp4_c4",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "fp8",
+        "attention": "dense",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 8,
+        "dp": 4,
+        "tp": 1,
+        "ulysses": 2,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 4,
+        "concurrency_mode": "dp_replicas",
+        "frames": 124,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 68.62555,
+        "raw_vram": {
+          "value": 70272.5625,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 497.5732,
+        "total_fps": 0.996283,
+        "per_gpu_fps": 0.124535,
+        "denoise_latency_s": 483.0057,
+        "vae_decode_latency_s": 7.9481,
+        "host_rss_peak_gib": 284.7702,
+        "gpu_power_avg_w": 345.7,
+        "e2e_p50_s": 497.60995383374393,
+        "e2e_mean_s": 497.5732383262366,
+        "wall_s": 497.8503904081881,
+        "timed_vram_gib": 64.85601806640625,
+        "per_rank_peak_mib": [
+          70272.5625,
+          70272.5625,
+          70272.5625,
+          70272.5625,
+          70272.5625,
+          70272.5625,
+          70256.5625,
+          70272.5625
+        ],
+        "nvml_timed_samples_per_node": [
+          4978
+        ],
+        "nvml_max_gap_ms": 413.810383528471,
+        "nvml_timed_mean_ms": 99.99930302625395
+      },
+      "notes": "49 NFE, 124 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [497.85, 497.223, 497.745, 497.475] s, p50 497.610 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 497.84995084255934,
+          "steps": 49,
+          "stages": {}
+        },
+        {
+          "prompt": "night-market-wok",
+          "seed": 23,
+          "e2e_s": 497.2230947948992,
+          "steps": 49,
+          "stages": {}
+        },
+        {
+          "prompt": "surfer-aerial",
+          "seed": 29,
+          "e2e_s": 497.7450606673956,
+          "steps": 49,
+          "stages": {}
+        },
+        {
+          "prompt": "rainy-crosswalk",
+          "seed": 47,
+          "e2e_s": 497.47484700009227,
+          "steps": 49,
+          "stages": {}
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_8x_fp8_tp1_u4_a1_o0_768p_5s_dp2_c2",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "fp8",
+        "attention": "dense",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 8,
+        "dp": 2,
+        "tp": 1,
+        "ulysses": 4,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 2,
+        "concurrency_mode": "dp_replicas",
+        "frames": 124,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 58.01727,
+        "raw_vram": {
+          "value": 59409.6875,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 251.5253,
+        "total_fps": 0.985641,
+        "per_gpu_fps": 0.123205,
+        "denoise_latency_s": 245.6884,
+        "vae_decode_latency_s": 4.1522,
+        "host_rss_peak_gib": 283.743,
+        "gpu_power_avg_w": 341.39,
+        "e2e_p50_s": 251.5253165178001,
+        "e2e_mean_s": 251.5253165178001,
+        "wall_s": 251.61287277936935,
+        "timed_vram_gib": 53.10321044921875,
+        "per_rank_peak_mib": [
+          59409.6875,
+          59409.6875,
+          59409.6875,
+          59409.6875,
+          59409.6875,
+          59409.6875,
+          59409.6875,
+          59409.6875
+        ],
+        "nvml_timed_samples_per_node": [
+          2516
+        ],
+        "nvml_max_gap_ms": 390.1165798306465,
+        "nvml_timed_mean_ms": 99.99683005938947
+      },
+      "notes": "49 NFE, 124 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [251.439, 251.612] s, p50 251.525 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 251.43896452710032,
+          "steps": 49,
+          "stages": {}
+        },
+        {
+          "prompt": "night-market-wok",
+          "seed": 23,
+          "e2e_s": 251.61166850849986,
+          "steps": 49,
+          "stages": {}
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_8x_fp8_tp1_u8_a1_o0_480p_5s_dp1_c1",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "fp8",
+        "attention": "dense",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 8,
+        "dp": 1,
+        "tp": 1,
+        "ulysses": 8,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 864,
+        "height": 480,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue",
+        "frames": 124,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 53.57025,
+        "raw_vram": {
+          "value": 54855.9375,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 32.7334,
+        "total_fps": 3.788179,
+        "per_gpu_fps": 0.473522,
+        "denoise_latency_s": 30.2942,
+        "vae_decode_latency_s": 1.6436,
+        "host_rss_peak_gib": 286.6602,
+        "gpu_power_avg_w": 343.76,
+        "e2e_p50_s": 32.73340632580221,
+        "e2e_mean_s": 32.73340632580221,
+        "wall_s": 65.46753507480025,
+        "timed_vram_gib": 48.26361083984375,
+        "per_rank_peak_mib": [
+          54855.9375,
+          54855.9375,
+          54855.9375,
+          54855.9375,
+          54855.9375,
+          54855.9375,
+          54855.9375,
+          54855.9375
+        ],
+        "nvml_timed_samples_per_node": [
+          655
+        ],
+        "nvml_max_gap_ms": 686.4404417574406,
+        "nvml_timed_mean_ms": 100.14054263494795
+      },
+      "notes": "49 NFE, 124 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [32.729, 32.737] s, p50 32.733 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 32.72949889302254,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0641,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.007,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 30.2962,
+            "MiniMaxH3DecodingStage": 1.6183
+          }
+        },
+        {
+          "prompt": "night-market-wok",
+          "seed": 23,
+          "e2e_s": 32.73731375858188,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0001,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0574,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.0067,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 30.2923,
+            "MiniMaxH3DecodingStage": 1.6689
+          }
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_8x_fp8_tp1_u8_a1_o0_768p_10s_dp1_c1",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "fp8",
+        "attention": "dense",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 8,
+        "dp": 1,
+        "tp": 1,
+        "ulysses": 8,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 10,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue",
+        "frames": 243,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 53.57025,
+        "raw_vram": {
+          "value": 54855.9375,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 406.4312,
+        "total_fps": 0.597887,
+        "per_gpu_fps": 0.074736,
+        "denoise_latency_s": 400.6986,
+        "vae_decode_latency_s": 4.4276,
+        "host_rss_peak_gib": 285.8284,
+        "gpu_power_avg_w": 336.28,
+        "e2e_p50_s": 406.4311773441732,
+        "e2e_mean_s": 406.4311773441732,
+        "wall_s": 406.43155751749873,
+        "timed_vram_gib": 51.18548583984375,
+        "per_rank_peak_mib": [
+          54855.9375,
+          54855.9375,
+          54855.9375,
+          54855.9375,
+          54855.9375,
+          54855.9375,
+          54855.9375,
+          54855.9375
+        ],
+        "nvml_timed_samples_per_node": [
+          4064
+        ],
+        "nvml_max_gap_ms": 681.6889755427837,
+        "nvml_timed_mean_ms": 99.99984858817518
+      },
+      "notes": "49 NFE, 243 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [406.431] s, p50 406.431 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 406.4311773441732,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0657,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.0391,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 400.6986,
+            "MiniMaxH3DecodingStage": 4.4276
+          }
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_8x_fp8_tp1_u8_a1_o0_768p_15s_dp1_c1",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "fp8",
+        "attention": "dense",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 8,
+        "dp": 1,
+        "tp": 1,
+        "ulysses": 8,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 15,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue",
+        "frames": 362,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 54.3183,
+        "raw_vram": {
+          "value": 55621.9375,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 841.1604,
+        "total_fps": 0.430358,
+        "per_gpu_fps": 0.053795,
+        "denoise_latency_s": 832.1588,
+        "vae_decode_latency_s": 6.5775,
+        "host_rss_peak_gib": 288.6802,
+        "gpu_power_avg_w": 326.95,
+        "e2e_p50_s": 841.1603902131319,
+        "e2e_mean_s": 841.1603902131319,
+        "wall_s": 841.1607599034905,
+        "timed_vram_gib": 54.31829833984375,
+        "per_rank_peak_mib": [
+          55049.9375,
+          55619.9375,
+          55619.9375,
+          55619.9375,
+          55621.9375,
+          55621.9375,
+          55621.9375,
+          55619.9375
+        ],
+        "nvml_timed_samples_per_node": [
+          8412
+        ],
+        "nvml_max_gap_ms": 697.4953077733517,
+        "nvml_timed_mean_ms": 99.94790078972451
+      },
+      "notes": "49 NFE, 362 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [841.16] s, p50 841.160 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 841.1603902131319,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0671,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.0687,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 832.1588,
+            "MiniMaxH3DecodingStage": 6.5775
           }
         }
       ],

@@ -8,7 +8,7 @@
 
 | 模块 | 文件 | 说明 |
 | --- | --- | --- |
-| **第 2 步多卡实测结果** | [`benchmarks/gb200_e.md`](benchmarks/gb200_e.md) · [`results/gb200_e/`](benchmarks/results/gb200_e/)<br>[`benchmarks/pro6000.md`](benchmarks/pro6000.md) · [`results/gala2_pro6000/`](benchmarks/results/gala2_pro6000/) | **GB200-E 34 组实测**（SGLang + vLLM-Omni，105 条计时请求）与 **RTX PRO 6000 Blackwell (`sm_120`) 4 组零干扰实测**（1× Server 600W FP8/O2 + 2× Max-Q 300W PIX），已合入计算器校准集 |
+| **第 2 步多卡实测结果** | [`benchmarks/gb200_e.md`](benchmarks/gb200_e.md) · [`results/gb200_e/`](benchmarks/results/gb200_e/)<br>[`benchmarks/h20_96g.md`](benchmarks/h20_96g.md) · [`results/h20_96g/`](benchmarks/results/h20_96g/)<br>[`benchmarks/pro6000.md`](benchmarks/pro6000.md) · [`results/gala2_pro6000/`](benchmarks/results/gala2_pro6000/) | **56 组跨三代架构实测**（`GB200-E` 34 组 + `H20 96G` 18 组 + `RTX PRO 6000` 4 组零干扰），全部经脱敏审计并合入计算器校准集（总计 90 条校准记录） |
 | **OpenAI 风格显存与吞吐计算器** | [`calculator/index.html`](calculator/index.html)<br>[`calculator/h3_model.js`](calculator/h3_model.js)<br>[`calculator/calibration_data.json`](calculator/calibration_data.json) | 支持 H800 / H20(96G & 141G) / RTX PRO 6000 / B200 / **GB200** / B300 × NVLink / 400Gbps RDMA × 算法/蒸馏/并行/Offload 组合，内置 3 类核心显存/吞吐曲线、多配置 Pin 对比与 Step 2 实测校准叠加 |
 | **Baseline 配置文件与矩阵校验** | [`configs/baselines.yaml`](configs/baselines.yaml)<br>[`configs/checkpoints.yaml`](configs/checkpoints.yaml)<br>[`configs/validate_matrix.py`](configs/validate_matrix.py) | 锁定 8 个 `third_party/` Submodule、15 个活跃 HuggingFace 权重与 7 维排列组合实验矩阵；内置 30 条规则自检与 OOM 预剪枝（3,262 候选 → 2,395 可执行用例） |
 | **多卡 Serving 调研与计算器计划** | [`docs/serving-benchmark-plan.md`](docs/serving-benchmark-plan.md) | 第 0–2 步执行路线图：官方 Baseline 与 SOTA 魔改 Submodule 确认清单、7 维排列组合实验矩阵、OpenAI 风格显存计算器设计及多卡 `frame/s` 实测校正方案 |

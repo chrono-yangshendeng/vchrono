@@ -743,7 +743,7 @@ details.cal-details summary::-webkit-details-marker { display: none; }
   <header class="topbar">
     <div class="brand">
       <h1>MiniMax H3 Serving Calculator</h1>
-      <span class="sub">Analytical VRAM &amp; Roofline · 22 VRAM / 23 FPS Anchors · Step 2 Calibration Ready</span>
+      <span class="sub">Calibrated on 56 Measured Runs (GB200 / H20 96G / PRO 6000) + 34 Public Anchors</span>
     </div>
     <div class="top-actions">
       <button class="btn btn-accent-outline" id="btnPin" type="button">+ Pin 对比 (<span id="pinCount">0</span>/4)</button>
@@ -1049,7 +1049,7 @@ details.cal-details summary::-webkit-details-marker { display: none; }
           <span class="panel-meta">点击展开 ▾</span>
         </summary>
         <div class="cal-body">
-          <div>当前已内置第 1 步公开实测锚点（22 组 VRAM 锚点平均误差 <strong>2.85%</strong>，23 组吞吐锚点平均误差 <strong>3.47%</strong>）。第 2 步多卡压测完成后，直接将实测记录以 <code>source: "measured"</code> 写入 <code>calibration_data.json</code>，点击顶部「导入校准 JSON」或运行 <code>build_calculator.py</code> 即可在所有曲线上实时叠加实测散点与校正曲线。</div>
+          <div>已内置第 1 步公开实测锚点（34 条）与第 2 步跨架构真实压测记录（GB200-E 34 组 + H20 96G 18 组 + RTX PRO 6000 4 组，共 <strong>56 组实测</strong>），在图表中以 <strong>● 实心蓝点</strong> 叠加展示。后续补测 H800 / B300 / 蒸馏权重后，直接点击顶部「导入校准 JSON」或运行 <code>merge_results.py &amp;&amp; build_calculator.py</code> 即可实时更新。</div>
           <div class="panel-meta" id="calRecordStats"></div>
         </div>
       </details>

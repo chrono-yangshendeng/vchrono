@@ -924,7 +924,7 @@ export const DEFAULT_CALIBRATION = Object.freeze({
     perf: {
       arch_mfu: {
         sm_90_full: { attn_bf16: 0.67, linear_bf16: 0.61, linear_fp8: 0.45, linear_int8: 0.43, linear_fp4: 0.0 },
-        sm_90_h20: { attn_bf16: 0.96, linear_bf16: 0.93, linear_fp8: 0.72, linear_int8: 0.68, linear_fp4: 0.0 },
+        sm_90_h20: { attn_bf16: 0.96, linear_bf16: 0.93, linear_fp8: 0.85, linear_int8: 0.68, linear_fp4: 0.0 },
         sm_120: { attn_bf16: 0.85, linear_bf16: 0.81, linear_fp8: 0.56, linear_int8: 0.50, linear_fp4: 0.42 },
         sm_100: { attn_bf16: 0.60, linear_bf16: 0.58, linear_fp8: 0.44, linear_int8: 0.36, linear_fp4: 0.38 },
         sm_103: { attn_bf16: 0.65, linear_bf16: 0.58, linear_fp8: 0.44, linear_int8: 0.05, linear_fp4: 0.40 },
@@ -1541,10 +1541,13 @@ function computeVram(cfg, gpu, model, tokens, vramCal) {
     : (adalnFull * dualMult) / ditShardFactor;
   let extra_branch = extraFull / ditShardFactor;
 
-  // Layerwise / DLO DiT streaming
+  // Layerwise / DLO DiT streaming: blocks.r..49 stream both core linears AND in-block adaln_proj
   if (cfg.offload_mode === 'O2_layerwise_dlo') {
     const resFrac = cfg.resident_layers / ARCH_CONSTANTS.num_layers;
     dit_core = dit_core * resFrac + (prefetchSlot / cfg.tp);
+    if (!cfg.adaln_online) {
+      adaln = adaln * resFrac + (0.95 / cfg.tp);
+    }
     extra_branch = extra_branch * resFrac + (extraFull > 0 ? 0.35 / cfg.tp : 0);
   }
 
