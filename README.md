@@ -4,6 +4,10 @@
 
 视频生成模型推理性能调研、稀疏注意力评测与算子级优化研究仓库。
 
+- **在线计算器与 56 组真机实测曲线（GitHub Pages）**：[https://chrono-yangshendeng.github.io/vchrono/](https://chrono-yangshendeng.github.io/vchrono/)
+- **在线交互图文版 Survey**：[https://chrono-yangshendeng.github.io/vchrono/minimax-h3/survey/](https://chrono-yangshendeng.github.io/vchrono/minimax-h3/survey/)
+- **在线 Archify 架构图**：[整体架构图](https://chrono-yangshendeng.github.io/vchrono/minimax-h3/diagrams/minimax-h3.html) · [单层算子瓶颈图](https://chrono-yangshendeng.github.io/vchrono/minimax-h3/diagrams/h3-operators.html)
+
 ## 研究专题
 
 - **[`minimax-h3/`](minimax-h3/README.md)** — MiniMax H3（33B Dense 音视频 DiT）架构剖析、公开推理性能调研（SGLang / vLLM-Omni / InferenceX）、训练免微调与后训练稀疏注意力综述、交互式架构图及算子优化数值原型。

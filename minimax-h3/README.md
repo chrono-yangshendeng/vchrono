@@ -1,6 +1,11 @@
 # MiniMax H3 架构、推理性能与稀疏注意力调研
 
-本目录收录了围绕 **MiniMax H3（33B Dense 音视频联合生成 DiT）** 的架构剖析、公开实测调研、实验计划、交互式架构图与算子优化原型代码（资料截至 2026-12-20，均为公开实测整理与合成数据数值验证，尚未启动新的 GPU 压测）。
+> **在线交互页面（GitHub Pages）**：
+> - [显存计算器 & 56 组真机实测曲线（GB200 / H20 96G / RTX PRO 6000）](https://chrono-yangshendeng.github.io/vchrono/)
+> - [交互图文版 Survey《MiniMax H3 快了 14 倍，多少功劳属于稀疏注意力？》](https://chrono-yangshendeng.github.io/vchrono/minimax-h3/survey/)
+> - [Archify 模型整体架构图](https://chrono-yangshendeng.github.io/vchrono/minimax-h3/diagrams/minimax-h3.html) · [单层算子与计算瓶颈图](https://chrono-yangshendeng.github.io/vchrono/minimax-h3/diagrams/h3-operators.html) · [单算子加速估算器](https://chrono-yangshendeng.github.io/vchrono/minimax-h3/diagrams/h3-latency-explorer.html)
+
+本目录收录了围绕 **MiniMax H3（33B Dense 音视频联合生成 DiT）** 的架构剖析、多卡真机实测、公开调研、实验计划、交互式架构图与算子优化原型代码。
 
 ---
 
