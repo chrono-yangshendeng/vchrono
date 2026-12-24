@@ -1,0 +1,623 @@
+# MiniMax H3 Step 0 HuggingFace Checkpoint Manifest
+# Source of truth: minimax-h3/docs/serving-benchmark-plan.md (v1.0, 2026-12-24)
+#
+# Purpose:
+#   Pin all HuggingFace checkpoints across 4 disentanglement groups (+ deferred_future)
+#   so benchmarks strictly isolate "fewer denoising steps (distillation)" vs. "less
+#   compute per step (sparse attention)" plus quantization (NVFP4 QAD).
+#
+# Global MiniMax H3 invariants:
+#   - Official open-source FL2VA & Ref2VA checkpoints are CFG-distilled:
+#     guidance_scale = 1.0, cfg_branches = 1 (NO negative branch; CFG parallel is invalid).
+#   - LightX2V and Miowtion submodules are deferred per user decision; plain
+#     lightx2v/Minimax-h3-Turbo dense LoRAs run directly in SGLang Diffusion and
+#     vLLM-Omni without requiring the LightX2V submodule.
+
+schema_version: "1.0"
+updated: "2026-12-24"
+plan_reference: "minimax-h3/docs/serving-benchmark-plan.md"
+
+groups:
+  # ---------------------------------------------------------------------------
+  # Group 1: Official Unmodified Base Model (49 NFE, Full Attention)
+  # ---------------------------------------------------------------------------
+  official_base:
+    - id: "h3_base"
+      display_name: "MiniMax H3 Official Base (49 NFE Dense)"
+      enabled: true
+      hf_repo: "MiniMaxAI/MiniMax-H3"
+      hf_revision: "42ed227ee7df40d41602854ae760620d6eb651fe"
+      subpath_or_variant: "fl2va_and_ref2va_default"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "official_base"
+      nfe: 49
+      supported_nfe: [49]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "dense"
+      sparse_family: "none"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA", "FL2VA", "Ref2VA"]
+      engines: ["sglang", "vllm_omni"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path MiniMaxAI/MiniMax-H3
+          --revision 42ed227ee7df40d41602854ae760620d6eb651fe
+          --num-inference-steps 49 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend fa
+        vllm_omni: >-
+          vllm serve MiniMaxAI/MiniMax-H3
+          --revision 42ed227ee7df40d41602854ae760620d6eb651fe
+          --diffusion-attention-backend FLASH_ATTN
+      notes: >-
+        Official open-source baseline pinned at 42ed227ee7df40d41602854ae760620d6eb651fe.
+        Supports all Training-Free sparse backends and Step Cache in Track 2.
+
+  # ---------------------------------------------------------------------------
+  # Group 2: Pure Few-Step Distillation Controls (Dense Attention)
+  #   Isolates the speedup and quality trade-off of step reduction alone.
+  # ---------------------------------------------------------------------------
+  pure_distill_controls:
+    - id: "fasth3_4s_dense"
+      display_name: "FastH3 4-Step Dense (Data-Free Preview v1)"
+      enabled: true
+      hf_repo: "FastVideo/FastVideo-FastH3-4-step-Preview-v1-Dense-DataFree"
+      hf_revision: "main"
+      subpath_or_variant: "4-step_dense_datafree"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "fasth3"
+      nfe: 4
+      supported_nfe: [4]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "dense"
+      sparse_family: "none"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA"]
+      engines: ["sglang", "vllm_omni"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path FastVideo/FastVideo-FastH3-4-step-Preview-v1-Dense-DataFree
+          --num-inference-steps 4 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend fa
+        vllm_omni: >-
+          vllm serve FastVideo/FastVideo-FastH3-4-step-Preview-v1-Dense-DataFree
+          --diffusion-attention-backend FLASH_ATTN
+      notes: >-
+        Clean dense control paired directly with fasth3_4s_vsa to measure pure VSA-64
+        marginal speedup at 4 NFE. Incompatible with Cache-DiT (FastH3 family).
+
+    - id: "lightx2v_turbo_4s"
+      display_name: "LightX2V Turbo 4-Step Dense LoRA"
+      enabled: true
+      hf_repo: "lightx2v/Minimax-h3-Turbo"
+      hf_revision: "main"
+      subpath_or_variant: "4-step_lora"
+      base_hf_repo: "MiniMaxAI/MiniMax-H3"
+      base_hf_revision: "42ed227ee7df40d41602854ae760620d6eb651fe"
+      weight_format: "lora_adapter"
+      checkpoint_family: "lightx2v_turbo"
+      nfe: 4
+      supported_nfe: [4]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "dense"
+      sparse_family: "none"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA", "FL2VA", "Ref2VA"]
+      engines: ["sglang", "vllm_omni"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path MiniMaxAI/MiniMax-H3
+          --revision 42ed227ee7df40d41602854ae760620d6eb651fe
+          --lora-path lightx2v/Minimax-h3-Turbo
+          --num-inference-steps 4 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend fa
+        vllm_omni: >-
+          vllm serve MiniMaxAI/MiniMax-H3
+          --revision 42ed227ee7df40d41602854ae760620d6eb651fe
+          --enable-lora --lora-modules turbo4=lightx2v/Minimax-h3-Turbo
+          --diffusion-attention-backend FLASH_ATTN
+      notes: >-
+        Standard 4-step dense LoRA adapter; runs natively in SGLang Diffusion and vLLM-Omni
+        WITHOUT requiring the deferred LightX2V submodule.
+
+    - id: "lightx2v_turbo_8s"
+      display_name: "LightX2V Turbo 8-Step Dense LoRA"
+      enabled: true
+      hf_repo: "lightx2v/Minimax-h3-Turbo"
+      hf_revision: "main"
+      subpath_or_variant: "8-step_lora"
+      base_hf_repo: "MiniMaxAI/MiniMax-H3"
+      base_hf_revision: "42ed227ee7df40d41602854ae760620d6eb651fe"
+      weight_format: "lora_adapter"
+      checkpoint_family: "lightx2v_turbo"
+      nfe: 8
+      supported_nfe: [8]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "dense"
+      sparse_family: "none"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA", "FL2VA", "Ref2VA"]
+      engines: ["sglang", "vllm_omni"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path MiniMaxAI/MiniMax-H3
+          --revision 42ed227ee7df40d41602854ae760620d6eb651fe
+          --lora-path lightx2v/Minimax-h3-Turbo
+          --num-inference-steps 8 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend fa
+        vllm_omni: >-
+          vllm serve MiniMaxAI/MiniMax-H3
+          --revision 42ed227ee7df40d41602854ae760620d6eb651fe
+          --enable-lora --lora-modules turbo8=lightx2v/Minimax-h3-Turbo
+          --diffusion-attention-backend FLASH_ATTN
+      notes: >-
+        8-step dense LoRA variant from lightx2v/Minimax-h3-Turbo; runs natively in
+        SGLang Diffusion and vLLM-Omni WITHOUT requiring the deferred LightX2V submodule.
+
+    - id: "pai_pdd_8s"
+      display_name: "Alibaba PAI 8-Step PDD Acc-LoRA"
+      enabled: true
+      hf_repo: "alibaba-pai/MiniMax-H3-Acc-LoRAs"
+      hf_revision: "main"
+      subpath_or_variant: "8-step_pdd_lora"
+      base_hf_repo: "MiniMaxAI/MiniMax-H3"
+      base_hf_revision: "42ed227ee7df40d41602854ae760620d6eb651fe"
+      weight_format: "lora_adapter"
+      checkpoint_family: "pai_pdd"
+      nfe: 8
+      supported_nfe: [8]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "dense"
+      sparse_family: "none"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA", "FL2VA", "Ref2VA"]
+      engines: ["sglang", "vllm_omni"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path MiniMaxAI/MiniMax-H3
+          --revision 42ed227ee7df40d41602854ae760620d6eb651fe
+          --lora-path alibaba-pai/MiniMax-H3-Acc-LoRAs
+          --num-inference-steps 8 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend fa
+        vllm_omni: >-
+          vllm serve MiniMaxAI/MiniMax-H3
+          --revision 42ed227ee7df40d41602854ae760620d6eb651fe
+          --enable-lora --lora-modules pai_pdd=alibaba-pai/MiniMax-H3-Acc-LoRAs
+          --diffusion-attention-backend FLASH_ATTN
+      notes: "8-step Progressive Distribution Distillation (PDD) LoRA across all 3 H3 modalities."
+
+    - id: "pi_h3_2s"
+      display_name: "Lakonik pi-H3 2-Step (+ DWD Pixel Head)"
+      enabled: true
+      hf_repo: "Lakonik/pi-H3"
+      hf_revision: "main"
+      subpath_or_variant: "2step_dwd_pixel_head"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "pi_h3"
+      nfe: 2
+      supported_nfe: [2]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "dense"
+      sparse_family: "none"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA", "FL2VA"]
+      engines: ["sglang"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path Lakonik/pi-H3
+          --num-inference-steps 2 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend fa
+      notes: "2-step dense distillation with DWD pixel head; currently supported in SGLang Diffusion."
+
+    - id: "pi_h3_4s"
+      display_name: "Lakonik pi-H3 4-Step (+ DWD Pixel Head)"
+      enabled: true
+      hf_repo: "Lakonik/pi-H3"
+      hf_revision: "main"
+      subpath_or_variant: "4step_dwd_pixel_head"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "pi_h3"
+      nfe: 4
+      supported_nfe: [4]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "dense"
+      sparse_family: "none"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA", "FL2VA"]
+      engines: ["sglang"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path Lakonik/pi-H3
+          --num-inference-steps 4 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend fa
+      notes: "4-step dense distillation with DWD pixel head; currently supported in SGLang Diffusion."
+
+    - id: "pika_flex_6s"
+      display_name: "Pika-H3-Flex 6-Step Dense"
+      enabled: true
+      hf_repo: "Pika-Labs/Pika-H3-Flex"
+      hf_revision: "main"
+      subpath_or_variant: "6-step_flex"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "pika_flex"
+      nfe: 6
+      supported_nfe: [6]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "dense"
+      sparse_family: "none"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA", "FL2VA", "Ref2VA"]
+      engines: ["sglang", "vllm_omni"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path Pika-Labs/Pika-H3-Flex
+          --num-inference-steps 6 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend fa
+        vllm_omni: >-
+          vllm serve Pika-Labs/Pika-H3-Flex
+          --diffusion-attention-backend FLASH_ATTN
+      notes: "6-step flexible dense distilled checkpoint supporting T2VA, FL2VA, and Ref2VA."
+
+  # ---------------------------------------------------------------------------
+  # Group 3: Pure Post-Training Sparse Controls (No Step Reduction)
+  #   Isolates post-trained sparse/hybrid attention speedup at full ~49/50 NFE.
+  # ---------------------------------------------------------------------------
+  pure_posttrain_sparse_controls:
+    - id: "vdn_50s"
+      display_name: "VDN-H3 50-Step Pure Hybrid Window+DeltaNet (stage-b-step-2000)"
+      enabled: true
+      hf_repo: "OpenVDN/vdn-minimax-h3"
+      hf_revision: "main"
+      subpath_or_variant: "stage-b-step-2000"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "vdn"
+      nfe: 50
+      supported_nfe: [49, 50]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "vdn_hybrid_window_deltanet"
+      sparse_family: "vdn"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 4.3
+      extra_vram_fp8_gib: 2.2
+      modalities: ["T2VA", "FL2VA"]
+      engines: ["sglang", "vllm_omni", "vdn_minimax_h3"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path OpenVDN/vdn-minimax-h3
+          --subfolder stage-b-step-2000 --num-inference-steps 50 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend vdn_hybrid_attn
+        vllm_omni: >-
+          vllm serve OpenVDN/vdn-minimax-h3
+          --diffusion-attention-backend VDNH3_ATTN
+          --tensor-parallel-size 4
+        vdn_minimax_h3: >-
+          python3 third_party/vdn-minimax-h3/inference.py
+          --ckpt OpenVDN/vdn-minimax-h3/stage-b-step-2000 --steps 50
+      notes: >-
+        Adds +4.3 GiB BF16 (+2.2 GiB FP8) for DeltaNet branches.
+        In vLLM-Omni, VDNH3_ATTN supports TP only (rejects Ulysses/Ring SP).
+        Incompatible with Cache-DiT and Ring/AllGather-KV SP.
+
+  # ---------------------------------------------------------------------------
+  # Group 4: Combined Distillation + Post-Training Sparse (+ NVFP4 QAD)
+  # ---------------------------------------------------------------------------
+  combined_distill_sparse:
+    - id: "fasth3_4s_vsa"
+      display_name: "FastH3 4-Step 90% VSA-64 (Data-Free Preview v1)"
+      enabled: true
+      hf_repo: "FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree"
+      hf_revision: "main"
+      subpath_or_variant: "4-step_vsa64_90pct_datafree"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "fasth3"
+      nfe: 4
+      supported_nfe: [4]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "vsa_64_90"
+      sparse_family: "fasth3"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA"]
+      engines: ["sglang", "vllm_omni", "fastvideo"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree
+          --num-inference-steps 4 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend video_sparse_attn_h3
+        vllm_omni: >-
+          vllm serve FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree
+          --diffusion-attention-backend FASTVIDEO_VSA
+        fastvideo: >-
+          fastvideo generate --model-path FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree
+          --num-inference-steps 4
+      notes: >-
+        90% VSA-64 sparsity at 4 NFE (T2VA only). On RTX PRO 6000 (sm_120), use vLLM-Omni
+        FASTVIDEO_VSA (SGLang video_sparse_attn_h3 is unsupported on sm_120). Incompatible with Cache-DiT.
+
+    - id: "fasth3_8s_v2"
+      display_name: "FastH3 8-Step V2 (80% VSA-64)"
+      enabled: true
+      hf_repo: "FastVideo/FastVideo-FastH3-8-Step-V2"
+      hf_revision: "main"
+      subpath_or_variant: "8-step_v2_vsa64_80pct"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "fasth3"
+      nfe: 8
+      supported_nfe: [8]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "vsa_64_80"
+      sparse_family: "fasth3"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA"]
+      engines: ["sglang", "vllm_omni", "fastvideo"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path FastVideo/FastVideo-FastH3-8-Step-V2
+          --num-inference-steps 8 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend video_sparse_attn_h3
+        vllm_omni: >-
+          vllm serve FastVideo/FastVideo-FastH3-8-Step-V2
+          --diffusion-attention-backend FASTVIDEO_VSA
+        fastvideo: >-
+          fastvideo generate --model-path FastVideo/FastVideo-FastH3-8-Step-V2
+          --num-inference-steps 8
+      notes: "80% VSA-64 sparsity at 8 NFE (T2VA). Primary FastH3 V2 quality/latency point."
+
+    - id: "fasth3_8s_v2_nvfp4_qad"
+      display_name: "FastH3-QAD-v2 8-Step NVFP4 (Blackwell)"
+      enabled: true
+      hf_repo: "FastVideo/FastH3-QAD-v2"
+      hf_revision: "main"
+      subpath_or_variant: "8-step_nvfp4_qad_vsa64_80pct"
+      weight_format: "nvfp4_prequantized"
+      checkpoint_family: "fasth3"
+      nfe: 8
+      supported_nfe: [8]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "vsa_64_80"
+      sparse_family: "fasth3"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA"]
+      engines: ["sglang", "vllm_omni", "fastvideo"]
+      requires_blackwell: true
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path FastVideo/FastH3-QAD-v2
+          --num-inference-steps 8 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend video_sparse_attn_h3
+        vllm_omni: >-
+          vllm serve FastVideo/FastH3-QAD-v2
+          --diffusion-attention-backend FASTVIDEO_VSA
+        fastvideo: >-
+          fastvideo generate --model-path FastVideo/FastH3-QAD-v2
+          --num-inference-steps 8
+      notes: >-
+        Pre-quantized NVFP4 Quantization-Aware Distillation (QAD) of FastH3 V2.
+        Requires Blackwell FP4 Tensor Cores (sm_100/sm_103/sm_120); rejected on SM90 Hopper.
+
+    - id: "fasth3_omni_8s_v1"
+      display_name: "FastH3-Omni 8-Step V1 (90% VSA-128, Ref2VA)"
+      enabled: true
+      hf_repo: "FastVideo/FastVideo-FastH3-Omni-8-Step-V1"
+      hf_revision: "main"
+      subpath_or_variant: "8-step_omni_v1_vsa128_90pct"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "fasth3"
+      nfe: 8
+      supported_nfe: [8]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "vsa_128_90"
+      sparse_family: "fasth3"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["Ref2VA"]
+      engines: ["sglang", "vllm_omni", "fastvideo"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path FastVideo/FastVideo-FastH3-Omni-8-Step-V1
+          --num-inference-steps 8 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend video_sparse_attn_h3
+        vllm_omni: >-
+          vllm serve FastVideo/FastVideo-FastH3-Omni-8-Step-V1
+          --diffusion-attention-backend FASTVIDEO_VSA
+        fastvideo: >-
+          fastvideo generate --model-path FastVideo/FastVideo-FastH3-Omni-8-Step-V1
+          --num-inference-steps 8
+      notes: "Ref2VA-capable FastH3 Omni checkpoint using 90% VSA-128 block sparsity."
+
+    - id: "fasth3_omni_8s_nvfp4_qad"
+      display_name: "FastH3-Omni NVFP4-QAD (+ NVFP4 VAE Decoder, Ref2VA, Blackwell)"
+      enabled: true
+      hf_repo: "FastVideo/FastH3-Omni-NVFP4-QAD"
+      hf_revision: "main"
+      subpath_or_variant: "8-step_omni_nvfp4_qad_with_nvfp4_vae"
+      companion_repos:
+        - "FastVideo/FastH3-NVFP4-VAE-Decoder"
+      weight_format: "nvfp4_prequantized"
+      checkpoint_family: "fasth3"
+      nfe: 8
+      supported_nfe: [8]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "vsa_128_90"
+      sparse_family: "fasth3"
+      uses_nvfp4_vae_decoder: true
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["Ref2VA"]
+      engines: ["sglang", "vllm_omni", "fastvideo"]
+      requires_blackwell: true
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path FastVideo/FastH3-Omni-NVFP4-QAD
+          --vae-path FastVideo/FastH3-NVFP4-VAE-Decoder
+          --num-inference-steps 8 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend video_sparse_attn_h3
+        vllm_omni: >-
+          vllm serve FastVideo/FastH3-Omni-NVFP4-QAD
+          --vae-path FastVideo/FastH3-NVFP4-VAE-Decoder
+          --diffusion-attention-backend FASTVIDEO_VSA
+        fastvideo: >-
+          fastvideo generate --model-path FastVideo/FastH3-Omni-NVFP4-QAD
+          --vae-path FastVideo/FastH3-NVFP4-VAE-Decoder --num-inference-steps 8
+      notes: >-
+        Full Blackwell NVFP4 Ref2VA pipeline pairing FastH3-Omni-NVFP4-QAD DiT with
+        FastVideo/FastH3-NVFP4-VAE-Decoder. Rejected on SM90 Hopper.
+
+    - id: "vdn_8s_dmd"
+      display_name: "VDN-H3 8-Step DMD Hybrid Window+DeltaNet (stage-dmd-step-250)"
+      enabled: true
+      hf_repo: "OpenVDN/vdn-minimax-h3"
+      hf_revision: "main"
+      subpath_or_variant: "stage-dmd-step-250"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "vdn"
+      nfe: 8
+      supported_nfe: [8]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "vdn_hybrid_window_deltanet"
+      sparse_family: "vdn"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 4.3
+      extra_vram_fp8_gib: 2.2
+      modalities: ["T2VA", "FL2VA"]
+      engines: ["sglang", "vllm_omni", "vdn_minimax_h3"]
+      requires_blackwell: false
+      exact_cli_hint:
+        sglang: >-
+          sglang generate --model-path OpenVDN/vdn-minimax-h3
+          --subfolder stage-dmd-step-250 --num-inference-steps 8 --guidance-scale 1.0
+          --minimax-h3-adaln-online --encoder-parallel auto
+          --attention-backend vdn_hybrid_attn --quantization mxfp8
+        vllm_omni: >-
+          vllm serve OpenVDN/vdn-minimax-h3
+          --diffusion-attention-backend VDNH3_ATTN
+          --tensor-parallel-size 4
+        vdn_minimax_h3: >-
+          python3 third_party/vdn-minimax-h3/inference.py
+          --ckpt OpenVDN/vdn-minimax-h3/stage-dmd-step-250 --steps 8
+      notes: >-
+        8-step DMD distilled VDN-H3. SGLang supports Ulysses + MXFP8; vLLM-Omni
+        VDNH3_ATTN supports TP only (rejects Ulysses/Ring SP). Adds +4.3 GiB BF16 / +2.2 GiB FP8.
+
+  # ---------------------------------------------------------------------------
+  # Deferred / Future Checkpoints (Explicitly Disabled per User Decision)
+  #   User deferred O5 (LightX2V) and O6 (Miowtion) submodules for future work.
+  # ---------------------------------------------------------------------------
+  deferred_future:
+    - id: "lightx2v_turbo_sla_4s"
+      display_name: "LightX2V Turbo-SLA 4-Step (85% SLA Sparse) [DEFERRED]"
+      enabled: false
+      defer_reason: "User explicitly deferred LightX2V submodule (SGLang/vLLM-Omni do not support SLA adapters)."
+      hf_repo: "lightx2v/Minimax-h3-Turbo-SLA"
+      hf_revision: "main"
+      subpath_or_variant: "4-step_sla_85pct"
+      weight_format: "full_checkpoint"
+      checkpoint_family: "lightx2v_turbo_sla"
+      nfe: 4
+      supported_nfe: [4]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "sla_85"
+      sparse_family: "sla"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.0
+      extra_vram_fp8_gib: 0.0
+      modalities: ["T2VA", "FL2VA"]
+      engines: ["lightx2v"]
+      requires_blackwell: false
+      exact_cli_hint:
+        lightx2v: >-
+          # Deferred until third_party/LightX2V submodule is enabled:
+          python3 third_party/LightX2V/run_minimax_h3.py
+          --model lightx2v/Minimax-h3-Turbo-SLA --steps 4
+      notes: "Deferred. Plain dense lightx2v/Minimax-h3-Turbo LoRA remains enabled in pure_distill_controls."
+
+    - id: "veda_sparse_t2va"
+      display_name: "Veda-Sparse External Tile Predictor (90% Sparse) [DEFERRED]"
+      enabled: false
+      defer_reason: "User explicitly deferred Miowtion submodule (not yet integrated into SGLang/vLLM-Omni)."
+      hf_repo: "Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview"
+      hf_revision: "main"
+      subpath_or_variant: "external_tile_predictor_90pct"
+      weight_format: "external_predictor"
+      checkpoint_family: "veda_sparse"
+      nfe: 8
+      supported_nfe: [4, 8, 49]
+      cfg_branches: 1
+      guidance_scale: 1.0
+      sparse_type: "veda_tile_90"
+      sparse_family: "veda"
+      uses_nvfp4_vae_decoder: false
+      extra_vram_bf16_gib: 0.5
+      extra_vram_fp8_gib: 0.5
+      modalities: ["T2VA", "FL2VA"]
+      engines: ["miowtion"]
+      requires_blackwell: false
+      exact_cli_hint:
+        miowtion: >-
+          # Deferred until third_party/Miowtion submodule is enabled:
+          python3 third_party/Miowtion/run_h3.py
+          --predictor Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview
+      notes: "Deferred. Step-agnostic external tile predictor orthogonal to base weights and LoRAs."

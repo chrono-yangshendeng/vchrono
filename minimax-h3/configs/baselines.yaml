@@ -1,0 +1,991 @@
+# MiniMax H3 Step 0 Baseline & Combinatorial Benchmark Specification
+# Source of truth: minimax-h3/docs/serving-benchmark-plan.md (v1.0, 2026-12-24)
+#
+# Shared by:
+#   - Step 0: minimax-h3/configs/validate_matrix.py (pruning & OOM verification)
+#   - Step 1: minimax-h3/calculator/index.html (hardware constants & VRAM model)
+#   - Step 2: minimax-h3/benchmarks/ (unified InferenceX h3-v2 execution harness)
+
+schema_version: "1.0"
+updated: "2026-12-24"
+plan_reference: "minimax-h3/docs/serving-benchmark-plan.md"
+
+benchmark_contract:
+  spec_path: "third_party/InferenceX/video-generation/specs/h3-v2.yaml"
+  prompt_set: "release-v2"
+  num_prompts: 20
+  warmup_requests: 1
+  warmup_disjoint: true
+  disable_cross_request_conditioning_cache: true
+  video_fps: 24
+  audio_sample_rate_hz: 32000
+  audio_channels: 2
+  audio_channel_layout: "channel_major_stereo"
+  nvml_poll_interval_ms: 100
+
+model_architecture:
+  name: "MiniMax-H3-Omni-Transformer"
+  cfg_branches: 1
+  guidance_scale: 1.0
+  num_layers: 50
+  hidden_size: 5376
+  num_attention_heads: 56
+  head_dim: 128
+  attention_inner_dim: 7168
+  ffn_intermediate_size: 14336
+  ffn_type: "SwiGLU"
+  audio_patch_output_dim: 32
+  packed_sequence_alignment: 64
+  video_spatial_compression: 32
+  video_temporal_aligned_stride: 17
+  video_temporal_aligned_offset: 5
+  video_temporal_latent_stride: 5
+  video_temporal_latent_offset: 2
+  audio_tokens_per_sec_per_channel: 40
+  default_text_tokens_assumed: 256
+  # Component VRAM constants (GiB) from serving-benchmark-plan.md Section 5.3
+  vram_model_gib:
+    dit_core_bf16: 37.50
+    dit_core_fp8: 18.73
+    dit_core_fp8_fp32_islands: 1.00
+    dit_core_int8: 18.73
+    dit_core_int8_scales_fp32: 1.20
+    dit_core_nvfp4: 10.54
+    dit_core_nvfp4_fp32_islands: 1.00
+    adaln_full_bf16: 24.23
+    adaln_full_fp8: 12.12
+    adaln_full_int8: 12.12
+    adaln_full_nvfp4: 6.80
+    adaln_online_cache: 0.80
+    text_encoder_bf16: 47.97
+    text_encoder_fp8: 23.98
+    text_encoder_int8: 23.98
+    text_encoder_nvfp4: 23.98
+    text_encoder_layerwise_buf: 2.00
+    video_vae_total: 5.19
+    video_vae_decoder_bf16: 4.51
+    video_vae_decoder_nvfp4: 2.40
+    video_vae_encoder_fp32: 0.67
+    audio_vae_fp32: 0.56
+    layerwise_prefetch_slot_bf16: 2.00
+    layerwise_prefetch_slot_fp8: 1.15
+    layerwise_prefetch_slot_nvfp4: 0.75
+    dit_activation_kib_per_tok: 115.5
+    ulysses_comm_buf_kib_per_tok: 84.0
+    ring_comm_buf_kib_per_tok: 56.0
+    allgather_kv_buf_kib_per_tok: 84.0
+    cuda_nccl_base_single_gpu_gib: 2.2
+    cuda_nccl_base_multi_gpu_gib: 3.0
+    allocator_fragmentation_factor: 1.07
+
+# -----------------------------------------------------------------------------
+# Confirmed Git Submodules (8 active; 2 explicitly deferred)
+# -----------------------------------------------------------------------------
+submodules:
+  - id: "sglang"
+    path: "third_party/sglang"
+    url: "https://github.com/sgl-project/sglang.git"
+    branch: "main"
+    pinned_ref: "396761ab76"
+    release_tag: "v1.0.1"
+    category: "core_baseline"
+    enabled: true
+    role: >-
+      Official Baseline 1 (SGLang Diffusion under python/sglang/multimodal_gen/).
+      Replaces sglang-omni (which has zero MiniMax H3 support). Provides SubBlock,
+      Sol-Attn, Cube Sparse, TRTLLM Skip-Softmax, VSA-H3, VDN Hybrid, Cache-DiT,
+      Online AdaLN, and FP8/MXFP8/ConvRot-INT8.
+
+  - id: "vllm-omni"
+    path: "third_party/vllm-omni"
+    url: "https://github.com/vllm-project/vllm-omni.git"
+    branch: "main"
+    pinned_ref: "22978fca0e"
+    release_tag: "v0.34.0 / v0.35.0rc1"
+    category: "core_baseline"
+    enabled: true
+    role: >-
+      Official Baseline 2 (vLLM-Omni). Provides TRTLLM Skip-Softmax + SAGE,
+      FA4 SubBlock POC, FASTVIDEO_VSA, VDNH3_ATTN, HSDP/Partial-HSDP,
+      DLO/Submodule Offload, Cache-DiT/TeaCache, and Step-Execution batching.
+
+  - id: "InferenceX"
+    path: "third_party/InferenceX"
+    url: "https://github.com/SemiAnalysisAI/InferenceX.git"
+    branch: "main"
+    pinned_ref: "dc59ecc1e0"
+    category: "benchmark_contract"
+    enabled: true
+    role: >-
+      Standard benchmark contract and release-v2 prompt suite
+      (video-generation/specs/h3-v2.yaml) ensuring zero cross-GPU / cross-engine drift.
+
+  - id: "MiniMax-H3"
+    path: "third_party/MiniMax-H3"
+    url: "https://github.com/MiniMax-AI/MiniMax-H3.git"
+    branch: "main"
+    pinned_ref: "199b7d0e1f"
+    category: "official_model"
+    enabled: true
+    role: "Official model config, FL2VA/Ref2VA reference metadata, and prompt specification."
+
+  - id: "FastVideo"
+    path: "third_party/FastVideo"
+    url: "https://github.com/hao-ai-lab/FastVideo.git"
+    branch: "main"
+    pinned_ref: "86b981518b"
+    category: "sota_optimization"
+    enabled: true
+    role: >-
+      FastH3 family (V1/V2/Omni/Trim/QAD-v2) and fastvideo-kernel SM100 tcgen05 /
+      Triton VSA source for profiler verification and kernel tuning.
+
+  - id: "vdn-minimax-h3"
+    path: "third_party/vdn-minimax-h3"
+    url: "https://github.com/OpenVDN/vdn-minimax-h3.git"
+    branch: "main"
+    pinned_ref: "e262cb5770"
+    category: "sota_optimization"
+    enabled: true
+    role: >-
+      VDN-H3 official reference implementation for 50-step pure hybrid attention
+      (stage-b-step-2000) and 8-step DMD (stage-dmd-step-250).
+
+  - id: "Spark-H3"
+    path: "third_party/Spark-H3"
+    url: "https://github.com/zechengtang/Spark-H3.git"
+    branch: "main"
+    pinned_ref: "f82207533c"
+    category: "sota_optimization"
+    enabled: true
+    role: >-
+      Highest-quality training-free sparse attention SOTA (+5.5 dB PSNR vs Sol-Attn
+      at 14.4s 20% density); standalone package not yet merged into SGLang/vLLM-Omni
+      (benchmark SM90/SM120 first while SM100 kernel is WIP).
+
+  - id: "Sana-sol-engine"
+    path: "third_party/Sana-sol-engine"
+    url: "https://github.com/NVlabs/Sana.git"
+    branch: "sol-engine"
+    pinned_ref: "b4f2361412"
+    category: "sota_optimization"
+    enabled: true
+    role: >-
+      NVIDIA sol-attn kernel source required by SGLang sol_attn backend, plus
+      full-stack Sol-Engine upper-bound reference.
+
+deferred_submodules:
+  - id: "LightX2V"
+    path: "third_party/LightX2V"
+    url: "https://github.com/ModelTC/LightX2V.git"
+    branch: "main"
+    pinned_ref: "986a70b09a"
+    enabled: false
+    defer_reason: >-
+      Deferred per user instruction. Only required for Turbo-SLA (85% SLA sparse);
+      standard lightx2v/Minimax-h3-Turbo dense LoRAs run directly in SGLang/vLLM-Omni.
+
+  - id: "Miowtion"
+    path: "third_party/Miowtion"
+    url: "https://github.com/veda-sparse/Miowtion.git"
+    branch: "main"
+    pinned_ref: "ffbb4c29d9"
+    enabled: false
+    defer_reason: "Deferred per user instruction (external Veda-Sparse tile predictor)."
+
+# -----------------------------------------------------------------------------
+# Hardware Profiles (7 SKUs across 5 GPU families)
+# -----------------------------------------------------------------------------
+hardware_profiles:
+  h800_80g:
+    display_name: "NVIDIA H800 SXM (80 GB)"
+    family: "H800"
+    arch: "Hopper"
+    sm_cc: "sm_90"
+    sm_numeric: 90
+    advertised_vram_gb: 80
+    usable_vram_gib: 79.65
+    memory_type: "HBM3"
+    memory_bw_tb_s: 3.35
+    dense_tflops:
+      bf16: 989.5
+      fp8: 1979.0
+      fp4: null
+      int8_tops: 1979.0
+    intra_node_interconnect: "nvlink"
+    nvlink_gen: "nvlink_gen4_h800"
+    intra_uni_gb_s: 200.0
+    intra_bi_gb_s: 400.0
+    max_tdp_w: 700
+    is_blackwell: false
+    supports_nvfp4: false
+    supports_trtllm_attn: false
+    supports_int8_tc: true
+    supports_spark_h3: true
+
+  h20_96g:
+    display_name: "NVIDIA H20 SXM (96 GB)"
+    family: "H20"
+    arch: "Hopper"
+    sm_cc: "sm_90"
+    sm_numeric: 90
+    advertised_vram_gb: 96
+    usable_vram_gib: 95.58
+    memory_type: "HBM3"
+    memory_bw_tb_s: 4.00
+    dense_tflops:
+      bf16: 148.0
+      fp8: 296.0
+      fp4: null
+      int8_tops: 296.0
+    intra_node_interconnect: "nvlink"
+    nvlink_gen: "nvlink_gen4_full"
+    intra_uni_gb_s: 450.0
+    intra_bi_gb_s: 900.0
+    max_tdp_w: 400
+    is_blackwell: false
+    supports_nvfp4: false
+    supports_trtllm_attn: false
+    supports_int8_tc: true
+    supports_spark_h3: true
+    notes: "4x U4 BF16 raw resident reaches 94.5-96.1 GiB (OOM edge); requires Online AdaLN, FP8, or Offload."
+
+  h20_3e_141g:
+    display_name: "NVIDIA H20-3e SXM (141 GB)"
+    family: "H20"
+    arch: "Hopper"
+    sm_cc: "sm_90"
+    sm_numeric: 90
+    advertised_vram_gb: 141
+    usable_vram_gib: 140.40
+    memory_type: "HBM3e"
+    memory_bw_tb_s: 4.80
+    dense_tflops:
+      bf16: 148.0
+      fp8: 296.0
+      fp4: null
+      int8_tops: 296.0
+    intra_node_interconnect: "nvlink"
+    nvlink_gen: "nvlink_gen4_full"
+    intra_uni_gb_s: 450.0
+    intra_bi_gb_s: 900.0
+    max_tdp_w: 400
+    is_blackwell: false
+    supports_nvfp4: false
+    supports_trtllm_attn: false
+    supports_int8_tc: true
+    supports_spark_h3: true
+    notes: "Same compute as H20 96G but 140.40 GiB HBM3e fits 1-GPU BF16 O0 and 4x U4 BF16 raw comfortably."
+
+  rtx_pro_6000_server_96g:
+    display_name: "NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB)"
+    family: "RTX_PRO_6000"
+    arch: "Blackwell"
+    sm_cc: "sm_120"
+    sm_numeric: 120
+    advertised_vram_gb: 96
+    usable_vram_gib: 95.59
+    memory_type: "GDDR7"
+    memory_bw_tb_s: 1.60
+    dense_tflops:
+      bf16: 468.0
+      fp8: 936.0
+      fp4: 1871.0
+      int8_tops: 936.0
+    intra_node_interconnect: "pcie_gen5"
+    nvlink_gen: null
+    intra_uni_gb_s: 64.0
+    intra_bi_gb_s: 128.0
+    max_tdp_w: 600
+    is_blackwell: true
+    supports_nvfp4: true
+    supports_trtllm_attn: false
+    supports_int8_tc: true
+    supports_spark_h3: true
+    notes: >-
+      No NVLink (PCIe Gen5 x16 only). Rejects TRTLLM_ATTN/skip_softmax, FA4 SubBlock,
+      and SGLang video_sparse_attn_h3 (use vLLM FASTVIDEO_VSA, CUDNN_ATTN, fp8_fa_sm120,
+      subblock_sparse_attn, or sol_attn).
+
+  rtx_pro_6000_ws_96g:
+    display_name: "NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB)"
+    family: "RTX_PRO_6000"
+    arch: "Blackwell"
+    sm_cc: "sm_120"
+    sm_numeric: 120
+    advertised_vram_gb: 96
+    usable_vram_gib: 95.59
+    memory_type: "GDDR7"
+    memory_bw_tb_s: 1.79
+    dense_tflops:
+      bf16: 504.0
+      fp8: 1008.0
+      fp4: 2015.0
+      int8_tops: 1008.0
+    intra_node_interconnect: "pcie_gen5"
+    nvlink_gen: null
+    intra_uni_gb_s: 64.0
+    intra_bi_gb_s: 128.0
+    max_tdp_w: 600
+    is_blackwell: true
+    supports_nvfp4: true
+    supports_trtllm_attn: false
+    supports_int8_tc: true
+    supports_spark_h3: true
+    notes: "Higher clocks and 1.79 TB/s GDDR7 vs Server Edition; identical sm_120 ISA and PCIe Gen5 limits."
+
+  b200_180g:
+    display_name: "NVIDIA B200 SXM (180 GB)"
+    family: "B200"
+    arch: "Blackwell"
+    sm_cc: "sm_100"
+    sm_numeric: 100
+    advertised_vram_gb: 180
+    usable_vram_gib: 179.06
+    memory_type: "HBM3e"
+    memory_bw_tb_s: 8.00
+    dense_tflops:
+      bf16: 2250.0
+      fp8: 4500.0
+      fp4: 9000.0
+      int8_tops: 4500.0
+    intra_node_interconnect: "nvlink"
+    nvlink_gen: "nvlink_gen5"
+    intra_uni_gb_s: 900.0
+    intra_bi_gb_s: 1800.0
+    max_tdp_w: 1000
+    is_blackwell: true
+    supports_nvfp4: true
+    supports_trtllm_attn: true
+    supports_int8_tc: true
+    supports_spark_h3: false
+    notes: "Spark-H3 SM100 kernel is still WIP; benchmark Spark-H3 on SM90/SM120 first."
+
+  b300_288g:
+    display_name: "NVIDIA B300 SXM (288 GB, Blackwell Ultra)"
+    family: "B300"
+    arch: "Blackwell Ultra"
+    sm_cc: "sm_103"
+    sm_numeric: 103
+    advertised_vram_gb: 288
+    usable_vram_gib: 268.59
+    memory_type: "HBM3e"
+    memory_bw_tb_s: 8.00
+    dense_tflops:
+      bf16: 2250.0
+      fp8: 4500.0
+      fp4: 13500.0
+      int8_tops: 150.0
+    softmax_ex2_multiplier: 2.0
+    intra_node_interconnect: "nvlink"
+    nvlink_gen: "nvlink_gen5"
+    intra_uni_gb_s: 900.0
+    intra_bi_gb_s: 1800.0
+    max_tdp_w: 1100
+    gb300_nvl72_tdp_w: 1400
+    is_blackwell: true
+    supports_nvfp4: true
+    supports_trtllm_attn: true
+    supports_int8_tc: false
+    supports_spark_h3: false
+    notes: >-
+      1.5x dense FP4 (13.5 PFLOPS) and 2x softmax EX2 throughput vs B200, but minimal
+      INT8 TC (0.15 POPS). SGLang rejects subblock_sparse_attn and convrot_int8 on sm_103.
+
+# -----------------------------------------------------------------------------
+# Interconnect Profiles (Intra-Node & Cross-Node)
+# -----------------------------------------------------------------------------
+interconnects:
+  nvlink:
+    scope: "intra_node"
+    description: "NVLink mesh/NVSwitch intra-node fabric (generation matched per GPU)."
+    generations:
+      nvlink_gen4_h800:
+        gpu_families: ["H800"]
+        uni_gb_s: 200.0
+        bi_gb_s: 400.0
+        effective_busbw_efficiency: 0.85
+      nvlink_gen4_full:
+        gpu_families: ["H20"]
+        uni_gb_s: 450.0
+        bi_gb_s: 900.0
+        effective_busbw_efficiency: 0.85
+      nvlink_gen5:
+        gpu_families: ["B200", "B300"]
+        uni_gb_s: 900.0
+        bi_gb_s: 1800.0
+        effective_busbw_efficiency: 0.88
+
+  pcie_gen5:
+    scope: "intra_node"
+    description: "PCIe Gen5 x16 intra-node fabric for NVLink-less RTX PRO 6000 Blackwell."
+    uni_gb_s: 64.0
+    bi_gb_s: 128.0
+    effective_p2p_same_root_gb_s: 52.0
+    effective_p2p_cross_root_gb_s: 30.0
+    cross_root_range_gb_s: [25.0, 35.0]
+    host_to_device_effective_gb_s: 50.0
+
+  rdma_400g_8rail:
+    scope: "cross_node"
+    description: "400Gbps IB NDR / 400GbE RoCEv2, 8-rail (1 NIC per GPU, 400 GB/s uni per node)."
+    nics_per_node: 8
+    per_nic_line_uni_gb_s: 50.0
+    per_nic_effective_nccl_gb_s: 44.0
+    node_aggregate_uni_gb_s: 400.0
+    node_effective_nccl_gb_s: 352.0
+    effective_per_gpu_uni_gb_s: 44.0
+
+  rdma_400g_shared:
+    scope: "cross_node"
+    description: "400Gbps RDMA with 1-2 shared NICs per 8-GPU node (bottlenecked cross-node SP)."
+    nics_per_node: 2
+    per_nic_line_uni_gb_s: 50.0
+    per_nic_effective_nccl_gb_s: 44.0
+    node_aggregate_uni_gb_s: 100.0
+    node_effective_nccl_gb_s: 88.0
+    effective_per_gpu_uni_gb_s: 11.0
+
+# -----------------------------------------------------------------------------
+# Offload Profiles (O0-O4 + O0_raw empirical anchor)
+# -----------------------------------------------------------------------------
+offload_profiles:
+  O0_raw:
+    display_name: "O0-Raw Resident (No Online AdaLN, Encoder Fold)"
+    adaln_online: false
+    encoder_fold: true
+    te_layerwise_offload: false
+    dit_resident_layers: 50
+    module_cpu_offload: false
+    is_dlo: false
+    notes: "Raw resident anchor matching empirical 4xH20-3e 94.5-96.1 GiB and 8xB300 83.6 GB."
+
+  O0:
+    display_name: "O0 Resident (+ Lossless Online AdaLN + Encoder Fold/TP)"
+    adaln_online: true
+    encoder_fold: true
+    te_layerwise_offload: false
+    dit_resident_layers: 50
+    module_cpu_offload: false
+    is_dlo: false
+    notes: "Default production resident profile; saves ~23.4 GiB bit-exact via Online AdaLN."
+
+  O1:
+    display_name: "O1 AdaLN + Text Encoder Layerwise Offload"
+    adaln_online: true
+    encoder_fold: true
+    te_layerwise_offload: true
+    dit_resident_layers: 50
+    module_cpu_offload: false
+    is_dlo: false
+    notes: "Keeps all 50 DiT layers resident; offloads Qwen3-VL text encoder to ~2 GiB active buffer."
+
+  O2_r35:
+    display_name: "O2 Layerwise / DLO (r=35 DiT Resident Layers)"
+    adaln_online: true
+    encoder_fold: true
+    te_layerwise_offload: true
+    dit_resident_layers: 35
+    module_cpu_offload: false
+    is_dlo: true
+    notes: "Streams 15/50 DiT layers with prefetch (~37.5% HBM drop at ~5.1% latency cost on 8xB300)."
+
+  O2_r20:
+    display_name: "O2 Layerwise / DLO (r=20 DiT Resident Layers)"
+    adaln_online: true
+    encoder_fold: true
+    te_layerwise_offload: true
+    dit_resident_layers: 20
+    module_cpu_offload: false
+    is_dlo: true
+    notes: "Aggressive partial DiT residency for tight 80G/96G cards or long 15s/2K workloads."
+
+  O3_r0:
+    display_name: "O3 Layerwise / DLO (r=0 Full Streaming)"
+    adaln_online: true
+    encoder_fold: true
+    te_layerwise_offload: true
+    dit_resident_layers: 0
+    module_cpu_offload: false
+    is_dlo: true
+    notes: "Minimum VRAM footprint; streams all 50 DiT layers over host PCIe."
+
+  O4:
+    display_name: "O4 Whole-Module CPU Offload"
+    adaln_online: true
+    encoder_fold: true
+    te_layerwise_offload: false
+    dit_resident_layers: 50
+    module_cpu_offload: true
+    is_dlo: false
+    notes: "Swaps whole Text Encoder / DiT / VAE modules between CPU RAM and GPU per pipeline stage."
+
+# -----------------------------------------------------------------------------
+# Serving Engines & Exact CLI Templates
+# -----------------------------------------------------------------------------
+engines:
+  sglang:
+    display_name: "SGLang Diffusion (sgl-project/sglang)"
+    submodule_id: "sglang"
+    code_root: "third_party/sglang/python/sglang/multimodal_gen"
+    supports_cross_request_dit_batching: false
+    supports_fsdp: true
+    supports_hsdp: false
+    supports_allgather_kv: false
+    supports_ring_sp: true
+    supported_quantizations: ["bf16", "fp8", "mxfp8", "convrot_int8", "nvfp4"]
+    supported_cache_modes: ["none", "cache_dit_conservative"]
+    supported_concurrency_modes: ["fifo", "dp_replica"]
+    cli_templates:
+      base_serve: "sglang serve --model-path {model_path} --num-gpus {total_gpus}"
+      base_generate: "sglang generate --model-path {model_path} --num-gpus {total_gpus}"
+      multi_node: "--nnodes {nnodes} --node-rank {node_rank} --dist-init-addr {master_addr}:{master_port}"
+      parallelism:
+        tp: "--tp-size {tp}"
+        ulysses: "--ulysses-degree {ulysses}"
+        ring: "--ring-degree {ring}"
+        fsdp: "--use-fsdp-inference"
+        dp: "--dp-size {dp}"
+        encoder_parallel: "--encoder-parallel {mode}"  # auto | replicate
+      quantization:
+        bf16: ""
+        fp8: "--quantization fp8"
+        mxfp8: "--quantization mxfp8"
+        convrot_int8: "--quantization convrot_int8"
+        nvfp4: ""  # Pre-quantized NVFP4 QAD checkpoint (auto-detected)
+      offload:
+        O0_raw: "--encoder-parallel auto"
+        O0: "--minimax-h3-adaln-online --encoder-parallel auto"
+        O1: "--minimax-h3-adaln-online --encoder-parallel auto --layerwise-offload-components text_encoder"
+        O2_r35: "--minimax-h3-adaln-online --encoder-parallel auto --layerwise-offload-components dit,text_encoder --dit-layerwise-resident-layers 35"
+        O2_r20: "--minimax-h3-adaln-online --encoder-parallel auto --layerwise-offload-components dit,text_encoder --dit-layerwise-resident-layers 20"
+        O3_r0: "--minimax-h3-adaln-online --encoder-parallel auto --layerwise-offload-components dit,text_encoder --dit-layerwise-resident-layers 0"
+        O4: "--minimax-h3-adaln-online --encoder-parallel auto --dit-cpu-offload"
+      attention_backends:
+        fa: "--attention-backend fa"
+        cudnn: "--attention-backend cudnn"
+        fp8_fa_sm120: "--attention-backend fp8_fa_sm120"
+        subblock_sparse_attn: "--attention-backend subblock_sparse_attn --attention-backend-config '{\"sparsity\":0.75}'"
+        sol_attn: "--attention-backend sol_attn --attention-backend-config '{\"tau\":1.0}'"
+        sage_to_sol: "--attention-backend sol_attn --attention-backend-config '{\"tau\":1.0,\"pre_backend\":\"sage\"}'"
+        trtllm_skip_softmax: "--attention-backend trtllm_skip_softmax --attention-backend-config '{\"skip_softmax_params\":{\"threshold_scale_factor\":0.05,\"min_keep_ratio\":0.97}}'"
+        cube_sparse_attn: "--attention-backend cube_sparse_attn"
+        video_sparse_attn_h3: "--attention-backend video_sparse_attn_h3"
+        vdn_hybrid_attn: "--attention-backend vdn_hybrid_attn"
+      caching:
+        none: ""
+        cache_dit_conservative: "--enable-cache-dit --cache-dit-preset conservative"
+      concurrency:
+        fifo: "--dp-size 1"  # DiT batch=1 FIFO queue
+        dp_replica: "--dp-size {dp}"
+
+  vllm_omni:
+    display_name: "vLLM-Omni (vllm-project/vllm-omni)"
+    submodule_id: "vllm-omni"
+    code_root: "third_party/vllm-omni"
+    supports_cross_request_dit_batching: true
+    supports_fsdp: false
+    supports_hsdp: true
+    supports_allgather_kv: true
+    supports_ring_sp: true
+    supported_quantizations: ["bf16", "fp8", "int8", "convrot_int8", "nvfp4"]
+    supported_cache_modes: ["none", "cache_dit_conservative", "tea_cache"]
+    supported_concurrency_modes: ["fifo", "dp_replica", "step_execution"]
+    cli_templates:
+      base_serve: "vllm serve {model_path}"
+      multi_node: "# Deploy via Ray / vLLM-Omni multi-node deploy YAML (experimental for H3)"
+      parallelism:
+        tp: "--tensor-parallel-size {tp}"
+        ulysses: "--usp {ulysses}"
+        ring: "--ring {ring}"
+        allgather_kv: "--allgather-degree {allgather_kv}"
+        hsdp: "--use-hsdp"
+        partial_hsdp: "--use-hsdp --hsdp-shard-layers {shard_layers}"
+        te_tp: "--text-encoder-tp-size {te_tp}"
+        vae_pp: "--vae-patch-parallel-size {vae_pp}"
+        dp: "# YAML num_replicas: {dp}"
+      quantization:
+        bf16: ""
+        fp8: "--quantization fp8"
+        int8: "--quantization int8"
+        convrot_int8: "--quantization convrot_int8"
+        nvfp4: ""  # Pre-quantized NVFP4 QAD checkpoint
+      offload:
+        O0_raw: "--text-encoder-tp-size {te_tp}"
+        O0: "--text-encoder-tp-size {te_tp}"
+        O1: "--diffusion-offload-config '{\"mode\":\"layer\",\"components\":[\"text_encoder\"]}'"
+        O1_submodule: "--enable-submodule-offload"
+        O2_r35: "--enable-distributed-layerwise-offload --dlo-resident-layers 35"
+        O2_r20: "--enable-distributed-layerwise-offload --dlo-resident-layers 20"
+        O3_r0: "--enable-distributed-layerwise-offload --dlo-resident-layers 0"
+        O4: "--enable-cpu-offload"
+      attention_backends:
+        FLASH_ATTN: "--diffusion-attention-backend FLASH_ATTN"
+        CUDNN_ATTN: "--diffusion-attention-backend CUDNN_ATTN"
+        TRTLLM_ATTN: "--diffusion-attention-backend TRTLLM_ATTN"
+        TRTLLM_SKIP_SOFTMAX: "--diffusion-attention-backend TRTLLM_ATTN --diffusion-attention-config '{\"skip_softmax_threshold_scale\":0.05,\"min_keep_ratio\":0.97}'"
+        TRTLLM_SKIP_SOFTMAX_SAGE: "--diffusion-attention-backend TRTLLM_ATTN --diffusion-attention-config '{\"skip_softmax_threshold_scale\":0.05,\"min_keep_ratio\":0.97,\"sage_fp8\":true}'"
+        FA4_SUBBLOCK: "--diffusion-attention-backend FA4_SUBBLOCK"
+        FASTVIDEO_VSA: "--diffusion-attention-backend FASTVIDEO_VSA"
+        VDNH3_ATTN: "--diffusion-attention-backend VDNH3_ATTN"
+      caching:
+        none: ""
+        cache_dit_conservative: "--cache-backend cache_dit"
+        tea_cache: "--cache-backend tea_cache"
+      concurrency:
+        fifo: "--max-num-seqs 1"
+        dp_replica: "# Deploy YAML num_replicas={dp}, --max-num-seqs 1"
+        step_execution: "--step-execution --max-num-seqs {concurrency}"
+
+  spark_h3_standalone:
+    display_name: "Spark-H3 Standalone Reference (zechengtang/Spark-H3)"
+    submodule_id: "Spark-H3"
+    code_root: "third_party/Spark-H3"
+    supports_cross_request_dit_batching: false
+    supports_fsdp: false
+    supports_hsdp: false
+    supports_allgather_kv: false
+    supports_ring_sp: false
+    supported_quantizations: ["bf16"]
+    supported_cache_modes: ["none"]
+    supported_concurrency_modes: ["fifo"]
+    cli_templates:
+      base_generate: "python3 third_party/Spark-H3/inference.py --model-path {model_path}"
+      attention_backends:
+        spark_h3_10: "--sparse-density 0.10"
+        spark_h3_20: "--sparse-density 0.20"
+
+# Attention backend taxonomy (used by validate_matrix.py)
+attention_backends:
+  fa:                       {engine: "sglang", category: "dense"}
+  cudnn:                    {engine: "sglang", category: "dense"}
+  fp8_fa_sm120:             {engine: "sglang", category: "dense", sm_only: ["sm_120"]}
+  subblock_sparse_attn:     {engine: "sglang", category: "training_free_sparse"}
+  sol_attn:                 {engine: "sglang", category: "training_free_sparse"}
+  sage_to_sol:              {engine: "sglang", category: "training_free_sparse"}
+  trtllm_skip_softmax:      {engine: "sglang", category: "training_free_sparse", is_trtllm: true}
+  cube_sparse_attn:         {engine: "sglang", category: "training_free_sparse"}
+  video_sparse_attn_h3:     {engine: "sglang", category: "posttrain_sparse", sparse_family: "fasth3"}
+  vdn_hybrid_attn:          {engine: "sglang", category: "posttrain_sparse", sparse_family: "vdn"}
+
+  FLASH_ATTN:               {engine: "vllm_omni", category: "dense"}
+  CUDNN_ATTN:               {engine: "vllm_omni", category: "dense"}
+  TRTLLM_ATTN:              {engine: "vllm_omni", category: "dense", is_trtllm: true}
+  TRTLLM_SKIP_SOFTMAX:      {engine: "vllm_omni", category: "training_free_sparse", is_trtllm: true}
+  TRTLLM_SKIP_SOFTMAX_SAGE: {engine: "vllm_omni", category: "training_free_sparse", is_trtllm: true}
+  FA4_SUBBLOCK:             {engine: "vllm_omni", category: "training_free_sparse", is_fa4_subblock: true}
+  FASTVIDEO_VSA:            {engine: "vllm_omni", category: "posttrain_sparse", sparse_family: "fasth3"}
+  VDNH3_ATTN:               {engine: "vllm_omni", category: "posttrain_sparse", sparse_family: "vdn"}
+
+  spark_h3_10:              {engine: "spark_h3_standalone", category: "training_free_sparse", is_spark_h3: true}
+  spark_h3_20:              {engine: "spark_h3_standalone", category: "training_free_sparse", is_spark_h3: true}
+
+# -----------------------------------------------------------------------------
+# Workloads (Exact H3 Temporal/Spatial Token Formulas)
+#   n = ceil(max(round(24 * T_sec) - 5, 0) / 17)
+#   F_aligned = 17*n + 5
+#   F_lat     = 5*n + 2
+#   N_vid     = F_lat * (H / 32) * (W / 32)
+#   N_aud     = 2 * round((F_aligned / 24) * 40)
+#   N_total   = N_vid + N_aud + N_txt_assumed (default 256)
+#   N_total_packed_64 = ceil(N_total / 64) * 64
+# -----------------------------------------------------------------------------
+workloads:
+  480p_5s:
+    display_name: "480p 5s (864x480, 124f)"
+    primary: false
+    width: 864
+    height: 480
+    duration_sec: 5.0
+    fps: 24
+    F_aligned: 124
+    F_lat: 37
+    N_vid: 14985
+    N_aud: 414
+    N_txt_assumed: 256
+    N_total: 15655
+    N_total_packed_64: 15680
+    vae_tiled_peak_gib: 1.8
+
+  768p_5s:
+    display_name: "768p 5s (1344x768, 124f) [Primary InferenceX h3-v2]"
+    primary: true
+    inferencex_contract: "third_party/InferenceX/video-generation/specs/h3-v2.yaml"
+    width: 1344
+    height: 768
+    duration_sec: 5.0
+    fps: 24
+    F_aligned: 124
+    F_lat: 37
+    N_vid: 37296
+    N_aud: 414
+    N_txt_assumed: 256
+    N_total: 37966
+    N_total_packed_64: 38016
+    vae_tiled_peak_gib: 4.2
+
+  768p_10s:
+    display_name: "768p 10s (1344x768, 243f)"
+    primary: false
+    width: 1344
+    height: 768
+    duration_sec: 10.0
+    fps: 24
+    F_aligned: 243
+    F_lat: 72
+    N_vid: 72576
+    N_aud: 810
+    N_txt_assumed: 256
+    N_total: 73642
+    N_total_packed_64: 73664
+    vae_tiled_peak_gib: 4.8
+
+  768p_15s:
+    display_name: "768p 15s (1344x768, 362f)"
+    primary: false
+    width: 1344
+    height: 768
+    duration_sec: 15.0
+    fps: 24
+    F_aligned: 362
+    F_lat: 107
+    N_vid: 107856
+    N_aud: 1206
+    N_txt_assumed: 256
+    N_total: 109318
+    N_total_packed_64: 109376
+    vae_tiled_peak_gib: 5.4
+
+  1080p_5s:
+    display_name: "1080p 5s (1920x1088, 124f)"
+    primary: false
+    width: 1920
+    height: 1088
+    duration_sec: 5.0
+    fps: 24
+    F_aligned: 124
+    F_lat: 37
+    N_vid: 75480
+    N_aud: 414
+    N_txt_assumed: 256
+    N_total: 76150
+    N_total_packed_64: 76160
+    vae_tiled_peak_gib: 6.5
+
+  2k_5s:
+    display_name: "2K 5s (2560x1440, 124f)"
+    primary: false
+    width: 2560
+    height: 1440
+    duration_sec: 5.0
+    fps: 24
+    F_aligned: 124
+    F_lat: 37
+    N_vid: 133200
+    N_aud: 414
+    N_txt_assumed: 256
+    N_total: 133870
+    N_total_packed_64: 133888
+    vae_tiled_peak_gib: 9.5
+
+# -----------------------------------------------------------------------------
+# Reusable Parallel Topologies
+# -----------------------------------------------------------------------------
+parallel_topologies:
+  g1_tp1_u1:      {total_gpus: 1,  nnodes: 1, dp: 1, tp: 1, ulysses: 1, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g2_tp1_u2:      {total_gpus: 2,  nnodes: 1, dp: 1, tp: 1, ulysses: 2, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g2_tp2_u1:      {total_gpus: 2,  nnodes: 1, dp: 1, tp: 2, ulysses: 1, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g4_tp1_u4:      {total_gpus: 4,  nnodes: 1, dp: 1, tp: 1, ulysses: 4, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g4_tp2_u2:      {total_gpus: 4,  nnodes: 1, dp: 1, tp: 2, ulysses: 2, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g4_tp4_u1:      {total_gpus: 4,  nnodes: 1, dp: 1, tp: 4, ulysses: 1, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g4_sharded_u4:  {total_gpus: 4,  nnodes: 1, dp: 1, tp: 1, ulysses: 4, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: true,  cfg_parallel: 1}
+  g8_tp1_u8:      {total_gpus: 8,  nnodes: 1, dp: 1, tp: 1, ulysses: 8, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g8_tp2_u4:      {total_gpus: 8,  nnodes: 1, dp: 1, tp: 2, ulysses: 4, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g8_tp4_u2:      {total_gpus: 8,  nnodes: 1, dp: 1, tp: 4, ulysses: 2, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g8_tp8_u1:      {total_gpus: 8,  nnodes: 1, dp: 1, tp: 8, ulysses: 1, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g8_sharded_u8:  {total_gpus: 8,  nnodes: 1, dp: 1, tp: 1, ulysses: 8, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: true,  cfg_parallel: 1}
+  g16_u8_ring2:   {total_gpus: 16, nnodes: 2, dp: 1, tp: 1, ulysses: 8, ring: 2, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g16_u8_agkv2:   {total_gpus: 16, nnodes: 2, dp: 1, tp: 1, ulysses: 8, ring: 1, allgather_kv: 2, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  # Multi-replica DP topologies on an 8-GPU node (for Track 4 concurrency sweep)
+  g8_dp2_u4:      {total_gpus: 8,  nnodes: 1, dp: 2, tp: 1, ulysses: 4, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g8_dp4_u2:      {total_gpus: 8,  nnodes: 1, dp: 4, tp: 1, ulysses: 2, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+  g8_dp8_u1:      {total_gpus: 8,  nnodes: 1, dp: 8, tp: 1, ulysses: 1, ring: 1, allgather_kv: 1, use_fsdp_or_hsdp: false, cfg_parallel: 1}
+
+# -----------------------------------------------------------------------------
+# Stratified Benchmark Tracks (P0 / P1)
+# -----------------------------------------------------------------------------
+tracks:
+  track0_dense_baseline:
+    display_name: "Track 0: Official Dense Baseline"
+    priority: "P0"
+    objective: "Establish frame/s, latency, and NVML VRAM anchors across GPU x engine x topology."
+    checkpoint_ids: ["h3_base"]
+    engines: ["sglang", "vllm_omni"]
+    quantizations: ["bf16"]
+    offload_profiles: ["O0"]
+    cache_modes: ["none"]
+    concurrency: 1
+    concurrency_mode: "fifo"
+    primary_workload: "768p_5s"
+    primary_topologies:
+      - "g1_tp1_u1"
+      - "g2_tp1_u2"
+      - "g2_tp2_u1"
+      - "g4_tp1_u4"
+      - "g4_tp2_u2"
+      - "g4_sharded_u4"
+      - "g8_tp1_u8"
+      - "g8_tp2_u4"
+      - "g8_sharded_u8"
+      - "g16_u8_ring2"
+      - "g16_u8_agkv2"
+    secondary_workloads: ["768p_10s", "768p_15s"]
+    secondary_topologies: ["g4_tp1_u4", "g8_tp1_u8", "g8_tp2_u4"]
+    cross_node_interconnect: "rdma_400g_8rail"
+
+  track1_memory_offload_quant:
+    display_name: "Track 1: Memory, Offload & Quantization Matrix"
+    priority: "P0"
+    objective: "Quantify VRAM savings and latency overhead for 80G/96G fit and FP8/INT8 compression."
+    checkpoint_ids: ["h3_base"]
+    engines: ["sglang", "vllm_omni"]
+    quantizations: ["bf16", "fp8", "mxfp8", "convrot_int8"]
+    offload_profiles: ["O0_raw", "O0", "O1", "O2_r35", "O2_r20", "O3_r0", "O4"]
+    # O0_raw only evaluated on bf16 to anchor raw resident vs lossless AdaLN savings
+    bf16_only_offloads: ["O0_raw"]
+    topologies: ["g1_tp1_u1", "g4_tp1_u4"]
+    workloads: ["768p_5s"]
+    cache_modes: ["none"]
+    concurrency: 1
+    concurrency_mode: "fifo"
+
+  track2_training_free_sparse_cache:
+    display_name: "Track 2: Training-Free Sparse x Step Cache Matrix"
+    priority: "P0"
+    objective: "Measure pure attention speedup, cache interaction, and Track-A PSNR/SSIM/LPIPS on official 49-NFE weights."
+    checkpoint_ids: ["h3_base"]
+    quantizations: ["bf16"]
+    offload_profiles: ["O0"]
+    topology: "g8_tp1_u8"
+    workloads: ["768p_5s", "768p_10s", "768p_15s"]
+    concurrency: 1
+    concurrency_mode: "fifo"
+    engine_backends:
+      sglang:
+        - "fa"
+        - "subblock_sparse_attn"
+        - "sol_attn"
+        - "sage_to_sol"
+        - "trtllm_skip_softmax"
+        - "cube_sparse_attn"
+      vllm_omni:
+        - "FLASH_ATTN"
+        - "CUDNN_ATTN"
+        - "FA4_SUBBLOCK"
+        - "TRTLLM_SKIP_SOFTMAX"
+        - "TRTLLM_SKIP_SOFTMAX_SAGE"
+      spark_h3_standalone:
+        - "spark_h3_10"
+        - "spark_h3_20"
+    cache_modes: ["none", "cache_dit_conservative"]
+    standalone_topology: "g4_tp1_u4"
+
+  track3_distill_posttrain_sparse:
+    display_name: "Track 3: Distillation x Post-Training Sparse 2x2 Disentanglement"
+    priority: "P0/P1"
+    objective: "Disentangle few-step distillation vs post-training sparse attention and NVFP4 QAD."
+    checkpoint_groups:
+      - "pure_distill_controls"
+      - "pure_posttrain_sparse_controls"
+      - "combined_distill_sparse"
+    engines: ["sglang", "vllm_omni"]
+    offload_profiles: ["O0"]
+    cache_modes: ["none"]
+    concurrency: 1
+    concurrency_mode: "fifo"
+    default_topology: "g4_tp1_u4"
+    vdn_topologies: ["g4_tp1_u4", "g4_tp4_u1"]
+    primary_workloads: ["768p_5s"]
+    sparse_scaling_workloads: ["768p_15s"]
+    vdn_dmd_extra_quantizations: ["mxfp8"]
+
+  track4_curve_sweeps:
+    display_name: "Track 4: Calibration Curve Sweeps (Concurrency / Size / Scaling)"
+    priority: "P0"
+    objective: "Collect empirical curves to calibrate Step 1 analytical VRAM and frame/s models."
+    representative_configs:
+      - id: "dense_baseline_sglang"
+        checkpoint_id: "h3_base"
+        engine: "sglang"
+        quantization: "bf16"
+        offload_profile: "O0"
+        attention_backend: "fa"
+        cache_mode: "none"
+      - id: "dense_baseline_vllm"
+        checkpoint_id: "h3_base"
+        engine: "vllm_omni"
+        quantization: "bf16"
+        offload_profile: "O0"
+        attention_backend: "FLASH_ATTN"
+        cache_mode: "none"
+      - id: "best_tf_sparse_sglang"
+        checkpoint_id: "h3_base"
+        engine: "sglang"
+        quantization: "bf16"
+        offload_profile: "O0"
+        attention_backend: "sol_attn"
+        cache_mode: "none"
+      - id: "best_tf_sparse_vllm_trtllm"
+        checkpoint_id: "h3_base"
+        engine: "vllm_omni"
+        quantization: "bf16"
+        offload_profile: "O0"
+        attention_backend: "TRTLLM_SKIP_SOFTMAX"
+        cache_mode: "none"
+      - id: "best_distill_sparse_sglang"
+        checkpoint_id: "fasth3_8s_v2"
+        engine: "sglang"
+        quantization: "bf16"
+        offload_profile: "O0"
+        attention_backend: "video_sparse_attn_h3"
+        cache_mode: "none"
+      - id: "best_distill_sparse_vllm"
+        checkpoint_id: "fasth3_8s_v2"
+        engine: "vllm_omni"
+        quantization: "bf16"
+        offload_profile: "O0"
+        attention_backend: "FASTVIDEO_VSA"
+        cache_mode: "none"
+      - id: "offload_fallback_sglang"
+        checkpoint_id: "h3_base"
+        engine: "sglang"
+        quantization: "fp8"
+        offload_profile: "O2_r20"
+        attention_backend: "fa"
+        cache_mode: "none"
+      - id: "offload_fallback_vllm"
+        checkpoint_id: "h3_base"
+        engine: "vllm_omni"
+        quantization: "fp8"
+        offload_profile: "O2_r20"
+        attention_backend: "FLASH_ATTN"
+        cache_mode: "none"
+    concurrency_sweep:
+      workload: "768p_5s"
+      fifo_topology: "g8_tp1_u8"
+      fifo_levels: [1, 2, 4, 8]
+      dp_replica_map:
+        1: "g8_tp1_u8"
+        2: "g8_dp2_u4"
+        4: "g8_dp4_u2"
+        8: "g8_dp8_u1"
+      step_execution_topology: "g4_tp1_u4"
+      step_execution_levels: [1, 2, 4, 8]
+    workload_sweep:
+      topology: "g4_tp1_u4"
+      workloads: ["480p_5s", "768p_5s", "768p_10s", "768p_15s", "1080p_5s", "2k_5s"]
+    scaling_interconnect_sweep:
+      workload: "768p_5s"
+      intra_node_topologies: ["g2_tp1_u2", "g4_tp1_u4", "g8_tp1_u8"]
+      cross_node_topologies: ["g16_u8_ring2", "g16_u8_agkv2"]
+      cross_node_interconnects: ["rdma_400g_8rail", "rdma_400g_shared"]

@@ -1,0 +1,40 @@
+[submodule "third_party/MiniMax-H3"]
+	path = third_party/MiniMax-H3
+	url = https://github.com/MiniMax-AI/MiniMax-H3.git
+	branch = main
+	shallow = true
+[submodule "third_party/InferenceX"]
+	path = third_party/InferenceX
+	url = https://github.com/SemiAnalysisAI/InferenceX.git
+	branch = main
+	shallow = true
+[submodule "third_party/vdn-minimax-h3"]
+	path = third_party/vdn-minimax-h3
+	url = https://github.com/OpenVDN/vdn-minimax-h3.git
+	branch = main
+	shallow = true
+[submodule "third_party/Spark-H3"]
+	path = third_party/Spark-H3
+	url = https://github.com/zechengtang/Spark-H3.git
+	branch = main
+	shallow = true
+[submodule "third_party/FastVideo"]
+	path = third_party/FastVideo
+	url = https://github.com/hao-ai-lab/FastVideo.git
+	branch = main
+	shallow = true
+[submodule "third_party/Sana-sol-engine"]
+	path = third_party/Sana-sol-engine
+	url = https://github.com/NVlabs/Sana.git
+	branch = sol-engine
+	shallow = true
+[submodule "third_party/vllm-omni"]
+	path = third_party/vllm-omni
+	url = https://github.com/vllm-project/vllm-omni.git
+	branch = main
+	shallow = true
+[submodule "third_party/sglang"]
+	path = third_party/sglang
+	url = https://github.com/sgl-project/sglang.git
+	branch = main
+	shallow = true
