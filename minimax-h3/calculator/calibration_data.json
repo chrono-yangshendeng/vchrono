@@ -1615,7 +1615,7 @@
     {
       "id": "sglang_1xpro6000_server_single_fp8_tp1u1_adaln_768p5s",
       "source": "measured",
-      "origin": "InferenceX H3 release-v2 first three T2VA prompts, direct HTTP serving",
+      "origin": "InferenceX H3 release-v2 prompt subset, direct HTTP serving",
       "config": {
         "gpu_id": "pro6000_server_96g",
         "engine": "sglang",
@@ -1660,7 +1660,7 @@
         "e2e_latency_s": 446.67960185265594,
         "total_fps": 0.27760390106397403,
         "per_gpu_fps": 0.27760390106397403,
-        "denoise_latency_s": null,
+        "denoise_latency_s": 430.245,
         "vae_decode_latency_s": null,
         "host_rss_peak_gib": null,
         "gpu_power_avg_w": 598.65
@@ -2044,14 +2044,32 @@
           }
         ],
         "elapsed_s": 1340.4334853589826,
-        "cache_dit_params": null
+        "cache_dit_params": null,
+        "attention_backend": "torch_sdpa",
+        "layerwise_offload_components": [],
+        "denoising_stage_s": [
+          430.4325,
+          430.3512,
+          429.9513
+        ],
+        "decoding_stage_s": [
+          6.674,
+          6.6862,
+          6.6745
+        ]
       },
-      "notes": "Mean of three client E2E latencies through content retrieval, excluding validation and warmup. C=2 throughput uses all delivered frames divided by elapsed time. PCIe topology recorded separately. Prompt token count is the calculator default."
+      "notes": "Client E2E through content retrieval for 3 timed request(s), excluding validation and warmup. Prompt tokens use the calculator default. Independent NUMA-local services may overlap on disjoint GPUs.",
+      "hardware": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "power_limit_w": 600,
+        "sm": "sm_120",
+        "driver": "590.48.01"
+      }
     },
     {
       "id": "sglang_2xpro6000_maxq_pix_fp8_tp1u2_adaln_768p5s",
       "source": "measured",
-      "origin": "InferenceX H3 release-v2 first 1 T2VA prompt(s), direct HTTP serving",
+      "origin": "InferenceX H3 release-v2 prompt subset, direct HTTP serving",
       "config": {
         "gpu_id": "pro6000_ws_96g",
         "engine": "sglang",
@@ -2096,7 +2114,7 @@
         "e2e_latency_s": 330.387611165992,
         "total_fps": 0.37531673649137054,
         "per_gpu_fps": 0.18765836824568527,
-        "denoise_latency_s": null,
+        "denoise_latency_s": 318.6895,
         "vae_decode_latency_s": null,
         "host_rss_peak_gib": null,
         "gpu_power_avg_w": 299.6295
@@ -2489,9 +2507,23 @@
           }
         ],
         "elapsed_s": 330.387611165992,
-        "cache_dit_params": null
+        "cache_dit_params": null,
+        "attention_backend": "torch_sdpa",
+        "layerwise_offload_components": [],
+        "denoising_stage_s": [
+          318.6895
+        ],
+        "decoding_stage_s": [
+          5.1086
+        ]
       },
-      "notes": "Mean of 1 client E2E latencies through content retrieval, excluding validation and warmup. PCIe topology recorded separately. Prompt token count is the calculator default."
+      "notes": "Client E2E through content retrieval for 1 timed request(s), excluding validation and warmup. Prompt tokens use the calculator default. Independent NUMA-local services may overlap on disjoint GPUs.",
+      "hardware": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "power_limit_w": 300,
+        "sm": "sm_120",
+        "driver": "590.48.01"
+      }
     },
     {
       "id": "gb200_e_om_u1_dense",
@@ -9037,6 +9069,1101 @@
         "driver": "535.247.01",
         "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
         "engine_version": "0.34.0"
+      }
+    },
+    {
+      "id": "sglang_1xpro6000_server_single_bf16_tp1u1_o2r20_768p5s",
+      "source": "measured",
+      "origin": "InferenceX H3 release-v2 prompt subset, direct HTTP serving",
+      "config": {
+        "gpu_id": "pro6000_server_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "bf16",
+        "attention": "dense",
+        "offload_mode": "O2_layerwise_dlo",
+        "resident_layers": 20,
+        "adaln_online": false,
+        "encoder_fold": false,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "pcie_topology": "switch",
+        "total_gpus": 1,
+        "dp": 1,
+        "tp": 1,
+        "ulysses": 1,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue"
+      },
+      "metrics": {
+        "vram_gib": 43.87713623046875,
+        "raw_vram": {
+          "value": 47112716288,
+          "unit": "bytes",
+          "range_gib": [
+            43.87713623046875,
+            43.87713623046875
+          ],
+          "note": "NVML v2 used bytes, maximum over GPUs during timed requests."
+        },
+        "e2e_latency_s": 489.6905436870002,
+        "total_fps": 0.2532211446567328,
+        "per_gpu_fps": 0.2532211446567328,
+        "denoise_latency_s": 481.7435,
+        "vae_decode_latency_s": null,
+        "host_rss_peak_gib": null,
+        "gpu_power_avg_w": 598.168
+      },
+      "interference_check": {
+        "pre": {
+          "passed": true,
+          "idle_indices": [
+            3
+          ],
+          "samples": [
+            {
+              "host": {
+                "utc": "2026-12-24T13:04:17Z",
+                "load_1min": 2.6240234375,
+                "mem_available_gib": 1467.88,
+                "top_non_self_cpu": [
+                  {
+                    "executable": "other",
+                    "cpu_pct": 200.0
+                  },
+                  {
+                    "executable": "other",
+                    "cpu_pct": 200.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "other",
+                    "cpu_pct": 37.6
+                  }
+                ]
+              },
+              "gpu": {
+                "3": {
+                  "used_mib": 0.0,
+                  "util_pct": 0,
+                  "sm_mhz": 180,
+                  "power_w": 33.992,
+                  "compute_apps": 0,
+                  "idle": true
+                }
+              }
+            },
+            {
+              "host": {
+                "utc": "2026-12-24T13:04:19Z",
+                "load_1min": 2.6240234375,
+                "mem_available_gib": 1467.497,
+                "top_non_self_cpu": [
+                  {
+                    "executable": "other",
+                    "cpu_pct": 103.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "other",
+                    "cpu_pct": 37.6
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 5.8
+                  }
+                ]
+              },
+              "gpu": {
+                "3": {
+                  "used_mib": 0.0,
+                  "util_pct": 0,
+                  "sm_mhz": 180,
+                  "power_w": 33.992,
+                  "compute_apps": 0,
+                  "idle": true
+                }
+              }
+            },
+            {
+              "host": {
+                "utc": "2026-12-24T13:04:21Z",
+                "load_1min": 2.6240234375,
+                "mem_available_gib": 1467.377,
+                "top_non_self_cpu": [
+                  {
+                    "executable": "other",
+                    "cpu_pct": 101.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "other",
+                    "cpu_pct": 37.6
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 8.0
+                  }
+                ]
+              },
+              "gpu": {
+                "3": {
+                  "used_mib": 0.0,
+                  "util_pct": 0,
+                  "sm_mhz": 180,
+                  "power_w": 33.748,
+                  "compute_apps": 0,
+                  "idle": true
+                }
+              }
+            }
+          ]
+        },
+        "before_timed": {
+          "utc": "2026-12-24T13:13:57Z",
+          "load_1min": 5.5576171875,
+          "mem_available_gib": 1344.882,
+          "top_non_self_cpu": [
+            {
+              "executable": "python",
+              "cpu_pct": 100.0
+            },
+            {
+              "executable": "python",
+              "cpu_pct": 100.0
+            },
+            {
+              "executable": "other",
+              "cpu_pct": 97.7
+            },
+            {
+              "executable": "other",
+              "cpu_pct": 97.7
+            },
+            {
+              "executable": "other",
+              "cpu_pct": 37.6
+            }
+          ]
+        },
+        "after_timed": {
+          "utc": "2026-12-24T13:22:07Z",
+          "load_1min": 5.46435546875,
+          "mem_available_gib": 1346.537,
+          "top_non_self_cpu": [
+            {
+              "executable": "other",
+              "cpu_pct": 101.0
+            },
+            {
+              "executable": "python",
+              "cpu_pct": 100.0
+            },
+            {
+              "executable": "python",
+              "cpu_pct": 100.0
+            },
+            {
+              "executable": "other",
+              "cpu_pct": 97.1
+            },
+            {
+              "executable": "other",
+              "cpu_pct": 37.6
+            }
+          ]
+        },
+        "post": {
+          "host": {
+            "utc": "2026-12-24T13:22:18Z",
+            "load_1min": 5.23876953125,
+            "mem_available_gib": 1461.291,
+            "top_non_self_cpu": [
+              {
+                "executable": "other",
+                "cpu_pct": 101.0
+              },
+              {
+                "executable": "python",
+                "cpu_pct": 100.0
+              },
+              {
+                "executable": "python",
+                "cpu_pct": 100.0
+              },
+              {
+                "executable": "other",
+                "cpu_pct": 97.0
+              },
+              {
+                "executable": "other",
+                "cpu_pct": 37.6
+              }
+            ]
+          },
+          "gpu": {
+            "3": {
+              "used_mib": 0.0,
+              "util_pct": 0,
+              "sm_mhz": 457,
+              "power_w": 49.926,
+              "compute_apps": 0,
+              "idle": true
+            }
+          },
+          "released": true,
+          "baseline": true
+        },
+        "timed": {
+          "nvml_interval_ms": 100,
+          "nvml_samples": 4897,
+          "max_gap_ms": 102.162,
+          "devices": [
+            {
+              "index": 3,
+              "peak_bytes": 47112716288,
+              "power_avg_w": 598.168,
+              "util_mean_pct": 99.928,
+              "sm_max_mhz": 2422,
+              "samples_with_visible_own_compute": 4897
+            }
+          ],
+          "mem_available_min_gib": 1344.873,
+          "mem_available_span_gib": 1.998,
+          "foreign_gpu_processes_detected": 0,
+          "host_at_max_load": {
+            "utc": "2026-12-24T13:14:08Z",
+            "load_1min": 5.6318359375,
+            "mem_available_gib": 1345.259,
+            "top_non_self_cpu": [
+              {
+                "executable": "other",
+                "cpu_pct": 200.0
+              },
+              {
+                "executable": "python",
+                "cpu_pct": 100.0
+              },
+              {
+                "executable": "python",
+                "cpu_pct": 100.0
+              },
+              {
+                "executable": "other",
+                "cpu_pct": 97.8
+              },
+              {
+                "executable": "other",
+                "cpu_pct": 97.7
+              }
+            ]
+          },
+          "visibility": "Device metrics and visible GPU PIDs only. Container jobs may be invisible to NVML.",
+          "max_mem_available_decline_gib": 0.516
+        }
+      },
+      "environment": {
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.2",
+        "flashinfer-python": "0.7.4",
+        "diffusers": "0.37.0",
+        "nvidia-ml-py": "13.620.70",
+        "xgrammar": "0.2.7",
+        "imageio-ffmpeg": "0.5.1",
+        "sglang": "1.0.0",
+        "sglang-kernel": "0.4.11",
+        "cuda": "13.0",
+        "capability": [
+          12,
+          0
+        ],
+        "python": "3.12.3"
+      },
+      "device_indices": [
+        3
+      ],
+      "topology": "SINGLE",
+      "workload": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "inferencex_revision": "a7d5629ba49b5cf54ba25c3c1b8c49046ebeea09",
+        "generation": {
+          "aspect_ratio": "16:9",
+          "audio_channels": 2,
+          "audio_flow_shift": 3.0,
+          "audio_sample_rate_hz": 32000,
+          "duration_seconds": 5,
+          "flow_shift": 12.0,
+          "fps": 24,
+          "frame_count": 124,
+          "height": 768,
+          "num_inference_steps": 49,
+          "width": 1344
+        },
+        "conditioning_cache": "disabled_across_requests",
+        "warmup": [
+          {
+            "prompt_id": "bike-repair",
+            "seed": 11,
+            "e2e_s": 513.2055118529825,
+            "media": {
+              "frame_count": 124,
+              "width": 1344,
+              "height": 768,
+              "fps": 24,
+              "video": "h264",
+              "audio": "aac",
+              "sample_rate_hz": 32000,
+              "channels": 2,
+              "audio_seconds": 5.175,
+              "audio_peak_db": -17.5
+            }
+          }
+        ],
+        "timed": [
+          {
+            "prompt_id": "pottery-wheel",
+            "seed": 11,
+            "e2e_s": 489.6905436870002,
+            "media": {
+              "frame_count": 124,
+              "width": 1344,
+              "height": 768,
+              "fps": 24,
+              "video": "h264",
+              "audio": "aac",
+              "sample_rate_hz": 32000,
+              "channels": 2,
+              "audio_seconds": 5.175,
+              "audio_peak_db": -19.3
+            }
+          }
+        ],
+        "elapsed_s": 489.6905436870002,
+        "cache_dit_params": null,
+        "attention_backend": "torch_sdpa",
+        "layerwise_offload_components": [
+          "dit",
+          "text_encoder"
+        ],
+        "denoising_stage_s": [
+          481.7435
+        ],
+        "decoding_stage_s": [
+          6.8627
+        ]
+      },
+      "notes": "Client E2E through content retrieval for 1 timed request(s), excluding validation and warmup. Prompt tokens use the calculator default. Independent NUMA-local services may overlap on disjoint GPUs.",
+      "hardware": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "power_limit_w": 600,
+        "sm": "sm_120",
+        "driver": "590.48.01"
+      }
+    },
+    {
+      "id": "sglang_2xpro6000_maxq_pix_bf16_tp2u1_768p5s",
+      "source": "measured",
+      "origin": "InferenceX H3 release-v2 prompt subset, direct HTTP serving",
+      "config": {
+        "gpu_id": "pro6000_ws_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "bf16",
+        "attention": "dense",
+        "offload_mode": "O0_resident",
+        "resident_layers": 50,
+        "adaln_online": false,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "pcie_topology": "switch",
+        "total_gpus": 2,
+        "dp": 1,
+        "tp": 2,
+        "ulysses": 1,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue"
+      },
+      "metrics": {
+        "vram_gib": 69.40362548828125,
+        "raw_vram": {
+          "value": 74521575424,
+          "unit": "bytes",
+          "range_gib": [
+            69.40362548828125,
+            69.40362548828125
+          ],
+          "note": "NVML v2 used bytes, maximum over GPUs during timed requests."
+        },
+        "e2e_latency_s": 415.30701095299446,
+        "total_fps": 0.29857429980645006,
+        "per_gpu_fps": 0.14928714990322503,
+        "denoise_latency_s": 400.1552,
+        "vae_decode_latency_s": null,
+        "host_rss_peak_gib": null,
+        "gpu_power_avg_w": 299.197
+      },
+      "interference_check": {
+        "pre": {
+          "passed": true,
+          "idle_indices": [
+            4,
+            5
+          ],
+          "samples": [
+            {
+              "host": {
+                "utc": "2026-12-24T13:04:13Z",
+                "load_1min": 2.6787109375,
+                "mem_available_gib": 1467.934,
+                "top_non_self_cpu": [
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 50.0
+                  },
+                  {
+                    "executable": "other",
+                    "cpu_pct": 37.6
+                  },
+                  {
+                    "executable": "other",
+                    "cpu_pct": 1.7
+                  }
+                ]
+              },
+              "gpu": {
+                "4": {
+                  "used_mib": 1.0625,
+                  "util_pct": 0,
+                  "sm_mhz": 180,
+                  "power_w": 11.169,
+                  "compute_apps": 0,
+                  "idle": true
+                },
+                "5": {
+                  "used_mib": 1.0625,
+                  "util_pct": 0,
+                  "sm_mhz": 180,
+                  "power_w": 3.551,
+                  "compute_apps": 0,
+                  "idle": true
+                }
+              }
+            },
+            {
+              "host": {
+                "utc": "2026-12-24T13:04:15Z",
+                "load_1min": 2.6787109375,
+                "mem_available_gib": 1467.912,
+                "top_non_self_cpu": [
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "other",
+                    "cpu_pct": 37.6
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 6.0
+                  },
+                  {
+                    "executable": "other",
+                    "cpu_pct": 1.7
+                  }
+                ]
+              },
+              "gpu": {
+                "4": {
+                  "used_mib": 1.0625,
+                  "util_pct": 0,
+                  "sm_mhz": 180,
+                  "power_w": 11.944,
+                  "compute_apps": 0,
+                  "idle": true
+                },
+                "5": {
+                  "used_mib": 1.0625,
+                  "util_pct": 0,
+                  "sm_mhz": 180,
+                  "power_w": 3.707,
+                  "compute_apps": 0,
+                  "idle": true
+                }
+              }
+            },
+            {
+              "host": {
+                "utc": "2026-12-24T13:04:17Z",
+                "load_1min": 2.6240234375,
+                "mem_available_gib": 1467.899,
+                "top_non_self_cpu": [
+                  {
+                    "executable": "other",
+                    "cpu_pct": 200.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 100.0
+                  },
+                  {
+                    "executable": "other",
+                    "cpu_pct": 37.6
+                  },
+                  {
+                    "executable": "python",
+                    "cpu_pct": 3.8
+                  }
+                ]
+              },
+              "gpu": {
+                "4": {
+                  "used_mib": 1.0625,
+                  "util_pct": 0,
+                  "sm_mhz": 180,
+                  "power_w": 11.713,
+                  "compute_apps": 0,
+                  "idle": true
+                },
+                "5": {
+                  "used_mib": 1.0625,
+                  "util_pct": 0,
+                  "sm_mhz": 180,
+                  "power_w": 3.628,
+                  "compute_apps": 0,
+                  "idle": true
+                }
+              }
+            }
+          ]
+        },
+        "before_timed": {
+          "utc": "2026-12-24T13:12:26Z",
+          "load_1min": 6.69482421875,
+          "mem_available_gib": 1344.308,
+          "top_non_self_cpu": [
+            {
+              "executable": "other",
+              "cpu_pct": 116.0
+            },
+            {
+              "executable": "python",
+              "cpu_pct": 100.0
+            },
+            {
+              "executable": "python",
+              "cpu_pct": 100.0
+            },
+            {
+              "executable": "other",
+              "cpu_pct": 37.6
+            },
+            {
+              "executable": "python",
+              "cpu_pct": 3.1
+            }
+          ]
+        },
+        "after_timed": {
+          "utc": "2026-12-24T13:19:22Z",
+          "load_1min": 5.12744140625,
+          "mem_available_gib": 1346.409,
+          "top_non_self_cpu": [
+            {
+              "executable": "other",
+              "cpu_pct": 200.0
+            },
+            {
+              "executable": "other",
+              "cpu_pct": 200.0
+            },
+            {
+              "executable": "other",
+              "cpu_pct": 108.0
+            },
+            {
+              "executable": "python",
+              "cpu_pct": 100.0
+            },
+            {
+              "executable": "python",
+              "cpu_pct": 100.0
+            }
+          ]
+        },
+        "post": {
+          "host": {
+            "utc": "2026-12-24T13:22:28Z",
+            "load_1min": 4.8203125,
+            "mem_available_gib": 1467.86,
+            "top_non_self_cpu": [
+              {
+                "executable": "python",
+                "cpu_pct": 100.0
+              },
+              {
+                "executable": "python",
+                "cpu_pct": 100.0
+              },
+              {
+                "executable": "other",
+                "cpu_pct": 37.6
+              },
+              {
+                "executable": "other",
+                "cpu_pct": 2.6
+              },
+              {
+                "executable": "other",
+                "cpu_pct": 1.7
+              }
+            ]
+          },
+          "gpu": {
+            "4": {
+              "used_mib": 1.0625,
+              "util_pct": 0,
+              "sm_mhz": 180,
+              "power_w": 12.29,
+              "compute_apps": 0,
+              "idle": true
+            },
+            "5": {
+              "used_mib": 1.0625,
+              "util_pct": 0,
+              "sm_mhz": 180,
+              "power_w": 23.865,
+              "compute_apps": 0,
+              "idle": true
+            }
+          },
+          "released": true,
+          "baseline": true
+        },
+        "timed": {
+          "nvml_interval_ms": 100,
+          "nvml_samples": 4153,
+          "max_gap_ms": 102.495,
+          "devices": [
+            {
+              "index": 4,
+              "peak_bytes": 74521575424,
+              "power_avg_w": 299.237,
+              "util_mean_pct": 99.92,
+              "sm_max_mhz": 2332,
+              "samples_with_visible_own_compute": 4153
+            },
+            {
+              "index": 5,
+              "peak_bytes": 74521575424,
+              "power_avg_w": 299.157,
+              "util_mean_pct": 99.921,
+              "sm_max_mhz": 2242,
+              "samples_with_visible_own_compute": 4153
+            }
+          ],
+          "mem_available_min_gib": 1344.296,
+          "mem_available_span_gib": 2.762,
+          "foreign_gpu_processes_detected": 0,
+          "host_at_max_load": {
+            "utc": "2026-12-24T13:12:27Z",
+            "load_1min": 6.69482421875,
+            "mem_available_gib": 1344.303,
+            "top_non_self_cpu": [
+              {
+                "executable": "other",
+                "cpu_pct": 116.0
+              },
+              {
+                "executable": "python",
+                "cpu_pct": 100.0
+              },
+              {
+                "executable": "python",
+                "cpu_pct": 100.0
+              },
+              {
+                "executable": "other",
+                "cpu_pct": 37.6
+              },
+              {
+                "executable": "python",
+                "cpu_pct": 3.1
+              }
+            ]
+          },
+          "visibility": "Device metrics and visible GPU PIDs only. Container jobs may be invisible to NVML.",
+          "max_mem_available_decline_gib": 2.558
+        }
+      },
+      "environment": {
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.2",
+        "flashinfer-python": "0.7.4",
+        "diffusers": "0.37.0",
+        "nvidia-ml-py": "13.620.70",
+        "xgrammar": "0.2.7",
+        "imageio-ffmpeg": "0.5.1",
+        "sglang": "1.0.0",
+        "sglang-kernel": "0.4.11",
+        "cuda": "13.0",
+        "capability": [
+          12,
+          0
+        ],
+        "python": "3.12.3"
+      },
+      "device_indices": [
+        4,
+        5
+      ],
+      "topology": "PIX",
+      "workload": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "inferencex_revision": "a7d5629ba49b5cf54ba25c3c1b8c49046ebeea09",
+        "generation": {
+          "aspect_ratio": "16:9",
+          "audio_channels": 2,
+          "audio_flow_shift": 3.0,
+          "audio_sample_rate_hz": 32000,
+          "duration_seconds": 5,
+          "flow_shift": 12.0,
+          "fps": 24,
+          "frame_count": 124,
+          "height": 768,
+          "num_inference_steps": 49,
+          "width": 1344
+        },
+        "conditioning_cache": "disabled_across_requests",
+        "warmup": [
+          {
+            "prompt_id": "bike-repair",
+            "seed": 11,
+            "e2e_s": 451.3772073480068,
+            "media": {
+              "frame_count": 124,
+              "width": 1344,
+              "height": 768,
+              "fps": 24,
+              "video": "h264",
+              "audio": "aac",
+              "sample_rate_hz": 32000,
+              "channels": 2,
+              "audio_seconds": 5.175,
+              "audio_peak_db": -17.8
+            }
+          }
+        ],
+        "timed": [
+          {
+            "prompt_id": "pottery-wheel",
+            "seed": 11,
+            "e2e_s": 415.30701095299446,
+            "media": {
+              "frame_count": 124,
+              "width": 1344,
+              "height": 768,
+              "fps": 24,
+              "video": "h264",
+              "audio": "aac",
+              "sample_rate_hz": 32000,
+              "channels": 2,
+              "audio_seconds": 5.175,
+              "audio_peak_db": -19.2
+            }
+          }
+        ],
+        "elapsed_s": 415.30701095299446,
+        "cache_dit_params": null,
+        "attention_backend": "torch_sdpa",
+        "layerwise_offload_components": [],
+        "denoising_stage_s": [
+          400.1552
+        ],
+        "decoding_stage_s": [
+          5.0976
+        ]
+      },
+      "notes": "Client E2E through content retrieval for 1 timed request(s), excluding validation and warmup. Prompt tokens use the calculator default. Independent NUMA-local services may overlap on disjoint GPUs.",
+      "hardware": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+        "power_limit_w": 300,
+        "sm": "sm_120",
+        "driver": "590.48.01"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_2x_fp8_tp1_u2_a1_o0_768p_5s_dp1_c1",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "fp8",
+        "attention": "dense",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 2,
+        "dp": 1,
+        "tp": 1,
+        "ulysses": 2,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue",
+        "frames": 124,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 68.62555,
+        "raw_vram": {
+          "value": 70272.5625,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 497.8324,
+        "total_fps": 0.24908,
+        "per_gpu_fps": 0.12454,
+        "denoise_latency_s": 483.2915,
+        "vae_decode_latency_s": 7.9065,
+        "host_rss_peak_gib": 72.6851,
+        "gpu_power_avg_w": 348.84,
+        "e2e_p50_s": 497.8323904275894,
+        "e2e_mean_s": 497.8323904275894,
+        "wall_s": 497.8327170461416,
+        "timed_vram_gib": 65.7545166015625,
+        "per_rank_peak_mib": [
+          70272.5625,
+          70272.5625
+        ],
+        "nvml_timed_samples_per_node": [
+          4978
+        ],
+        "nvml_max_gap_ms": 2602.3105569183826,
+        "nvml_timed_mean_ms": 99.3616208127096
+      },
+      "notes": "49 NFE, 124 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [497.832] s, p50 497.832 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 497.8323904275894,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0665,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.022,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 483.2915,
+            "MiniMaxH3DecodingStage": 7.9065
+          }
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
+      }
+    },
+    {
+      "id": "h20_96g_sglang_4x_fp8_tp1_u4_a1_o0_768p_5s_dp1_c1",
+      "source": "measured",
+      "origin": "InferenceX h3-v2 release-v2 subset, MiniMax-H3 FL2VA 42ed227ee7df, SGLang 1.0.1",
+      "config": {
+        "gpu_id": "h20_96g",
+        "engine": "sglang",
+        "model_id": "h3_base",
+        "precision": "fp8",
+        "attention": "dense",
+        "offload_mode": "O0_resident",
+        "adaln_online": true,
+        "encoder_fold": true,
+        "fsdp_hsdp": false,
+        "vae_tiling": true,
+        "cache_dit": false,
+        "dual_partition": false,
+        "interconnect": "intra_nvlink",
+        "total_gpus": 4,
+        "dp": 1,
+        "tp": 1,
+        "ulysses": 4,
+        "ring": 1,
+        "allgather_kv": 1,
+        "width": 1344,
+        "height": 768,
+        "duration_sec": 5,
+        "prompt_tokens": 256,
+        "modality": "T2VA",
+        "concurrency": 1,
+        "concurrency_mode": "fifo_queue",
+        "frames": 124,
+        "resident_layers": 50
+      },
+      "metrics": {
+        "vram_gib": 58.01727,
+        "raw_vram": {
+          "value": 59409.6875,
+          "unit": "MiB"
+        },
+        "e2e_latency_s": 251.5862,
+        "total_fps": 0.492873,
+        "per_gpu_fps": 0.123218,
+        "denoise_latency_s": 245.7642,
+        "vae_decode_latency_s": 4.1327,
+        "host_rss_peak_gib": 145.747,
+        "gpu_power_avg_w": 339.0,
+        "e2e_p50_s": 251.58618443086743,
+        "e2e_mean_s": 251.58618443086743,
+        "wall_s": 251.58655657619238,
+        "timed_vram_gib": 53.460693359375,
+        "per_rank_peak_mib": [
+          59409.6875,
+          59409.6875,
+          59409.6875,
+          59409.6875
+        ],
+        "nvml_timed_samples_per_node": [
+          2516
+        ],
+        "nvml_max_gap_ms": 1215.9590013325214,
+        "nvml_timed_mean_ms": 99.55483408720369
+      },
+      "notes": "49 NFE, 124 frames verified at 24 fps with 32 kHz stereo. One bike-repair warmup per replica excluded. Timed prompts in release order, latencies [251.586] s, p50 251.586 s. Mean request E2E, aggregate throughput by makespan for concurrent requests. NVML sampled every 100 ms, peak includes loading and warmup, mean power per device during timed requests. RSS summed over server process trees. Prompt tokens use calculator default.",
+      "requests": [
+        {
+          "prompt": "pottery-wheel",
+          "seed": 11,
+          "e2e_s": 251.58618443086743,
+          "steps": 49,
+          "stages": {
+            "InputValidationStage": 0.0001,
+            "MiniMaxH3PartitionAdmissionStage": 0.0,
+            "MiniMaxH3TextEncodingStage": 0.0644,
+            "MiniMaxH3VisualEncodingStage": 0.0,
+            "MiniMaxH3AudioEncodingStage": 0.0,
+            "MiniMaxH3LatentPreparationStage": 0.0224,
+            "MiniMaxH3TimestepPreparationStage": 0.0002,
+            "MiniMaxH3DenoisingStage": 245.7642,
+            "MiniMaxH3DecodingStage": 4.1327
+          }
+        }
+      ],
+      "protocol": {
+        "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+        "partition": "FL2VA",
+        "nfe": 49,
+        "fps": 24,
+        "audio_hz": 32000,
+        "channels": 2,
+        "conditioning_cache": false,
+        "warmup": "bike-repair",
+        "warmup_seed": 11,
+        "nvml_period_ms": 100,
+        "flow_shift": 12,
+        "audio_flow_shift": 3
+      },
+      "environment": {
+        "python": "3.12.16",
+        "gpu": "NVIDIA H20",
+        "architecture": "sm_90",
+        "gpu_memory_mib": 97871.0,
+        "nodes": 1,
+        "local_topology": "NV18",
+        "driver": "535.247.01",
+        "inferencex": "dc59ecc1e014aad6ead6fbe0e1749bcb8465993e",
+        "engine_version": "1.0.1"
       }
     }
   ]
