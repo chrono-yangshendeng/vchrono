@@ -911,14 +911,14 @@ details.cal-details summary::-webkit-details-marker { display: none; }
   <!-- Primary View Tabs -->
   <nav class="mode-tabs" id="modeTabs">
     <div class="mode-tab-btns">
-      <button type="button" class="mode-tab" data-tab="measured">真机实测曲线（56 组 · 吞吐 &amp; 显存）</button>
-      <button type="button" class="mode-tab active" data-tab="calculator">交互式显存与实测吞吐计算器</button>
+      <button type="button" class="mode-tab active" data-tab="measured">真机实测 Scaling 曲线（56 组 · 按具体配置对比不同卡）</button>
+      <button type="button" class="mode-tab" data-tab="calculator">交互式显存与实测吞吐计算器</button>
     </div>
     <span class="panel-meta" id="topCountBadge">56 measured · 34 public anchors</span>
   </nav>
 
   <!-- VIEW 1: Dedicated Step 2 Multi-GPU Measured Curves -->
-  <section class="emp-view hidden" id="viewMeasured">
+  <section class="emp-view" id="viewMeasured">
     <div class="emp-toolbar">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
         <div class="inline-pills" id="empMetricPills">
@@ -931,12 +931,24 @@ details.cal-details summary::-webkit-details-marker { display: none; }
           <button type="button" data-escale="linear" class="active">线性 Y 轴</button>
           <button type="button" data-escale="log">对数 Y 轴</button>
         </div>
+        <label class="check-item" style="font-size:12px;color:var(--c-muted)">
+          <input type="checkbox" id="chkEmpPublic" checked>
+          <span>含公开实测 (B200/B300/H20-3e/H100)</span>
+        </label>
       </div>
-      <div class="inline-pills" id="empCfgFilterPills">
-        <button type="button" data-ecfg="all" class="active">全部实测</button>
-        <button type="button" data-ecfg="sg_bf16">同配置: SGLang BF16</button>
-        <button type="button" data-ecfg="sg_fp8">同配置: SGLang FP8</button>
-        <button type="button" data-ecfg="vllm">同配置: vLLM-Omni</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <label for="selEmpCfg" style="font-size:12px;color:var(--c-muted);white-space:nowrap">曲线 1 固定配置:</label>
+        <select id="selEmpCfg" style="width:auto;min-width:255px;padding:4px 8px;min-height:28px;font-size:12px;">
+          <option value="sg_fp8_u">SGLang · FP8/MXFP8 · Dense · Ulysses</option>
+          <option value="sg_bf16_u">SGLang · BF16 · Dense · Ulysses (Online AdaLN)</option>
+          <option value="sg_bf16_tp2">SGLang · BF16 · Dense · TP2 混合并行</option>
+          <option value="sg_bf16_o2">SGLang · BF16 · O2 Layerwise Offload (r=20)</option>
+          <option value="sg_bf16_sb75">SGLang · BF16 · SubBlock 0.75 (稀疏注意力)</option>
+          <option value="sg_bf16_sb_cache">SGLang · BF16 · SubBlock 0.75 + Cache-DiT</option>
+          <option value="vllm_bf16">vLLM-Omni · BF16 · Dense</option>
+          <option value="vllm_fp8">vLLM-Omni · FP8 · Dense (DiT+TE)</option>
+          <option value="all">全部主线叠加总览</option>
+        </select>
       </div>
     </div>
 
@@ -945,8 +957,8 @@ details.cal-details summary::-webkit-details-marker { display: none; }
       <section class="chart-card">
         <div class="chart-head">
           <div class="chart-title-wrap">
-            <div class="chart-title" id="empC1Title">实测曲线 1 · 跨硬件多卡扩展 (1× / 2× / 4× / 8×)</div>
-            <div class="chart-sub">768p 5s (124f) · GB200 (SGLang/vLLM) vs H20 96G vs RTX PRO 6000</div>
+            <div class="chart-title" id="empC1Title">实测曲线 1 · 同配置不同 GPU Scaling (1× / 2× / 4× / 8×)</div>
+            <div class="chart-sub" id="empC1Sub">768p 5s (124f) · 下拉切换任意具体 SGLang / vLLM-Omni 配置对比各卡实测曲线</div>
           </div>
         </div>
         <div class="emp-legend" id="empC1Legend"></div>
@@ -1029,7 +1041,7 @@ details.cal-details summary::-webkit-details-marker { display: none; }
   </section>
 
   <!-- VIEW 2: Interactive Calculator -->
-  <div id="viewCalculator" style="display:flex;flex-direction:column;gap:12px;">
+  <div id="viewCalculator" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
   <!-- Quick Presets -->
   <div class="preset-bar" id="presetBar">
     <span class="preset-label">快捷基线</span>
@@ -3893,14 +3905,15 @@ const GPU_COLORS = {
 };
 
 let state = {
-  activeTab: 'calculator', // Default directly to Calculator + Same-Config Cross-GPU Scaling view
+  activeTab: 'measured',   // Default to Step 2 Same-Config Multi-GPU Measured Scaling Dashboard
   empMetric: 'total_fps',  // 'total_fps' | 'vram_gib' | 'per_gpu_fps' | 'e2e_latency_s'
   empScale: 'linear',      // 'linear' | 'log'
-  empCfgFilter: 'all',     // 'all' | 'sg_bf16' | 'sg_fp8' | 'vllm'
+  empCfgFilter: 'sg_fp8_u',// Default to SGLang FP8 (shows H20 1/2/4/8x + GB200 4x + PRO 6000 Server 1x + Max-Q 2x + B300 8x!)
+  empIncludePublic: true,
   empAblGpu: 'gb200',      // 'gb200' | 'h20' | 'pro6000'
   empTableGpu: 'all',      // 'all' | 'gb200_185g' | 'h20_96g' | 'pro6000'
   compareGpusMode: true,   // Same-config multi-GPU scaling mode ON by default!
-  compareGpus: ['b300_288g', 'gb200_185g', 'b200_180g', 'h800_80g', 'pro6000_server_96g', 'h20_96g'],
+  compareGpus: ['b300_288g', 'gb200_185g', 'b200_180g', 'h800_80g', 'pro6000_server_96g', 'pro6000_ws_96g', 'h20_96g'],
   calcScale: 'linear',     // 'linear' | 'log'
   cfg: normalizeConfig(PRESETS[0].cfg),
   activePreset: PRESETS[0].id,
@@ -4261,12 +4274,13 @@ function bindEvents() {
       renderMeasuredDashboard();
     });
   });
-  $('empCfgFilterPills').querySelectorAll('button').forEach((b) => {
-    b.addEventListener('click', () => {
-      state.empCfgFilter = b.dataset.ecfg;
-      $('empCfgFilterPills').querySelectorAll('button').forEach((x) => x.classList.toggle('active', x.dataset.ecfg === state.empCfgFilter));
-      renderMeasuredDashboard();
-    });
+  $('selEmpCfg').addEventListener('change', (e) => {
+    state.empCfgFilter = e.target.value;
+    renderMeasuredDashboard();
+  });
+  $('chkEmpPublic').addEventListener('change', (e) => {
+    state.empIncludePublic = e.target.checked;
+    renderMeasuredDashboard();
   });
   $('calcScalePills').querySelectorAll('button').forEach((b) => {
     b.addEventListener('click', () => {
@@ -4875,18 +4889,34 @@ function renderLineChart(containerId, opts) {
       svg.appendChild(area);
     }
 
-    validPts.forEach(({ p, idx }) => {
+    validPts.forEach(({ p, idx }, vi) => {
       const px = isCategorical ? xAtIdx(idx) : xAtVal(p.x);
       const py = yAt(p.y);
       const isCurrent = !opts.multiMeasured && si === 0 && p.x === activeX;
+      const isSinglePt = opts.multiMeasured && validPts.length === 1;
       const circle = document.createElementNS(ns, 'circle');
       circle.setAttribute('cx', px);
       circle.setAttribute('cy', py);
-      circle.setAttribute('r', opts.multiMeasured ? '4.0' : (isCurrent ? '4.8' : (si === 0 ? '3.2' : '2.6')));
+      circle.setAttribute('r', isSinglePt ? '5.2' : (opts.multiMeasured ? '4.0' : (isCurrent ? '4.8' : (si === 0 ? '3.2' : '2.6'))));
       circle.setAttribute('fill', p.oom && !opts.multiMeasured ? 'var(--c-red)' : color);
       circle.setAttribute('stroke', 'var(--c-bg)');
-      circle.setAttribute('stroke-width', isCurrent ? '2' : '1.4');
+      circle.setAttribute('stroke-width', isSinglePt || isCurrent ? '2' : '1.4');
       svg.appendChild(circle);
+
+      // Show crisp inline numeric label for single-point measured GPUs or rightmost point when opts.showPointLabels is true
+      if (opts.showPointLabels && (isSinglePt || vi === validPts.length - 1)) {
+        const valLbl = document.createElementNS(ns, 'text');
+        const nearRight = px > pad.left + plotW - 44;
+        valLbl.setAttribute('x', nearRight ? px - 7 : px + 7);
+        valLbl.setAttribute('y', Math.max(pad.top + 10, py - (isSinglePt ? 7 : 4)));
+        valLbl.setAttribute('text-anchor', nearRight ? 'end' : 'start');
+        valLbl.setAttribute('font-size', '10');
+        valLbl.setAttribute('font-family', 'var(--c-mono)');
+        valLbl.setAttribute('font-weight', '600');
+        valLbl.setAttribute('fill', color);
+        valLbl.textContent = p.y >= 10 ? p.y.toFixed(1) : p.y.toFixed(2);
+        svg.appendChild(valLbl);
+      }
     });
   });
 
@@ -5153,14 +5183,18 @@ function buildEmpSeries(recs, categories, defs) {
   return defs.map((def, idx) => {
     const color = def.color || EMP_PALETTE[idx % EMP_PALETTE.length];
     const points = categories.map((cat) => {
-      const hit = recs.find((r) => def.match(r, cat));
-      if (!hit) return { x: cat, y: null };
+      // Prefer Step 2 'measured' over 'public_anchor' when both match
+      const candidates = recs.filter((r) => def.match(r, cat) && pickEmpVal(r) != null && Number.isFinite(pickEmpVal(r)));
+      if (candidates.length === 0) return { x: cat, y: null };
+      candidates.sort((a, b) => (b.source === 'measured' ? 1 : 0) - (a.source === 'measured' ? 1 : 0));
+      const hit = candidates[0];
       return {
         x: cat,
         y: pickEmpVal(hit),
         fps: hit.metrics.total_fps,
         vram: hit.metrics.vram_gib,
         e2e_latency_s: hit.metrics.e2e_latency_s,
+        source: hit.source,
         id: hit.id,
       };
     });
@@ -5271,38 +5305,128 @@ function renderMeasuredTable() {
 }
 
 function renderMeasuredDashboard() {
-  const recs = getMeasuredRecords();
+  const ownRecs = getMeasuredRecords();
+  const poolRecs = state.empIncludePublic
+    ? ((calibrationData && Array.isArray(calibrationData.records)) ? calibrationData.records : []).filter((r) => r.config && r.metrics)
+    : ownRecs;
   const meta = empMetricMeta();
+  $('selEmpCfg').value = state.empCfgFilter;
+  $('chkEmpPublic').checked = state.empIncludePublic;
 
-  // Empirical Chart 1: Multi-GPU scaling [1, 2, 4, 8] @ 768p 5s (with same-config filter & log scale!)
+  // Empirical Chart 1: EXACT Same-Config Multi-GPU Scaling [1, 2, 4, 8] @ 768p 5s
   const gpuCats = [1, 2, 4, 8];
-  const isBase5s = (r) => r.config.width === 1344 && r.config.height === 768 && Math.abs((r.config.duration_sec || 5) - 5) <= 0.5 && (r.config.dp || 1) === 1 && (r.config.concurrency || 1) === 1 && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident';
-  const allC1Defs = [
-    { group: 'sg_bf16', label: 'GB200 · SGLang BF16', color: '#10a37f', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
-    { group: 'sg_bf16', label: 'H20 96G · SGLang BF16', color: '#f59e0b', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
-    { group: 'sg_fp8',  label: 'GB200 · SGLang MXFP8 (4×)', color: '#059669', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
-    { group: 'sg_fp8',  label: 'H20 96G · SGLang FP8', color: '#d97706', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
-    { group: 'sg_fp8',  label: 'PRO 6000 · SGLang FP8 (1×Srv/2×MaxQ)', color: '#7c3aed', match: (r, g) => isBase5s(r) && r.config.gpu_id.startsWith('pro6000') && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.total_gpus === g },
-    { group: 'vllm',    label: 'GB200 · vLLM FP8', color: '#2563eb', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'fp8' && r.config.total_gpus === g },
-    { group: 'vllm',    label: 'GB200 · vLLM BF16', color: '#60a5fa', dashed: true, match: (r, g) => isBase5s(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'bf16' && r.config.total_gpus === g },
-    { group: 'vllm',    label: 'H20 96G · vLLM FP8 (4× TP2)', color: '#ea580c', match: (r, g) => isBase5s(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'vllm_omni' && r.config.precision === 'fp8' && r.config.total_gpus === g },
-  ];
-  const filteredC1Defs = state.empCfgFilter === 'all' ? allC1Defs : allC1Defs.filter((d) => d.group === state.empCfgFilter);
-  const c1Series = buildEmpSeries(recs, gpuCats, filteredC1Defs);
+  const is5s768 = (r) => r.config.width === 1344 && r.config.height === 768 && Math.abs((r.config.duration_sec || 5) - 5) <= 0.5 && (r.config.dp || 1) === 1 && (r.config.concurrency || 1) === 1 && (r.config.model_id || 'h3_base') === 'h3_base';
+
+  const EMP_CONFIG_SPECS = {
+    sg_fp8_u: {
+      title: 'SGLang · FP8/MXFP8 · Dense · Ulysses (Online AdaLN)',
+      sub: '同配置下不同 GPU 实测对比：H20 96G (1/2/4/8×) vs GB200 (4×) vs PRO 6000 Server 600W (1×) vs PRO 6000 Max-Q 300W (2×) + 公开 B300 (8×)',
+      defs: [
+        { label: 'B300 288G (公开)', color: '#0891b2', dashed: true, match: (r, g) => is5s768(r) && r.config.gpu_id === 'b300_288g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.attention === 'dense' && r.config.offload_mode === 'O0_resident' && r.config.encoder_fold !== false && r.config.total_gpus === g },
+        { label: 'GB200 185G (本机)', color: '#10a37f', match: (r, g) => is5s768(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.attention === 'dense' && r.config.offload_mode === 'O0_resident' && r.config.total_gpus === g },
+        { label: 'H20 96G (本机)', color: '#d97706', match: (r, g) => is5s768(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.attention === 'dense' && r.config.offload_mode === 'O0_resident' && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+        { label: 'PRO 6000 Server 600W (本机)', color: '#ec4899', match: (r, g) => is5s768(r) && r.config.gpu_id === 'pro6000_server_96g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.attention === 'dense' && r.config.offload_mode === 'O0_resident' && r.config.total_gpus === g },
+        { label: 'PRO 6000 Max-Q 300W PIX (本机)', color: '#7c3aed', match: (r, g) => is5s768(r) && r.config.gpu_id === 'pro6000_ws_96g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.attention === 'dense' && r.config.offload_mode === 'O0_resident' && r.config.total_gpus === g },
+      ],
+    },
+    sg_bf16_u: {
+      title: 'SGLang · BF16 · Dense · Ulysses (Online AdaLN)',
+      sub: '同配置下不同 GPU 实测对比：GB200 (1/2/4/8×) vs H20 96G (4/8×) + 公开 B200 (1/2/4/8×) / B300 (8×) / H200 (2/4/8×) / H20-3e (4×)',
+      defs: [
+        { label: 'B300 288G (公开)', color: '#0891b2', dashed: true, match: (r, g) => is5s768(r) && r.config.gpu_id === 'b300_288g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.attention === 'dense' && r.config.offload_mode === 'O0_resident' && r.config.encoder_fold !== false && r.config.total_gpus === g },
+        { label: 'GB200 185G (本机)', color: '#10a37f', match: (r, g) => is5s768(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+        { label: 'B200 180G (公开)', color: '#2563eb', dashed: true, match: (r, g) => is5s768(r) && r.config.gpu_id === 'b200_180g' && r.config.precision === 'bf16' && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident' && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+        { label: 'H200 141G (公开)', color: '#7c3aed', dashed: true, match: (r, g) => is5s768(r) && r.config.gpu_id === 'h200_141g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.attention === 'dense' && r.config.offload_mode === 'O0_resident' && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+        { label: 'H20 96G (本机)', color: '#d97706', match: (r, g) => is5s768(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+        { label: 'H20-3e 141G (公开)', color: '#ea580c', dashed: true, match: (r, g) => is5s768(r) && r.config.gpu_id === 'h20_3e_141g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.attention === 'dense' && r.config.total_gpus === g },
+      ],
+    },
+    sg_bf16_tp2: {
+      title: 'SGLang · BF16 · Dense · TP2 混合并行 (TP2×U)',
+      sub: '同配置 TP2 切分对比：H20 96G (4/8×) vs PRO 6000 Max-Q 300W (2×) + 公开 H100 (4×) / H200 (4×)',
+      defs: [
+        { label: 'H200 141G (公开)', color: '#7c3aed', dashed: true, match: (r, g) => is5s768(r) && r.config.gpu_id === 'h200_141g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && (r.config.tp || 1) === 2 && r.config.total_gpus === g },
+        { label: 'H100 80G (公开)', color: '#2563eb', dashed: true, match: (r, g) => is5s768(r) && r.config.gpu_id === 'h100_80g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && (r.config.tp || 1) === 2 && r.config.total_gpus === g },
+        { label: 'H20 96G (本机)', color: '#d97706', match: (r, g) => is5s768(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && (r.config.tp || 1) === 2 && r.config.total_gpus === g },
+        { label: 'PRO 6000 Max-Q 300W PIX (本机)', color: '#ec4899', match: (r, g) => is5s768(r) && r.config.gpu_id === 'pro6000_ws_96g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && (r.config.tp || 1) === 2 && r.config.total_gpus === g },
+      ],
+    },
+    sg_bf16_o2: {
+      title: 'SGLang · BF16 · O2 Layerwise Offload (r=20)',
+      sub: '同配置 20 层常驻流式卸载实测：GB200 (4× · 39.1G) vs H20 96G (4× · 40.1G) vs PRO 6000 Server 600W (1× · 43.9G)',
+      defs: [
+        { label: 'GB200 185G (本机 · NVLink-C2C)', color: '#10a37f', match: (r, g) => is5s768(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.offload_mode === 'O2_layerwise_dlo' && r.config.total_gpus === g },
+        { label: 'H20 96G (本机)', color: '#d97706', match: (r, g) => is5s768(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.offload_mode === 'O2_layerwise_dlo' && r.config.total_gpus === g },
+        { label: 'PRO 6000 Server 600W (本机)', color: '#ec4899', match: (r, g) => is5s768(r) && r.config.gpu_id === 'pro6000_server_96g' && r.config.engine === 'sglang' && r.config.offload_mode === 'O2_layerwise_dlo' && r.config.total_gpus === g },
+      ],
+    },
+    sg_bf16_sb75: {
+      title: 'SGLang · BF16 · SubBlock 0.75 (Training-Free 稀疏)',
+      sub: '同配置 SubBlock 75% 稀疏实测：GB200 (4× · 4.91 f/s) vs H20 96G (8× · 1.14 f/s)',
+      defs: [
+        { label: 'GB200 185G (本机)', color: '#10a37f', match: (r, g) => is5s768(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.attention === 'subblock_75' && !r.config.cache_dit && r.config.total_gpus === g },
+        { label: 'H20 96G (本机)', color: '#d97706', match: (r, g) => is5s768(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.attention === 'subblock_75' && !r.config.cache_dit && r.config.total_gpus === g },
+      ],
+    },
+    sg_bf16_sb_cache: {
+      title: 'SGLang · BF16 · SubBlock 0.75 + Cache-DiT',
+      sub: '同配置稀疏+缓存联合实测：GB200 (4× · 8.17 f/s) vs H20 96G (8× · 2.49 f/s)',
+      defs: [
+        { label: 'GB200 185G (本机)', color: '#10a37f', match: (r, g) => is5s768(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.attention === 'subblock_75' && r.config.cache_dit && r.config.total_gpus === g },
+        { label: 'H20 96G (本机)', color: '#d97706', match: (r, g) => is5s768(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.attention === 'subblock_75' && r.config.cache_dit && r.config.total_gpus === g },
+      ],
+    },
+    vllm_bf16: {
+      title: 'vLLM-Omni · BF16 · Dense',
+      sub: '同配置 vLLM-Omni BF16 对比：GB200 (1/2/4×) + 公开 B200 (1/2/4/8×) / PRO 6000 Server TP2 (2/4/8×)',
+      defs: [
+        { label: 'GB200 185G (本机)', color: '#10a37f', match: (r, g) => is5s768(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'bf16' && r.config.attention === 'dense' && r.config.total_gpus === g },
+        { label: 'B200 180G (公开)', color: '#2563eb', dashed: true, match: (r, g) => is5s768(r) && r.config.gpu_id === 'b200_180g' && r.config.engine === 'vllm_omni' && r.config.precision === 'bf16' && r.config.attention === 'dense' && r.config.total_gpus === g },
+        { label: 'PRO 6000 Server TP2 (公开)', color: '#ec4899', dashed: true, match: (r, g) => is5s768(r) && r.config.gpu_id === 'pro6000_server_96g' && r.config.engine === 'vllm_omni' && r.config.precision === 'bf16' && r.config.attention === 'dense' && r.config.total_gpus === g },
+      ],
+    },
+    vllm_fp8: {
+      title: 'vLLM-Omni · FP8 · Dense (DiT + Text Encoder 联合量化)',
+      sub: '同配置 vLLM-Omni FP8 实测：GB200 (1/2/4×) vs H20 96G (4× TP2)',
+      defs: [
+        { label: 'GB200 185G (本机)', color: '#2563eb', match: (r, g) => is5s768(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'fp8' && r.config.attention === 'dense' && r.config.total_gpus === g },
+        { label: 'H20 96G TP2 (本机)', color: '#d97706', match: (r, g) => is5s768(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'vllm_omni' && r.config.precision === 'fp8' && r.config.attention === 'dense' && r.config.total_gpus === g },
+      ],
+    },
+    all: {
+      title: '全部实测主线叠加总览',
+      sub: '768p 5s (124f) · GB200 / H20 96G / PRO 6000 Server / PRO 6000 Max-Q 主线实测一览',
+      defs: [
+        { label: 'GB200 · SGLang BF16', color: '#10a37f', match: (r, g) => is5s768(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+        { label: 'GB200 · vLLM FP8', color: '#2563eb', match: (r, g) => is5s768(r) && r.config.gpu_id === 'gb200_185g' && r.config.engine === 'vllm_omni' && r.config.precision === 'fp8' && r.config.attention === 'dense' && r.config.total_gpus === g },
+        { label: 'H20 96G · SGLang FP8', color: '#d97706', match: (r, g) => is5s768(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.attention === 'dense' && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+        { label: 'H20 96G · SGLang BF16', color: '#f59e0b', dashed: true, match: (r, g) => is5s768(r) && r.config.gpu_id === 'h20_96g' && r.config.engine === 'sglang' && r.config.precision === 'bf16' && r.config.attention === 'dense' && !r.config.cache_dit && r.config.offload_mode === 'O0_resident' && r.config.adaln_online && (r.config.tp || 1) === 1 && r.config.total_gpus === g },
+        { label: 'PRO 6000 Server · SGLang FP8 (1×)', color: '#ec4899', match: (r, g) => is5s768(r) && r.config.gpu_id === 'pro6000_server_96g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.offload_mode === 'O0_resident' && r.config.total_gpus === g },
+        { label: 'PRO 6000 Max-Q · SGLang FP8 (2×)', color: '#7c3aed', match: (r, g) => is5s768(r) && r.config.gpu_id === 'pro6000_ws_96g' && r.config.engine === 'sglang' && r.config.precision === 'fp8' && r.config.offload_mode === 'O0_resident' && r.config.total_gpus === g },
+      ],
+    },
+  };
+
+  const spec = EMP_CONFIG_SPECS[state.empCfgFilter] || EMP_CONFIG_SPECS.sg_fp8_u;
+  $('empC1Title').textContent = `实测曲线 1 · ${spec.title}`;
+  $('empC1Sub').textContent = spec.sub;
+  const c1Series = buildEmpSeries(poolRecs, gpuCats, spec.defs);
   renderLegend('empC1Legend', c1Series);
   renderLineChart('empChartGpus', {
     series: c1Series,
     categories: gpuCats,
     isCategorical: true,
     multiMeasured: true,
+    showPointLabels: true,
     logScale: state.empScale === 'log',
     yLabel: meta.label,
     formatX: (x) => `${x}× GPU`,
     formatY: meta.fmt,
-    tooltipTitle: (_, xv) => `${xv}× GPU · 768p 5s (124f) 实测`,
+    tooltipTitle: (_, xv) => `${xv}× GPU · ${spec.title}`,
   });
 
   // Empirical Chart 2: Video Size [480p 5s, 768p 5s, 768p 10s, 768p 15s]
+  const recs = ownRecs;
   const vidCats = ['480p 5s', '768p 5s', '768p 10s', '768p 15s'];
   const matchVid = (r, cat) => {
     if (cat === '480p 5s') return r.config.width === 864 && Math.abs(r.config.duration_sec - 5) <= 0.5;
@@ -5542,6 +5666,7 @@ function render() {
     categories: concCats,
     isCategorical: true,
     multiMeasured: state.compareGpusMode || isFpsMeas,
+    showPointLabels: isFpsMeas,
     skipAnchorConnect: state.compareGpusMode,
     logScale: useCalcLog,
     emptyMessage: isFpsMeas ? emptyFpsMsg : null,
@@ -5626,6 +5751,7 @@ function render() {
     categories: gpuCats,
     isCategorical: true,
     multiMeasured: state.compareGpusMode || isFpsMeas,
+    showPointLabels: isFpsMeas,
     skipAnchorConnect: state.compareGpusMode,
     logScale: useCalcLog,
     emptyMessage: isFpsMeas ? emptyFpsMsg : null,
