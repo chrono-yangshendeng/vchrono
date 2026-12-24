@@ -8,6 +8,8 @@
 
 | 模块 | 文件 | 说明 |
 | --- | --- | --- |
+| **OpenAI 风格显存与吞吐计算器** | [`calculator/index.html`](calculator/index.html)<br>[`calculator/h3_model.js`](calculator/h3_model.js)<br>[`calculator/calibration_data.json`](calculator/calibration_data.json) | 支持 H800 / H20(96G & 141G) / RTX PRO 6000 / B200 / B300 × NVLink / 400Gbps RDMA × 算法/蒸馏/并行/Offload 组合，内置 3 类核心显存/吞吐曲线、多配置 Pin 对比与 Step 2 实测 JSON 校准接口（VRAM MAPE `2.85%` / FPS MAPE `3.47%`） |
+| **Baseline 配置文件与矩阵校验** | [`configs/baselines.yaml`](configs/baselines.yaml)<br>[`configs/checkpoints.yaml`](configs/checkpoints.yaml)<br>[`configs/validate_matrix.py`](configs/validate_matrix.py) | 锁定 8 个 `third_party/` Submodule、15 个活跃 HuggingFace 权重与 7 维排列组合实验矩阵；内置 30 条规则自检与 OOM 预剪枝（3,262 候选 → 2,395 可执行用例） |
 | **多卡 Serving 调研与计算器计划** | [`docs/serving-benchmark-plan.md`](docs/serving-benchmark-plan.md) | 第 0–2 步执行路线图：官方 Baseline 与 SOTA 魔改 Submodule 确认清单、7 维排列组合实验矩阵、OpenAI 风格显存计算器设计及多卡 `frame/s` 实测校正方案 |
 | **终稿交互式 Survey** | [`survey/index.html`](survey/index.html) | 《MiniMax H3 快了 14 倍，多少功劳属于稀疏注意力？》完整图文交互版（已内嵌 Spark-H3 图 5 原图，支持离线打开、交互示意图、跨硬件 Pareto 切换与组合对照） |
 | **架构与算子优化分析** | [`docs/architecture-and-operator-analysis.md`](docs/architecture-and-operator-analysis.md) | 33B Dense DiT 架构参数、第一性原理 FLOPs 推导（27K 拐点）、官方稀疏边界核对，以及三大算子数学优化方向（Cube 前缀和 / Fused Exact Top-P / Error-Bounded PV） |
@@ -42,8 +44,18 @@
 
 ---
 
-## 运行原型数值验证
+## 运行原型数值验证与配置校验
 
 ```bash
+# 1. 第 0 步：校验 Baseline 清单、30 条硬排除规则与可执行排列组合矩阵
+python3 minimax-h3/configs/validate_matrix.py
+
+# 2. 第 1 步：运行解析显存/Roofline 模型与 22 VRAM / 23 FPS 公开锚点回归测试
+node minimax-h3/calculator/verify_model.mjs
+
+# 3. 更新校准数据后重新打包自包含 HTML 计算器
+python3 minimax-h3/calculator/build_calculator.py
+
+# 4. 算子路由与误差上界 NumPy 验证
 python3 minimax-h3/experiments/h3_route_checks.py
 ```
