@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniMax H3 推理性能与稀疏注意力调研计划 v1</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif);
+    color: var(--foreground, #18181b);
+    line-height: 1.5;
+    font-size: 13px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Compact top status strip */
+  .top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--secondary, #f4f4f5);
+    color: var(--secondary-foreground, #27272a);
+    border: 1px solid var(--border, #e4e4e7);
+  }
+  .pill.locked {
+    background: var(--accent-surface, rgba(37, 99, 235, 0.1));
+    color: var(--accent, #2563eb);
+    border-color: var(--accent, #2563eb);
+  }
+  .pill.warn {
+    background: var(--warning-surface, rgba(217, 119, 6, 0.12));
+    color: var(--warning, #b45309);
+    border-color: var(--warning, #d97706);
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border, #e4e4e7);
+    margin-bottom: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground, #71717a);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 7px 9px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn:hover {
+    color: var(--foreground, #18181b);
+  }
+  .tab-btn.active {
+    color: var(--primary, #2563eb);
+    border-bottom-color: var(--primary, #2563eb);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Cards & Boxes */
+  .card {
+    background: var(--card, #f8fafc);
+    color: var(--card-foreground, inherit);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px 0;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #71717a);
+    margin: 0 0 10px 0;
+  }
+
+  /* Controls */
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--secondary, #f4f4f5);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground, #71717a);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg button.active {
+    background: var(--card, #ffffff);
+    color: var(--foreground, #18181b);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kpi {
+    background: var(--secondary, #f4f4f5);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    color: var(--muted-foreground, #71717a);
+    margin-bottom: 2px;
+  }
+  .kpi-val {
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  .kpi-note {
+    font-size: 10px;
+    color: var(--muted-foreground, #71717a);
+    margin-top: 2px;
+  }
+
+  /* Charts */
+  .chart-box {
+    position: relative;
+    width: 100%;
+    height: 310px;
+  }
+  .mem-box {
+    position: relative;
+    width: 100%;
+    height: 220px;
+  }
+  svg.chart {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted-foreground, #71717a);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .legend-swatch {
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+    position: relative;
+  }
+  .legend-swatch.dashed {
+    background: transparent !important;
+    border-top: 2px dashed currentColor;
+    height: 0;
+  }
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    z-index: 20;
+    background: var(--popover, #18181b);
+    color: var(--popover-foreground, #fafafa);
+    border: 1px solid var(--border, #3f3f46);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11px;
+    line-height: 1.45;
+    max-width: 260px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+  .tooltip.show { opacity: 1; }
+  .tt-head { font-weight: 700; margin-bottom: 3px; font-size: 11.5px; }
+  .tt-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .tt-tag.pub { background: var(--accent-surface, rgba(37,99,235,0.2)); color: var(--accent, #60a5fa); }
+  .tt-tag.plan { background: var(--warning-surface, rgba(217,119,6,0.2)); color: var(--warning, #f59e0b); }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    text-align: left;
+  }
+  th, td {
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--border, #e4e4e7);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: var(--secondary, #f4f4f5);
+    color: var(--muted-foreground, #71717a);
+    font-weight: 600;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  code, .mono {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 11px;
+    background: var(--code-background, rgba(127,127,127,0.12));
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .b-ok { background: rgba(16,185,129,0.14); color: var(--success, #059669); border-color: rgba(16,185,129,0.35); }
+  .b-info { background: var(--accent-surface, rgba(37,99,235,0.12)); color: var(--accent, #2563eb); border-color: rgba(37,99,235,0.3); }
+  .b-warn { background: var(--warning-surface, rgba(217,119,6,0.14)); color: var(--warning, #b45309); border-color: rgba(217,119,6,0.35); }
+  .b-muted { background: var(--secondary, #f4f4f5); color: var(--muted-foreground, #71717a); border-color: var(--border, #e4e4e7); }
+  .b-red { background: var(--destructive-surface, rgba(220,38,38,0.12)); color: var(--destructive, #dc2626); border-color: rgba(220,38,38,0.3); }
+
+  /* Two-column & Grid layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .mini-card {
+    background: var(--secondary, #f4f4f5);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .mini-card h4 {
+    margin: 0 0 4px 0;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .mini-card p, .mini-card ul {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--muted-foreground, #71717a);
+  }
+  .mini-card ul { padding-left: 15px; margin-top: 4px; }
+  .mini-card li { margin-bottom: 2px; }
+
+  /* Callout */
+  .callout {
+    border-left: 3px solid var(--primary, #2563eb);
+    background: var(--accent-surface, rgba(37,99,235,0.08));
+    border-radius: 0 8px 8px 0;
+    padding: 9px 12px;
+    font-size: 11.5px;
+    margin-bottom: 10px;
+  }
+  .callout.warn {
+    border-left-color: var(--warning, #d97706);
+    background: var(--warning-surface, rgba(217,119,6,0.1));
+  }
+  .callout strong { color: var(--foreground, inherit); }
+
+  /* Visual Diff Wireframe */
+  .vdiff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .vdiff-pane {
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    padding: 8px;
+    background: var(--secondary, #f4f4f5);
+  }
+  .vdiff-frame {
+    height: 58px;
+    border-radius: 5px;
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 600;
+    border: 1px dashed var(--border, #d4d4d8);
+    position: relative;
+    overflow: hidden;
+  }
+  .vdiff-spec {
+    height: 22px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(90deg, var(--chart-1, #2563eb) 0 3px, transparent 3px 6px);
+    opacity: 0.35;
+    margin-top: 4px;
+  }
+
+  /* Interactive Decision Checklist */
+  .chk-item {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    padding: 9px 10px;
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    margin-bottom: 7px;
+    background: var(--secondary, #f4f4f5);
+  }
+  .chk-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .chk-body { flex: 1; min-width: 0; }
+  .chk-q { font-weight: 700; font-size: 12px; margin-bottom: 2px; }
+  .chk-desc { font-size: 11px; color: var(--muted-foreground, #71717a); }
+  .opt-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .opt-chip {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border, #d4d4d8);
+    background: var(--card, #ffffff);
+    color: var(--foreground, #18181b);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.12s;
+  }
+  .opt-chip.selected {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+
+  /* Phase timeline */
+  .phase-row {
+    display: grid;
+    grid-template-columns: 78px 1fr 90px;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border, #e4e4e7);
+    align-items: start;
+  }
+  .phase-row:last-child { border-bottom: none; }
+  .phase-tag {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+    text-align: center;
+    background: var(--accent-surface, rgba(37,99,235,0.12));
+    color: var(--accent, #2563eb);
+  }
+
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .grid-3, .vdiff-grid { grid-template-columns: 1fr; }
+    .phase-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Locked Constraints Header -->
+  <div class="top-meta">
+    <span class="pill locked"><span class="dot"></span>主测：768p (1344×768) T2VA · 5s (124f)</span>
+    <span class="pill locked"><span class="dot"></span>复核：10s (243f) / 15s (362f)</span>
+    <span class="pill locked"><span class="dot"></span>图表：延迟–吞吐 Pareto + 独立显存图</span>
+    <span class="pill warn"><span class="dot"></span>待确认：H20 显存(96/141G) &amp; 各卡数量</span>
+  </div>
+
+  <!-- Interactive Tabs -->
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="overview">1. 总览与三卡大图</button>
+    <button class="tab-btn" data-tab="q1">2. Q1 框架与变量</button>
+    <button class="tab-btn" data-tab="q2">3. Q2 免训练稀疏与评测</button>
+    <button class="tab-btn" data-tab="q3">4. Q3 后训练权重</button>
+    <button class="tab-btn" data-tab="plan">5. 路线图与拍板</button>
+  </div>
+
+  <!-- ==================== TAB 1: OVERVIEW & INTERACTIVE CHARTS ==================== -->
+  <section class="panel active" id="tab-overview">
+    <div class="card">
+      <div class="card-title">
+        <span>InferenceX 风格主图原型（每张硬件一张独立大图）</span>
+        <div class="seg" id="hw-switch">
+          <button class="active" data-hw="b200">B200 (180G)</button>
+          <button data-hw="h800">H800 (80G)</button>
+          <button data-hw="h20">H20 / H20-3e</button>
+        </div>
+      </div>
+      <p class="sub" id="hw-subtitle"></p>
+
+      <div class="kpi-grid" id="hw-kpis"></div>
+
+      <div class="ctrl-row">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <div class="seg" id="metric-switch">
+            <button class="active" data-metric="vsh">纵轴：vsec/GPU·h ↑</button>
+            <button data-metric="clips">clips/GPU·h ↑</button>
+          </div>
+          <div class="seg" id="xscale-switch">
+            <button class="active" data-xscale="log">横轴：对数 (推荐)</button>
+            <button data-xscale="linear">线性</button>
+          </div>
+        </div>
+        <span style="font-size:11px;color:var(--muted-foreground,#71717a);">
+          ● 实心 = 公开已测 &nbsp;|&nbsp; ○ 虚线 = 本轮待测
+        </span>
+      </div>
+
+      <div class="chart-box" id="pareto-wrap">
+        <svg class="chart" id="pareto-svg"></svg>
+        <div class="tooltip" id="pareto-tt"></div>
+      </div>
+      <div class="legend" id="pareto-legend"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>配套显存占用图（Peak HBM / GPU 与显存红线）</span>
+        <span class="badge b-info" id="mem-cap-badge">红线：180 GiB</span>
+      </div>
+      <p class="sub">按配置对照单卡峰值 HBM，明确标出无 Offload 常驻边界、AdaLN 在线重建 (-24.2 GiB)、FP8/MXFP8 (-38%) 与 Layerwise Offload 的降显存收益。</p>
+      <div class="mem-box" id="mem-wrap">
+        <svg class="chart" id="mem-svg"></svg>
+        <div class="tooltip" id="mem-tt"></div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>为什么并发轴不能简单照搬 LLM？</strong> MiniMax-H3 单条 5s 768p 请求已包含 ~37.7k 打包序列，单个去噪步就是算力打满的大 GEMM。
+      公开实测表明：<b>(1) 单实例提高并发只增加排队</b>（4×H20-3e C1→C4 吞吐恒定 11.4 clips/h，中位延迟从 315.6s 恶化至 788.4s）；
+      <b>(2) vLLM-Omni 步级合批（<code>--step-execution --max-num-seqs 4</code>）在同时到达下吞吐反降 4%、平均延迟升 57%</b>（2×H100: 174.8s→182.1s, mean 111.5s→175.7s）。
+      因此本调研将横轴-纵轴的 Pareto 曲线拆解为 <b>单请求并行度 (1/2/4/8 卡 Ulysses/TP)</b> + <b>8 卡整机多副本拆分 (8×1 / 4×2 / 2×4 / 1×8 DP Replicas)</b>，仅对 <code>step-execution</code> 在泊松到达下做专项抽测。
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: Q1 FRAMEWORKS & VARIABLES ==================== -->
+  <section class="panel" id="tab-q1">
+    <div class="card">
+      <div class="card-title">
+        <span>Q1 核心：必须先对齐的 7 组实验变量</span>
+        <span class="badge b-ok">沿用 InferenceX h3-v2 合同</span>
+      </div>
+      <p class="sub">把固定控制变量与扫描自变量彻底分开，确保 SGLang Diffusion、vLLM-Omni 与各稀疏算法在同一把尺子下可复现、可横比。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:110px;">变量组</th>
+              <th style="width:100px;">角色</th>
+              <th>具体取值与设计理由</th>
+              <th style="width:160px;">对应指标 / 观察目标</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Workload 合同</strong></td>
+              <td><span class="badge b-ok">冻结基准</span></td>
+              <td>主测沿用 InferenceX <code>h3-v2.yaml / release-v2</code>：<code>1344×768 · 24fps · 5s (124f) · T2VA · FL2VA权重</code>，Euler，<code>flow_shift=12.0 / audio=3.0</code>，50 采样点 (49 NFE)，H.264 + 32kHz 立体声 AAC 完整解码校验。复核点：<code>10s (243f)</code>、<code>15s (362f)</code>（5 条代表性长提示词）。</td>
+              <td>避免 prompt/编码器/帧数漂移；10s/15s 暴露 \(O(N^2)\) 稀疏优势拐点</td>
+            </tr>
+            <tr>
+              <td><strong>2. 硬件与卡数</strong></td>
+              <td><span class="badge b-info">分图维度</span></td>
+              <td><b>B200</b> (180G SM100 NVLink5)、<b>H800</b> (80G SM90 NVLink 400GB/s)、<b>H20 / H20-3e</b> (96G 或 141G SM90 NVLink 900GB/s)。单实例扫 <code>1 / 2 / 4 / 8 卡</code>；整机 8 卡按副本拆分 <code>8×1 / 4×2 / 2×4 / 1×8</code>。宿主机 RAM 要求 ≥384 GB（防 offload 缺页）。</td>
+              <td>每硬件一张 Pareto 图 + 一张显存红线图；测 H800 弱 NVLink 通信代价</td>
+            </tr>
+            <tr>
+              <td><strong>3. 引擎与版本</strong></td>
+              <td><span class="badge b-info">主线对比</span></td>
+              <td><b>SGLang Diffusion</b>（锁定最新 main SHA，区分 <code>quality=exact / lossless</code>，测 <code>--enable-torch-compile</code> 与 BCG 开关）vs <b>vLLM-Omni</b>（锁定 nightly SHA，区分 <code>FLASH_ATTN (FA3/FA4)</code> vs <code>TRTLLM_ATTN</code>，默认开 regional compile）。补充 Diffusers 单点作 PSNR/速度锚点。</td>
+              <td>剥离框架融合/调度差异 vs 算法差异</td>
+            </tr>
+            <tr>
+              <td><strong>4. 并行拓扑</strong></td>
+              <td><span class="badge b-info">核心扫描</span></td>
+              <td>DiT：<code>Ulysses SP (1/2/4/8)</code>、<code>TP (1/2/4)</code>、<code>TP×Ulysses</code>（如 4×H800 的 <code>TP2×U2</code> vs <code>FSDP+U4</code>）、跨机才测 Ring。Text Encoder (Qwen3-VL-32B, ~51.5G)：SGLang <code>encoder-parallel=auto(fold)/replicate</code> vs vLLM <code>--text-encoder-tp-size N</code>。VAE：<code>tile</code> 分块并行。</td>
+              <td>H800 80G 必须靠 TP/FSDP 装下；测通信与显存折中</td>
+            </tr>
+            <tr>
+              <td><strong>5. Offload 与显存优化</strong></td>
+              <td><span class="badge b-info">显存轴扫描</span></td>
+              <td>① 全常驻 (No Offload)；② <b>AdaLN 卸载</b>（SGLang <code>--minimax-h3-adaln-online</code> / Sidecar，立省 <b>24.2 GiB</b> 零精度损失）；③ <b>仅 Text-Encoder Layerwise Offload</b>（DiT 常驻，极低延迟代价）；④ <b>DiT Layerwise / vLLM DLO</b>（<code>resident-layers</code> 调参，适配单卡 80G/96G）；⑤ Whole-Module CPU Offload。</td>
+              <td>回答单卡 H800/H20 能否跑通及吞吐损失多少</td>
+            </tr>
+            <tr>
+              <td><strong>6. 精度与在线量化</strong></td>
+              <td><span class="badge b-warn">近似维度</span></td>
+              <td>① <b>BF16/FP32 原生</b>（真值基线）；② <b>Online FP8</b>（H20/H800 走 per-channel FP8；B200 在 SGLang/VDN 走 <code>MXFP8</code> 块缩放，实测 B300 显存从 83.6→51.9 GB，省 38%）；③ 可选扩展：SGLang <code>convrot_int8</code> / <code>NVFP4</code>。</td>
+              <td>显存压缩幅度 + H20/B200 算力翻倍收益 + 质量漂移</td>
+            </tr>
+            <tr>
+              <td><strong>7. 并发与批处理</strong></td>
+              <td><span class="badge b-warn">专项轴</span></td>
+              <td>① <b>C1 基准</b>（所有点必测，测稳态 p50/p90、stage 分解：TextEnc / DiT / VAE / MP4）；② <b>整机 DP 多副本</b>（真吞吐曲线）；③ <b>单实例 C=1/2/4 排队 + vLLM <code>--step-execution --max-num-seqs 4</code></b>（在 1–2 个代表配置上验证突发 vs 泊松到达队列延迟）。</td>
+              <td>区分真实吞吐提升与纯排队延迟</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>SGLang Diffusion vs vLLM-Omni 能力对照（MiniMax-H3 实情，2026-12）</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>能力 / 特性</th>
+              <th>SGLang Diffusion</th>
+              <th>vLLM-Omni</th>
+              <th>调研注意要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>稠密默认后端</strong></td>
+              <td>cuDNN / FA3 / FA4，<code>quality=lossless</code> 融合 RMSNorm+AdaLN、QK-Norm+RoPE</td>
+              <td>Blackwell 默认 <code>TRTLLM_ATTN</code>（与 FA4 差 &lt;2%）；SM90 用 <code>FLASH_ATTN</code> + regional compile</td>
+              <td>5s B200 8卡两者极接近：vLLM <b>20.08s</b> vs SGLang <b>20.40s</b></td>
+            </tr>
+            <tr>
+              <td><strong>AdaLN 省显存</strong></td>
+              <td>支持 offline sidecar 与 <code>--minimax-h3-adaln-online</code> (-24.2 GiB，bit-exact)</td>
+              <td>支持 Exact AdaLN reuse + 默认 SM120 卸载 / 显式 offload + sidecar</td>
+              <td>在 80G H800 / 96G H20 上是无损降显存头号武器</td>
+            </tr>
+            <tr>
+              <td><strong>Offload 机制</strong></td>
+              <td><code>--layerwise-offload-components dit,text_encoder</code> + <code>resident-layers</code> + <code>prefetch</code></td>
+              <td><code>--diffusion-offload-config</code> (layer/module) + <code>DLO (--dlo-no-use-allgather)</code></td>
+              <td>需统一测量 <b>NVML 高频峰值 + PyTorch max_memory_allocated</b></td>
+            </tr>
+            <tr>
+              <td><strong>Training-Free 稀疏</strong></td>
+              <td>原生内置 <code>subblock_sparse_attn</code>、<code>sol_attn</code>、<code>cube_sparse_attn</code>、<code>sage_attn</code></td>
+              <td><code>TRTLLM_ATTN</code> 内置 <code>skip_softmax</code> + <code>SAGE FP8/INT8</code>（无 SubBlock/Sol/Cube）</td>
+              <td>两大框架的训练免微调稀疏生态几乎互补！</td>
+            </tr>
+            <tr>
+              <td><strong>Post-Train 稀疏权重</strong></td>
+              <td><code>FastH3 V2/Omni</code> (<code>video_sparse_attn_h3</code>, Ulysses)、<code>VDN-H3</code> (<code>hybrid_window_attn_h3</code>, <b>支持 Ulysses+MXFP8</b>)</td>
+              <td><code>FastH3 V1/V2/Omni</code> (<code>FASTVIDEO_VSA</code>)、<code>VDN-H3</code> (<code>VDNH3_ATTN</code>, <b>仅支持 TP，禁 Ulysses</b>)</td>
+              <td>VDN-H3 在 SGLang 上多卡效率显著更高（U8 88–91% 效率）</td>
+            </tr>
+            <tr>
+              <td><strong>步数缓存 (正交)</strong></td>
+              <td><code>Cache-DiT</code> (<code>quality=high</code> 审计档 / 手动配置)、<code>Spectrum</code></td>
+              <td><code>Cache-DiT</code> + <code>TaylorSeer</code>、<code>TeaCache</code></td>
+              <td>必须在图表中与「纯稀疏注意力」拆开标记</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: Q2 TRAINING-FREE SPARSE + EVAL ==================== -->
+  <section class="panel" id="tab-q2">
+    <div class="card">
+      <div class="card-title">
+        <span>Q2：MiniMax-H3 SOTA Training-Free 稀疏注意力全景</span>
+        <span class="badge b-info">零重训 · 直接作用原版 H3 权重</span>
+      </div>
+      <p class="sub">区分「已在 SGLang/vLLM-Omni 开箱即用」与「最新论文/ComfyUI 强 SOTA」，并统一在 5s 主测 + 10s/15s 复核下测出真实端到端加速与质量损耗。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:125px;">算法 &amp; 状态</th>
+              <th>核心数学 / 算法原理</th>
+              <th style="width:125px;">框架与硬件支持</th>
+              <th style="width:165px;">公开加速与质量锚点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SubBlock Sparse</strong><br><span class="badge b-ok">SGLang 原生</span></td>
+              <td>将 64×64 Q/K 块再细分为 <code>n_q=4 × n_k=4</code> 子块，用 <code>log Σ exp(μ_Q·μ_K·s)</code> 直接估计未归一化 Softmax 质量做 Top-K 选块；路由开销仅 0.5% DiT 时间。BF16 走 FlashInfer <code>bsa_attn_blk64_fwd</code>，SM90 可切 <code>sage_fp8</code> (SpargeAttn)。</td>
+              <td>SGLang (<code>subblock_sparse_attn</code>)<br>SM90 / SM100 / SM120；支持 Ulysses</td>
+              <td>8×H200 T2VA: 5s <b>1.28×</b> (39.7→30.9s, SSIM 0.80)、10s <b>1.46×</b> (112.4→77.1s, SSIM 0.83)<sup>[LMSYS]</sup>；8×B200 DiT 1.14–1.22×</td>
+            </tr>
+            <tr>
+              <td><strong>Sol-Attn (Sol-H3)</strong><br><span class="badge b-ok">SGLang 原生</span></td>
+              <td>NVIDIA 提出：单遍 online-softmax 内按每 Q 块自适应阈值 <code>mean + τ·std</code> 实时选块；入选块精确算，跳过块用池化 K/V 摘要做低成本补偿。无独立路由落盘，可接 <code>sage_then_sol</code> 混合前步。</td>
+              <td>SGLang (<code>sol_attn</code>) / ComfyUI<br>BF16, head_dim=128</td>
+              <td>14.4s 20步 (≈20.8%密度): DiT <b>2.28×</b>, PSNR 21.26 dB, SSIM 0.74, LPIPS 0.19<sup>[Spark论文复现]</sup>；端到端宣称最高 2.1×</td>
+            </tr>
+            <tr>
+              <td><strong>TRTLLM Skip-Softmax (+SAGE)</strong><br><span class="badge b-ok">vLLM 原生</span></td>
+              <td>沿用 BLASST 思路：完成 QK GEMM 后，若块最大分显著低于当前 running-max（由 <code>threshold</code> 控），动态跳过该 tile 的 Softmax 与 P×V；用 <code>disabled_until_timestep</code> 保护高噪前步。可叠 SAGE FP8/INT8。</td>
+              <td>vLLM-Omni (<code>TRTLLM_ATTN</code>)<br>Blackwell (B200) 首选；支持 Ulysses</td>
+              <td>8×B300: 单开保守档(0.05/0.97) <b>1.084×</b> (LPIPS <b>0.092</b> 极保真)；叠 SAGE FP8 <b>1.237×</b> (LPIPS 0.375)<sup>[vLLM Blog]</sup></td>
+            </tr>
+            <tr>
+              <td><strong>Cube Sparse Attn</strong><br><span class="badge b-ok">SGLang 原生</span></td>
+              <td>视频按 <code>(4,4,4)</code> 3D 时空立方体均值池化，按步级 <code>topk_ratio_list</code> 选块后用 PyTorch FlexAttention 执行，文本/音频稠密。当前路由有两次排序，短序列易负优化。</td>
+              <td>SGLang (<code>cube_sparse_attn</code>)<br>全 CUDA 通用，无三方 kernel；支持 Ulysses</td>
+              <td>PR 基准 4s 8步反慢于 Dense；作为 3D 静态粗块下界对照，也是我们 FlashTopK 算法改造靶点</td>
+            </tr>
+            <tr>
+              <td><strong>Spark-H3 (Spark-Attn)</strong><br><span class="badge b-warn">强论文 SOTA</span></td>
+              <td><code>arXiv:2611.24256</code>：① <b>Spark-Reblock</b> 按注意力偏好递归重排 token 保持规整块形；② <b>Spark-Reweight</b> 以全局均值 Query 为锚构造加权压缩 K/V 与 logit 偏置，修正跳过块质量低估。</td>
+              <td>Diffusers / ComfyUI 开源<br>建议本轮拉取复现单/多卡对标点</td>
+              <td>14.4s 20步: 10%密度 DiT <b>2.49×</b> (PSNR <b>24.81 dB</b> / SSIM 0.83 / LPIPS 0.12)；20%密度 <b>2.26×</b> (<b>26.76 dB</b> / 0.86 / 0.09)</td>
+            </tr>
+            <tr>
+              <td><strong>StripeAttn</strong><br><span class="badge b-warn">强论文 SOTA</span></td>
+              <td><code>arXiv:2612.12344</code>（音视频专用）：利用远帧注意力沿「连续时间空间条带」集中的规律，结合局部窗 + 文本/音频/视频多模态路由 + 零拷贝 Paged FA3，文本与音频全程精确。</td>
+              <td>独立开源实现 (FA3 SM90)<br>适配 H800/H20 极佳，建议纳入对比</td>
+              <td>4×H100 10.1s 49步: E2E <b>1.767×</b>，VBench <b>80.74% → 82.21%</b>，KVD/FAD/CLAP 与音画同步全面领先</td>
+            </tr>
+            <tr>
+              <td><strong>CubeSA</strong><br><span class="badge b-muted">前沿 Top-P</span></td>
+              <td><code>arXiv:2612.25814</code>：64-token 3D Query cube 共享 token 级 <b>Top-P</b> KV 索引（直方图估阈值），90% 稀疏下 mass recall 达 87.5%（高于 64×64 块级 oracle 76.0%）。</td>
+              <td>论文参考基线（与我们后续 FlashTopP 高度同源）</td>
+              <td>侧重长视频高稀疏质量保持；若代码开源则补测同条件对比</td>
+            </tr>
+            <tr>
+              <td><strong>正交组：Cache-DiT / TeaCache</strong><br><span class="badge b-muted">非稀疏·对照</span></td>
+              <td>跳过/复用相邻去噪步的 DiT 残差特征，而非稀疏化单步注意力；生产中常与 SubBlock/Sol 叠加（如 <code>SubBlock 0.75 + Cache-DiT stride</code>）。</td>
+              <td>SGLang (<code>quality=high</code> / <code>SGLANG_CACHE_DIT_*</code>) &amp; vLLM-Omni</td>
+              <td>8×H200 T2VA 5s: 单开保守 Cache-DiT <b>1.42×</b> (SSIM 0.90)；叠加 SubBlock 0.75 达 <b>2.62× vs lossless</b> (15.16s, SSIM 0.77)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>双轨质量评估体系 &amp; 报告图像/音频对比产出规范</span>
+        <span class="badge b-warn">防 PSNR 误判 + 必测音频同步</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="mini-card">
+          <h4>Track A · 同种子轨迹保真度 <span class="badge b-info">Training-Free 主判据</span></h4>
+          <ul>
+            <li><b>参照基线</b>：必须是<b>同引擎、同精度、同种子 Dense Lossless</b>（注：SGLang 实测 <code>exact</code> 与 <code>lossless</code> 仅舍入误差经 50 步就降到 PSNR 17.85 dB / SSIM 0.66，跨引擎算 PSNR 无意义）。</li>
+            <li><b>视频指标</b>：逐帧 <code>PSNR (dB) ↑</code>、<code>SSIM ↑</code>、<code>LPIPS ↓</code>（覆盖 20 条主测 prompt 均值 + p10 最差样本）。</li>
+            <li><b>音频指标</b>：32kHz 立体声 Mel 频谱余弦相似度、RMS 能量比、STFT 误差。</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>Track B · 感知生成与音画同步 <span class="badge b-ok">Post-Train &amp; 综合主判据</span></h4>
+          <ul>
+            <li><b>视觉质量</b>：<code>VBench-16</code> 总分 + 关键子项（主体一致性、运动平滑度、动态程度、成像质量）、<code>CLIP / TV-IB</code> 图文一致性。</li>
+            <li><b>音画语义与同步</b>：<code>CLAP</code>（文本-音频对齐）、<code>FAD</code>（音频分布距离）、<code>SynchFormer / AV-Sync</code>（敲击/倒水/拍球声画时序对齐）。</li>
+            <li><b>人工盲评</b>：抽取 5 条压力场景（高动态、细纹理、强声画同步）做双盲胜率抽检。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:700;margin-bottom:4px;">最终报告每条压力 Prompt 自动生成的「图像 + 误差热图 + 音轨对照卡片」结构预览：</div>
+      <div class="vdiff-grid">
+        <div class="vdiff-pane">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+            <span>Dense BF16 (参考基准)</span><span class="mono">37.1s · ∞ dB</span>
+          </div>
+          <div class="vdiff-frame" style="background:linear-gradient(135deg,rgba(37,99,235,0.12),rgba(16,185,129,0.12));">
+            6 帧 Contact Sheet + 4× 局部放大 Crop
+          </div>
+          <div style="font-size:10px;color:var(--muted-foreground,#71717a);">音频 Mel 频谱 &amp; 冲击波形峰值对齐线</div>
+          <div class="vdiff-spec"></div>
+        </div>
+        <div class="vdiff-pane">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+            <span>SubBlock / Sol / Spark</span><span class="mono">PSNR · SSIM · LPIPS</span>
+          </div>
+          <div class="vdiff-frame" style="background:linear-gradient(135deg,rgba(217,119,6,0.12),rgba(37,99,235,0.1));">
+            同帧同坐标 4× Crop + |ΔRGB|×10 残差热力图
+          </div>
+          <div style="font-size:10px;color:var(--muted-foreground,#71717a);">Mel ΔSpec 余弦 &amp; 声画延迟 Δms 标注</div>
+          <div class="vdiff-spec" style="opacity:0.55;"></div>
+        </div>
+        <div class="vdiff-pane">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+            <span>FastH3 VSA / VDN-H3</span><span class="mono">VBench · CLAP · AV-Sync</span>
+          </div>
+          <div class="vdiff-frame" style="background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(168,85,247,0.12));">
+            同 Prompt 6 帧动态连贯性 + 物理细节特写
+          </div>
+          <div style="font-size:10px;color:var(--muted-foreground,#71717a);">完整音频波形 + 静音/破音/失步自动告警</div>
+          <div class="vdiff-spec" style="opacity:0.45;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: Q3 POST-TRAIN SPARSE WEIGHTS ==================== -->
+  <section class="panel" id="tab-q3">
+    <div class="callout">
+      <strong>Q3 最关键的实验设计原则：必须把「稀疏注意力单步加速 (s/NFE)」与「步数蒸馏加速 (50步→8/4步)」彻底剥离！</strong>
+      直接拿 8 步 FastH3 对比 50 步 Dense H3，会把 6.25× 步数压缩与 1.3–2.9× 稀疏注意力混为一谈。本计划通过三组对照彻底拆清：
+      (1) <b>VDN-H3 50 步权重</b> (<code>stage-b-step-2000</code>) vs 50 步 Dense H3；
+      (2) <b>FastH3 V1/V2 开启 VSA</b> vs <b>同权重强切 Dense FA</b>（官方已验证支持）；
+      (3) <b>纯步数蒸馏无稀疏对照组</b>（PAI PDD 8 步 / LightX2V Turbo 8 步）同台画入 Pareto 大图。
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>MiniMax-H3 已开源 Post-Train 稀疏 / 混合注意力权重清单</span>
+        <span class="badge b-ok">均可下载权重实测</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:135px;">权重仓库 &amp; 形态</th>
+              <th style="width:95px;">任务 / 步数</th>
+              <th>稀疏 / 混合注意力原理</th>
+              <th style="width:110px;">框架支持</th>
+              <th style="width:160px;">公开实测速度锚点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>VDN-H3</strong><br><code>OpenVDN/vdn-minimax-h3</code><br><span class="badge b-ok">双阶段权重</span></td>
+              <td>T2VA + FL2VA<br><b>50步</b> (4.3G)<br><b>8步</b> (5.1G)</td>
+              <td><b>Video DeltaNet 混合架构</b>：视频自注意力拆为两路——① 局部滑窗精确 Softmax（5 潜在帧一块，看自身±1 块，首尾帧/文本/音频全稠密，带 per-head sigmoid gate）；② 窗外走正反双向帧级线性 <b>Video Delta Attention</b>。原骨干冻结，零改结构直接挂分支+LoRA。</td>
+              <td>SGLang (<code>hybrid_window_attn_h3</code>, Ulysses+MXFP8)<br>vLLM (<code>VDNH3_ATTN</code>, 仅 TP)</td>
+              <td>14.4s 345f:<br>1×B200 单步 <b>7.27 vs 16.74s (2.3×纯注意力)</b>；<br>SGLang 8×B200 MXFP8 <b>0.85s/NFE</b>，8步 E2E <b>~8.2s</b> (76.9G/GPU)</td>
+            </tr>
+            <tr>
+              <td><strong>FastH3 8-Step V2</strong><br><code>FastVideo/FastVideo-FastH3-8-Step-V2</code><br><span class="badge b-ok">全量权重</span></td>
+              <td>T2VA only<br><b>8步</b> DMD2<br>(shift 10/3)</td>
+              <td><b>VSA-H3 (Video Sparse Attention)</b>：视频按 <code>(4,4,4)</code> 64-token 3D 块划分，含训练得到的 <code>to_gate_compress</code> 粗粒度压缩分支 + Top-K 细粒度块稀疏（训练稀疏率 <b>80%</b>）；文本/音频前缀默认 exempt 稠密。SM100 走原生 tcgen05 kernel，SM90 走 Triton tile-64。</td>
+              <td>SGLang (<code>video_sparse_attn_h3</code>, Ulysses)<br>vLLM-Omni (<code>FastH3-V2</code>)</td>
+              <td>4×GB300 1K prompt:<br>5s <b>5.20s</b> / 10s <b>10.74s</b> / 15s <b>18.24s</b> (94–100G/GPU)；<br>4×H200: VSA 比同权重 Dense FA 快 <b>~25%</b> (10.0 vs 12.6s)</td>
+            </tr>
+            <tr>
+              <td><strong>FastH3 4-Step V1</strong><br><code>FastH3-4-step-Preview-v1-VSA-DataFree</code><br><span class="badge b-info">全量+LoRA+Dense消融</span></td>
+              <td>T2VA only<br><b>4步</b> DMD2<br>90% VSA 稀疏</td>
+              <td>同 VSA-H3，tile 64、90% 稀疏；且官方同步发布了 <b>Dense-DataFree 4 步消融权重</b>，适合直接横向量化「纯 VSA 90% 稀疏在 5s/10s/15s 上的净加速」。</td>
+              <td>SGLang &amp; vLLM-Omni (<code>FASTVIDEO_VSA</code>)</td>
+              <td>1×B200 VSA vs Dense:<br>5s <b>16.2 vs 18.3s (1.13×)</b><br>10s <b>31.1 vs 50.2s (1.61×)</b><br>15s <b>47.2 vs 91.3s (1.93×)</b></td>
+            </tr>
+            <tr>
+              <td><strong>FastH3 Omni V1</strong><br><code>FastVideo-FastH3-Omni-8-Step-V1</code><br><span class="badge b-muted">Ref2VA 扩展</span></td>
+              <td>Ref2VA only<br><b>8步</b> PDD<br>90% VSA</td>
+              <td>PDD 并行解码蒸馏 (32→8 融合头) + 128-token <code>(4,4,8)</code> VSA；每条参考视频独立分区保留 10% tile，单图/文本/音频稠密。</td>
+              <td>SGLang &amp; vLLM-Omni</td>
+              <td>5s 768p 图像参考: 4×B200 <b>10.3s</b>；2×H200 <b>39.0s</b>（本轮列为二期 Ref2VA 扩展）</td>
+            </tr>
+            <tr>
+              <td><strong>LightX2V Turbo-SLA</strong><br><code>lightx2v/Minimax-h3-Turbo-SLA</code><br><span class="badge b-warn">SLA 85% LoRA</span></td>
+              <td>T2VA + FL2VA<br><b>4步</b> LoRA<br>(shift 6/3)</td>
+              <td><b>SLA (Sparse-Linear Attention)</b>：将注意力块按重要性分为 Critical (保留 15% 走 Sage2/FA 精确算) + Marginal (走线性注意力分支) + Negligible (丢弃)，以 LoRA 形式微调适配。</td>
+              <td>LightX2V / ComfyUI（SGLang/vLLM 暂未原生内置）</td>
+              <td>RTX 5090 LightX2V 实测约 <b>~2.5×</b> 加速；建议本轮单列 LightX2V 对照点接入大图</td>
+            </tr>
+            <tr>
+              <td><strong>Veda-Sparse</strong><br><code>Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE</code><br><span class="badge b-warn">外挂预测器</span></td>
+              <td>T2VA/FL2VA/R2VA<br><b>任意步数</b><br>(90% 稀疏)</td>
+              <td><b>非 LoRA、不改主干权重</b>：从全注意力蒸馏出一个极轻量级块重要性预测器，预测 Top-10% tile 后只算稀疏块；原生兼容任意 LoRA 与步数，极具研究参考价值。</td>
+              <td>ComfyUI / Miowtion（需轻量桥接脚本接入评测）</td>
+              <td>配 Turbo LoRA:<br>RTX PRO 6000 14.4s 注意力 <b>6.79×</b> / E2E <b>3.12×</b>；4090 5s <b>1.77×</b> / 10s <b>2.42×</b> / 15s <b>2.82×</b></td>
+            </tr>
+            <tr>
+              <td><strong>纯步数蒸馏对照组</strong><br>PAI PDD 8步 / Turbo / pi-H3<br><span class="badge b-muted">无稀疏·基线</span></td>
+              <td>8步 (PDD)<br>2/4步 (pi-H3)<br>6步 (Pika)</td>
+              <td>不含稀疏注意力（pi-H3 还用 DWD 像素头跳过 Video VAE，2 步 2×H200 达 6.8s）。放入大图作为「只压步数不稀疏」的上限参照线，检验 VSA/VDN/SLA 的额外贡献。</td>
+              <td>SGLang &amp; vLLM-Omni 均支持</td>
+              <td>pi-H3 2×H200 5s: 2步 <b>6.8s</b> / 4步 <b>12.3s</b>；PAI PDD 8步待测三卡实测点</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4>拆解实验 A：单步净加速</h4>
+        <p>固定 50 步或 8 步，记录 <code>Steady s/NFE</code>（剔除首步冷启动），直接比较 Dense FA vs VDN-50 vs VSA-80% vs VSA-90% vs Veda 在 5s/10s/15s 随序列长度 \(N\) 的斜率。</p>
+      </div>
+      <div class="mini-card">
+        <h4>拆解实验 B：长序列拐点</h4>
+        <p>5s (37.7k tokens) 时 DiT 投影+VAE+通信占比大，稀疏收益被稀释；10s (74k) / 15s (110k) 时 Attention 冲向 75–85%，VDN 线性分支与 VSA 90% 的真实差距才会彻底拉开。</p>
+      </div>
+      <div class="mini-card">
+        <h4>拆解实验 C：质量-成本 Pareto</h4>
+        <p>在相同 E2E 延迟下（例如 ~10–15s 档位），对比「50 步 Dense + 8 卡」vs「50 步稀疏 + 4 卡」vs「8 步 VDN/FastH3 + 2 卡」的 VBench、音频同步与单条视频 GPU 成本。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: ROADMAP & DECISIONS ==================== -->
+  <section class="panel" id="tab-plan">
+    <div class="card">
+      <div class="card-title">
+        <span>四阶段迭代执行路线图 &amp; 算力预算估算</span>
+        <span class="badge b-info">可先跑完 Phase 0–1 立刻出首版大图</span>
+      </div>
+      <div class="phase-row">
+        <div class="phase-tag">Phase 0<br>锚点校准</div>
+        <div>
+          <strong>统一基准容器、Prompt 集与采集器（1 天）</strong>
+          <div class="sub" style="margin:2px 0 0;">固定 SGLang / vLLM-Omni 镜像 SHA、下载 <code>MiniMax-H3 (FL2VA)</code> + <code>VDN-H3</code> + <code>FastH3 V2/V1</code>；跑通 <code>h3-v2.yaml</code> 5s 20-prompt 驱动与 100ms 级 NVML + PyTorch 显存/功耗采集器，B200 复现 InferenceX 锚点（误差 &lt;3%）。</div>
+        </div>
+        <div class="mono" style="text-align:right;">~8 GPU·h</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-tag">Phase 1<br>Q1 扫描</div>
+        <div>
+          <strong>三硬件 × 双框架 × 并行 / Offload / 量化 / 副本全矩阵（2–3 天）</strong>
+          <div class="sub" style="margin:2px 0 0;">B200 / H800 / H20 分别扫 1/2/4/8 卡 + 8 卡 DP 多副本 + AdaLN/Layerwise Offload + FP8/MXFP8，加测 vLLM <code>step-execution</code> 并发专项。<b>产出三硬件首版 InferenceX Pareto 主图 + 显存红线图</b>。</div>
+        </div>
+        <div class="mono" style="text-align:right;">B200 ~24h<br>H800 ~36h<br>H20 ~48h*</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-tag">Phase 2<br>Q2 稀疏</div>
+        <div>
+          <strong>Training-Free 稀疏注意力实测 + 图像/音频对比报告（2–3 天）</strong>
+          <div class="sub" style="margin:2px 0 0;">三硬件实测 <code>SubBlock (0.75/0.80, +sage_fp8)</code>、<code>Sol-Attn (τ=1.0/1.3)</code>、<code>Cube Sparse</code>、<code>TRTLLM Skip-Softmax (+SAGE)</code>，以及 <code>Spark-H3</code> &amp; <code>StripeAttn</code> 对照组；补跑 10s/15s 复核与 <code>Cache-DiT</code> 叠加组。自动产出 <b>PSNR/SSIM/LPIPS + VBench + CLAP/AV-Sync + 关键帧/误差热图/频谱对照卡片</b>。</div>
+        </div>
+        <div class="mono" style="text-align:right;">B200 ~20h<br>H800 ~30h<br>H20 ~36h*</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-tag">Phase 3<br>Q3 权重</div>
+        <div>
+          <strong>Post-Train 稀疏权重双轴拆解 + 最终交互式 HTML 总报告（2 天）</strong>
+          <div class="sub" style="margin:2px 0 0;">实测 <code>VDN-H3 (50步 + 8步)</code>、<code>FastH3 V2 (8步 VSA vs Dense)</code>、<code>FastH3 V1 (4步 VSA vs Dense)</code>、<code>PAI PDD 8步</code> 对照，按需补 <code>LightX2V Turbo-SLA</code> / <code>Veda-Sparse</code>。全部合入三硬件统一交互式大图，并凝练出面向我们 <b>FlashTopK / FlashTopP / Error-Bounded Attn</b> 的算法立项结论。</div>
+        </div>
+        <div class="mono" style="text-align:right;">三卡合计<br>~30 GPU·h</div>
+      </div>
+      <div style="font-size:10.5px;color:var(--muted-foreground,#71717a);margin-top:6px;">
+        *注：H20 单条 5s BF16 耗时 ~315s，建议采用「5 条核心 Prompt 扫配置矩阵 + Top 配置补齐 20 条全集」的分层策略，可将 H20 算力消耗压缩 60% 以上。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>下一轮迭代：请你拍板的 5 个关键问题（可点选作为下轮反馈）</span>
+        <span class="badge b-warn">确认后立即锁表开工</span>
+      </div>
+
+      <div class="chk-item">
+        <div class="chk-num">1</div>
+        <div class="chk-body">
+          <div class="chk-q">三台机器的精确卡数、单卡显存与互联拓扑？</div>
+          <div class="chk-desc">尤其 <b>H20 是 96 GB 还是 H20-3e 141 GB</b>（决定 4 卡 BF16 是否必须 TP/Offload），以及 H20 / H800 / B200 各自能否整机给到 8 卡、是否 NVLink/NVSwitch、宿主机内存是否 ≥384 GB。</div>
+          <div class="opt-chips" data-q="1">
+            <span class="opt-chip selected">默认假设：三者均单机 8×NVLink，H20 先按 96G/141G 兼顾设计</span>
+            <span class="opt-chip">部分机型仅 4 卡 / PCIe</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chk-item">
+        <div class="chk-num">2</div>
+        <div class="chk-body">
+          <div class="chk-q">Q2/Q3 是否只测 SGLang + vLLM-Omni 内置后端，还是纳入外部强 SOTA？</div>
+          <div class="chk-desc">两框架内置已覆盖 SubBlock / Sol-Attn / Cube / Skip-Softmax / FastH3-VSA / VDN-H3；但 <b>Spark-H3</b>（目前 Training-Free 质量-速度最优）、<b>StripeAttn</b>（音视频 VBench 最优）、<b>LightX2V Turbo-SLA</b> 与 <b>Veda-Sparse</b> 需在 Diffusers/LightX2V/ComfyUI 中跑对照点。</div>
+          <div class="opt-chips" data-q="2">
+            <span class="opt-chip selected">主框架全扫 + 外部强 SOTA 补关键对照点（推荐）</span>
+            <span class="opt-chip">首轮严格限定 SGLang / vLLM-Omni</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chk-item">
+        <div class="chk-num">3</div>
+        <div class="chk-body">
+          <div class="chk-q">大图里是否把「纯稀疏注意力」与「步数缓存 (Cache-DiT) / 量化 (FP8)」叠加组同图展示？</div>
+          <div class="chk-desc">生产部署往往叠加（如 FP8 + SubBlock + Cache-DiT），但学术调研需要看清每个技术单独的贡献。</div>
+          <div class="opt-chips" data-q="3">
+            <span class="opt-chip selected">同图展示，但提供交互开关按「纯稀疏 / 叠量化 / 叠缓存 / 后训练」分层筛选（推荐）</span>
+            <span class="opt-chip">首轮只测纯稀疏，不叠缓存</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chk-item">
+        <div class="chk-num">4</div>
+        <div class="chk-body">
+          <div class="chk-q">H20 上的 Prompt 规模与质量评测成本怎么折中？</div>
+          <div class="chk-desc">5s 20 条全跑在 4×H20 BF16 下单组配置就要 ~1.8 小时；而同算法的质量指标（PSNR/SSIM/VBench）在 B200/H800 上测一次基本可跨卡复用（仅核验数值一致性）。</div>
+          <div class="opt-chips" data-q="4">
+            <span class="opt-chip selected">性能：B200/H800 跑 20 条，H20 扫 5 条核心 + Top 补 20 条；质量统一在 B200 生成并全量评分（推荐）</span>
+            <span class="opt-chip">三卡全部跑满 20 条</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chk-item">
+        <div class="chk-num">5</div>
+        <div class="chk-body">
+          <div class="chk-q">是否需要把「我们后续自研 FlashTopK / FlashTopP 算子」的 Profiling 探针一起埋进 Phase 1–2？</div>
+          <div class="chk-desc">顺手采集真实 H3 QKV 分布与 Attention/Router/All-to-All 占比（<code>nsys / torch.profiler</code>），一份实验数据同时服务调研报告与下一篇论文立项。</div>
+          <div class="opt-chips" data-q="5">
+            <span class="opt-chip selected">顺手采集真实 QKV 分布与算子耗时拆解（推荐）</span>
+            <span class="opt-chip">先专注宏观黑盒调研报告</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  // ===== Tab switching =====
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ===== Decision chips toggle =====
+  document.querySelectorAll('.opt-chips').forEach(group => {
+    group.querySelectorAll('.opt-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        group.querySelectorAll('.opt-chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+      });
+    });
+  });
+
+  // ===== Hardware Datasets (1344x768, 5s/124f, 5.167s video) =====
+  // Every "pub: true" point is verified from InferenceX (2026-12), SGLang/vLLM docs, LMSYS blog, FastVideo blog, or H20-3e report.
+  // Every "pub: false" point is an explicitly marked PLANNED measurement target (projected region for visual layout only).
+  const CLIP_SEC = 5.1667;
+  const HW_DATA = {
+    b200: {
+      name: 'NVIDIA B200 (180 GiB HBM3e · SM100 · NVLink 5)',
+      capGB: 180,
+      subtitle: '主测 1344×768 · 5s (124f) · T2VA。实心点为 InferenceX (2026-12) 与 FastVideo 公开实测；虚线空心点为本轮计划在 B200 补齐的量化/Training-Free/VDN/FastH3-V2 实测曲线。',
+      xMax: 150,
+      kpis: [
+        { label: 'Dense 8×B200 最快延迟', val: '20.08 s', note: 'vLLM-Omni U8 (已测 · RTF 3.89)' },
+        { label: 'Dense 1×B200 单卡吞吐', val: '140.2', note: 'vsec/GPU·h (已测 · 132.8s)' },
+        { label: 'Post-Train 4步 VSA 最快', val: '6.10 s', note: '4×B200 FastH3 V1 (已测 · 762 vsec/GPU·h)' },
+        { label: '显存裕度 (180G)', val: '单卡可常驻', note: 'BF16 全量可跑；MXFP8 降 ~38%' }
+      ],
+      series: [
+        {
+          id: 'vllm-bf16', label: 'vLLM-Omni BF16 Dense (U1→U8)', color: 'var(--chart-1, #2563eb)', pub: true,
+          pts: [
+            { x: 132.81, y: 140.2, tag: '1× U1', src: 'InferenceX 2026-12-18 (20 prompts, C1)', mem: '~145 GB (待精测)' },
+            { x: 70.26,  y: 132.6, tag: '2× U2', src: 'InferenceX 2026-12-18 (20 prompts, C1)', mem: '~105 GB (待精测)' },
+            { x: 36.31,  y: 128.4, tag: '4× U4', src: 'InferenceX 2026-12-18 (20 prompts, C1)', mem: '~92 GB (待精测)' },
+            { x: 20.08,  y: 115.7, tag: '8× U8', src: 'InferenceX 2026-12-18 (20 prompts, C1)', mem: '~84 GB (参照 B300)' }
+          ]
+        },
+        {
+          id: 'sgl-bf16', label: 'SGLang BF16 Dense (U1→U8)', color: 'var(--chart-2, #0ea5e9)', pub: true,
+          pts: [
+            { x: 136.08, y: 137.0, tag: '1× U1', src: 'InferenceX 2026-12-01 (20 prompts, C1)', mem: '~145 GB (待精测)' },
+            { x: 72.12,  y: 129.3, tag: '2× U2', src: 'InferenceX 2026-12-02 (20 prompts, C1)', mem: '~105 GB (待精测)' },
+            { x: 37.06,  y: 125.8, tag: '4× U4', src: 'InferenceX 2026-12-01 (20 prompts, C1)', mem: '~92 GB (待精测)' },
+            { x: 20.40,  y: 114.0, tag: '8× U8', src: 'InferenceX 2026-12-02 (20 prompts, C1)', mem: '83.6 GB (B300 同架构)' }
+          ]
+        },
+        {
+          id: 'tf-plan', label: 'Q2 Training-Free 稀疏 (SubBlock/Sol/SkipSoftmax/Spark · 待测)', color: 'var(--chart-3, #f59e0b)', pub: false,
+          pts: [
+            { x: 96, y: 194, tag: '1× 稀疏(估)', src: '待实测：SubBlock 0.75 / Sol-Attn / Skip-Softmax / Spark-H3', mem: '≈Dense (+1–3 GB 路由)' },
+            { x: 52, y: 179, tag: '2× 稀疏(估)', src: '待实测：5s 加速受投影/VAE占比制约，10s/15s 显著放大', mem: '≈Dense' },
+            { x: 27, y: 172, tag: '4× 稀疏(估)', src: '待实测：同步产出 PSNR/SSIM/LPIPS/VBench 与帧热图', mem: '≈Dense' },
+            { x: 15.5, y: 150, tag: '8× 稀疏(估)', src: '待实测：含叠 FP8/MXFP8 与 Cache-DiT 扩展点', mem: '~53 GB (若叠 MXFP8)' }
+          ]
+        },
+        {
+          id: 'fasth3-v1', label: 'FastH3 V1 4步 VSA 90% (公开已测)', color: 'var(--chart-4, #10b981)', pub: true,
+          pts: [
+            { x: 16.2, y: 1148, tag: '1× VSA', src: 'FastVideo Blog (B200, 4-step VSA 90%, 5s)', mem: '~110 GB (待精测)' },
+            { x: 6.1,  y: 762,  tag: '4× VSA', src: 'FastVideo Blog (B200, 4-step VSA 90%, 5s)', mem: '~95 GB (参照 GB300)' },
+            { x: 6.84, y: 340,  tag: '8× VSA', src: 'FastVideo Blog (5s 4步在 8卡受固定开销反慢于 4卡)', mem: '~85 GB (待精测)' }
+          ]
+        },
+        {
+          id: 'fasth3-d', label: 'FastH3 V1 4步 Dense 消融 (公开已测)', color: 'var(--chart-5, #8b5cf6)', pub: true,
+          pts: [
+            { x: 18.3, y: 1016, tag: '1× Dense', src: 'FastVideo Blog (同 4步无 VSA，对比 VSA 16.2s = 1.13×；15s 达 1.93×)', mem: '~110 GB' },
+            { x: 6.8,  y: 684,  tag: '4× Dense', src: 'FastVideo Blog (同 4步无 VSA，对比 VSA 6.1s = 1.11×)', mem: '~95 GB' }
+          ]
+        },
+        {
+          id: 'vdn-plan', label: 'VDN-H3 8步 MXFP8 + FastH3 V2 8步 (5s 待测)', color: 'var(--chart-6, #ec4899)', pub: false,
+          pts: [
+            { x: 24, y: 775, tag: '1× VDN-8(估)', src: '待实测 (公开锚点为 14.4s: 1×B200 47.4s Denoise / 8×B200 8.2s E2E)', mem: '128.4 GB (14.4s 实测)' },
+            { x: 13.5, y: 689, tag: '2× VDN-8(估)', src: '待实测：含 VDN 50步纯注意力拆解点', mem: '102.7 GB (14.4s 实测)' },
+            { x: 7.8, y: 596, tag: '4× VDN/V2(估)', src: '待实测：对比 FastH3 V2 (4×GB300 5s=5.20s)', mem: '81.2 GB (14.4s 实测)' },
+            { x: 4.8, y: 484, tag: '8× VDN-8(估)', src: '待实测：检验 5s 实时门槛 (RTF < 1.0)', mem: '76.9 GB (14.4s 实测)' }
+          ]
+        }
+      ],
+      memBars: [
+        { label: '1× VDN BF16 (14.4s实测)', gb: 156.3, pub: true, note: 'SGLang 1×B200 14.4s 实测峰值' },
+        { label: '1× VDN MXFP8 (14.4s实测)', gb: 128.4, pub: true, note: 'SGLang 1×B200 MXFP8 实测' },
+        { label: '8× Dense BF16 enc=rep*', gb: 124.2, pub: true, note: 'SGLang 8×B300 FL2VA enc=replicate 实测' },
+        { label: '4× FastH3 V2 BF16*', gb: 94.5, pub: true, note: 'SGLang 4×GB300 5s 实测峰值' },
+        { label: '8× Dense BF16 enc=auto*', gb: 83.6, pub: true, note: 'SGLang 8×B300 FL2VA enc=auto(fold) 实测' },
+        { label: '8× VDN MXFP8 (14.4s实测)', gb: 76.9, pub: true, note: 'SGLang 8×B200 MXFP8 实测' },
+        { label: '8× Dense FP8 enc=auto*', gb: 51.9, pub: true, note: 'SGLang 8×B300 FP8 + fold 实测 (-38%)' }
+      ]
+    },
+    h800: {
+      name: 'NVIDIA H800 (80 GiB HBM3 · SM90 · NVLink 400 GB/s)',
+      capGB: 80,
+      subtitle: 'H800 无公开完整 H3 基准：实心点借用同 SM90/80G 架构的 H100 (InferenceX) 与 8×H200 (LMSYS SubBlock) 作参照锚点；虚线空心点为本轮在 H800 400GB/s NVLink 上的核心待测项。',
+      xMax: 165,
+      kpis: [
+        { label: '80G 显存红线', val: '1卡必 Offload', note: 'BF16 权重 >108G，无卸载需 ≥2卡 TP2' },
+        { label: 'SM90 H100 8卡参照', val: '39.35 s', note: 'TP2×U4 (已测 · 58.9 vsec/GPU·h)' },
+        { label: 'H800 关键差异点', val: 'NVLink 400G', note: '带宽为 H100 44%，TP/Ulysses 通信需重测' },
+        { label: 'H200 SubBlock 参照', val: '30.90 s', note: '8×H200 SubBlock 0.75 (1.28× vs lossless)' }
+      ],
+      series: [
+        {
+          id: 'h100-sgl', label: '参照：H100 SGLang BF16 (TP2×U1/2/4 · 已测)', color: 'var(--chart-1, #2563eb)', pub: true,
+          pts: [
+            { x: 144.89, y: 64.2, tag: '2× TP2', src: 'InferenceX 2026-12-01 (H100 80G 参照)', mem: '~70 GB (待 H800 实测)' },
+            { x: 74.17,  y: 62.7, tag: '4× TP2×U2', src: 'InferenceX 2026-12-01 (H100 80G 参照)', mem: '66.0 GB (SGLang H100 实测)' },
+            { x: 39.35,  y: 58.9, tag: '8× TP2×U4', src: 'InferenceX 2026-12-01 (H100 80G 参照)', mem: '~62 GB (待 H800 实测)' }
+          ]
+        },
+        {
+          id: 'h100-vllm', label: '参照：H100 vLLM-Omni BF16 (TP2×U1/2/4 · 已测)', color: 'var(--chart-2, #0ea5e9)', pub: true,
+          pts: [
+            { x: 144.92, y: 64.2, tag: '2× TP2', src: 'InferenceX 2026-12-07 (H100 80G 参照)', mem: '~72 GB' },
+            { x: 74.50,  y: 62.3, tag: '4× TP2×U2', src: 'InferenceX 2026-12-07 (H100 80G 参照)', mem: '~68 GB' },
+            { x: 39.54,  y: 58.6, tag: '8× TP2×U4', src: 'InferenceX 2026-12-07 (H100 80G 参照)', mem: '~64 GB' }
+          ]
+        },
+        {
+          id: 'h800-plan', label: 'H800 Dense BF16 / FP8 / FSDP / Offload (待实测)', color: 'var(--chart-3, #f59e0b)', pub: false,
+          pts: [
+            { x: 155, y: 60, tag: '2× TP2(估)', src: '待实测：并补 1×H800 (AdaLN+FP8 或 Layerwise Offload)', mem: '~68 GB / FP8 ~50 GB' },
+            { x: 80,  y: 58, tag: '4× TP2/FSDP(估)', src: '待实测：重点对比 TP2×U2 vs FSDP+U4 vs FP8+U4', mem: '57–66 GB' },
+            { x: 44,  y: 53, tag: '8× TP2×U4(估)', src: '待实测：量化 400GB/s NVLink 对 8卡扩展效率的影响', mem: '~55 GB' }
+          ]
+        },
+        {
+          id: 'h200-sub', label: '参照：8×H200 SubBlock / +Cache-DiT (LMSYS 已测)', color: 'var(--chart-4, #10b981)', pub: true,
+          pts: [
+            { x: 39.67, y: 58.6, tag: '8× Lossless', src: 'LMSYS 2026-08 (8×H200 U8, 5s T2VA)', mem: 'H200 141G 参照' },
+            { x: 30.90, y: 75.2, tag: '8× SubB 0.75', src: 'LMSYS 2026-08 (SSIM 0.8006, 1.28× vs lossless)', mem: 'H200 参照；H800 待测' },
+            { x: 29.49, y: 78.8, tag: '8× SubB 0.80', src: 'LMSYS 2026-08 (SSIM 0.7858, 1.35× vs lossless)', mem: 'H200 参照；H800 待测' },
+            { x: 15.16, y: 153.4, tag: '8× SubB+Cache', src: 'LMSYS 2026-08 (SubB 0.75 + Cache-DiT stride, SSIM 0.77)', mem: '叠加组，图内独立标色' }
+          ]
+        },
+        {
+          id: 'h800-pt', label: 'H800 Q3 Post-Train: FastH3 V2 / VDN-H3 / StripeAttn (待测)', color: 'var(--chart-6, #ec4899)', pub: false,
+          pts: [
+            { x: 24, y: 388, tag: '2× VDN/V2(估)', src: '待实测：SM90 Triton VSA-H3 + VDN FP8 + AdaLN offload', mem: '~55–68 GB' },
+            { x: 13.5, y: 344, tag: '4× VDN/V2(估)', src: '待实测：参考 4×H200 FastH3 V2 = 10.0s (U4)', mem: '~50–62 GB' },
+            { x: 8.5, y: 274, tag: '8× VDN/V2(估)', src: '待实测：测 80G 红线下最高可行吞吐前沿', mem: '~48–58 GB' }
+          ]
+        }
+      ],
+      memBars: [
+        { label: '1× Dense BF16 无卸载', gb: 135, pub: false, over: true, note: '超 80G 红线 (OOM)，必须 TP2 / FP8 / Layerwise Offload' },
+        { label: '4× H100 TP2+U2 BF16*', gb: 66.0, pub: true, note: 'SGLang 4×H100 实测峰值 (最快无损布局)' },
+        { label: '4× H100 FSDP+U4 BF16*', gb: 57.0, pub: true, note: 'SGLang 4×H100 实测峰值 (省 9 GB)' },
+        { label: '2× H800 TP2 FP8 (待测)', gb: 53.5, pub: true, note: 'vLLM TP2 FP8 实测 53.5 GiB vs BF16 68.5 GiB (-22%)' },
+        { label: '4× H100 TP4+U1 BF16*', gb: 49.8, pub: true, note: 'SGLang 4×H100 实测最低常驻峰值' },
+        { label: '1× H800 Layerwise Offload', gb: 38.0, pub: false, note: '待实测：流式 DiT + TextEnc 压入 80G 单卡' }
+      ]
+    },
+    h20: {
+      name: 'NVIDIA H20 (96 GiB) / H20-3e (141 GiB) · SM90 · NVLink 900 GB/s',
+      capGB: 96,
+      capGB2: 141,
+      subtitle: '实心点为 4×H20-3e (141G) 公开实测（SGLang 315.6s / vLLM 329.9s，C1→C4 吞吐锁死）；虚线空心点为本轮在 H20 重点探索的 FP8、稀疏注意力（算力受限区收益放大）与 Post-Train 权重。',
+      xMax: 840,
+      kpis: [
+        { label: '4×H20-3e BF16 实测', val: '315.6 s', note: 'SGLang U4 C1 (14.7 vsec/GPU·h · 96G峰值)' },
+        { label: '4×H20-3e C1→C4 现象', val: '11.4 clips/h', note: '吞吐零增长，中位延迟 315→788s' },
+        { label: '96G vs 141G 关键红线', val: '94.5–96.1G', note: '96G 版 H20 跑 U4 BF16 贴线 OOM，需 TP/FP8/AdaLN' },
+        { label: '算力受限区红利', val: 'FP8+稀疏放大', note: 'NVLink 宽(900G) 算力低，剪 FLOPs 收益高于 B200' }
+      ],
+      series: [
+        {
+          id: 'h20-sgl', label: 'SGLang 4×H20-3e BF16 C1→C2→C4 (已测)', color: 'var(--chart-1, #2563eb)', pub: true,
+          pts: [
+            { x: 315.63, y: 14.7, tag: '4× C1', src: 'H20-3e 实测报告 (U4, 11.39 clips/h, NVML 94.5–96.1G)', mem: '96.1 GiB (已测)' },
+            { x: 473.62, y: 14.7, tag: '4× C2排队', src: 'H20-3e 实测报告 (吞吐不变 11.40 clips/h, 排队增延迟)', mem: '96.1 GiB (已测)' },
+            { x: 788.42, y: 14.8, tag: '4× C4排队', src: 'H20-3e 实测报告 (吞吐不变 11.41 clips/h, 排队 2.5×)', mem: '96.1 GiB (已测)' }
+          ]
+        },
+        {
+          id: 'h20-vllm', label: 'vLLM-Omni 4×H20-3e BF16 C1→C2→C4 (已测)', color: 'var(--chart-2, #0ea5e9)', pub: true,
+          pts: [
+            { x: 329.89, y: 14.1, tag: '4× C1', src: 'H20-3e 实测报告 (U4, 10.91 clips/h)', mem: '~96 GiB' },
+            { x: 494.28, y: 14.2, tag: '4× C2排队', src: 'H20-3e 修复复测 (10.97 clips/h)', mem: '~96 GiB' },
+            { x: 822.19, y: 14.2, tag: '4× C4排队', src: 'H20-3e 修复复测 (11.00 clips/h)', mem: '~96 GiB' }
+          ]
+        },
+        {
+          id: 'h20-fp8', label: 'H20 4/8卡 FP8 + TP/Ulysses + AdaLN (待实测)', color: 'var(--chart-3, #f59e0b)', pub: false,
+          pts: [
+            { x: 205, y: 22.7, tag: '4× FP8(估)', src: '待实测：H20 FP8 Tensor Core 理论 2× BF16，降显存且提速', mem: '~62 GiB (稳过 96G 线)' },
+            { x: 112, y: 20.8, tag: '8× FP8(估)', src: '待实测：8卡 NVLink 900GB/s 扩展效率高', mem: '~55 GiB' }
+          ]
+        },
+        {
+          id: 'h20-sparse', label: 'H20 Q2 Training-Free 稀疏 (SubBlock+sage_fp8/Sol/Stripe · 待测)', color: 'var(--chart-4, #10b981)', pub: false,
+          pts: [
+            { x: 145, y: 32.1, tag: '4× 稀疏+FP8(估)', src: '待实测：SM90 支持 SubBlock sage_fp8 与 StripeAttn FA3', mem: '~64 GiB' },
+            { x: 82,  y: 28.4, tag: '8× 稀疏+FP8(估)', src: '待实测：含 10s/15s 复核（BF16 15s 原需 1867s！）', mem: '~56 GiB' }
+          ]
+        },
+        {
+          id: 'h20-pt', label: 'H20 Q3 Post-Train (VDN-H3 8步 / FastH3 V2 · 待测)', color: 'var(--chart-6, #ec4899)', pub: false,
+          pts: [
+            { x: 52, y: 89.4, tag: '4× VDN/V2(估)', src: '待实测：将 H20 5s 延迟从 5 分钟级压入 1 分钟内', mem: '~65 GiB (FP8)' },
+            { x: 30, y: 77.5, tag: '8× VDN/V2(估)', src: '待实测：检验 H20 商用延迟可行性', mem: '~58 GiB (FP8)' }
+          ]
+        }
+      ],
+      memBars: [
+        { label: '4× H20-3e U4 BF16 (实测)', gb: 96.1, pub: true, note: '已测 NVML 94.5–96.1 GiB：141G 稳过，96G 版贴线 OOM！' },
+        { label: '4× H20 U4 BF16+AdaLN卸载', gb: 72.0, pub: false, note: '待实测：在线 AdaLN 省 24.2 GiB，96G 版可全常驻无损跑' },
+        { label: '4× H20 TP2+U2 BF16', gb: 66.0, pub: false, note: '待实测：参照 H100 66.0 GB，稳过 96G 红线' },
+        { label: '4× H20 U4 FP8 (待测)', gb: 60.0, pub: false, note: '待实测：兼顾 96G 显存安全与 FP8 算力提速' },
+        { label: '4× H20 VDN-H3 FP8 (待测)', gb: 62.0, pub: false, note: '待实测：+4.3G 线性分支，8步混合注意力' },
+        { label: '1× H20 Layerwise Offload', gb: 45.0, pub: false, note: '待实测：单卡容量路径（非性能推荐）' }
+      ]
+    }
+  };
+
+  let curHW = 'b200';
+  let curMetric = 'vsh';
+  let curXScale = 'log';
+  let hiddenSeries = new Set();
+
+  function valY(vsh) {
+    return curMetric === 'vsh' ? vsh : +(vsh / CLIP_SEC).toFixed(2);
+  }
+  function unitY() {
+    return curMetric === 'vsh' ? 'vsec/GPU·h' : 'clips/GPU·h';
+  }
+
+  function renderAll() {
+    const hw = HW_DATA[curHW];
+    document.getElementById('hw-subtitle').textContent = hw.subtitle;
+    document.getElementById('mem-cap-badge').textContent = hw.capGB2
+      ? `红线：96 GiB (H20) / 141 GiB (H20-3e)`
+      : `红线：${hw.capGB} GiB`;
+
+    // KPIs
+    document.getElementById('hw-kpis').innerHTML = hw.kpis.map(k => `
+      <div class="kpi">
+        <div class="kpi-label">${k.label}</div>
+        <div class="kpi-val">${k.val}</div>
+        <div class="kpi-note">${k.note}</div>
+      </div>
+    `).join('');
+
+    renderPareto(hw);
+    renderMemory(hw);
+  }
+
+  function renderPareto(hw) {
+    const svg = document.getElementById('pareto-svg');
+    const wrap = document.getElementById('pareto-wrap');
+    const tt = document.getElementById('pareto-tt');
+    const W = Math.max(wrap.clientWidth || 680, 320);
+    const H = 310;
+    const pad = { t: 20, r: 28, b: 42, l: 58 };
+    const pw = W - pad.l - pad.r;
+    const ph = H - pad.t - pad.b;
+
+    const visibleSeries = hw.series.filter(s => !hiddenSeries.has(s.id));
+    let maxY = 10;
+    const allYs = [];
+    const allXs = [];
+    visibleSeries.forEach(s => s.pts.forEach(p => {
+      const yv = valY(p.y);
+      maxY = Math.max(maxY, yv);
+      allYs.push(yv);
+      allXs.push(p.x);
+    }));
+    const minYVal = allYs.length ? Math.min(...allYs) : 1;
+    const minXVal = allXs.length ? Math.min(...allXs) : 4;
+    const useLogY = (maxY / Math.max(minYVal, 0.1)) > 4;
+    const useLogX = curXScale === 'log';
+
+    const xMinLog = curHW === 'b200' ? 4 : (curHW === 'h800' ? 6 : 20);
+    const xMaxLog = curHW === 'b200' ? 180 : (curHW === 'h800' ? 200 : 1000);
+    const yMinLog = useLogY ? Math.pow(10, Math.floor(Math.log10(Math.max(minYVal * 0.72, 0.5)))) : 0;
+    const yMaxVal = useLogY ? Math.pow(10, Math.ceil(Math.log10(maxY * 1.25))) : maxY * 1.2;
+
+    const sx = x => {
+      if (useLogX) {
+        const lx = (Math.log10(Math.max(x, xMinLog)) - Math.log10(xMinLog)) / (Math.log10(xMaxLog) - Math.log10(xMinLog));
+        return pad.l + lx * pw;
+      }
+      return pad.l + (x / hw.xMax) * pw;
+    };
+    const sy = y => {
+      if (useLogY) {
+        const ly = (Math.log10(Math.max(y, yMinLog)) - Math.log10(yMinLog)) / (Math.log10(yMaxVal) - Math.log10(yMinLog));
+        return pad.t + ph * (1 - ly);
+      }
+      return pad.t + ph * (1 - y / yMaxVal);
+    };
+
+    let html = '';
+    // Grid X
+    const xTicks = useLogX
+      ? (curHW === 'b200' ? [5, 10, 20, 40, 80, 150] : (curHW === 'h800' ? [8, 15, 30, 60, 120, 180] : [30, 60, 120, 250, 500, 900]))
+      : Array.from({length: 6}, (_, i) => Math.round((hw.xMax / 5) * i));
+    xTicks.forEach(xv => {
+      const px = sx(xv);
+      if (px < pad.l - 2 || px > pad.l + pw + 2) return;
+      html += `<line x1="${px.toFixed(1)}" y1="${pad.t}" x2="${px.toFixed(1)}" y2="${pad.t + ph}" stroke="var(--border, #e4e4e7)" stroke-dasharray="3,3" stroke-width="1"/>`;
+      html += `<text x="${px.toFixed(1)}" y="${pad.t + ph + 16}" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground, #71717a)">${xv}s</text>`;
+    });
+
+    // Real-time line (5.17s) when inside domain
+    if ((!useLogX || 5.17 >= xMinLog) && 5.17 <= (useLogX ? xMaxLog : hw.xMax)) {
+      const rtfX = sx(5.17);
+      if (rtfX > pad.l + 4 && rtfX < pad.l + pw - 10) {
+        html += `<line x1="${rtfX.toFixed(1)}" y1="${pad.t}" x2="${rtfX.toFixed(1)}" y2="${pad.t + ph}" stroke="var(--success, #10b981)" stroke-dasharray="4,3" stroke-width="1.2" opacity="0.75"/>`;
+        html += `<text x="${(rtfX + 5).toFixed(1)}" y="${pad.t + 10}" font-size="9.5" font-weight="600" fill="var(--success, #10b981)">RTF=1 (5.17s)</text>`;
+      }
+    }
+
+    // Grid Y
+    let yTicks = [];
+    if (useLogY) {
+      const eMin = Math.round(Math.log10(yMinLog));
+      const eMax = Math.round(Math.log10(yMaxVal));
+      for (let e = eMin; e <= eMax; e++) {
+        yTicks.push(Math.pow(10, e));
+        if (e < eMax && Math.pow(10, e) * 3 < yMaxVal) yTicks.push(Math.pow(10, e) * 3);
+      }
+    } else {
+      for (let i = 0; i <= 4; i++) yTicks.push(+(yMaxVal * i / 4).toFixed(1));
+    }
+    yTicks.forEach(yv => {
+      const py = sy(yv);
+      if (py < pad.t - 2 || py > pad.t + ph + 2) return;
+      html += `<line x1="${pad.l}" y1="${py.toFixed(1)}" x2="${pad.l + pw}" y2="${py.toFixed(1)}" stroke="var(--border, #e4e4e7)" stroke-width="1"/>`;
+      const lbl = yv >= 1000 ? (yv/1000)+'k' : (yv < 10 ? yv.toFixed(1) : Math.round(yv));
+      html += `<text x="${pad.l - 7}" y="${(py + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--muted-foreground, #71717a)">${lbl}</text>`;
+    });
+
+    // Better direction hint
+    html += `<text x="${pad.l + pw - 4}" y="${pad.t + 11}" text-anchor="end" font-size="10" font-weight="600" fill="var(--muted-foreground, #71717a)" opacity="0.85">↖ 左上角更优（更低延迟 + 更高单卡吞吐）</text>`;
+
+    // Axes Labels
+    html += `<text x="${pad.l + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground, #18181b)">单条请求端到端延迟 Latency (${useLogX ? '对数轴 s, ↓ 越左越快' : '线性 s, ↓ 越左越快'})</text>`;
+    html += `<text x="14" y="${pad.t + ph / 2}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground, #18181b)" transform="rotate(-90 14 ${pad.t + ph / 2})">${unitY()} ${useLogY ? '(对数轴 ↑)' : '(↑)'}</text>`;
+
+    // Plot series in natural GPU scaling order (so 8x regressions bend naturally!) + collect labels for collision avoidance
+    const placedLabels = [];
+    visibleSeries.forEach((s, si) => {
+      const pts = s.pts;
+      const d = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${sx(p.x).toFixed(1)},${sy(valY(p.y)).toFixed(1)}`).join(' ');
+      html += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.pub ? 2.2 : 1.8}" ${s.pub ? '' : 'stroke-dasharray="5,4"'} opacity="${s.pub ? 0.92 : 0.78}"/>`;
+
+      pts.forEach((p, pi) => {
+        const cx = sx(p.x);
+        const cy = sy(valY(p.y));
+        const fill = s.pub ? s.color : 'var(--card, #ffffff)';
+        html += `<circle class="pt" data-si="${si}" data-pi="${pi}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${s.pub ? 4.8 : 4.5}" fill="${fill}" stroke="${s.color}" stroke-width="2" style="cursor:pointer"/>`;
+        if (pi === 0 || pi === pts.length - 1) {
+          const anchor = cx > pad.l + pw - 78 ? 'end' : 'start';
+          const lx = anchor === 'end' ? cx - 7 : cx + 7;
+          let ly = cy - 6;
+          // Simple vertical de-confliction against already placed labels
+          for (let tries = 0; tries < 6; tries++) {
+            const conflict = placedLabels.some(pl => Math.abs(pl.x - lx) < 58 && Math.abs(pl.y - ly) < 12);
+            if (!conflict) break;
+            ly += (tries % 2 === 0 ? 13 : -13) * Math.ceil((tries + 1) / 2);
+          }
+          ly = Math.max(pad.t + 10, Math.min(pad.t + ph - 4, ly));
+          placedLabels.push({ x: lx, y: ly });
+          html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="9.5" font-weight="600" fill="${s.color}">${p.tag}</text>`;
+        }
+      });
+    });
+
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = html;
+
+    // Hover events
+    svg.querySelectorAll('.pt').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        const s = visibleSeries[+el.dataset.si];
+        const p = s.pts[+el.dataset.pi];
+        tt.innerHTML = `
+          <div class="tt-head">${s.label}</div>
+          <span class="tt-tag ${s.pub ? 'pub' : 'plan'}">${s.pub ? '公开已测锚点' : '本轮待实测点位'}</span>
+          <div><b>配置点</b>：${p.tag}</div>
+          <div><b>单条延迟</b>：${p.x} s（RTF ${(p.x / CLIP_SEC).toFixed(2)}×）</div>
+          <div><b>单卡吞吐</b>：${valY(p.y)} ${unitY()}</div>
+          <div><b>显存峰值</b>：${p.mem}</div>
+          <div style="margin-top:3px;opacity:0.85;">${p.src}</div>
+        `;
+        const rect = wrap.getBoundingClientRect();
+        const cx = parseFloat(el.getAttribute('cx'));
+        const cy = parseFloat(el.getAttribute('cy'));
+        tt.style.left = Math.min(Math.max(cx + 12, 8), rect.width - 268) + 'px';
+        tt.style.top = Math.max(cy - 28, 6) + 'px';
+        tt.classList.add('show');
+      });
+      el.addEventListener('mouseleave', () => tt.classList.remove('show'));
+    });
+
+    // Legend (interactive toggle)
+    document.getElementById('pareto-legend').innerHTML = hw.series.map(s => {
+      const off = hiddenSeries.has(s.id);
+      return `<span class="legend-item" data-sid="${s.id}" style="opacity:${off ? 0.35 : 1}">
+        <span class="legend-swatch ${s.pub ? '' : 'dashed'}" style="background:${s.color};color:${s.color}"></span>
+        <span>${s.label}</span>
+      </span>`;
+    }).join('');
+    document.querySelectorAll('.legend-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const id = item.dataset.sid;
+        if (hiddenSeries.has(id)) hiddenSeries.delete(id); else hiddenSeries.add(id);
+        renderPareto(hw);
+      });
+    });
+  }
+
+  function renderMemory(hw) {
+    const svg = document.getElementById('mem-svg');
+    const wrap = document.getElementById('mem-wrap');
+    const tt = document.getElementById('mem-tt');
+    const W = Math.max(wrap.clientWidth || 680, 320);
+    const H = 220;
+    const pad = { t: 16, r: 42, b: 26, l: 175 };
+    const pw = W - pad.l - pad.r;
+    const ph = H - pad.t - pad.b;
+
+    const maxGB = Math.max(hw.capGB2 || hw.capGB, ...hw.memBars.map(b => b.gb)) * 1.08;
+    const sx = gb => pad.l + (gb / maxGB) * pw;
+    const rowH = ph / hw.memBars.length;
+
+    let html = '';
+    // Grid lines
+    [0, 40, 80, 120, 160, 180].filter(v => v <= maxGB).forEach(v => {
+      const px = sx(v);
+      html += `<line x1="${px}" y1="${pad.t}" x2="${px}" y2="${pad.t + ph}" stroke="var(--border, #e4e4e7)" stroke-dasharray="2,3" stroke-width="1"/>`;
+      html += `<text x="${px}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--muted-foreground, #71717a)">${v}G</text>`;
+    });
+
+    // Bars
+    hw.memBars.forEach((b, i) => {
+      const y = pad.t + i * rowH + rowH * 0.18;
+      const bh = Math.max(rowH * 0.62, 12);
+      const bw = Math.max(sx(b.gb) - pad.l, 2);
+      const color = b.over ? 'var(--destructive, #dc2626)' : (b.pub ? 'var(--chart-1, #2563eb)' : 'var(--chart-3, #f59e0b)');
+      const fillOpacity = b.pub ? 0.85 : 0.42;
+      html += `<text x="${pad.l - 8}" y="${y + bh / 2 + 3.5}" text-anchor="end" font-size="10.5" fill="var(--foreground, #18181b)">${b.label}</text>`;
+      html += `<rect class="mbar" data-bi="${i}" x="${pad.l}" y="${y}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${color}" fill-opacity="${fillOpacity}" stroke="${color}" stroke-width="${b.pub ? 0 : 1.4}" ${b.pub ? '' : 'stroke-dasharray="4,2"'} style="cursor:pointer"/>`;
+      html += `<text x="${(pad.l + bw + 5).toFixed(1)}" y="${y + bh / 2 + 3.5}" font-size="10" font-weight="600" fill="${b.over ? 'var(--destructive,#dc2626)' : 'var(--muted-foreground,#71717a)'}">${b.gb.toFixed(1)}G${b.over ? ' OOM' : (b.pub ? '' : ' 估')}</text>`;
+    });
+
+    // Capacity Red Lines
+    const drawCap = (cap, lbl) => {
+      const cx = sx(cap);
+      html += `<line x1="${cx}" y1="${pad.t - 4}" x2="${cx}" y2="${pad.t + ph + 2}" stroke="var(--destructive, #dc2626)" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+      html += `<text x="${cx}" y="${pad.t - 6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--destructive, #dc2626)">${lbl}</text>`;
+    };
+    drawCap(hw.capGB, `${hw.capGB}G 上限`);
+    if (hw.capGB2) drawCap(hw.capGB2, `${hw.capGB2}G (3e)`);
+
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = html;
+
+    svg.querySelectorAll('.mbar').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        const b = hw.memBars[+el.dataset.bi];
+        tt.innerHTML = `
+          <div class="tt-head">${b.label}</div>
+          <span class="tt-tag ${b.pub ? 'pub' : 'plan'}">${b.pub ? '已公开实测峰值' : '估算 · 本轮实测'}</span>
+          <div><b>Peak HBM / GPU</b>：${b.gb.toFixed(1)} GiB</div>
+          <div style="margin-top:3px;opacity:0.85;">${b.note}</div>
+        `;
+        const rect = wrap.getBoundingClientRect();
+        const x = parseFloat(el.getAttribute('x')) + parseFloat(el.getAttribute('width')) * 0.5;
+        const y = parseFloat(el.getAttribute('y'));
+        tt.style.left = Math.min(Math.max(x, 8), rect.width - 260) + 'px';
+        tt.style.top = Math.max(y - 24, 4) + 'px';
+        tt.classList.add('show');
+      });
+      el.addEventListener('mouseleave', () => tt.classList.remove('show'));
+    });
+  }
+
+  // Controls
+  document.querySelectorAll('#hw-switch button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#hw-switch button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curHW = btn.dataset.hw;
+      hiddenSeries.clear();
+      renderAll();
+    });
+  });
+  document.querySelectorAll('#metric-switch button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#metric-switch button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curMetric = btn.dataset.metric;
+      renderPareto(HW_DATA[curHW]);
+    });
+  });
+  document.querySelectorAll('#xscale-switch button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#xscale-switch button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curXScale = btn.dataset.xscale;
+      renderPareto(HW_DATA[curHW]);
+    });
+  });
+
+  window.addEventListener('resize', () => renderAll());
+  renderAll();
+})();
+</script>
+</body>
+</html>
