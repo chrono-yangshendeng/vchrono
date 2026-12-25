@@ -22,10 +22,34 @@ def strip_esm_exports(js_src: str) -> str:
     return out.strip()
 
 
+def slim_record_for_ui(rec: dict) -> dict:
+    """Keep all UI-rendered fields while omitting bulky per-sample audit traces from inline HTML."""
+    out = {k: rec[k] for k in ("id", "source", "origin", "config", "notes") if k in rec}
+    if "metrics" in rec:
+        m = rec["metrics"]
+        out["metrics"] = {
+            k: m[k]
+            for k in (
+                "vram_gib",
+                "e2e_latency_s",
+                "total_fps",
+                "per_gpu_fps",
+                "denoise_latency_s",
+                "vae_decode_latency_s",
+                "host_rss_peak_gib",
+                "gpu_power_avg_w",
+            )
+            if k in m
+        }
+    return out
+
+
 def build() -> None:
     model_src = strip_esm_exports(MODEL_JS.read_text(encoding="utf-8"))
     cal_obj = json.loads(CAL_JSON.read_text(encoding="utf-8"))
-    cal_compact = json.dumps(cal_obj, ensure_ascii=False, separators=(",", ":")).replace("</script>", "<\\/script>")
+    ui_cal = dict(cal_obj)
+    ui_cal["records"] = [slim_record_for_ui(r) for r in cal_obj.get("records", [])]
+    cal_compact = json.dumps(ui_cal, ensure_ascii=False, separators=(",", ":")).replace("</script>", "<\\/script>")
     tpl = TEMPLATE_HTML.read_text(encoding="utf-8")
 
     if "/*__H3_MODEL_JS__*/" not in tpl or "/*__CALIBRATION_JSON__*/" not in tpl:
