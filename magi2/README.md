@@ -1,6 +1,6 @@
 # MAGI-2 在 4 × NVIDIA GB200 上的视频生成实测
 
-**[打开交互报告](https://chrono-yangshendeng.github.io/vchrono/magi2/)** · [六宫格视频](https://chrono-yangshendeng.github.io/vchrono/magi2/compare_videos/00_side_by_side_6way_grid.mp4) · [8 条原片与指标](compare_videos/) · [35 条性能记录](results/)
+**[打开交互报告](https://chrono-yangshendeng.github.io/vchrono/magi2/)** · **[下载单文件离线报告（ZIP）](https://raw.githubusercontent.com/chrono-yangshendeng/vchrono/main/magi2/magi2-gb200-offline.zip)** · [六宫格视频](https://chrono-yangshendeng.github.io/vchrono/magi2/compare_videos/00_side_by_side_6way_grid.mp4) · [8 条原片与指标](compare_videos/) · [35 条性能记录](results/)
 
 在 4 张 GB200（sm_100，每卡约 185 GiB HBM3e，主机内存 957 GiB）上，用同一段[雨夜夜市提示词](scripts/vivid_prompt.txt)、seed 42 和 16 步生成 10 秒视频。报告可以同步播放任意两条样片、切换音轨，也可跳到火焰、上菜和对白处查看差异。
 
@@ -34,14 +34,14 @@
 
 ## 本地浏览与校验
 
-保留整个 `magi2/` 目录并打开 [index.html](index.html)。页面使用相对路径加载原片，曲线和表格数据已内嵌。下列命令在仓库根目录运行，无需 GPU。
+下载离线报告并解压后，用浏览器打开其中的 HTML。视频、关键帧与实测数据已嵌入，断网也能查看。也可以保留整个 `magi2/` 目录并打开 [index.html](index.html)。页面使用相对路径加载原片，曲线和表格数据已内嵌。下列命令在仓库根目录运行，无需 GPU。
 
 ```sh
-python3 magi2/build_report.py
+python3 magi2/build_report.py --offline
 python3 magi2/verify_videos.py --ffmpeg ffmpeg
 ```
 
-第一条用 Python 3.9+ 标准库从 [report/](report/) 和 JSON 重建页面。第二条依赖带有 SSIM 和 PSNR 滤镜的 FFmpeg，逐一解码视频并复算指标。已用 FFmpeg 9.0 核对，解码器版本差异可能导致末位舍入不同。
+第一条用 Python 3.9+ 标准库从 [report/](report/) 和 JSON 重建页面与离线包。第二条依赖带有 SSIM 和 PSNR 滤镜的 FFmpeg，逐一解码视频并复算指标。已用 FFmpeg 9.0 核对，解码器版本差异可能导致末位舍入不同。
 
 ## 在 GPU 上重跑
 
