@@ -1,0 +1,28 @@
+{
+  "base": {
+    "repo_id": "sand-ai/MAGI-2",
+    "revision": "b2622a9d6c127c66ca73d28a73fdd7050f9e171c",
+    "elapsed_s": 383.15
+  },
+  "text_encoder": {
+    "repo_id": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "elapsed_s": 166.28
+  },
+  "turbo_vae": {
+    "repo_id": "sand-ai/MAGI-2-TurboVAED",
+    "revision": "e71461270f40d2d3f0105961213ba959e06d668b",
+    "elapsed_s": 12.46
+  },
+  "vae": {
+    "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
+    "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+    "elapsed_s": 25.91
+  },
+  "ear_vae": {
+    "repo_id": "earlab/EAR_VAE",
+    "revision": "5950873f1bca6d105fb873af8b68f43b05380093",
+    "elapsed_s": 26.36
+  },
+  "total_elapsed_s": 383.15
+}

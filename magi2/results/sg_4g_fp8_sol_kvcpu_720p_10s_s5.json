@@ -1,0 +1,17 @@
+{
+  "case_id": "sg_4g_fp8_sol_kvcpu_720p_10s_s5",
+  "engine": "sglang",
+  "server_profile": "sg_4g_fp8_sol_kvcpu",
+  "num_gpus": 4,
+  "workload": {
+    "case_id": "sg_4g_fp8_sol_kvcpu_720p_10s_s5",
+    "seconds": 10,
+    "resolution": "720p",
+    "fps": 25,
+    "quality": "high",
+    "enable_cache_dit": true,
+    "scm_preset": "magi2_s5"
+  },
+  "status": "error",
+  "error": "RuntimeError(\"Job e355b139-b54f-4fd4-b6a6-be72e87450f3 failed: {'id': 'e355b139-b54f-4fd4-b6a6-be72e87450f3', 'object': 'video', 'model': '/data/vchrono_magi2/ckpt', 'status': 'failed', 'progress': 25, 'created_at': 1798555494, 'size': '1280x720', 'seconds': '10', 'quality': 'standard', 'url': None, 'urls': None, 'remixed_from_video_id': None, 'completed_at': None, 'expires_at': None, 'error': {'message': 'Video generation failed'}, 'file_path': None, 'file_paths': None, 'num_outputs': None, 'peak_memory_mb': None, 'inference_time_s': None, 'revised_prompt': None, 'action': None, 'lidar': None, 'preview': None}\")"
+}

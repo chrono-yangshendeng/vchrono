@@ -1,0 +1,16 @@
+{
+  "case_id": "sg_4g_fp8_u4_720p_20s_dense",
+  "engine": "sglang",
+  "server_profile": "sg_4g_fp8_u4",
+  "num_gpus": 4,
+  "workload": {
+    "case_id": "sg_4g_fp8_u4_720p_20s_dense",
+    "seconds": 20,
+    "resolution": "720p",
+    "fps": 25,
+    "quality": "high",
+    "enable_cache_dit": false
+  },
+  "status": "error",
+  "error": "RuntimeError(\"Job d495e62c-17ad-4e37-a2f7-88f2c53edd8c failed: {'id': 'd495e62c-17ad-4e37-a2f7-88f2c53edd8c', 'object': 'video', 'model': '/data/vchrono_magi2/ckpt', 'status': 'failed', 'progress': 0, 'created_at': 1798550553, 'size': '1280x720', 'seconds': '20', 'quality': 'standard', 'url': None, 'urls': None, 'remixed_from_video_id': None, 'completed_at': None, 'expires_at': None, 'error': {'message': 'Video generation failed'}, 'file_path': None, 'file_paths': None, 'num_outputs': None, 'peak_memory_mb': None, 'inference_time_s': None, 'revised_prompt': None, 'action': None, 'lidar': None, 'preview': None}\")"
+}

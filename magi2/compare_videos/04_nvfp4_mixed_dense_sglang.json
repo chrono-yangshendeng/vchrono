@@ -1,0 +1,26 @@
+{
+  "id": "04_nvfp4_mixed_dense_sglang",
+  "label": "NVFP4 Mixed Dense",
+  "engine": "sglang",
+  "group": "nvfp4_mixed_fa4",
+  "e2e_s": 244.36,
+  "meta": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "nb_frames": "250"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "nb_frames": "432"
+    },
+    "size_mb": 2.346
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "warmup": {
+    "case_id": "sg_1g_bf16_u1_720p_2s_warmup_full",
+    "engine": "sglang",
+    "profile": "sg_1g_bf16_u1",
+    "num_gpus": 1,
+    "precision": "bf16",
+    "attn": "fa",
+    "resident": 0,
+    "res": "720p",
+    "fps_cfg": 25,
+    "sec": 2,
+    "cache": "off",
+    "status": "ok",
+    "e2e_s": 207.49,
+    "encode_s": 2.158,
+    "denoise_s": 204.185,
+    "decode_s": 0.633,
+    "nb_frames": 50,
+    "fps_eff": 0.241,
+    "rtf": 103.745,
+    "vram_gib": 67.699,
+    "rss_gib": 929.79,
+    "power_w": 631.8,
+    "total_w": 631.8,
+    "util_pct": 100.0,
+    "cold_load_s": 80.03,
+    "note": "SGLang BF16 warmup, 16 steps. Extracted from runtime logs. Excluded from the benchmark series."
+  },
+  "oom": {
+    "sg_4g_fp8_u4_720p_20s_dense": "GPU 0 requested 10.45 GiB with 10.02 GiB free",
+    "sg_4g_fp8_u4_720p_10s_s4": "GPU 1 requested 672 MiB with 166 MiB free",
+    "sg_4g_fp8_sol_720p_10s_s5": "GPU 0 requested 1.75 GiB with 1.38 GiB free",
+    "sg_4g_fp8_sol_kvcpu_720p_10s_s5": "GPU 2 requested 672 MiB with 600 MiB free"
+  }
+}

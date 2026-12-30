@@ -1,0 +1,115 @@
+{
+  "case_id": "sg_4g_nvfp4_sol_720p_5s_s5",
+  "engine": "sglang",
+  "server_profile": "sg_4g_nvfp4_cost_sol",
+  "hardware": "NVIDIA GB200 (185 GiB HBM3e, sm_100, Grace NVLink-C2C)",
+  "num_gpus": 4,
+  "ulysses": 4,
+  "tp": 1,
+  "precision": "nvfp4_cost",
+  "attention_backend": "sol_attn",
+  "resident_layers": 40,
+  "cold_load_s": 120.04,
+  "load_hw": {
+    "samples": 1201,
+    "peak_vram_gib": 105.462,
+    "per_gpu_peak_vram_gib": [
+      105.462,
+      105.462,
+      105.462,
+      105.462
+    ],
+    "mean_power_w_per_gpu": 214.1,
+    "total_mean_power_w": 856.5,
+    "mean_gpu_util_pct": 2.7,
+    "peak_rss_gib": 96.58
+  },
+  "workload": {
+    "case_id": "sg_4g_nvfp4_sol_720p_5s_s5",
+    "seconds": 5,
+    "resolution": "720p",
+    "fps": 25,
+    "quality": "high",
+    "enable_cache_dit": true,
+    "scm_preset": "magi2_s5"
+  },
+  "status": "ok",
+  "job_id": "741a97fa-5a2a-42db-aa96-6bc492049abc",
+  "job_response": {
+    "id": "741a97fa-5a2a-42db-aa96-6bc492049abc",
+    "object": "video",
+    "model": "/data/vchrono_magi2/ckpt",
+    "status": "completed",
+    "progress": 100,
+    "created_at": 1798556279,
+    "size": "1280x720",
+    "seconds": "5",
+    "quality": "standard",
+    "url": null,
+    "urls": [
+      null
+    ],
+    "remixed_from_video_id": null,
+    "completed_at": 1798556327,
+    "expires_at": null,
+    "error": null,
+    "file_path": "outputs/741a97fa-5a2a-42db-aa96-6bc492049abc.mp4",
+    "file_paths": [
+      "outputs/741a97fa-5a2a-42db-aa96-6bc492049abc.mp4"
+    ],
+    "num_outputs": 1,
+    "peak_memory_mb": 133696.0,
+    "inference_time_s": 47.53775613498874,
+    "revised_prompt": null,
+    "action": null,
+    "lidar": null,
+    "preview": null
+  },
+  "e2e_s": 48.153,
+  "inference_time_s": 47.53775613498874,
+  "stages": {
+    "Magi2BaseReferenceStage": 0.0004,
+    "Magi2BaseTextEncodingStage": 0.2603,
+    "Magi2BasePreparationStage": 0.038,
+    "Magi2BaseDenoisingStage": 47.0332,
+    "Magi2BaseDecodingStage": 0.1958
+  },
+  "sol_active_hits": 0,
+  "cache_controller_hits": 1,
+  "hw": {
+    "samples": 482,
+    "peak_vram_gib": 139.306,
+    "per_gpu_peak_vram_gib": [
+      139.306,
+      136.55,
+      136.55,
+      137.099
+    ],
+    "mean_power_w_per_gpu": 1013.2,
+    "total_mean_power_w": 4053.0,
+    "mean_gpu_util_pct": 91.8,
+    "peak_rss_gib": 79.26
+  },
+  "media": {
+    "file_size_mb": 1.665,
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "nb_frames": "126"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "nb_frames": "219"
+    }
+  },
+  "nb_frames": 126,
+  "fps_effective": 2.6167,
+  "rtf": 9.631
+}

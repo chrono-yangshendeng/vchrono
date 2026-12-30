@@ -1,0 +1,17 @@
+{
+  "case_id": "sg_4g_fp8_sol_720p_15s_s5",
+  "engine": "sglang",
+  "server_profile": "sg_4g_fp8_sol",
+  "num_gpus": 4,
+  "workload": {
+    "case_id": "sg_4g_fp8_sol_720p_15s_s5",
+    "seconds": 15,
+    "resolution": "720p",
+    "fps": 25,
+    "quality": "high",
+    "enable_cache_dit": true,
+    "scm_preset": "magi2_s5"
+  },
+  "status": "error",
+  "error": "<HTTPError 503: 'Service Unavailable'>"
+}

@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MAGI-2 · 4 × GB200 视频生成实测 | vchrono</title>
+<meta name="description" content="在 4 张 NVIDIA GB200 上对比 MAGI-2 的 8 条同场景视频。同步试听，查看耗时、显存、功耗和相似度。">
+<style>:root {
+  --paper:#f8f9f6; --panel:#fff; --ink:#15221e; --soft:#596962; --line:#d8dfdb;
+  --teal:#006953; --tint:#e1f2eb; --warn:#a14521; --track:#e8ece8;
+  --c1:#008569; --c2:#8c52af; --c3:#3868b8; --c4:#bd621c; --c5:#c34477;
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#101715;--panel:#17211e;--ink:#eef4ef;--soft:#a8b8b1;--line:#32403b;--teal:#71dfbc;--tint:#193a30;--warn:#ffaf86;--track:#27352f;--c1:#5ee2ba;--c2:#c59bf7;--c3:#7fa8ff;--c4:#ffaf71;--c5:#ff87ac}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:18px}
+body,h1,h2,p{margin:0}
+body{background:var(--paper);color:var(--ink)}
+main,nav{width:min(1140px,92%);margin:auto}
+nav,.brand,.heading,.caption,.meta,.switches,.timeline,.framebar,.filters,footer,.kicker,.moments,.tabs{display:flex;align-items:center}
+nav{height:64px;gap:30px;font-weight:550;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+.brand{font-size:21px;letter-spacing:-1px;gap:7px;font-weight:740;margin-right:auto}
+a{color:var(--teal);text-underline-offset:4px;text-decoration:none}
+nav a:not(.source){color:var(--ink)}
+a:hover{text-decoration:underline}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal)}
+button,select{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px 12px;font-size:14px;font-weight:550}
+button:hover,select:hover{border-color:var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+.intro{padding:44px 0 28px}
+.kicker,.tag,.meta,.note,.framebar,.filters,footer{font-size:13px}
+.kicker{gap:10px;font-weight:700;letter-spacing:.055em;color:var(--teal)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--c1)}
+.kicker span{letter-spacing:0;font-weight:500;color:var(--soft);border-left:1px solid var(--line);padding-left:12px}
+h1{margin:10px 0 8px;line-height:1.22;font-size:clamp(35px,4.6vw,58px);font-weight:740;letter-spacing:-.055em}
+h1 span{letter-spacing:-.04em;font-weight:630}
+h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.035em;line-height:1.3}
+p,.tag,footer,.framebar,.meta{color:var(--soft)}
+.lead{font-size:17px}
+.stats{display:grid;grid-template-columns:1.08fr 1fr 1fr 1fr;margin-top:26px;border-block:1px solid var(--line);padding:18px 0}
+.stats>div{padding:0 24px;border-left:1px solid var(--line)}
+.stats>div:first-child{padding-left:0;border:0}
+.stats small,.stats span{display:block;font-size:13px;color:var(--soft)}
+.stats b{font-size:clamp(26px,3.2vw,37px);font-weight:610;letter-spacing:-.045em;line-height:1.42}
+.stats>div:nth-child(2) b,.stats>div:nth-child(3) b,strong{color:var(--teal)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+#viewer{padding-top:0}
+.heading{justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tabs{gap:2px;border:1px solid var(--line);border-radius:10px;background:var(--track);padding:3px;width:fit-content}
+.tabs button{background:transparent;border:0;color:var(--soft);border-radius:6px;padding:5px 13px;font-size:13px;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--panel);color:var(--teal);box-shadow:0 1px 3px #101c1622;font-weight:650}
+.tabs button:hover{color:var(--ink)}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{min-width:0}
+.caption{gap:8px;margin-bottom:9px}
+.caption label{font-weight:700;border-radius:6px;background:var(--ink);color:var(--paper);width:26px;line-height:26px;text-align:center}
+article+article label{background:var(--teal)}
+.caption select{min-width:0;max-width:calc(100% - 96px);text-overflow:ellipsis;font-size:15px}
+.caption a{margin-left:auto;font-size:13px;white-space:nowrap}
+video{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#121514;border-radius:12px}
+#gridMovie{aspect-ratio:8/3}
+.meta{justify-content:space-between;gap:3px 8px;margin:7px 0;flex-wrap:wrap}
+.meta b{color:var(--ink);font-size:15px}
+.meta span:last-child{margin-left:auto}
+.timeline{gap:16px;margin:12px 0}
+.primary{background:var(--teal);color:var(--paper);border-color:transparent;min-width:116px;padding:9px 14px}
+.primary:hover{color:var(--paper);opacity:.85}
+input[type=range]{min-width:50px;flex:1}
+output{font:13px ui-monospace,monospace;white-space:nowrap}
+.switches,.filters,.framebar{flex-wrap:wrap;gap:10px}
+.switches{justify-content:space-between}
+.moments{gap:6px;flex-wrap:wrap}
+.moments button{font-size:13px}
+.framebar{margin-top:16px;gap:6px 18px}
+#notice,.bad{color:var(--warn)}
+.scroll{overflow:auto;margin:18px 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}
+td,th{text-align:right;padding:11px 15px;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-size:12px;background:var(--paper);font-weight:550}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}
+tr.highlight{background:var(--tint)}
+tr.preview td{border-top:2px solid var(--line)}
+.choose{padding:0;background:transparent;border:none;text-align:left;line-height:1.4}
+.choose small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
+.bar{display:inline-block;width:clamp(64px,10vw,140px);height:6px;border-radius:5px;background:var(--track);margin:0 12px 2px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c1)}
+.preview .bar i{background:var(--soft)}
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:24px 0 12px}
+.insights p{padding-left:16px;border-left:3px solid var(--c1);font-size:14px}
+.insights p+p{border-color:var(--c3)}
+.insights b{display:block;margin-bottom:4px;font-size:16px;color:var(--ink)}
+details{margin-top:22px;font-size:14px}
+summary{color:var(--teal);cursor:pointer;font-weight:600}
+details p,.note{margin-top:10px}
+.metrics{margin:18px 0 12px}
+.plotwrap{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:25px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px}
+#plot{min-width:0}
+#plot svg{display:block;width:100%;height:290px;overflow:visible}
+#plot text{font-size:12px;fill:var(--soft)}
+#plotdata{align-self:center}
+#seconds{margin-bottom:8px;width:100%}
+#seconds button{flex:1}
+#legend button{display:flex;width:100%;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 2px;font-weight:500;font-size:13px;text-align:left}
+#legend button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+#legend button:last-child{border:0}
+#legend i{width:9px;height:9px;border-radius:100%}
+#legend b{margin-left:auto}
+.filters a{margin-left:auto}
+.raw{max-height:460px}
+.raw th{position:sticky;top:0}
+.raw td{font-size:13px}
+footer{justify-content:space-between;padding:25px 0 40px}
+@media(max-width:900px){
+  .stats>div{padding:0 12px}.stats span{font-size:12px}.stats>div:last-child{padding-right:0}
+  .plotwrap{grid-template-columns:minmax(0,1fr);gap:8px}
+  #plotdata{min-width:0}
+  .caption select{font-size:13px;padding:6px}
+  .meta{font-size:12px}
+  .moments button{padding:6px 9px}
+  td,th{padding:10px}
+}
+@media(max-width:680px){
+  nav{gap:13px;height:54px;font-size:12px}.brand{font-size:17px;gap:4px}.brand svg{width:21px}
+  .intro{padding:28px 0 20px}.lead{font-size:15px}
+  .stats{grid-template-columns:1fr 1fr;gap:14px 0;padding:14px 0;margin-top:18px}
+  .stats>div:nth-child(odd){border:none;padding-left:0}
+  .stats small,.stats span,.kicker{font-size:12px}
+  section{padding:26px 0}
+  #pair{grid-template-columns:1fr;gap:6px}
+  .tabs button{padding:5px 9px}
+  .caption{margin-bottom:6px}
+  .caption select{font-size:14px}
+  .meta{margin:3px 0}
+  .timeline{gap:7px;margin:10px 0}
+  .primary{font-size:13px;padding:8px;min-width:90px}
+  output{font-size:11px}
+  .moments button{font-size:12px;padding:5px 8px}
+  .switches{gap:8px}
+  .framebar{font-size:12px;gap:6px 10px}
+  .insights{grid-template-columns:1fr;gap:14px}
+  .plotwrap{padding:10px}
+  .metrics{width:100%;flex-wrap:wrap}
+  .metrics button{flex:1;padding:5px 8px}
+  .filters select{padding:5px;font-size:13px}
+  .filters a{margin-left:0}
+  .heading{gap:8px}
+  .scroll{margin-inline:-1%}
+  .quality,.quality tbody{display:block}
+  .quality thead{display:none}
+  .quality tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;gap:9px 6px;border-bottom:1px solid var(--line)}
+  .quality tr td{border:none;text-align:left;padding:0;font-size:13px}
+  .quality tr td:first-child{grid-column:1/3;white-space:normal}
+  .quality tr td:last-child{grid-column:3;grid-row:1;text-align:right}
+  .quality tr td:nth-child(2){grid-column:1/3}
+  .quality tr td:nth-child(2):before{content:'生成耗时　'}
+  .quality tr td:nth-child(4):before{content:'PSNR'}
+  .quality tr td:nth-child(5):before{content:'SSIM'}
+  .quality tr td:nth-child(6):before{content:'音频余弦'}
+  .quality tr td:before{font-size:12px;color:var(--soft)}
+  .quality tr td:nth-child(n+4):before{display:block}
+  .bar{display:none}
+  .choose{font-size:13px}
+  footer{font-size:12px}
+}
+@media(max-width:380px){nav{gap:9px}.kicker{letter-spacing:0;gap:6px}.brand svg{display:none}.stats>div{padding-right:5px}.moments{gap:4px}.moments button{padding:5px}}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="#top"><svg viewBox="0 0 30 24" width="29" aria-hidden="true"><path fill="currentColor" d="M0 2h6l8 15 8-15h7L17 23h-6z"/><path fill="var(--teal)" d="M10 2h8l-4 8z"/></svg>vchrono</a>
+<a href="#viewer">视频</a><a href="#quality">画质</a><a href="#scaling">性能</a><a href="#runs">数据</a>
+<a class="source" href="https://github.com/chrono-yangshendeng/vchrono/tree/main/magi2">GitHub ↗</a>
+</nav></header>
+<main id="top">
+<div class="intro">
+<div class="kicker"><i></i> 4 × NVIDIA GB200 <span>185 GiB HBM3e / 卡</span></div>
+<h1>MAGI-2 <span>视频生成实测</span></h1>
+<p class="lead">同一段 10 秒雨夜夜市，换用不同精度和加速配置，画面和声音会变多少？</p>
+<div class="stats" id="stats"></div>
+</div>
+<section id="viewer">
+<div class="heading">
+<h2>同步看样片</h2>
+<div class="tabs"><button id="pairMode" aria-pressed="true">双屏 A/B</button><button id="gridMode" aria-pressed="false">六宫格</button></div>
+</div>
+<div id="pair">
+<article><div class="caption"><label for="selA">A</label><select id="selA"></select><a id="fileA" target="_blank" rel="noopener">原片 ↗</a></div>
+<video id="a" playsinline preload="auto" aria-label="视频 A"></video><div id="capA" class="meta"></div></article>
+<article><div class="caption"><label for="selB">B</label><select id="selB"></select><a id="fileB" target="_blank" rel="noopener">原片 ↗</a></div>
+<video id="b" playsinline preload="auto" muted aria-label="视频 B"></video><div id="capB" class="meta"></div></article>
+</div>
+<div id="transport">
+<div class="timeline"><button id="play" class="primary">▶ 同步播放</button>
+<input type="range" min="0" max="10" step="0.01" value="2.4" id="seek" aria-label="视频时间">
+<output id="clock">2.40 / 10 s</output></div>
+<div class="switches">
+<div class="tabs" aria-label="试听声道"><button id="audioA" aria-pressed="true">听 A</button><button id="audioB" aria-pressed="false">听 B</button><button id="mute" aria-pressed="false">静音</button></div>
+<div class="moments"><button data-at="0">片头</button><button data-at="2.4">2.4 s 火焰</button><button data-at="5">5 s 上菜</button><button data-at="7">7 s 对白</button></div>
+</div>
+<p id="notice" role="status" hidden></p>
+</div>
+<div id="grid" hidden>
+<video id="gridMovie" controls playsinline preload="none" poster="compare_videos/00_keyframe_flame_2.4s.png" src="compare_videos/00_side_by_side_6way_grid.mp4"></video>
+<p class="note">上排 01、02、03，下排 04、06、07。六宫格沿用 01 的音轨，合成后共 249 帧，比原片少 1 帧。<a href="compare_videos/00_side_by_side_6way_grid.mp4" download>下载六宫格 MP4 ↓</a></p>
+</div>
+<div class="framebar"><span>放大同帧对比</span><a target="_blank" rel="noopener" href="compare_videos/00_keyframe_flame_2.4s.png">2.4 s 锅边与火焰 ↗</a><a target="_blank" rel="noopener" href="compare_videos/00_keyframe_dialogue_7.0s.png">7.0 s 面部与口型 ↗</a></div>
+</section>
+<section id="quality">
+<div class="heading"><h2>速度与画质</h2><span class="tag">夜市样片 · seed 42 · 16 步</span></div>
+<p>选配置名可切换到 B 屏。前 7 条为 1280 × 720、25 fps，最后一条为 896 × 512、12.5 fps 的预览。跨引擎计时方式有差异，倍数仅供本场景参考。</p>
+<div class="scroll"><table class="quality">
+<thead><tr><th>配置 / 引擎</th><th>生成耗时 ↓</th><th>相对 01</th><th>PSNR ↑</th><th>SSIM ↑</th><th>音频余弦 ↑</th><th>原片</th></tr></thead>
+<tbody id="qrows"></tbody></table></div>
+<div class="insights" id="insights"></div>
+<details><summary>相似度和计时口径</summary>
+<p>01 是未额外量化的 BF16 推理参考。所有 MP4 都经过 H.264 与 AAC 编码。PSNR（dB）和 SSIM 衡量解码后的逐帧相似度，08 先经双三次缩放到 720p 并重采样为 25 fps。音频余弦按 44.1 kHz 双声道 PCM 的公共长度计算，对时间偏移很敏感。数值接近参考，并不能证明口型同步、语音准确或主观观感更好。</p>
+<p>01 用 vLLM-Omni 的模型调用到 GPU 同步完成计时，不含 MP4 封装。02 至 08 用 SGLang 提交请求到轮询完成计时，约每秒轮询一次，不含下载。均不含加载和预热。跨引擎的倍数仅比较本次记录，包含计时方式、推理实现及编码差异。每项仅有一个样本。</p>
+<p>Sol D3 表示 Sol-Attn 前 3 步使用稠密注意力。S5 是 Cache-DiT 的 magi2_s5 预设。Mixed 对应 nvfp4_cost，W4A4 对应 nvfp4_w4a4。<a href="scripts/vivid_prompt.txt">完整提示词</a> · <a href="compare_videos/quality_metrics.json">指标 JSON</a></p>
+</details>
+</section>
+<section id="scaling">
+<div class="heading"><h2>视频时长与推理开销</h2><span class="tag">标准样例 · 4 × GB200 · 720p</span></div>
+<p>以下使用官方仓库的 sample_000.txt。选择指标或图例查看不同配置，点选时长读取实测值。各线仅连接已完成的测量点。</p>
+<div class="tabs metrics" id="metrics"></div>
+<div class="plotwrap"><div id="plot"></div><div id="plotdata"><div class="tabs" id="seconds"></div><div id="legend"></div></div></div>
+<p class="note" id="chartnote"></p>
+<div class="insights" id="observations"></div>
+</section>
+<section id="runs">
+<div class="heading"><h2>基准记录</h2><span id="count" class="tag"></span></div>
+<div class="filters"><select id="engine" aria-label="推理引擎"><option value="">全部引擎</option><option value="sglang">SGLang</option><option value="vllm-omni">vLLM-Omni</option></select>
+<select id="state" aria-label="运行状态"><option value="">全部状态</option><option value="ok">完成</option><option value="error">失败</option></select>
+<select id="duration" aria-label="目标时长"><option value="">全部时长</option><option value="2">2 s</option><option value="5">5 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select>
+<a href="summary_measured.json" download>汇总 JSON ↓</a></div>
+<div class="scroll raw"><table><thead><tr><th>配置</th><th>目标时长</th><th>输出尺寸</th><th>耗时</th><th>帧 / 秒</th><th>峰值 GiB</th><th>均功耗 W</th><th>状态 / 数据</th></tr></thead><tbody id="rrows"></tbody></table></div>
+<p class="note">峰值取 4 卡中最高的显存采样值，功耗为每卡平均值，采样间隔约 100 ms。失败行显示请求规格。点击状态可打开对应 JSON。</p>
+<details><summary>硬件范围与失败原因</summary>
+<p id="limits"></p>
+<p>四卡测试共用 957 GiB 主机内存，GPU 架构为 sm_100。没有 GB300、双卡或官方原生推理的完整对照结果。单卡 BF16 仅保留一次 2 秒预热记录，不参与四卡排名。这里的曲线反映视频时长的变化，不能用来推算卡数翻倍的收益。</p>
+<p><a href="log_observations.json">日志摘录</a> · <a href="revisions.json">各轮代码版本</a> · <a href="results/ckpt_manifest.json">模型版本</a></p>
+</details>
+</section>
+<footer><span>vchrono / MAGI-2</span><a href="https://github.com/chrono-yangshendeng/vchrono/tree/main/magi2">代码、原片和复现说明 ↗</a></footer>
+</main>
+<script>const measurements = {"clips":[{"id":"01_lossless_bf16_vllm_r20","name":"BF16 · DLO R20","time":291.65,"engine":"vLLM-Omni","psnr_db":"Ref","ssim":1.0,"pcm_cos":1.0},{"id":"02_fp8_dense_sglang","name":"FP8 Dense","time":245.36,"engine":"SGLang","psnr_db":23.89,"ssim":0.8154,"pcm_cos":0.9102},{"id":"03_fp8_sol_dense_sglang","name":"FP8 + Sol D3","time":177.29,"engine":"SGLang","psnr_db":23.52,"ssim":0.8031,"pcm_cos":0.8643},{"id":"04_nvfp4_mixed_dense_sglang","name":"NVFP4 Mixed","time":244.36,"engine":"SGLang","psnr_db":22.95,"ssim":0.7857,"pcm_cos":0.8746},{"id":"05_nvfp4_mixed_s5_sglang","name":"NVFP4 Mixed + S5","time":178.27,"engine":"SGLang","psnr_db":23.0,"ssim":0.7865,"pcm_cos":0.8749},{"id":"06_nvfp4_mixed_sol_s5_sglang","name":"NVFP4 Mixed + Sol D3 + S5","time":136.19,"engine":"SGLang","psnr_db":22.65,"ssim":0.7744,"pcm_cos":0.8684},{"id":"07_nvfp4_w4a4_s5_sglang","name":"NVFP4 W4A4 + S5","time":175.26,"engine":"SGLang","psnr_db":20.08,"ssim":0.7193,"pcm_cos":0.8819},{"id":"08_nvfp4_mixed_s5_540p12fps_sglang","name":"NVFP4 Mixed + S5 · 预览","time":19.04,"engine":"SGLang","psnr_db":16.05,"ssim":0.5968,"pcm_cos":0.5142}],"rows":[{"case_id":"om_4g_bf16_u4_r0_720p_2s","engine":"vllm-omni","profile":"om_4g_bf16_u4_r0","num_gpus":4,"precision":"bf16","attn":"fa","resident":0,"res":"720p","fps_cfg":25,"sec":2,"cache":"off","status":"ok","e2e_s":1035.522,"encode_s":1.848,"denoise_s":1033.01,"decode_s":0.675,"nb_frames":50,"fps_eff":0.0483,"rtf":517.761,"vram_gib":34.978,"rss_gib":1019.32,"power_w":248.4,"total_w":993.6,"util_pct":19.4,"cold_load_s":15.28},{"case_id":"om_4g_bf16_u4_r20_720p_2s","engine":"vllm-omni","profile":"om_4g_bf16_u4_r20","num_gpus":4,"precision":"bf16","attn":"fa","resident":20,"res":"720p","fps_cfg":25,"sec":2,"cache":"off","status":"ok","e2e_s":139.453,"encode_s":1.775,"denoise_s":136.99,"decode_s":0.7,"nb_frames":50,"fps_eff":0.3585,"rtf":69.727,"vram_gib":159.511,"rss_gib":1022.32,"power_w":414.8,"total_w":1659.1,"util_pct":42.4,"cold_load_s":16.78},{"case_id":"om_4g_bf16_u4_r20_720p_5s","engine":"vllm-omni","profile":"om_4g_bf16_u4_r20","num_gpus":4,"precision":"bf16","attn":"fa","resident":20,"res":"720p","fps_cfg":25,"sec":5,"cache":"off","status":"ok","e2e_s":149.118,"encode_s":1.769,"denoise_s":145.154,"decode_s":2.203,"nb_frames":126,"fps_eff":0.845,"rtf":29.824,"vram_gib":162.384,"rss_gib":1019.67,"power_w":827.8,"total_w":3311.1,"util_pct":73.7,"cold_load_s":16.78},{"case_id":"sg_4g_fp8_sol_720p_10s_dense","engine":"sglang","profile":"sg_4g_fp8_sol","num_gpus":4,"precision":"fp8_experts_fast","attn":"sol_attn","resident":40,"res":"720p","fps_cfg":25,"sec":10,"cache":"off","status":"ok","e2e_s":185.992,"encode_s":0.2873,"denoise_s":184.3319,"decode_s":0.4857,"nb_frames":250,"fps_eff":1.3441,"rtf":18.599,"vram_gib":184.981,"rss_gib":79.8,"power_w":1080.5,"total_w":4321.9,"util_pct":96.8,"cold_load_s":50.02},{"case_id":"sg_4g_fp8_sol_720p_5s_dense","engine":"sglang","profile":"sg_4g_fp8_sol","num_gpus":4,"precision":"fp8_experts_fast","attn":"sol_attn","resident":40,"res":"720p","fps_cfg":25,"sec":5,"cache":"off","status":"ok","e2e_s":61.175,"encode_s":0.2838,"denoise_s":60.0318,"decode_s":0.1989,"nb_frames":126,"fps_eff":2.0597,"rtf":12.235,"vram_gib":165.583,"rss_gib":78.43,"power_w":1061.6,"total_w":4246.3,"util_pct":98.5,"cold_load_s":50.02},{"case_id":"sg_4g_fp8_sol_720p_5s_s5","engine":"sglang","profile":"sg_4g_fp8_sol","num_gpus":4,"precision":"fp8_experts_fast","attn":"sol_attn","resident":40,"res":"720p","fps_cfg":25,"sec":5,"cache":"magi2_s5","status":"ok","e2e_s":52.161,"encode_s":0.2863,"denoise_s":51.1467,"decode_s":0.2059,"nb_frames":126,"fps_eff":2.4156,"rtf":10.432,"vram_gib":182.653,"rss_gib":79.06,"power_w":966.8,"total_w":3867.2,"util_pct":86.4,"cold_load_s":50.02},{"case_id":"sg_4g_fp8_u4_720p_10s_dense","engine":"sglang","profile":"sg_4g_fp8_u4","num_gpus":4,"precision":"fp8_experts_fast","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":10,"cache":"off","status":"ok","e2e_s":247.69,"encode_s":0.2841,"denoise_s":246.0185,"decode_s":0.3264,"nb_frames":250,"fps_eff":1.0093,"rtf":24.769,"vram_gib":175.345,"rss_gib":78.89,"power_w":1152.8,"total_w":4611.1,"util_pct":99.4,"cold_load_s":52.02},{"case_id":"sg_4g_fp8_u4_720p_15s_dense","engine":"sglang","profile":"sg_4g_fp8_u4","num_gpus":4,"precision":"fp8_experts_fast","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":15,"cache":"off","status":"ok","e2e_s":557.471,"encode_s":0.2867,"denoise_s":555.4692,"decode_s":0.4498,"nb_frames":378,"fps_eff":0.6781,"rtf":37.165,"vram_gib":183.458,"rss_gib":79.17,"power_w":1145.7,"total_w":4582.7,"util_pct":99.7,"cold_load_s":52.02},{"case_id":"sg_4g_fp8_u4_720p_2s_dense","engine":"sglang","profile":"sg_4g_fp8_u4","num_gpus":4,"precision":"fp8_experts_fast","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":2,"cache":"off","status":"ok","e2e_s":19.058,"encode_s":0.2834,"denoise_s":17.9864,"decode_s":0.1119,"nb_frames":50,"fps_eff":2.6236,"rtf":9.529,"vram_gib":162.095,"rss_gib":77.63,"power_w":1109.7,"total_w":4438.6,"util_pct":94.7,"cold_load_s":52.02},{"case_id":"sg_4g_fp8_u4_720p_5s_dense","engine":"sglang","profile":"sg_4g_fp8_u4","num_gpus":4,"precision":"fp8_experts_fast","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":5,"cache":"off","status":"ok","e2e_s":77.74,"encode_s":0.2851,"denoise_s":74.6135,"decode_s":2.2175,"nb_frames":126,"fps_eff":1.6208,"rtf":15.548,"vram_gib":164.761,"rss_gib":78.44,"power_w":1108.5,"total_w":4433.8,"util_pct":93.9,"cold_load_s":52.02},{"case_id":"sg_4g_fp8_u4_720p_5s_s5","engine":"sglang","profile":"sg_4g_fp8_u4_part2","num_gpus":4,"precision":"fp8_experts_fast","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":5,"cache":"magi2_s5","status":"ok","e2e_s":63.668,"encode_s":0.2703,"denoise_s":60.3907,"decode_s":2.3449,"nb_frames":126,"fps_eff":1.979,"rtf":12.734,"vram_gib":182.378,"rss_gib":78.39,"power_w":990.4,"total_w":3961.4,"util_pct":82.1,"cold_load_s":66.04},{"case_id":"sg_4g_nvfp4_cost_540p_10s_s5","engine":"sglang","profile":"sg_4g_nvfp4_cost","num_gpus":4,"precision":"nvfp4_cost","attn":"fa","resident":40,"res":"540p","fps_cfg":12.5,"sec":10,"cache":"magi2_s5","status":"ok","e2e_s":19.556,"encode_s":0.4304,"denoise_s":18.5444,"decode_s":0.116,"nb_frames":125,"fps_eff":6.3919,"rtf":1.956,"vram_gib":184.915,"rss_gib":79.35,"power_w":1099.1,"total_w":4396.5,"util_pct":94.8,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_cost_720p_10s_dense","engine":"sglang","profile":"sg_4g_nvfp4_cost","num_gpus":4,"precision":"nvfp4_cost","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":10,"cache":"off","status":"ok","e2e_s":245.145,"encode_s":0.2694,"denoise_s":243.5098,"decode_s":0.318,"nb_frames":250,"fps_eff":1.0198,"rtf":24.515,"vram_gib":142.271,"rss_gib":79.57,"power_w":1154.2,"total_w":4617.0,"util_pct":99.4,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_cost_720p_10s_s5","engine":"sglang","profile":"sg_4g_nvfp4_cost","num_gpus":4,"precision":"nvfp4_cost","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":10,"cache":"magi2_s5","status":"ok","e2e_s":179.53,"encode_s":0.2712,"denoise_s":177.8047,"decode_s":0.3046,"nb_frames":250,"fps_eff":1.3925,"rtf":17.953,"vram_gib":163.97,"rss_gib":79.5,"power_w":1140.2,"total_w":4561.0,"util_pct":97.6,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_cost_720p_15s_s5","engine":"sglang","profile":"sg_4g_nvfp4_cost","num_gpus":4,"precision":"nvfp4_cost","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":15,"cache":"magi2_s5","status":"ok","e2e_s":392.131,"encode_s":0.272,"denoise_s":389.7021,"decode_s":0.9075,"nb_frames":378,"fps_eff":0.964,"rtf":26.142,"vram_gib":184.913,"rss_gib":80.09,"power_w":1153.9,"total_w":4615.6,"util_pct":99.4,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_cost_720p_5s_dense","engine":"sglang","profile":"sg_4g_nvfp4_cost","num_gpus":4,"precision":"nvfp4_cost","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":5,"cache":"off","status":"ok","e2e_s":77.225,"encode_s":0.2677,"denoise_s":75.8433,"decode_s":0.4552,"nb_frames":126,"fps_eff":1.6316,"rtf":15.445,"vram_gib":130.925,"rss_gib":78.51,"power_w":1113.5,"total_w":4454.2,"util_pct":94.1,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_cost_720p_5s_s5","engine":"sglang","profile":"sg_4g_nvfp4_cost","num_gpus":4,"precision":"nvfp4_cost","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":5,"cache":"magi2_s5","status":"ok","e2e_s":57.169,"encode_s":0.2692,"denoise_s":56.1436,"decode_s":0.2019,"nb_frames":126,"fps_eff":2.204,"rtf":11.434,"vram_gib":139.421,"rss_gib":79.18,"power_w":1104.5,"total_w":4418.0,"util_pct":93.4,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_sol_720p_10s_dense","engine":"sglang","profile":"sg_4g_nvfp4_cost_sol","num_gpus":4,"precision":"nvfp4_cost","attn":"sol_attn","resident":40,"res":"720p","fps_cfg":25,"sec":10,"cache":"off","status":"ok","e2e_s":180.593,"encode_s":0.2609,"denoise_s":178.8881,"decode_s":0.3101,"nb_frames":250,"fps_eff":1.3843,"rtf":18.059,"vram_gib":142.155,"rss_gib":79.9,"power_w":1082.5,"total_w":4330.0,"util_pct":97.7,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_sol_720p_10s_s5","engine":"sglang","profile":"sg_4g_nvfp4_cost_sol","num_gpus":4,"precision":"nvfp4_cost","attn":"sol_attn","resident":40,"res":"720p","fps_cfg":25,"sec":10,"cache":"magi2_s5","status":"ok","e2e_s":135.44,"encode_s":0.2637,"denoise_s":133.6008,"decode_s":0.3132,"nb_frames":250,"fps_eff":1.8458,"rtf":13.544,"vram_gib":163.698,"rss_gib":79.77,"power_w":1084.7,"total_w":4338.8,"util_pct":96.7,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_sol_720p_15s_s5","engine":"sglang","profile":"sg_4g_nvfp4_cost_sol","num_gpus":4,"precision":"nvfp4_cost","attn":"sol_attn","resident":40,"res":"720p","fps_cfg":25,"sec":15,"cache":"magi2_s5","status":"ok","e2e_s":284.358,"encode_s":0.2657,"denoise_s":282.3613,"decode_s":0.4413,"nb_frames":378,"fps_eff":1.3293,"rtf":18.957,"vram_gib":184.897,"rss_gib":80.53,"power_w":1095.2,"total_w":4380.6,"util_pct":96.8,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_sol_720p_5s_dense","engine":"sglang","profile":"sg_4g_nvfp4_cost_sol","num_gpus":4,"precision":"nvfp4_cost","attn":"sol_attn","resident":40,"res":"720p","fps_cfg":25,"sec":5,"cache":"off","status":"ok","e2e_s":60.182,"encode_s":0.2592,"denoise_s":58.7214,"decode_s":0.195,"nb_frames":126,"fps_eff":2.0936,"rtf":12.036,"vram_gib":130.985,"rss_gib":78.6,"power_w":1059.5,"total_w":4237.8,"util_pct":97.9,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_sol_720p_5s_s5","engine":"sglang","profile":"sg_4g_nvfp4_cost_sol","num_gpus":4,"precision":"nvfp4_cost","attn":"sol_attn","resident":40,"res":"720p","fps_cfg":25,"sec":5,"cache":"magi2_s5","status":"ok","e2e_s":48.153,"encode_s":0.2603,"denoise_s":47.0332,"decode_s":0.1958,"nb_frames":126,"fps_eff":2.6167,"rtf":9.631,"vram_gib":139.306,"rss_gib":79.26,"power_w":1013.2,"total_w":4053.0,"util_pct":91.8,"cold_load_s":120.04},{"case_id":"sg_4g_nvfp4_w4a4_720p_10s_dense","engine":"sglang","profile":"sg_4g_nvfp4_w4a4","num_gpus":4,"precision":"nvfp4_w4a4","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":10,"cache":"off","status":"ok","e2e_s":241.115,"encode_s":0.2552,"denoise_s":239.6261,"decode_s":0.3181,"nb_frames":250,"fps_eff":1.0368,"rtf":24.111,"vram_gib":127.653,"rss_gib":78.71,"power_w":1156.3,"total_w":4625.1,"util_pct":99.4,"cold_load_s":50.02},{"case_id":"sg_4g_nvfp4_w4a4_720p_10s_s5","engine":"sglang","profile":"sg_4g_nvfp4_w4a4","num_gpus":4,"precision":"nvfp4_w4a4","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":10,"cache":"magi2_s5","status":"ok","e2e_s":175.474,"encode_s":0.2579,"denoise_s":173.8799,"decode_s":0.3214,"nb_frames":250,"fps_eff":1.4247,"rtf":17.547,"vram_gib":163.728,"rss_gib":79.17,"power_w":1152.5,"total_w":4610.2,"util_pct":99.2,"cold_load_s":50.02},{"case_id":"sg_4g_nvfp4_w4a4_720p_5s_dense","engine":"sglang","profile":"sg_4g_nvfp4_w4a4","num_gpus":4,"precision":"nvfp4_w4a4","attn":"fa","resident":40,"res":"720p","fps_cfg":25,"sec":5,"cache":"off","status":"ok","e2e_s":73.17,"encode_s":0.2542,"denoise_s":71.6664,"decode_s":0.4477,"nb_frames":126,"fps_eff":1.722,"rtf":14.634,"vram_gib":120.214,"rss_gib":78.22,"power_w":1149.0,"total_w":4596.1,"util_pct":97.8,"cold_load_s":50.02},{"case_id":"sg_4g_fp8_sol_720p_10s_s5","engine":"sglang","profile":"sg_4g_fp8_sol","num_gpus":4,"precision":null,"attn":null,"resident":null,"res":"720p","fps_cfg":25,"sec":10,"cache":"magi2_s5","status":"error","e2e_s":null,"encode_s":null,"denoise_s":null,"decode_s":null,"nb_frames":null,"fps_eff":null,"rtf":null,"vram_gib":null,"rss_gib":null,"power_w":null,"total_w":null,"util_pct":null,"cold_load_s":null,"failure":"显存不足","reason":"GPU 0 requested 1.75 GiB with 1.38 GiB free"},{"case_id":"sg_4g_fp8_sol_720p_15s_s5","engine":"sglang","profile":"sg_4g_fp8_sol","num_gpus":4,"precision":null,"attn":null,"resident":null,"res":"720p","fps_cfg":25,"sec":15,"cache":"magi2_s5","status":"error","e2e_s":null,"encode_s":null,"denoise_s":null,"decode_s":null,"nb_frames":null,"fps_eff":null,"rtf":null,"vram_gib":null,"rss_gib":null,"power_w":null,"total_w":null,"util_pct":null,"cold_load_s":null,"failure":"HTTP 503","reason":"服务不可用，没有独立的显存不足证据"},{"case_id":"sg_4g_fp8_sol_kvcpu_720p_10s_s5","engine":"sglang","profile":"sg_4g_fp8_sol_kvcpu","num_gpus":4,"precision":null,"attn":null,"resident":null,"res":"720p","fps_cfg":25,"sec":10,"cache":"magi2_s5","status":"error","e2e_s":null,"encode_s":null,"denoise_s":null,"decode_s":null,"nb_frames":null,"fps_eff":null,"rtf":null,"vram_gib":null,"rss_gib":null,"power_w":null,"total_w":null,"util_pct":null,"cold_load_s":null,"failure":"显存不足","reason":"GPU 2 requested 672 MiB with 600 MiB free"},{"case_id":"sg_4g_fp8_u4_540p_10s_dense","engine":"sglang","profile":"sg_4g_fp8_u4_part2","num_gpus":4,"precision":null,"attn":null,"resident":null,"res":"540p","fps_cfg":12.5,"sec":10,"cache":"off","status":"error","e2e_s":null,"encode_s":null,"denoise_s":null,"decode_s":null,"nb_frames":null,"fps_eff":null,"rtf":null,"vram_gib":null,"rss_gib":null,"power_w":null,"total_w":null,"util_pct":null,"cold_load_s":null,"failure":"HTTP 503","reason":"服务不可用，没有独立的显存不足证据"},{"case_id":"sg_4g_fp8_u4_540p_10s_s5","engine":"sglang","profile":"sg_4g_fp8_u4_part2","num_gpus":4,"precision":null,"attn":null,"resident":null,"res":"540p","fps_cfg":12.5,"sec":10,"cache":"magi2_s5","status":"error","e2e_s":null,"encode_s":null,"denoise_s":null,"decode_s":null,"nb_frames":null,"fps_eff":null,"rtf":null,"vram_gib":null,"rss_gib":null,"power_w":null,"total_w":null,"util_pct":null,"cold_load_s":null,"failure":"HTTP 503","reason":"服务不可用，没有独立的显存不足证据"},{"case_id":"sg_4g_fp8_u4_540p_5s_dense","engine":"sglang","profile":"sg_4g_fp8_u4_part2","num_gpus":4,"precision":null,"attn":null,"resident":null,"res":"540p","fps_cfg":12.5,"sec":5,"cache":"off","status":"error","e2e_s":null,"encode_s":null,"denoise_s":null,"decode_s":null,"nb_frames":null,"fps_eff":null,"rtf":null,"vram_gib":null,"rss_gib":null,"power_w":null,"total_w":null,"util_pct":null,"cold_load_s":null,"failure":"HTTP 503","reason":"服务不可用，没有独立的显存不足证据"},{"case_id":"sg_4g_fp8_u4_720p_10s_s4","engine":"sglang","profile":"sg_4g_fp8_u4_part2","num_gpus":4,"precision":null,"attn":null,"resident":null,"res":"720p","fps_cfg":25,"sec":10,"cache":"magi2_s4","status":"error","e2e_s":null,"encode_s":null,"denoise_s":null,"decode_s":null,"nb_frames":null,"fps_eff":null,"rtf":null,"vram_gib":null,"rss_gib":null,"power_w":null,"total_w":null,"util_pct":null,"cold_load_s":null,"failure":"显存不足","reason":"GPU 1 requested 672 MiB with 166 MiB free"},{"case_id":"sg_4g_fp8_u4_720p_10s_s5","engine":"sglang","profile":"sg_4g_fp8_u4_part2","num_gpus":4,"precision":null,"attn":null,"resident":null,"res":"720p","fps_cfg":25,"sec":10,"cache":"magi2_s5","status":"error","e2e_s":null,"encode_s":null,"denoise_s":null,"decode_s":null,"nb_frames":null,"fps_eff":null,"rtf":null,"vram_gib":null,"rss_gib":null,"power_w":null,"total_w":null,"util_pct":null,"cold_load_s":null,"failure":"HTTP 503","reason":"服务不可用，没有独立的显存不足证据"},{"case_id":"sg_4g_fp8_u4_720p_10s_s6","engine":"sglang","profile":"sg_4g_fp8_u4_part2","num_gpus":4,"precision":null,"attn":null,"resident":null,"res":"720p","fps_cfg":25,"sec":10,"cache":"magi2_s6","status":"error","e2e_s":null,"encode_s":null,"denoise_s":null,"decode_s":null,"nb_frames":null,"fps_eff":null,"rtf":null,"vram_gib":null,"rss_gib":null,"power_w":null,"total_w":null,"util_pct":null,"cold_load_s":null,"failure":"HTTP 503","reason":"服务不可用，没有独立的显存不足证据"},{"case_id":"sg_4g_fp8_u4_720p_20s_dense","engine":"sglang","profile":"sg_4g_fp8_u4","num_gpus":4,"precision":null,"attn":null,"resident":null,"res":"720p","fps_cfg":25,"sec":20,"cache":"off","status":"error","e2e_s":null,"encode_s":null,"denoise_s":null,"decode_s":null,"nb_frames":null,"fps_eff":null,"rtf":null,"vram_gib":null,"rss_gib":null,"power_w":null,"total_w":null,"util_pct":null,"cold_load_s":null,"failure":"显存不足","reason":"GPU 0 requested 10.45 GiB with 10.02 GiB free"}],"warmup":{"case_id":"sg_1g_bf16_u1_720p_2s_warmup_full","engine":"sglang","profile":"sg_1g_bf16_u1","num_gpus":1,"precision":"bf16","attn":"fa","resident":0,"res":"720p","fps_cfg":25,"sec":2,"cache":"off","status":"ok","e2e_s":207.49,"encode_s":2.158,"denoise_s":204.185,"decode_s":0.633,"nb_frames":50,"fps_eff":0.241,"rtf":103.745,"vram_gib":67.699,"rss_gib":929.79,"power_w":631.8,"total_w":631.8,"util_pct":100.0,"cold_load_s":80.03,"note":"SGLang BF16 warmup, 16 steps. Extracted from runtime logs. Excluded from the benchmark series."}};
+"use strict";
+const $ = id => document.getElementById(id);
+const {clips, rows, warmup} = measurements;
+const fixed = (x, n=2) => x == null ? "—" : x.toFixed(n);
+const number = i => String(i+1).padStart(2,"0");
+const file = c => "compare_videos/"+c.id+".mp4";
+const ref = clips[0];
+const fast = clips.slice(0,7).reduce((x,y)=>x.time < y.time ? x : y);
+const nearest = clips.slice(1,7).reduce((x,y)=>x.ssim > y.ssim ? x : y);
+const stats = [
+  ["BF16 参考",fixed(ref.time)+" s","01 · vLLM-Omni R20"],
+  ["720p 最快",fixed(fast.time)+" s","06 · NVFP4 + Sol + S5"],
+  ["相对参考速度",fixed(ref.time/fast.time)+"×","同样生成 250 帧"],
+  ["最快档的 SSIM",fixed(fast.ssim,4),"与 01 比较 · "+fixed(fast.psnr_db)+" dB"]
+];
+$("stats").innerHTML = stats.map(([label,value,sub])=>`<div><small>${label}</small><b>${value}</b><span>${sub}</span></div>`).join("");
+
+// The two original streams share a playhead. Only the selected stream is audible.
+const a=$("a"), b=$("b"), seek=$("seek"), pair=[a,b];
+let position=2.4, playing=false, ticket=0, sound="A";
+const pressed=(el,flag)=>el.setAttribute("aria-pressed",String(flag));
+function setSound(choice) {
+  sound=choice;
+  a.muted=true;
+  b.muted=true;
+  if(choice==="A") a.muted=false;
+  if(choice==="B") b.muted=false;
+  for(const id of ["audioA","audioB","mute"]) pressed($(id),id==="audio"+choice || (choice==="off" && id==="mute"));
+}
+$("audioA").onclick=()=>setSound("A");
+$("audioB").onclick=()=>setSound("B");
+$("mute").onclick=()=>setSound("off");
+function displayTime(t){
+  position=Math.min(10,t);
+  seek.value=position;
+  $("clock").textContent=fixed(position)+" / 10 s";
+}
+function stop(){
+  playing=false;
+  ticket++;
+  pair.forEach(v=>v.pause());
+  $("play").textContent="▶ 同步播放";
+}
+function jump(t){
+  displayTime(t);
+  for(const v of pair) if(v.readyState>=1) v.currentTime=t;
+}
+function warn(){
+  stop();
+  $("notice").hidden=false;
+  $("notice").textContent="当前浏览器未能播放两条视频，请重试或用上方的原片链接打开。";
+}
+function tick(){
+  if(!playing) return;
+  if(a.ended || b.ended){stop();displayTime(10);return;}
+  displayTime(a.currentTime);
+  if(!a.seeking && !b.seeking && Math.abs(a.currentTime-b.currentTime)>.075) b.currentTime=a.currentTime;
+  requestAnimationFrame(tick);
+}
+async function play(){
+  if(playing){stop();return;}
+  if(position>=9.98) jump(0);
+  else jump(position);
+  const token=++ticket;
+  playing=true;
+  $("notice").hidden=true;
+  $("play").textContent="Ⅱ 暂停";
+  try {
+    await Promise.all(pair.map(v=>v.play()));
+    if(ticket===token) tick();
+  } catch(e){if(ticket===token) warn();}
+}
+$("play").onclick=play;
+seek.oninput=()=>jump(Number(seek.value));
+document.querySelectorAll("[data-at]").forEach(btn=>btn.onclick=()=>{stop();jump(+btn.dataset.at);});
+function loadClip(side,i){
+  stop();
+  $("notice").hidden=true;
+  const v=side==="A"?a:b,c=clips[i];
+  $("sel"+side).value=i;
+  $("file"+side).href=file(c);
+  const resolution=i===7?"896×512 · 12.5 fps":"720p · 25 fps";
+  $("cap"+side).innerHTML=`<b>${fixed(c.time)} s</b><span>${c.engine} · ${resolution}</span><span>${i?"SSIM "+fixed(c.ssim,4):"BF16 参考"}</span>`;
+  v.onloadedmetadata=()=>{v.currentTime=position;};
+  v.onerror=warn;
+  v.src=file(c);
+  v.load();
+  jump(position);
+}
+for(const side of ["A","B"]){
+  const select=$("sel"+side);
+  clips.forEach((c,i)=>select.add(new Option(number(i)+"  "+c.name,i)));
+  select.onchange=()=>loadClip(side,+select.value);
+  loadClip(side,side==="A"?0:5);
+}
+setSound(sound);
+function gridMode(grid){
+  stop();
+  $("gridMovie").pause();
+  $("grid").hidden=!grid;
+  $("pair").hidden=$("transport").hidden=grid;
+  pressed($("gridMode"),grid);
+  pressed($("pairMode"),!grid);
+}
+$("pairMode").onclick=()=>gridMode(false);
+$("gridMode").onclick=()=>gridMode(true);
+$("qrows").innerHTML=clips.map((c,i)=>`<tr class="${i===7?"preview":c===fast?"highlight":""}">
+  <td><button class="choose" data-index="${i}" title="在 B 屏查看">${number(i)}　${c.name}<small>${c.engine} · ${i===7?"12.5 fps":"25 fps"}　↖ B 屏</small></button></td>
+  <td><span class="bar"><i style="width:${100*c.time/ref.time}%"></i></span>${fixed(c.time)} s</td>
+  <td>${i===7?"预览":fixed(ref.time/c.time)+"×"}</td>
+  <td>${i?fixed(c.psnr_db)+" dB":"参考"}</td><td>${fixed(c.ssim,4)}</td><td>${fixed(c.pcm_cos,4)}</td>
+  <td><a href="${file(c)}" download aria-label="下载 ${number(i)} 原片">MP4 ↓</a></td></tr>`).join("");
+$("qrows").onclick=e=>{
+  const btn=e.target.closest("button");
+  if(!btn)return;
+  gridMode(false);
+  loadClip("B",+btn.dataset.index);
+  $("viewer").scrollIntoView();
+};
+$("insights").innerHTML=`<p><b>想保留更多参考细节，先看 02</b>${nearest.name} 在 720p 候选中与参考最接近，SSIM 为 ${fixed(nearest.ssim,4)}，音频余弦为 ${fixed(nearest.pcm_cos,4)}。在 2.4 秒暂停，对比火焰的轮廓和灶台两侧的碗碟。</p>
+<p><b>想缩短等待，先看 06</b>生成 10 秒视频比 01 少用 ${fixed(ref.time-fast.time)} 秒。和 05 相比，加入 Sol D3 后少用 ${fixed(clips[4].time-fast.time)} 秒，SSIM 降低 ${fixed(clips[4].ssim-fast.ssim,4)}。可切到 7 秒试听对白。</p>`;
+
+// Keep the performance prompt separate from the night-market comparison.
+const ok=rows.filter(r=>r.status==="ok");
+const byId=id=>rows.find(r=>r.case_id===id);
+const series=[
+  ["NVFP4 Mixed + Sol + S5","sg_4g_nvfp4_cost_sol","magi2_s5"],
+  ["NVFP4 Mixed + S5","sg_4g_nvfp4_cost","magi2_s5"],
+  ["FP8 Dense","sg_4g_fp8_u4","off"],
+  ["FP8 + Sol D3","sg_4g_fp8_sol","off"],
+  ["BF16 · R20","om_4g_bf16_u4_r20","off"]
+].map(([name,profile,cache],i)=>({
+  name, color:`var(--c${i+1})`, active:true,
+  points:ok.filter(r=>r.profile===profile && r.cache===cache && r.res==="720p").sort((x,y)=>x.sec-y.sec)
+}));
+const metrics=[
+  ["生成耗时","e2e_s","秒",600,2],
+  ["生成吞吐","fps_eff","帧 / 秒",3,3],
+  ["峰值显存","vram_gib","GiB / 卡",200,2],
+  ["平均功耗","power_w","W / 卡",1400,0]
+];
+const durations=[2,5,10,15];
+let metric=0, duration=10;
+function tabs(id,options,selected,action){
+  $(id).replaceChildren();
+  options.forEach((label,i)=>{
+    const button=document.createElement("button");
+    button.textContent=label;
+    pressed(button,i===selected);
+    button.onclick=()=>{action(i); draw();};
+    $(id).append(button);
+  });
+}
+function draw(){
+  const [label,field,unit,max,digits]=metrics[metric];
+  tabs("metrics",metrics.map(m=>m[0]),metric,i=>metric=i);
+  tabs("seconds",durations.map(d=>d+" s"),durations.indexOf(duration),i=>duration=durations[i]);
+  const w=$("plot").clientWidth, h=290, left=47, right=w-22, bottom=h-32, top=32;
+  const x=t=>left+(right-left)*(t-2)/13;
+  const y=v=>bottom-(bottom-top)*v/max;
+  let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}随视频时长变化"><text x="0" y="13">${unit}</text>`;
+  for(let i=0;i<=4;i++){
+    const v=i*max/4;
+    svg+=`<path d="M${left} ${y(v)}H${right}" stroke="var(--line)"/><text x="${left-9}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  }
+  for(const t of durations){
+    if(t===duration)svg+=`<path d="M${x(t)} ${top}V${bottom}" stroke="var(--soft)" stroke-dasharray="3 4"/>`;
+    svg+=`<text x="${x(t)}" y="${h-8}" font-weight="${duration===t?700:400}" text-anchor="middle">${t} s</text>`;
+  }
+  $("legend").replaceChildren();
+  series.forEach(s=>{
+    const row=s.points.find(r=>r.sec===duration);
+    const key=document.createElement("button");
+    pressed(key,s.active);
+    key.innerHTML=`<i style="background:${s.color}"></i>${s.name}<b>${row?fixed(row[field],digits):"—"}</b>`;
+    key.onclick=()=>{
+      if(s.active && series.filter(k=>k.active).length===1)series.forEach(k=>k.active=true);
+      else s.active=!s.active;
+      draw();
+    };
+    $("legend").append(key);
+    if(!s.active)return;
+    const points=s.points.map(r=>x(r.sec)+","+y(r[field])).join(" ");
+    svg+=`<polyline points="${points}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    for(const r of s.points){
+      svg+=`<circle cx="${x(r.sec)}" cy="${y(r[field])}" r="${r.sec===duration?5.5:4}" fill="${s.color}" stroke="var(--panel)" stroke-width="1.5"><title>${s.name} · ${r.sec} s · ${fixed(r[field],digits)} ${unit}</title></circle>`;
+    }
+  });
+  $("plot").innerHTML=svg+"</svg>";
+  $("chartnote").textContent=`已选 ${duration} 秒，读数单位为${unit}。横线占位表示没有完成该项测试。BF16 R20 的 10 秒夜市样片单独计时，未并入标准样例曲线。`;
+}
+$("plot").style.cursor="pointer";
+$("plot").onclick=e=>{
+  const box=$("plot").getBoundingClientRect();
+  const t=2+13*(e.clientX-box.left-47)/(box.width-69);
+  duration=durations.reduce((a,b)=>Math.abs(a-t)<Math.abs(b-t)?a:b);
+  draw();
+};
+draw();
+new ResizeObserver(draw).observe($("plot"));
+const r0=byId("om_4g_bf16_u4_r0_720p_2s"),r20=byId("om_4g_bf16_u4_r20_720p_2s");
+const ten=byId("sg_4g_nvfp4_sol_720p_10s_s5"), fifteen=byId("sg_4g_nvfp4_sol_720p_15s_s5");
+$("observations").innerHTML=`<p><b>从 10 秒到 15 秒，显存接近上限</b>NVFP4 Mixed + Sol + S5 从 ${fixed(ten.e2e_s)} 秒增到 ${fixed(fifteen.e2e_s)} 秒，单卡峰值从 ${fixed(ten.vram_gib)} 增到 ${fixed(fifteen.vram_gib)} GiB。15 秒虽跑通，显存余量很小。</p>
+<p><b>BF16 的 2 秒样例加速 ${fixed(r0.e2e_s/r20.e2e_s)} 倍</b>vLLM-Omni 从 R0 改为常驻 20 层并启用交错驻留与复制引擎后，耗时从 ${fixed(r0.e2e_s)} 秒降到 ${fixed(r20.e2e_s)} 秒，单卡峰值从 ${fixed(r0.vram_gib)} 升到 ${fixed(r20.vram_gib)} GiB。</p>`;
+function profile(r){
+  if(r.engine==="vllm-omni") return "vLLM-Omni BF16 R"+r.resident;
+  let s=r.profile.includes("fp8")?"FP8":r.profile.includes("w4a4")?"NVFP4 W4A4":"NVFP4 Mixed";
+  if(r.profile.includes("sol")) s+=" + Sol D3";
+  if(r.profile.includes("kvcpu"))s+=" + KV CPU";
+  if(r.cache!=="off") s+=" + "+r.cache.split("_").pop().toUpperCase();
+  return "SGLang "+s;
+}
+function filterRuns(){
+  const subset=rows.filter(r=>(!$("engine").value||r.engine===$("engine").value) &&
+    (!$("duration").value||r.sec===+$("duration").value) && (!$("state").value||r.status===$("state").value));
+  $("count").textContent=`${subset.length} / ${rows.length} 条记录`;
+  $("rrows").innerHTML=subset.map(r=>`<tr>
+    <td>${profile(r)}</td><td>${r.sec} s</td>
+    <td>${r.status==="error"?r.res:r.res==="720p"?"1280×720":"896×512"}</td>
+    <td>${r.e2e_s?fixed(r.e2e_s)+" s":"—"}</td><td>${fixed(r.fps_eff,3)}</td>
+    <td>${fixed(r.vram_gib)}</td><td>${fixed(r.power_w,1)}</td>
+    <td><a href="results/${r.case_id}.json" title="${r.reason||r.case_id}" class="${r.failure?"bad":""}">${r.failure||"完成"} ↗</a></td></tr>`).join("") || '<tr><td colspan="8">没有匹配的记录</td></tr>';
+}
+["engine","state","duration"].forEach(id=>$(id).onchange=filterRuns);
+filterRuns();
+$("limits").textContent=`35 组四卡测试中有 ${ok.length} 组完成。4 组生成失败有对应的 CUDA 显存不足日志，另 6 组只记录了 HTTP 503，无法据此判断配置能否装入显存。单卡预热耗时 ${fixed(warmup.e2e_s)} 秒，单卡峰值 ${fixed(warmup.vram_gib)} GiB。`;
+</script>
+</body>
+</html>

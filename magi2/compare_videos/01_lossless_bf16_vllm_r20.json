@@ -1,0 +1,7 @@
+{
+  "id": "01_lossless_bf16_vllm_r20",
+  "label": "Lossless BF16 (vLLM-Omni r=20)",
+  "engine": "vllm-omni",
+  "e2e_s": 291.65,
+  "frames": 250
+}
