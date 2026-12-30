@@ -1,10 +1,13 @@
 # Full-resolution corpus, operator logs and redundant review derivatives stay local.
 /native/
 /masters/
+/clips/
+/portable/
 /logs/
 /source/
 /outputs/
-/review/
+/review/*.png
+/details/
 /transfer/
 /grids/*
 !/grids/P02_10s.mp4
@@ -14,3 +17,10 @@
 /sheets/*
 !/sheets/P02_10s.png
 !/sheets/P10_10s.png
+/pilot/native/
+/pilot/masters/
+/pilot/clips/
+/pilot/grids/
+/pilot/sheets/
+/pilot/details/
+/pilot/review/*.png

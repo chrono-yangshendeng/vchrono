@@ -1,0 +1,42 @@
+{
+  "load_s": 180.05375113990158,
+  "warm_s": 133.35487809800543,
+  "warm": {
+    "prompt": "A bicycle mechanic turns the front wheel on a sunlit stand. Soft chain ticks.",
+    "seed": 11,
+    "num_inference_steps": 49,
+    "enable_cache_dit": false,
+    "output_compression": 18,
+    "task": "t2va",
+    "seconds": 5,
+    "target": {
+      "short_edge": 720,
+      "aspect_ratio": "16:9",
+      "duration_seconds": 5
+    },
+    "flow_shift": 12.0,
+    "audio_flow_shift": 3.0
+  },
+  "nvml": {
+    "period_ms": 100,
+    "samples": 3134,
+    "mean_gap_ms": 100.0000072367896,
+    "max_gap_ms": 100.1064470037818,
+    "per_rank_peak_gib": [
+      73.2763671875,
+      73.2763671875,
+      73.2763671875,
+      73.2763671875
+    ],
+    "peak_gib": 73.2763671875,
+    "per_rank_w": [
+      304.6021212507977,
+      296.8113848117422,
+      299.82094001276323,
+      309.5677587747288
+    ],
+    "mean_w": 302.700551212508,
+    "trace": "init_H4_1798663456.csv.gz",
+    "trace_sha256": "72dd012a2280bf198df14a0bfd82a7a647adec90176323f6abc6a2b688747300"
+  }
+}

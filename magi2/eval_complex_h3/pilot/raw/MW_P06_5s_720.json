@@ -1,0 +1,89 @@
+{
+  "id": "MW_P06_5s_720",
+  "group": "MW",
+  "scene": "P06",
+  "seconds": 5,
+  "requested_short_edge": 720,
+  "seed": 42,
+  "model": "magi",
+  "prompt_sha256": "5dda0cde839451669a35ed9c56180bdc5a961ac3c97e4cf4baf9d6bb568c10f0",
+  "image": null,
+  "image_sha256": null,
+  "purposes": [
+    "panel"
+  ],
+  "utc": "2026-12-30T22:05:12.823+00:00",
+  "config": {
+    "label": "MAGI-2 · W4A4 S5",
+    "gpus": 4,
+    "tp": 1,
+    "sp": 4,
+    "ulysses": 4,
+    "ring": 1,
+    "dp": 1,
+    "ep": 4,
+    "batch": 1,
+    "concurrency": 1,
+    "precision": "nvfp4_w4a4",
+    "attention": "fa",
+    "steps": 16,
+    "engine": "sglang",
+    "weights": "sand-ai/MAGI-2",
+    "cache_dit": {
+      "scm_preset": "magi2_s5"
+    }
+  },
+  "e2e_s": 50.7544546618592,
+  "fps": 2.482540711735518,
+  "per_gpu_fps": 0.6206351779338795,
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "5.040000",
+      "nb_frames": "126",
+      "nb_read_frames": "126"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "5.061950",
+      "nb_frames": "219",
+      "nb_read_frames": "218"
+    },
+    "bytes": 400313,
+    "sha256": "92bc6f3f601f36c01f1b7c55705c2b44bdbcb0c93a398c6d1f1fbed7dc1ee8c8"
+  },
+  "nvml": {
+    "period_ms": 100,
+    "samples": 507,
+    "mean_gap_ms": 100.00001130029264,
+    "max_gap_ms": 101.12136206589639,
+    "per_rank_peak_gib": [
+      140.5302734375,
+      137.4033203125,
+      137.4013671875,
+      136.9541015625
+    ],
+    "peak_gib": 140.5302734375,
+    "per_rank_w": [
+      1131.2471637080869,
+      1136.6540986193293,
+      1130.3788737672583,
+      1135.9168145956608
+    ],
+    "mean_w": 1133.5492376725838,
+    "trace": "MW_P06_5s_720.csv.gz",
+    "trace_sha256": "67b1ac63568315af9535cc2f83e757054500052b5857564453ae19e9af0bded9"
+  },
+  "initialization": "init_MW_1798668056",
+  "boundary": "POST to completed MP4; excludes download"
+}

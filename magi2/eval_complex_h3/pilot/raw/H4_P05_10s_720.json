@@ -1,0 +1,87 @@
+{
+  "id": "H4_P05_10s_720",
+  "group": "H4",
+  "scene": "P05",
+  "seconds": 10,
+  "requested_short_edge": 720,
+  "seed": 42,
+  "model": "h3",
+  "prompt_sha256": "ad5adefd06cc5723edb9cc2066f2355a3ec343f17f8058b292d61ab2ec0d89ff",
+  "image": null,
+  "image_sha256": null,
+  "purposes": [
+    "deep"
+  ],
+  "utc": "2026-12-30T20:51:31.267+00:00",
+  "config": {
+    "label": "H3 · BF16 U4",
+    "gpus": 4,
+    "tp": 1,
+    "sp": 4,
+    "ulysses": 4,
+    "ring": 1,
+    "dp": 1,
+    "ep": null,
+    "batch": 1,
+    "concurrency": 1,
+    "precision": "bf16",
+    "attention": "fa",
+    "steps": 49,
+    "engine": "sglang",
+    "weights": "MiniMaxAI/MiniMax-H3",
+    "cache_dit": null
+  },
+  "e2e_s": 78.80634804605506,
+  "fps": 3.083507940984511,
+  "per_gpu_fps": 0.7708769852461278,
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 704,
+      "avg_frame_rate": "24/1",
+      "start_time": "0.000000",
+      "duration": "10.125000",
+      "nb_frames": "243",
+      "nb_read_frames": "243"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "32000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "10.125000",
+      "nb_frames": "318",
+      "nb_read_frames": "317"
+    },
+    "bytes": 690485,
+    "sha256": "bedcccf9044729964cd2e78ca2a3f7a231e5b00414cd490ce34eef1943cabb59"
+  },
+  "nvml": {
+    "period_ms": 100,
+    "samples": 788,
+    "mean_gap_ms": 100.00004464307187,
+    "max_gap_ms": 100.04138806834817,
+    "per_rank_peak_gib": [
+      73.3623046875,
+      72.8662109375,
+      72.8662109375,
+      72.8662109375
+    ],
+    "peak_gib": 73.3623046875,
+    "per_rank_w": [
+      1159.3395190355332,
+      1167.2246611675127,
+      1157.9017360406092,
+      1156.7099340101522
+    ],
+    "mean_w": 1160.2939625634517,
+    "trace": "H4_P05_10s_720.csv.gz",
+    "trace_sha256": "fddcd39c21d2a420d64ba282db3e1d4480df353af9581b39b14d6d9e33426826"
+  },
+  "initialization": "init_H4_1798663456",
+  "boundary": "POST to completed MP4; excludes download"
+}

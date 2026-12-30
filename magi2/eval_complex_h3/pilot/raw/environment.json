@@ -1,0 +1,99 @@
+{
+  "machine": {
+    "gpu": "NVIDIA GB200",
+    "count": 4,
+    "cc": "10.0",
+    "driver": "580.159.03",
+    "memory_mib": 189471,
+    "power_limit_w": 1200.0,
+    "cpu_arch": "aarch64",
+    "logical_cpus": 144,
+    "meminfo_kib": {
+      "MemTotal": 1003627840,
+      "SwapTotal": 0
+    }
+  },
+  "commits": {
+    "sglang": "4775d5672993396156efed5e87f1d007e8715b3a",
+    "vllm-omni": "1588450c5eb89ad5d6827d4c22f6a9ae36e339a9",
+    "MAGI-2": "7d76568cc97cae2c9788b4173a9a31cbf7e2f91c",
+    "Sana": "a95ad62f8ef298a4fab78476f7258751d7c3516e"
+  },
+  "magi_checkpoints": {
+    "base": {
+      "repo_id": "sand-ai/MAGI-2",
+      "revision": "b2622a9d6c127c66ca73d28a73fdd7050f9e171c",
+      "elapsed_s": 0.33
+    },
+    "text_encoder": {
+      "repo_id": "Qwen/Qwen3.5-27B",
+      "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+      "elapsed_s": 0.35
+    },
+    "turbo_vae": {
+      "repo_id": "sand-ai/MAGI-2-TurboVAED",
+      "revision": "e71461270f40d2d3f0105961213ba959e06d668b",
+      "elapsed_s": 0.44
+    },
+    "vae": {
+      "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
+      "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+      "elapsed_s": 0.91
+    },
+    "ear_vae": {
+      "repo_id": "earlab/EAR_VAE",
+      "revision": "5950873f1bca6d105fb873af8b68f43b05380093",
+      "elapsed_s": 0.31
+    },
+    "total_elapsed_s": 0.91
+  },
+  "h3_checkpoint": {
+    "repo_id": "MiniMaxAI/MiniMax-H3",
+    "revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+    "files": 91,
+    "bytes": 144062700016,
+    "verification": "All local HF download metadata revisions + file presence and size; not a full weight rehash."
+  },
+  "sg": {
+    "python": "3.12.13",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "transformers": "5.19.0",
+    "flashinfer-python": "0.7.8",
+    "flash-attn-4": "4.0.0b33",
+    "cache-dit": "1.5.1",
+    "xgrammar": "0.2.9",
+    "dill": "0.4.0",
+    "nvidia-ml-py": "13.620.70",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "5.1.0.95",
+    "av": "19.1.0"
+  },
+  "omni": {
+    "python": "3.12.13",
+    "torch": "2.14.0",
+    "torchvision": "0.29.2",
+    "transformers": "5.25.1",
+    "flashinfer-python": "0.7.6.post1",
+    "flash-attn-4": "4.0.0b33",
+    "cache-dit": "1.5.11",
+    "vllm": "0.35.0",
+    "xgrammar": "0.2.9",
+    "dill": "0.4.1",
+    "nvidia-ml-py": "13.620.70",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "5.1.0.95",
+    "av": "19.1.0"
+  },
+  "sol_interface_sha256": "d4781c3a4e7c05e8f9248e32eddc2d76f82bef098a19cd37df5457485dca513c",
+  "binaries": {
+    "ffmpeg": "ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version N-66595-gc2b38619c0-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2007-2023 the FFmpeg developers"
+  },
+  "prompts_sha256": "ebd2453d47fdf03981f65cf3e07644b99fbe50ae56b21cdf89818e44d6e0cde1",
+  "plan_sha256": "a4e60bb9b4f010a9560388cb9792cce41e3ee116f9212d1300595a5874c11980"
+}

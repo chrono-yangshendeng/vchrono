@@ -1,0 +1,94 @@
+{
+  "id": "MD3_P07_5s_720",
+  "group": "MD3",
+  "scene": "P07",
+  "seconds": 5,
+  "requested_short_edge": 720,
+  "seed": 42,
+  "model": "magi",
+  "prompt_sha256": "9d22ec9701a7d38a9ab1518edde79b7e516b835035c21d837c82e91ead687909",
+  "image": null,
+  "image_sha256": null,
+  "purposes": [
+    "panel"
+  ],
+  "utc": "2026-12-30T21:29:55.389+00:00",
+  "config": {
+    "label": "MAGI-2 · Mixed D3 S5",
+    "gpus": 4,
+    "tp": 1,
+    "sp": 4,
+    "ulysses": 4,
+    "ring": 1,
+    "dp": 1,
+    "ep": 4,
+    "batch": 1,
+    "concurrency": 1,
+    "precision": "nvfp4_cost",
+    "attention": "sol_attn",
+    "steps": 16,
+    "engine": "sglang",
+    "weights": "sand-ai/MAGI-2",
+    "cache_dit": {
+      "scm_preset": "magi2_s5"
+    },
+    "attention_config": {
+      "tau": 1.0,
+      "dense_steps": 3,
+      "kv_splits": "auto"
+    }
+  },
+  "e2e_s": 49.382747830823064,
+  "fps": 2.5514983579215698,
+  "per_gpu_fps": 0.6378745894803924,
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "5.040000",
+      "nb_frames": "126",
+      "nb_read_frames": "126"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "5.061950",
+      "nb_frames": "219",
+      "nb_read_frames": "218"
+    },
+    "bytes": 286926,
+    "sha256": "ac815126639111cfc48554e2810d842c87dee10c74397dbddcd2880b2bce3782"
+  },
+  "nvml": {
+    "period_ms": 100,
+    "samples": 494,
+    "mean_gap_ms": 99.99997962056517,
+    "max_gap_ms": 100.02780798822641,
+    "per_rank_peak_gib": [
+      141.2216796875,
+      136.9619140625,
+      136.9619140625,
+      141.7685546875
+    ],
+    "peak_gib": 141.7685546875,
+    "per_rank_w": [
+      963.4471518218623,
+      960.3351457489879,
+      951.7011214574899,
+      935.0101761133603
+    ],
+    "mean_w": 952.6233987854251,
+    "trace": "MD3_P07_5s_720.csv.gz",
+    "trace_sha256": "e3eade797ad185978e6807c6f6b67f34340ecf1905d2606ba2068b656e38b7bb"
+  },
+  "initialization": "init_MD3_1798665727",
+  "boundary": "POST to completed MP4; excludes download"
+}
