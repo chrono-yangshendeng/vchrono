@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "purpose": "Predeclared review triggers, not a learned MOS or a production safety guarantee. Compare only against same-model BF16 at identical scene, seed, duration and requested canvas.",
+  "review_if": {
+    "psnr_db_below": 20,
+    "ssim_below": 0.72,
+    "stft_cos_below": 0.80,
+    "flicker_increase_pp_above": 5,
+    "motion_ratio_outside": [0.60, 1.60],
+    "first_frame_ssim_drop_above": 0.05,
+    "dialogue_snr_db_below": 0
+  },
+  "always_block": ["missing stream", "invalid duration", "reference hash mismatch", "silent audio (RMS < -55 dBFS)", "missing baseline or evidence for mandatory comparisons"],
+  "human_veto": ["identity or occlusion failure", "incorrect required text or action", "lost or reassigned speech", "verified onset error over 200 ms", "at least one full point lost on a five-point critical dimension"],
+  "interpretation": "Only release after independent reviewers have cleared every veto. Thresholds use first-round evidence as a review budget, not ground truth. A low similarity score flags divergence, not necessarily worse quality."
+}

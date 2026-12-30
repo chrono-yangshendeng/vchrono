@@ -1,0 +1,2752 @@
+{
+  "profiles": {
+    "M": {
+      "label": "MAGI-2 · BF16 R20",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": 4,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "bf16",
+      "attention": "fa",
+      "steps": 16,
+      "engine": "vllm-omni",
+      "weights": "sand-ai/MAGI-2",
+      "cache_dit": null,
+      "pipeline": {
+        "model_class_name": "Magi2VideoPipeline",
+        "enable_distributed_layerwise_offload": true,
+        "dlo_use_allgather": false,
+        "dlo_resident_layers": 20,
+        "pin_cpu_memory": true,
+        "enforce_eager": true,
+        "custom_pipeline_args": {
+          "magi2_dlo_retain_resident": true,
+          "magi2_dlo_striped": true
+        }
+      },
+      "parallel": {
+        "tensor_parallel_size": 1,
+        "sequence_parallel_size": 4,
+        "ulysses_degree": 4,
+        "text_encoder_tp_size": 4,
+        "vae_patch_parallel_size": 4,
+        "ulysses_a2a_backend": "copy_engine"
+      }
+    },
+    "MF": {
+      "label": "MAGI-2 · FP8",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": 4,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "fp8_experts_fast",
+      "attention": "fa",
+      "steps": 16,
+      "engine": "sglang",
+      "weights": "sand-ai/MAGI-2",
+      "cache_dit": null
+    },
+    "MW": {
+      "label": "MAGI-2 · W4A4 S5",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": 4,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "nvfp4_w4a4",
+      "attention": "fa",
+      "steps": 16,
+      "engine": "sglang",
+      "weights": "sand-ai/MAGI-2",
+      "cache_dit": {
+        "scm_preset": "magi2_s5"
+      }
+    },
+    "MN": {
+      "label": "MAGI-2 · Mixed",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": 4,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "nvfp4_cost",
+      "attention": "fa",
+      "steps": 16,
+      "engine": "sglang",
+      "weights": "sand-ai/MAGI-2",
+      "cache_dit": null
+    },
+    "MS": {
+      "label": "MAGI-2 · Mixed S5",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": 4,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "nvfp4_cost",
+      "attention": "fa",
+      "steps": 16,
+      "engine": "sglang",
+      "weights": "sand-ai/MAGI-2",
+      "cache_dit": {
+        "scm_preset": "magi2_s5"
+      }
+    },
+    "H1": {
+      "label": "H3 · BF16 U1",
+      "gpus": 1,
+      "tp": 1,
+      "sp": 1,
+      "ulysses": 1,
+      "ring": 1,
+      "dp": 1,
+      "ep": null,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "bf16",
+      "attention": "fa",
+      "steps": 49,
+      "engine": "sglang",
+      "weights": "MiniMaxAI/MiniMax-H3",
+      "cache_dit": null
+    },
+    "H2": {
+      "label": "H3 · BF16 U2",
+      "gpus": 2,
+      "tp": 1,
+      "sp": 2,
+      "ulysses": 2,
+      "ring": 1,
+      "dp": 1,
+      "ep": null,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "bf16",
+      "attention": "fa",
+      "steps": 49,
+      "engine": "sglang",
+      "weights": "MiniMaxAI/MiniMax-H3",
+      "cache_dit": null
+    },
+    "H4": {
+      "label": "H3 · BF16 U4",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": null,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "bf16",
+      "attention": "fa",
+      "steps": 49,
+      "engine": "sglang",
+      "weights": "MiniMaxAI/MiniMax-H3",
+      "cache_dit": null
+    },
+    "HS": {
+      "label": "H3 · SubBlock + Cache-DiT",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": null,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "bf16",
+      "attention": "subblock_sparse_attn",
+      "steps": 49,
+      "engine": "sglang",
+      "weights": "MiniMaxAI/MiniMax-H3",
+      "cache_dit": {
+        "Fn_compute_blocks": 1,
+        "Bn_compute_blocks": 0,
+        "max_warmup_steps": 4,
+        "residual_diff_threshold": 0.12,
+        "max_continuous_cached_steps": 2
+      },
+      "attention_config": {
+        "sparsity": 0.75,
+        "skip_first_steps": 10
+      }
+    },
+    "HF": {
+      "label": "H3 · MXFP8",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": null,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "mxfp8",
+      "attention": "fa",
+      "steps": 49,
+      "engine": "sglang",
+      "weights": "MiniMaxAI/MiniMax-H3",
+      "cache_dit": null
+    },
+    "MD2": {
+      "label": "MAGI-2 · Mixed D2 S5",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": 4,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "nvfp4_cost",
+      "attention": "sol_attn",
+      "steps": 16,
+      "engine": "sglang",
+      "weights": "sand-ai/MAGI-2",
+      "cache_dit": {
+        "scm_preset": "magi2_s5"
+      },
+      "attention_config": {
+        "tau": 1.0,
+        "dense_steps": 2,
+        "kv_splits": "auto"
+      }
+    },
+    "MD3": {
+      "label": "MAGI-2 · Mixed D3 S5",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": 4,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "nvfp4_cost",
+      "attention": "sol_attn",
+      "steps": 16,
+      "engine": "sglang",
+      "weights": "sand-ai/MAGI-2",
+      "cache_dit": {
+        "scm_preset": "magi2_s5"
+      },
+      "attention_config": {
+        "tau": 1.0,
+        "dense_steps": 3,
+        "kv_splits": "auto"
+      }
+    },
+    "MD4": {
+      "label": "MAGI-2 · Mixed D4 S5",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": 4,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "nvfp4_cost",
+      "attention": "sol_attn",
+      "steps": 16,
+      "engine": "sglang",
+      "weights": "sand-ai/MAGI-2",
+      "cache_dit": {
+        "scm_preset": "magi2_s5"
+      },
+      "attention_config": {
+        "tau": 1.0,
+        "dense_steps": 4,
+        "kv_splits": "auto"
+      }
+    },
+    "MD3S4": {
+      "label": "MAGI-2 · Mixed D3 S4",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": 4,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "nvfp4_cost",
+      "attention": "sol_attn",
+      "steps": 16,
+      "engine": "sglang",
+      "weights": "sand-ai/MAGI-2",
+      "cache_dit": {
+        "scm_preset": "magi2_s4"
+      },
+      "attention_config": {
+        "tau": 1.0,
+        "dense_steps": 3,
+        "kv_splits": "auto"
+      }
+    },
+    "MD3S6": {
+      "label": "MAGI-2 · Mixed D3 S6",
+      "gpus": 4,
+      "tp": 1,
+      "sp": 4,
+      "ulysses": 4,
+      "ring": 1,
+      "dp": 1,
+      "ep": 4,
+      "batch": 1,
+      "concurrency": 1,
+      "precision": "nvfp4_cost",
+      "attention": "sol_attn",
+      "steps": 16,
+      "engine": "sglang",
+      "weights": "sand-ai/MAGI-2",
+      "cache_dit": {
+        "scm_preset": "magi2_s6"
+      },
+      "attention_config": {
+        "tau": 1.0,
+        "dense_steps": 3,
+        "kv_splits": "auto"
+      }
+    }
+  },
+  "launches": {
+    "M": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/vllm-omni",
+        "VLLM_WORKER_MULTIPROC_METHOD": "spawn"
+      },
+      "argv": [
+        "$OM/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node=4",
+        "omni.py"
+      ]
+    },
+    "MF": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python",
+        "SGLANG_MAGI2_BASE_TIER": "fp8_experts_fast",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$LOCAL/ckpt",
+        "--num-gpus",
+        "4",
+        "--ulysses-degree",
+        "4",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "fa",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=component-offload",
+        "text_encoder=layerwise-offload",
+        "dit=resident"
+      ]
+    },
+    "MW": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python",
+        "SGLANG_MAGI2_BASE_TIER": "nvfp4_w4a4",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$LOCAL/ckpt",
+        "--num-gpus",
+        "4",
+        "--ulysses-degree",
+        "4",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "fa",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=component-offload",
+        "text_encoder=layerwise-offload",
+        "dit=resident"
+      ]
+    },
+    "MN": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python",
+        "SGLANG_MAGI2_BASE_TIER": "nvfp4_cost",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$LOCAL/ckpt",
+        "--num-gpus",
+        "4",
+        "--ulysses-degree",
+        "4",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "fa",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=component-offload",
+        "text_encoder=layerwise-offload",
+        "dit=resident"
+      ]
+    },
+    "H1": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$H3",
+        "--num-gpus",
+        "1",
+        "--ulysses-degree",
+        "1",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "fa",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=resident",
+        "--model-variant",
+        "fl2va",
+        "--minimax-h3-adaln-online",
+        "true"
+      ]
+    },
+    "H2": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$H3",
+        "--num-gpus",
+        "2",
+        "--ulysses-degree",
+        "2",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "fa",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=resident",
+        "--model-variant",
+        "fl2va",
+        "--minimax-h3-adaln-online",
+        "true"
+      ]
+    },
+    "H4": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$H3",
+        "--num-gpus",
+        "4",
+        "--ulysses-degree",
+        "4",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "fa",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=resident",
+        "--model-variant",
+        "fl2va",
+        "--minimax-h3-adaln-online",
+        "true"
+      ]
+    },
+    "HS": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$H3",
+        "--num-gpus",
+        "4",
+        "--ulysses-degree",
+        "4",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "subblock_sparse_attn",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=resident",
+        "--model-variant",
+        "fl2va",
+        "--minimax-h3-adaln-online",
+        "true",
+        "--attention-backend-config",
+        "{\"sparsity\": 0.75, \"skip_first_steps\": 10}"
+      ]
+    },
+    "HF": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$H3",
+        "--num-gpus",
+        "4",
+        "--ulysses-degree",
+        "4",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "fa",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=resident",
+        "--model-variant",
+        "fl2va",
+        "--minimax-h3-adaln-online",
+        "true",
+        "--quantization",
+        "mxfp8"
+      ]
+    },
+    "MD2": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python",
+        "SGLANG_MAGI2_BASE_TIER": "nvfp4_cost",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$LOCAL/ckpt",
+        "--num-gpus",
+        "4",
+        "--ulysses-degree",
+        "4",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "sol_attn",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=component-offload",
+        "text_encoder=layerwise-offload",
+        "dit=resident",
+        "--attention-backend-config",
+        "{\"tau\": 1.0, \"dense_steps\": 2, \"kv_splits\": \"auto\"}"
+      ]
+    },
+    "MD3": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python",
+        "SGLANG_MAGI2_BASE_TIER": "nvfp4_cost",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$LOCAL/ckpt",
+        "--num-gpus",
+        "4",
+        "--ulysses-degree",
+        "4",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "sol_attn",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=component-offload",
+        "text_encoder=layerwise-offload",
+        "dit=resident",
+        "--attention-backend-config",
+        "{\"tau\": 1.0, \"dense_steps\": 3, \"kv_splits\": \"auto\"}"
+      ]
+    },
+    "MD4": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+        "NCCL_ALGO": "^NVLS",
+        "NCCL_NVLS_ENABLE": "0",
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "TOKENIZERS_PARALLELISM": "false",
+        "TRITON_CACHE_DIR": "$LOCAL/tmp/triton",
+        "FLASHINFER_WORKSPACE_BASE": "$LOCAL/tmp/flashinfer",
+        "PYTHONPATH": "$LOCAL/sol_attn_lse:$LOCAL/repos/sglang/python",
+        "SGLANG_MAGI2_BASE_TIER": "nvfp4_cost",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "argv": [
+        "$SG/bin/python",
+        "-m",
+        "sglang.multimodal_gen.runtime.entrypoints.cli.main",
+        "serve",
+        "--model-path",
+        "$LOCAL/ckpt",
+        "--num-gpus",
+        "4",
+        "--ulysses-degree",
+        "4",
+        "--tp-size",
+        "1",
+        "--attention-backend",
+        "sol_attn",
+        "--use-fsdp-inference",
+        "false",
+        "--warmup-mode",
+        "off",
+        "--disable-conditioning-cache",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32172",
+        "--allowed-local-media-paths",
+        "$RUN/prompts",
+        "--pin-cpu-memory",
+        "false",
+        "--component-residency",
+        "all=component-offload",
+        "text_encoder=layerwise-offload",
+        "dit=resident",
+        "--attention-backend-config",
+        "{\"tau\": 1.0, \"dense_steps\": 4, \"kv_splits\": \"auto\"}"
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "id": "H4_P02_5s_720",
+      "group": "H4",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P02_10s_720",
+      "group": "H4",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "546b09d44abf2ac7d9213081a2e6f97800f62cf354016bd2cfbdc064421967cb",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "deep"
+      ]
+    },
+    {
+      "id": "H4_P02_15s_720",
+      "group": "H4",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "7e557a008f733acafbc20bbf4899a298c2567b10e7b22509bb03fef7529a748d",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "H4_P01_5s_720",
+      "group": "H4",
+      "scene": "P01",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "f3bc529828fb4c45e890228f6e2af55ae9b136142a945991cc3a5993aab65d14",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P03_5s_720",
+      "group": "H4",
+      "scene": "P03",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "d1b3b27935f03930461e0f75baada0612a90938f721fa3142391d6b23ea6230e",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P04_5s_720",
+      "group": "H4",
+      "scene": "P04",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "d1b9e0c1963be5bb2ae60438c81335ee9bc1f035502a606ecb3a31260ec860dc",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P05_5s_720",
+      "group": "H4",
+      "scene": "P05",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "54bacee10ed0273acb8b8374d25f536ce3b6ef9d4166e8a4ba7890b65c9548bd",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P06_5s_720",
+      "group": "H4",
+      "scene": "P06",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "03fd180a330cd6c5d7fc5ea328b29c1279945af982f441b5d666f6cad3467a70",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P07_5s_720",
+      "group": "H4",
+      "scene": "P07",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "472de5fbf7b2c79b2e12448593f4846ed2f569d16d58db68a5f4019690a11526",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P08_5s_720",
+      "group": "H4",
+      "scene": "P08",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "ff93dd6bb3bd30dddb95d924e635e5ea7866f0863a6aec1b1d6570f5d8e93778",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P09_5s_720",
+      "group": "H4",
+      "scene": "P09",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "6dcc6659535fd53efe4daa0d390f775351807314c57998a01f30a3481650986a",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P10_5s_720",
+      "group": "H4",
+      "scene": "P10",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "b751620ff92fc6a8f1df3c7121747d4c4cbd7f41f5540085314f9319af55aa58",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P11_5s_720",
+      "group": "H4",
+      "scene": "P11",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "bd0982e001681acfda1e181820eec08b37ec217a88b239213299cb56a405aca8",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P12_5s_720",
+      "group": "H4",
+      "scene": "P12",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "526d451e8d48bb973e9eaddf96583a0b28fada7b5670edd7b015f32c55630550",
+      "image": "prompts/P12.png",
+      "image_sha256": "3bf04065e0cfc89e5d079845d6850c373c10179a98918f8be661bba898e914b8",
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "H4_P05_10s_720",
+      "group": "H4",
+      "scene": "P05",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "ad5adefd06cc5723edb9cc2066f2355a3ec343f17f8058b292d61ab2ec0d89ff",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "H4_P10_10s_720",
+      "group": "H4",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "288b5c6c6088caaf93f90c0a0fed98aea36d5c552bc85ae1fd3521fcb58320e7",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "H4_P11_10s_720",
+      "group": "H4",
+      "scene": "P11",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "b6417d73eb5cf09464253fde8d4b1f96fd963d915c0c2f63b981ace2d8e135f5",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "H4_P02_5s_768",
+      "group": "H4",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 768,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "historical-geometry"
+      ]
+    },
+    {
+      "id": "H4_P02_10s_768",
+      "group": "H4",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 768,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "546b09d44abf2ac7d9213081a2e6f97800f62cf354016bd2cfbdc064421967cb",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "historical-geometry"
+      ]
+    },
+    {
+      "id": "H4_P02_15s_768",
+      "group": "H4",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 768,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "7e557a008f733acafbc20bbf4899a298c2567b10e7b22509bb03fef7529a748d",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "historical-geometry"
+      ]
+    },
+    {
+      "id": "HS_P02_5s_720",
+      "group": "HS",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P02_10s_720",
+      "group": "HS",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "546b09d44abf2ac7d9213081a2e6f97800f62cf354016bd2cfbdc064421967cb",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "deep"
+      ]
+    },
+    {
+      "id": "HS_P02_15s_720",
+      "group": "HS",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "7e557a008f733acafbc20bbf4899a298c2567b10e7b22509bb03fef7529a748d",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "HS_P01_5s_720",
+      "group": "HS",
+      "scene": "P01",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "f3bc529828fb4c45e890228f6e2af55ae9b136142a945991cc3a5993aab65d14",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P03_5s_720",
+      "group": "HS",
+      "scene": "P03",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "d1b3b27935f03930461e0f75baada0612a90938f721fa3142391d6b23ea6230e",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P04_5s_720",
+      "group": "HS",
+      "scene": "P04",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "d1b9e0c1963be5bb2ae60438c81335ee9bc1f035502a606ecb3a31260ec860dc",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P05_5s_720",
+      "group": "HS",
+      "scene": "P05",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "54bacee10ed0273acb8b8374d25f536ce3b6ef9d4166e8a4ba7890b65c9548bd",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P06_5s_720",
+      "group": "HS",
+      "scene": "P06",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "03fd180a330cd6c5d7fc5ea328b29c1279945af982f441b5d666f6cad3467a70",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P07_5s_720",
+      "group": "HS",
+      "scene": "P07",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "472de5fbf7b2c79b2e12448593f4846ed2f569d16d58db68a5f4019690a11526",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P08_5s_720",
+      "group": "HS",
+      "scene": "P08",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "ff93dd6bb3bd30dddb95d924e635e5ea7866f0863a6aec1b1d6570f5d8e93778",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P09_5s_720",
+      "group": "HS",
+      "scene": "P09",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "6dcc6659535fd53efe4daa0d390f775351807314c57998a01f30a3481650986a",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P10_5s_720",
+      "group": "HS",
+      "scene": "P10",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "b751620ff92fc6a8f1df3c7121747d4c4cbd7f41f5540085314f9319af55aa58",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P11_5s_720",
+      "group": "HS",
+      "scene": "P11",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "bd0982e001681acfda1e181820eec08b37ec217a88b239213299cb56a405aca8",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P12_5s_720",
+      "group": "HS",
+      "scene": "P12",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "526d451e8d48bb973e9eaddf96583a0b28fada7b5670edd7b015f32c55630550",
+      "image": "prompts/P12.png",
+      "image_sha256": "3bf04065e0cfc89e5d079845d6850c373c10179a98918f8be661bba898e914b8",
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "HS_P05_10s_720",
+      "group": "HS",
+      "scene": "P05",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "ad5adefd06cc5723edb9cc2066f2355a3ec343f17f8058b292d61ab2ec0d89ff",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "HS_P10_10s_720",
+      "group": "HS",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "288b5c6c6088caaf93f90c0a0fed98aea36d5c552bc85ae1fd3521fcb58320e7",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "HS_P11_10s_720",
+      "group": "HS",
+      "scene": "P11",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "b6417d73eb5cf09464253fde8d4b1f96fd963d915c0c2f63b981ace2d8e135f5",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "HS_P02_5s_768",
+      "group": "HS",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 768,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "historical-geometry"
+      ]
+    },
+    {
+      "id": "HS_P02_10s_768",
+      "group": "HS",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 768,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "546b09d44abf2ac7d9213081a2e6f97800f62cf354016bd2cfbdc064421967cb",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "historical-geometry"
+      ]
+    },
+    {
+      "id": "HS_P02_15s_768",
+      "group": "HS",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 768,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "7e557a008f733acafbc20bbf4899a298c2567b10e7b22509bb03fef7529a748d",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "historical-geometry"
+      ]
+    },
+    {
+      "id": "M_P02_5s_720",
+      "group": "M",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1c1340325be5d3000f099514f238cd8eefca934e6bc9e5b488277f2557a376ab",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P02_10s_720",
+      "group": "M",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "deep"
+      ]
+    },
+    {
+      "id": "M_P02_15s_720",
+      "group": "M",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9af0f90c948b32b99a0c010825e380f2f90ca89252ba29f92f6497b0b849ca01",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "long"
+      ]
+    },
+    {
+      "id": "M_P01_5s_720",
+      "group": "M",
+      "scene": "P01",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "d0fc5dc410fc39fe6f5cdd187751d6caa178e934892623dc333620ca330a80c7",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P03_5s_720",
+      "group": "M",
+      "scene": "P03",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "7401bce95e4f71247c2178e792a7b432db102e28f78169e3da3d6c784198a224",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P04_5s_720",
+      "group": "M",
+      "scene": "P04",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "c99cade34841e738727f3541f1584ff991f27201c9908aca6b724178ac33a391",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P05_5s_720",
+      "group": "M",
+      "scene": "P05",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "37f39e0f588d5d3f677c783dee4b9591a7518e60f7d4812a47a86105a21235e6",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P06_5s_720",
+      "group": "M",
+      "scene": "P06",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "5dda0cde839451669a35ed9c56180bdc5a961ac3c97e4cf4baf9d6bb568c10f0",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P07_5s_720",
+      "group": "M",
+      "scene": "P07",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9d22ec9701a7d38a9ab1518edde79b7e516b835035c21d837c82e91ead687909",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P08_5s_720",
+      "group": "M",
+      "scene": "P08",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "04ebb28b656fb3f85f1b3bfd033fe340fa71bb10e9ffed75630a43d783115b24",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P09_5s_720",
+      "group": "M",
+      "scene": "P09",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1fd99775e962f72795a35535ee1f10bf6ef3e01fc307bd75b5b218754654c690",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P10_5s_720",
+      "group": "M",
+      "scene": "P10",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "b1ac533cea3e40055878379ebb4cd08a674c649fbf5adddf2259b6292b44af9f",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P11_5s_720",
+      "group": "M",
+      "scene": "P11",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "fed70def455833519955547ca09bfb074921ca619d47078cc1a30a5c3b89b0da",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P12_5s_720",
+      "group": "M",
+      "scene": "P12",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "2e5fee43261c33b17d5add28e572c55176ed4a511a475a6bcfde2fb148a074ed",
+      "image": "prompts/P12.png",
+      "image_sha256": "3bf04065e0cfc89e5d079845d6850c373c10179a98918f8be661bba898e914b8",
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "M_P05_10s_720",
+      "group": "M",
+      "scene": "P05",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "5e90629c80d5e5688750524bbe73d95feae374df07c58a258843c638eb388cd4",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "M_P10_10s_720",
+      "group": "M",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "M_P11_10s_720",
+      "group": "M",
+      "scene": "P11",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9ea2145f82552eb6a789d3fcd7241b6812bc9c282ec3d52c0c8b835b272b6319",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "M_P10_15s_720",
+      "group": "M",
+      "scene": "P10",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "8b40700b8e46168e3065d2111e840daefe7a9bb528b977d5aee1b9a44a9dd9c8",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "long"
+      ]
+    },
+    {
+      "id": "MD3_P02_5s_720",
+      "group": "MD3",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1c1340325be5d3000f099514f238cd8eefca934e6bc9e5b488277f2557a376ab",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P02_10s_720",
+      "group": "MD3",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "deep"
+      ]
+    },
+    {
+      "id": "MD3_P02_15s_720",
+      "group": "MD3",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9af0f90c948b32b99a0c010825e380f2f90ca89252ba29f92f6497b0b849ca01",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "long"
+      ]
+    },
+    {
+      "id": "MD3_P02_10s_540",
+      "group": "MD3",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 540,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "preview"
+      ]
+    },
+    {
+      "id": "MD3_P01_5s_720",
+      "group": "MD3",
+      "scene": "P01",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "d0fc5dc410fc39fe6f5cdd187751d6caa178e934892623dc333620ca330a80c7",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P03_5s_720",
+      "group": "MD3",
+      "scene": "P03",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "7401bce95e4f71247c2178e792a7b432db102e28f78169e3da3d6c784198a224",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P04_5s_720",
+      "group": "MD3",
+      "scene": "P04",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "c99cade34841e738727f3541f1584ff991f27201c9908aca6b724178ac33a391",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P05_5s_720",
+      "group": "MD3",
+      "scene": "P05",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "37f39e0f588d5d3f677c783dee4b9591a7518e60f7d4812a47a86105a21235e6",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P06_5s_720",
+      "group": "MD3",
+      "scene": "P06",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "5dda0cde839451669a35ed9c56180bdc5a961ac3c97e4cf4baf9d6bb568c10f0",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P07_5s_720",
+      "group": "MD3",
+      "scene": "P07",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9d22ec9701a7d38a9ab1518edde79b7e516b835035c21d837c82e91ead687909",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P08_5s_720",
+      "group": "MD3",
+      "scene": "P08",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "04ebb28b656fb3f85f1b3bfd033fe340fa71bb10e9ffed75630a43d783115b24",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P09_5s_720",
+      "group": "MD3",
+      "scene": "P09",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1fd99775e962f72795a35535ee1f10bf6ef3e01fc307bd75b5b218754654c690",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P10_5s_720",
+      "group": "MD3",
+      "scene": "P10",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "b1ac533cea3e40055878379ebb4cd08a674c649fbf5adddf2259b6292b44af9f",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P11_5s_720",
+      "group": "MD3",
+      "scene": "P11",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "fed70def455833519955547ca09bfb074921ca619d47078cc1a30a5c3b89b0da",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P12_5s_720",
+      "group": "MD3",
+      "scene": "P12",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "2e5fee43261c33b17d5add28e572c55176ed4a511a475a6bcfde2fb148a074ed",
+      "image": "prompts/P12.png",
+      "image_sha256": "3bf04065e0cfc89e5d079845d6850c373c10179a98918f8be661bba898e914b8",
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MD3_P05_10s_720",
+      "group": "MD3",
+      "scene": "P05",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "5e90629c80d5e5688750524bbe73d95feae374df07c58a258843c638eb388cd4",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "MD3_P10_10s_720",
+      "group": "MD3",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "MD3_P11_10s_720",
+      "group": "MD3",
+      "scene": "P11",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9ea2145f82552eb6a789d3fcd7241b6812bc9c282ec3d52c0c8b835b272b6319",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "MD3_P10_15s_720",
+      "group": "MD3",
+      "scene": "P10",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "8b40700b8e46168e3065d2111e840daefe7a9bb528b977d5aee1b9a44a9dd9c8",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "long"
+      ]
+    },
+    {
+      "id": "MD3S4_P02_10s_720",
+      "group": "MD3S4",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MD3S4_P10_10s_720",
+      "group": "MD3S4",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MD3S6_P02_10s_720",
+      "group": "MD3S6",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MD3S6_P10_10s_720",
+      "group": "MD3S6",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MW_P01_5s_720",
+      "group": "MW",
+      "scene": "P01",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "d0fc5dc410fc39fe6f5cdd187751d6caa178e934892623dc333620ca330a80c7",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P02_5s_720",
+      "group": "MW",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1c1340325be5d3000f099514f238cd8eefca934e6bc9e5b488277f2557a376ab",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P03_5s_720",
+      "group": "MW",
+      "scene": "P03",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "7401bce95e4f71247c2178e792a7b432db102e28f78169e3da3d6c784198a224",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P04_5s_720",
+      "group": "MW",
+      "scene": "P04",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "c99cade34841e738727f3541f1584ff991f27201c9908aca6b724178ac33a391",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P05_5s_720",
+      "group": "MW",
+      "scene": "P05",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "37f39e0f588d5d3f677c783dee4b9591a7518e60f7d4812a47a86105a21235e6",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P06_5s_720",
+      "group": "MW",
+      "scene": "P06",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "5dda0cde839451669a35ed9c56180bdc5a961ac3c97e4cf4baf9d6bb568c10f0",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P07_5s_720",
+      "group": "MW",
+      "scene": "P07",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9d22ec9701a7d38a9ab1518edde79b7e516b835035c21d837c82e91ead687909",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P08_5s_720",
+      "group": "MW",
+      "scene": "P08",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "04ebb28b656fb3f85f1b3bfd033fe340fa71bb10e9ffed75630a43d783115b24",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P09_5s_720",
+      "group": "MW",
+      "scene": "P09",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1fd99775e962f72795a35535ee1f10bf6ef3e01fc307bd75b5b218754654c690",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P10_5s_720",
+      "group": "MW",
+      "scene": "P10",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "b1ac533cea3e40055878379ebb4cd08a674c649fbf5adddf2259b6292b44af9f",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P11_5s_720",
+      "group": "MW",
+      "scene": "P11",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "fed70def455833519955547ca09bfb074921ca619d47078cc1a30a5c3b89b0da",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P12_5s_720",
+      "group": "MW",
+      "scene": "P12",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "2e5fee43261c33b17d5add28e572c55176ed4a511a475a6bcfde2fb148a074ed",
+      "image": "prompts/P12.png",
+      "image_sha256": "3bf04065e0cfc89e5d079845d6850c373c10179a98918f8be661bba898e914b8",
+      "purposes": [
+        "panel"
+      ]
+    },
+    {
+      "id": "MW_P02_10s_720",
+      "group": "MW",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "MW_P05_10s_720",
+      "group": "MW",
+      "scene": "P05",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "5e90629c80d5e5688750524bbe73d95feae374df07c58a258843c638eb388cd4",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "MW_P10_10s_720",
+      "group": "MW",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "MW_P11_10s_720",
+      "group": "MW",
+      "scene": "P11",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9ea2145f82552eb6a789d3fcd7241b6812bc9c282ec3d52c0c8b835b272b6319",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "deep"
+      ]
+    },
+    {
+      "id": "MW_P02_15s_720",
+      "group": "MW",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9af0f90c948b32b99a0c010825e380f2f90ca89252ba29f92f6497b0b849ca01",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "long"
+      ]
+    },
+    {
+      "id": "MW_P10_15s_720",
+      "group": "MW",
+      "scene": "P10",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "8b40700b8e46168e3065d2111e840daefe7a9bb528b977d5aee1b9a44a9dd9c8",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "long"
+      ]
+    },
+    {
+      "id": "MF_P02_5s_720",
+      "group": "MF",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1c1340325be5d3000f099514f238cd8eefca934e6bc9e5b488277f2557a376ab",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "MF_P02_10s_720",
+      "group": "MF",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "precision"
+      ]
+    },
+    {
+      "id": "MF_P02_15s_720",
+      "group": "MF",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9af0f90c948b32b99a0c010825e380f2f90ca89252ba29f92f6497b0b849ca01",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling",
+        "long"
+      ]
+    },
+    {
+      "id": "MF_P10_15s_720",
+      "group": "MF",
+      "scene": "P10",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "8b40700b8e46168e3065d2111e840daefe7a9bb528b977d5aee1b9a44a9dd9c8",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "long"
+      ]
+    },
+    {
+      "id": "MF_P05_10s_720",
+      "group": "MF",
+      "scene": "P05",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "5e90629c80d5e5688750524bbe73d95feae374df07c58a258843c638eb388cd4",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "precision"
+      ]
+    },
+    {
+      "id": "MF_P10_10s_720",
+      "group": "MF",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "precision"
+      ]
+    },
+    {
+      "id": "MF_P11_10s_720",
+      "group": "MF",
+      "scene": "P11",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "9ea2145f82552eb6a789d3fcd7241b6812bc9c282ec3d52c0c8b835b272b6319",
+      "image": "prompts/P11.png",
+      "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984",
+      "purposes": [
+        "precision"
+      ]
+    },
+    {
+      "id": "HF_P02_5s_720",
+      "group": "HF",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "HF_P02_10s_720",
+      "group": "HF",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "546b09d44abf2ac7d9213081a2e6f97800f62cf354016bd2cfbdc064421967cb",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "HF_P02_15s_720",
+      "group": "HF",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "7e557a008f733acafbc20bbf4899a298c2567b10e7b22509bb03fef7529a748d",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "H1_P02_5s_720",
+      "group": "H1",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "H1_P02_10s_720",
+      "group": "H1",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "546b09d44abf2ac7d9213081a2e6f97800f62cf354016bd2cfbdc064421967cb",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "H1_P02_15s_720",
+      "group": "H1",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "7e557a008f733acafbc20bbf4899a298c2567b10e7b22509bb03fef7529a748d",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "H2_P02_5s_720",
+      "group": "H2",
+      "scene": "P02",
+      "seconds": 5,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "H2_P02_10s_720",
+      "group": "H2",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "546b09d44abf2ac7d9213081a2e6f97800f62cf354016bd2cfbdc064421967cb",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "H2_P02_15s_720",
+      "group": "H2",
+      "scene": "P02",
+      "seconds": 15,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "h3",
+      "prompt_sha256": "7e557a008f733acafbc20bbf4899a298c2567b10e7b22509bb03fef7529a748d",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "scaling"
+      ]
+    },
+    {
+      "id": "MD2_P02_10s_720",
+      "group": "MD2",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MD2_P10_10s_720",
+      "group": "MD2",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MD4_P02_10s_720",
+      "group": "MD4",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MD4_P10_10s_720",
+      "group": "MD4",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MN_P02_10s_720",
+      "group": "MN",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MN_P10_10s_720",
+      "group": "MN",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MS_P02_10s_720",
+      "group": "MS",
+      "scene": "P02",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    },
+    {
+      "id": "MS_P10_10s_720",
+      "group": "MS",
+      "scene": "P10",
+      "seconds": 10,
+      "requested_short_edge": 720,
+      "seed": 42,
+      "model": "magi",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "image": null,
+      "image_sha256": null,
+      "purposes": [
+        "one-factor"
+      ]
+    }
+  ]
+}

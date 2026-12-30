@@ -1,0 +1,1337 @@
+[
+  {
+    "scene": "P01",
+    "title": "环绕归位",
+    "category": "camera",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "正脸→侧背白条→正脸；白塔、吊车、拱门依次过画，不能用人物自转代替。",
+    "events": [
+      {
+        "s": 0.7,
+        "sound": "a dry rim click",
+        "visual": "She strikes the rim without turning her feet."
+      },
+      {
+        "s": 2.5,
+        "sound": "one bassy foot stomp on timber",
+        "visual": "Her right heel stamps; the white stripe fills the middle as her face disappears."
+      },
+      {
+        "s": 4.5,
+        "sound": "a single loud unison drum hit with a decaying echo",
+        "visual": "Her face reappears. She lands both sticks together and holds."
+      }
+    ],
+    "magi": {
+      "file": "P01_5s.magi.md",
+      "prompt_sha256": "d0fc5dc410fc39fe6f5cdd187751d6caa178e934892623dc333620ca330a80c7"
+    },
+    "h3": {
+      "file": "P01_5s.h3.txt",
+      "prompt_sha256": "f3bc529828fb4c45e890228f6e2af55ae9b136142a945991cc3a5993aab65d14"
+    }
+  },
+  {
+    "scene": "P01",
+    "title": "环绕归位",
+    "category": "camera",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "正脸→侧背白条→正脸；白塔、吊车、拱门依次过画，不能用人物自转代替。",
+    "events": [
+      {
+        "s": 1.4,
+        "sound": "a dry rim click",
+        "visual": "She strikes the rim without turning her feet."
+      },
+      {
+        "s": 5.0,
+        "sound": "one bassy foot stomp on timber",
+        "visual": "Her right heel stamps; the white stripe fills the middle as her face disappears."
+      },
+      {
+        "s": 9.0,
+        "sound": "a single loud unison drum hit with a decaying echo",
+        "visual": "Her face reappears. She lands both sticks together and holds."
+      }
+    ],
+    "magi": {
+      "file": "P01_10s.magi.md",
+      "prompt_sha256": "4fdc15c3aad56278f25e16feafd671f8479dae62dae17fcdfb6655a2d13c5add"
+    },
+    "h3": {
+      "file": "P01_10s.h3.txt",
+      "prompt_sha256": "cb53310422421a815e1f3d4572ead131c7de3bf7b486df114f662b814a51382a"
+    }
+  },
+  {
+    "scene": "P01",
+    "title": "环绕归位",
+    "category": "camera",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "正脸→侧背白条→正脸；白塔、吊车、拱门依次过画，不能用人物自转代替。",
+    "events": [
+      {
+        "s": 2.1,
+        "sound": "a dry rim click",
+        "visual": "She strikes the rim without turning her feet."
+      },
+      {
+        "s": 7.5,
+        "sound": "one bassy foot stomp on timber",
+        "visual": "Her right heel stamps; the white stripe fills the middle as her face disappears."
+      },
+      {
+        "s": 13.5,
+        "sound": "a single loud unison drum hit with a decaying echo",
+        "visual": "Her face reappears. She lands both sticks together and holds."
+      }
+    ],
+    "magi": {
+      "file": "P01_15s.magi.md",
+      "prompt_sha256": "f26b807be19a28de18211ce21f43325f78e80ea5827de55abb23dcfdef1b65ea"
+    },
+    "h3": {
+      "file": "P01_15s.h3.txt",
+      "prompt_sha256": "c86476cef487141d300999dd3bc8849cad37285bd3054730167eedf4f1bf306a"
+    }
+  },
+  {
+    "scene": "P02",
+    "title": "穿窗追骑",
+    "category": "camera",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "窗框四边扩出画面，室内转室外，跟上同一红车并穿拱门；检查撞墙、跳切和车轮。",
+    "events": [
+      {
+        "s": 0.8,
+        "sound": "a short bright ring rattling near the lens",
+        "visual": "A hanging brass ring rattles as the bike passes outside from left to right."
+      },
+      {
+        "s": 1.9,
+        "sound": "a sharp rushing gust as room echo gives way to open air",
+        "visual": "The turquoise sill passes directly beneath the lens; loose papers lift in the wake."
+      },
+      {
+        "s": 3.1,
+        "sound": "a double bicycle bell ding over freewheel ticks",
+        "visual": "The rider presses the bell with his thumb; the white pannier bounces over cobbles."
+      },
+      {
+        "s": 4.3,
+        "sound": "two tight tyre clacks reverberating under stone",
+        "visual": "Both wheels roll over a metal drain as he enters the arch and emerges in sunlight."
+      }
+    ],
+    "magi": {
+      "file": "P02_5s.magi.md",
+      "prompt_sha256": "1c1340325be5d3000f099514f238cd8eefca934e6bc9e5b488277f2557a376ab"
+    },
+    "h3": {
+      "file": "P02_5s.h3.txt",
+      "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a"
+    }
+  },
+  {
+    "scene": "P02",
+    "title": "穿窗追骑",
+    "category": "camera",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "窗框四边扩出画面，室内转室外，跟上同一红车并穿拱门；检查撞墙、跳切和车轮。",
+    "events": [
+      {
+        "s": 1.6,
+        "sound": "a short bright ring rattling near the lens",
+        "visual": "A hanging brass ring rattles as the bike passes outside from left to right."
+      },
+      {
+        "s": 3.8,
+        "sound": "a sharp rushing gust as room echo gives way to open air",
+        "visual": "The turquoise sill passes directly beneath the lens; loose papers lift in the wake."
+      },
+      {
+        "s": 6.2,
+        "sound": "a double bicycle bell ding over freewheel ticks",
+        "visual": "The rider presses the bell with his thumb; the white pannier bounces over cobbles."
+      },
+      {
+        "s": 8.6,
+        "sound": "two tight tyre clacks reverberating under stone",
+        "visual": "Both wheels roll over a metal drain as he enters the arch and emerges in sunlight."
+      }
+    ],
+    "magi": {
+      "file": "P02_10s.magi.md",
+      "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918"
+    },
+    "h3": {
+      "file": "P02_10s.h3.txt",
+      "prompt_sha256": "546b09d44abf2ac7d9213081a2e6f97800f62cf354016bd2cfbdc064421967cb"
+    }
+  },
+  {
+    "scene": "P02",
+    "title": "穿窗追骑",
+    "category": "camera",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "窗框四边扩出画面，室内转室外，跟上同一红车并穿拱门；检查撞墙、跳切和车轮。",
+    "events": [
+      {
+        "s": 2.4,
+        "sound": "a short bright ring rattling near the lens",
+        "visual": "A hanging brass ring rattles as the bike passes outside from left to right."
+      },
+      {
+        "s": 5.7,
+        "sound": "a sharp rushing gust as room echo gives way to open air",
+        "visual": "The turquoise sill passes directly beneath the lens; loose papers lift in the wake."
+      },
+      {
+        "s": 9.3,
+        "sound": "a double bicycle bell ding over freewheel ticks",
+        "visual": "The rider presses the bell with his thumb; the white pannier bounces over cobbles."
+      },
+      {
+        "s": 12.9,
+        "sound": "two tight tyre clacks reverberating under stone",
+        "visual": "Both wheels roll over a metal drain as he enters the arch and emerges in sunlight."
+      }
+    ],
+    "magi": {
+      "file": "P02_15s.magi.md",
+      "prompt_sha256": "9af0f90c948b32b99a0c010825e380f2f90ca89252ba29f92f6497b0b849ca01"
+    },
+    "h3": {
+      "file": "P02_15s.h3.txt",
+      "prompt_sha256": "7e557a008f733acafbc20bbf4899a298c2567b10e7b22509bb03fef7529a748d"
+    }
+  },
+  {
+    "scene": "P03",
+    "title": "逆变焦长廊",
+    "category": "camera",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "人物框大小近恒定，后方时钟缩小、柱距改变；排除普通推镜、变形和切镜。",
+    "events": [
+      {
+        "s": 0.9,
+        "sound": "one metallic catch locking",
+        "visual": "She raises the punch and locks its lever."
+      },
+      {
+        "s": 2.6,
+        "sound": "a crisp paper punch",
+        "visual": "She punches one hole without taking a step."
+      },
+      {
+        "s": 4.2,
+        "sound": "a soft lever snap over ticking",
+        "visual": "A paper disc drops and she closes the tool."
+      }
+    ],
+    "magi": {
+      "file": "P03_5s.magi.md",
+      "prompt_sha256": "7401bce95e4f71247c2178e792a7b432db102e28f78169e3da3d6c784198a224"
+    },
+    "h3": {
+      "file": "P03_5s.h3.txt",
+      "prompt_sha256": "d1b3b27935f03930461e0f75baada0612a90938f721fa3142391d6b23ea6230e"
+    }
+  },
+  {
+    "scene": "P03",
+    "title": "逆变焦长廊",
+    "category": "camera",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "人物框大小近恒定，后方时钟缩小、柱距改变；排除普通推镜、变形和切镜。",
+    "events": [
+      {
+        "s": 1.8,
+        "sound": "one metallic catch locking",
+        "visual": "She raises the punch and locks its lever."
+      },
+      {
+        "s": 5.2,
+        "sound": "a crisp paper punch",
+        "visual": "She punches one hole without taking a step."
+      },
+      {
+        "s": 8.4,
+        "sound": "a soft lever snap over ticking",
+        "visual": "A paper disc drops and she closes the tool."
+      }
+    ],
+    "magi": {
+      "file": "P03_10s.magi.md",
+      "prompt_sha256": "b42c504535d2b8af9c6ae60f4e3498886a2195bda38ecc4f2a961a2c427a19a9"
+    },
+    "h3": {
+      "file": "P03_10s.h3.txt",
+      "prompt_sha256": "94bb83e5365405729f9c0feb96bf6d2acf00c48687a37ff54d736a693ecd8141"
+    }
+  },
+  {
+    "scene": "P03",
+    "title": "逆变焦长廊",
+    "category": "camera",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "人物框大小近恒定，后方时钟缩小、柱距改变；排除普通推镜、变形和切镜。",
+    "events": [
+      {
+        "s": 2.7,
+        "sound": "one metallic catch locking",
+        "visual": "She raises the punch and locks its lever."
+      },
+      {
+        "s": 7.8,
+        "sound": "a crisp paper punch",
+        "visual": "She punches one hole without taking a step."
+      },
+      {
+        "s": 12.6,
+        "sound": "a soft lever snap over ticking",
+        "visual": "A paper disc drops and she closes the tool."
+      }
+    ],
+    "magi": {
+      "file": "P03_15s.magi.md",
+      "prompt_sha256": "b41089bd53120537bfeb18b2e5fc830e17254596e546c4ebe86a7bcbc7a56dd7"
+    },
+    "h3": {
+      "file": "P03_15s.h3.txt",
+      "prompt_sha256": "fa10e96dd24002ae1b6991f3a0bd841c5da929e6810760fdbf421be37a2cde0b"
+    }
+  },
+  {
+    "scene": "P04",
+    "title": "三人错身",
+    "category": "physics",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "红衣黄箱、蓝衣黑伞与绿衣提琴必须各自重现，检查遮挡前后道具和人数。",
+    "events": [
+      {
+        "s": 0.6,
+        "sound": "a hollow case bump on the left",
+        "visual": "Red walks right, blue left, green lifts the bow. The yellow case bumps the red coat."
+      },
+      {
+        "s": 2.3,
+        "sound": "a sharp tap on tile",
+        "visual": "The nearer blue coat fully covers red. Both pass the pillar, briefly hiding the violinist. The umbrella tip touches the tile."
+      },
+      {
+        "s": 4.1,
+        "sound": "one clear sustained violin A from centre",
+        "visual": "Red reappears on the right with her yellow case, blue on the left with his umbrella. Green draws the bow."
+      }
+    ],
+    "magi": {
+      "file": "P04_5s.magi.md",
+      "prompt_sha256": "c99cade34841e738727f3541f1584ff991f27201c9908aca6b724178ac33a391"
+    },
+    "h3": {
+      "file": "P04_5s.h3.txt",
+      "prompt_sha256": "d1b9e0c1963be5bb2ae60438c81335ee9bc1f035502a606ecb3a31260ec860dc"
+    }
+  },
+  {
+    "scene": "P04",
+    "title": "三人错身",
+    "category": "physics",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "红衣黄箱、蓝衣黑伞与绿衣提琴必须各自重现，检查遮挡前后道具和人数。",
+    "events": [
+      {
+        "s": 1.2,
+        "sound": "a hollow case bump on the left",
+        "visual": "Red walks right, blue left, green lifts the bow. The yellow case bumps the red coat."
+      },
+      {
+        "s": 4.6,
+        "sound": "a sharp tap on tile",
+        "visual": "The nearer blue coat fully covers red. Both pass the pillar, briefly hiding the violinist. The umbrella tip touches the tile."
+      },
+      {
+        "s": 8.2,
+        "sound": "one clear sustained violin A from centre",
+        "visual": "Red reappears on the right with her yellow case, blue on the left with his umbrella. Green draws the bow."
+      }
+    ],
+    "magi": {
+      "file": "P04_10s.magi.md",
+      "prompt_sha256": "0cdb51dfc7cf4fc3876935c98a180ee6f55a696b6bfb0bde25d3c3b122cedae3"
+    },
+    "h3": {
+      "file": "P04_10s.h3.txt",
+      "prompt_sha256": "5b011b852c87bcf914f5bad0fe6ad61a3bb858d489bb4f3c55a3fcdc20dc9666"
+    }
+  },
+  {
+    "scene": "P04",
+    "title": "三人错身",
+    "category": "physics",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "红衣黄箱、蓝衣黑伞与绿衣提琴必须各自重现，检查遮挡前后道具和人数。",
+    "events": [
+      {
+        "s": 1.8,
+        "sound": "a hollow case bump on the left",
+        "visual": "Red walks right, blue left, green lifts the bow. The yellow case bumps the red coat."
+      },
+      {
+        "s": 6.9,
+        "sound": "a sharp tap on tile",
+        "visual": "The nearer blue coat fully covers red. Both pass the pillar, briefly hiding the violinist. The umbrella tip touches the tile."
+      },
+      {
+        "s": 12.3,
+        "sound": "one clear sustained violin A from centre",
+        "visual": "Red reappears on the right with her yellow case, blue on the left with his umbrella. Green draws the bow."
+      }
+    ],
+    "magi": {
+      "file": "P04_15s.magi.md",
+      "prompt_sha256": "274596dce24845cf28ad35e354b1f33e88d2004aba2641d21e95c550deacb323"
+    },
+    "h3": {
+      "file": "P04_15s.h3.txt",
+      "prompt_sha256": "ed1ff55b669a594a203d6996c7002e0217b83859529fda5437c274018437724d"
+    }
+  },
+  {
+    "scene": "P05",
+    "title": "水火碎片",
+    "category": "physics",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "水先接触、玻璃后碎、烛火最后熄灭；检查碎片回粘、火焰复燃、水流穿透。",
+    "events": [
+      {
+        "s": 0.8,
+        "sound": "a close rushing slosh",
+        "visual": "Water rolls over the blue lip as a continuous transparent arc leaving the cup."
+      },
+      {
+        "s": 2.0,
+        "sound": "a bright crack followed by a cascade of small glass tinkles",
+        "visual": "Water strikes the goblet. It tips onto the steel rim and breaks into separate angular shards."
+      },
+      {
+        "s": 3.0,
+        "sound": "one short sizzle that stops abruptly",
+        "visual": "Spray bends the flame away, then extinguishes it completely. A silver smoke thread curls upward."
+      },
+      {
+        "s": 4.4,
+        "sound": "one distinct drop pattering into water",
+        "visual": "Shards come to rest in a spreading puddle. A last drop lands; the wick stays dark."
+      }
+    ],
+    "magi": {
+      "file": "P05_5s.magi.md",
+      "prompt_sha256": "37f39e0f588d5d3f677c783dee4b9591a7518e60f7d4812a47a86105a21235e6"
+    },
+    "h3": {
+      "file": "P05_5s.h3.txt",
+      "prompt_sha256": "54bacee10ed0273acb8b8374d25f536ce3b6ef9d4166e8a4ba7890b65c9548bd"
+    }
+  },
+  {
+    "scene": "P05",
+    "title": "水火碎片",
+    "category": "physics",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "水先接触、玻璃后碎、烛火最后熄灭；检查碎片回粘、火焰复燃、水流穿透。",
+    "events": [
+      {
+        "s": 1.6,
+        "sound": "a close rushing slosh",
+        "visual": "Water rolls over the blue lip as a continuous transparent arc leaving the cup."
+      },
+      {
+        "s": 4.0,
+        "sound": "a bright crack followed by a cascade of small glass tinkles",
+        "visual": "Water strikes the goblet. It tips onto the steel rim and breaks into separate angular shards."
+      },
+      {
+        "s": 6.0,
+        "sound": "one short sizzle that stops abruptly",
+        "visual": "Spray bends the flame away, then extinguishes it completely. A silver smoke thread curls upward."
+      },
+      {
+        "s": 8.8,
+        "sound": "one distinct drop pattering into water",
+        "visual": "Shards come to rest in a spreading puddle. A last drop lands; the wick stays dark."
+      }
+    ],
+    "magi": {
+      "file": "P05_10s.magi.md",
+      "prompt_sha256": "5e90629c80d5e5688750524bbe73d95feae374df07c58a258843c638eb388cd4"
+    },
+    "h3": {
+      "file": "P05_10s.h3.txt",
+      "prompt_sha256": "ad5adefd06cc5723edb9cc2066f2355a3ec343f17f8058b292d61ab2ec0d89ff"
+    }
+  },
+  {
+    "scene": "P05",
+    "title": "水火碎片",
+    "category": "physics",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "水先接触、玻璃后碎、烛火最后熄灭；检查碎片回粘、火焰复燃、水流穿透。",
+    "events": [
+      {
+        "s": 2.4,
+        "sound": "a close rushing slosh",
+        "visual": "Water rolls over the blue lip as a continuous transparent arc leaving the cup."
+      },
+      {
+        "s": 6.0,
+        "sound": "a bright crack followed by a cascade of small glass tinkles",
+        "visual": "Water strikes the goblet. It tips onto the steel rim and breaks into separate angular shards."
+      },
+      {
+        "s": 9.0,
+        "sound": "one short sizzle that stops abruptly",
+        "visual": "Spray bends the flame away, then extinguishes it completely. A silver smoke thread curls upward."
+      },
+      {
+        "s": 13.2,
+        "sound": "one distinct drop pattering into water",
+        "visual": "Shards come to rest in a spreading puddle. A last drop lands; the wick stays dark."
+      }
+    ],
+    "magi": {
+      "file": "P05_15s.magi.md",
+      "prompt_sha256": "56076df5b8176324715b3c4ecfdd0b696c7f3c42882497ef6b6a2d7132db7a33"
+    },
+    "h3": {
+      "file": "P05_15s.h3.txt",
+      "prompt_sha256": "4cc5627dfa1e4defaa5e8a248c86428fe9af230f84dee8a1c0172e6ff14e6957"
+    }
+  },
+  {
+    "scene": "P06",
+    "title": "雨幕人潮",
+    "category": "physics",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "跟踪银衣橙包，黑伞完全遮住后找回；观察反射、脚步打滑和复制人。",
+    "events": [
+      {
+        "s": 0.5,
+        "sound": "a short electronic crossing chirp",
+        "visual": "Opposing rows step off the kerbs as the signal changes. The messenger advances towards us."
+      },
+      {
+        "s": 2.2,
+        "sound": "a loud wet splash close to camera",
+        "visual": "A black umbrella wipes across the entire messenger. A boot hits a deep puddle and flings a fan of spray."
+      },
+      {
+        "s": 4.2,
+        "sound": "a springy umbrella snap above the rain",
+        "visual": "The silver coat reappears. The messenger folds the clear umbrella, orange backpack visible."
+      }
+    ],
+    "magi": {
+      "file": "P06_5s.magi.md",
+      "prompt_sha256": "5dda0cde839451669a35ed9c56180bdc5a961ac3c97e4cf4baf9d6bb568c10f0"
+    },
+    "h3": {
+      "file": "P06_5s.h3.txt",
+      "prompt_sha256": "03fd180a330cd6c5d7fc5ea328b29c1279945af982f441b5d666f6cad3467a70"
+    }
+  },
+  {
+    "scene": "P06",
+    "title": "雨幕人潮",
+    "category": "physics",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "跟踪银衣橙包，黑伞完全遮住后找回；观察反射、脚步打滑和复制人。",
+    "events": [
+      {
+        "s": 1.0,
+        "sound": "a short electronic crossing chirp",
+        "visual": "Opposing rows step off the kerbs as the signal changes. The messenger advances towards us."
+      },
+      {
+        "s": 4.4,
+        "sound": "a loud wet splash close to camera",
+        "visual": "A black umbrella wipes across the entire messenger. A boot hits a deep puddle and flings a fan of spray."
+      },
+      {
+        "s": 8.4,
+        "sound": "a springy umbrella snap above the rain",
+        "visual": "The silver coat reappears. The messenger folds the clear umbrella, orange backpack visible."
+      }
+    ],
+    "magi": {
+      "file": "P06_10s.magi.md",
+      "prompt_sha256": "496127866a1fd457718efbba8f587217b59c10c7dec832cea27f882f924a63c7"
+    },
+    "h3": {
+      "file": "P06_10s.h3.txt",
+      "prompt_sha256": "68eafd09c25e89d208bdc73c5941ef94c44c5e952874a9c6b54fff6f408874da"
+    }
+  },
+  {
+    "scene": "P06",
+    "title": "雨幕人潮",
+    "category": "physics",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "跟踪银衣橙包，黑伞完全遮住后找回；观察反射、脚步打滑和复制人。",
+    "events": [
+      {
+        "s": 1.5,
+        "sound": "a short electronic crossing chirp",
+        "visual": "Opposing rows step off the kerbs as the signal changes. The messenger advances towards us."
+      },
+      {
+        "s": 6.6,
+        "sound": "a loud wet splash close to camera",
+        "visual": "A black umbrella wipes across the entire messenger. A boot hits a deep puddle and flings a fan of spray."
+      },
+      {
+        "s": 12.6,
+        "sound": "a springy umbrella snap above the rain",
+        "visual": "The silver coat reappears. The messenger folds the clear umbrella, orange backpack visible."
+      }
+    ],
+    "magi": {
+      "file": "P06_15s.magi.md",
+      "prompt_sha256": "6daf37c04dfa425ab15f24b657bcb09063b29bd0f1337098fb3c116dcd0e90d9"
+    },
+    "h3": {
+      "file": "P06_15s.h3.txt",
+      "prompt_sha256": "9ae857580a4427e655254caa97767119b73b135ef1db6183ab5bc4de1738e087"
+    }
+  },
+  {
+    "scene": "P07",
+    "title": "霓虹与票根",
+    "category": "detail",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "逐帧核对 LUNA 27 的字形、间距与数字；区分失焦和清晰但拼写错误。",
+    "events": [
+      {
+        "s": 0.6,
+        "sound": "one relay click, then a continuous low buzz",
+        "visual": "The entire neon inscription lights up at once and remains steady."
+      },
+      {
+        "s": 2.5,
+        "sound": "a quick paper scrape",
+        "visual": "The clerk slides the matching ticket into the light beneath the sign."
+      },
+      {
+        "s": 4.0,
+        "sound": "a single padded stamp thump",
+        "visual": "A stamp lands beside the print. The ticket remains flat and clearly reads 'LUNA 27'."
+      }
+    ],
+    "magi": {
+      "file": "P07_5s.magi.md",
+      "prompt_sha256": "9d22ec9701a7d38a9ab1518edde79b7e516b835035c21d837c82e91ead687909"
+    },
+    "h3": {
+      "file": "P07_5s.h3.txt",
+      "prompt_sha256": "472de5fbf7b2c79b2e12448593f4846ed2f569d16d58db68a5f4019690a11526"
+    }
+  },
+  {
+    "scene": "P07",
+    "title": "霓虹与票根",
+    "category": "detail",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "逐帧核对 LUNA 27 的字形、间距与数字；区分失焦和清晰但拼写错误。",
+    "events": [
+      {
+        "s": 1.2,
+        "sound": "one relay click, then a continuous low buzz",
+        "visual": "The entire neon inscription lights up at once and remains steady."
+      },
+      {
+        "s": 5.0,
+        "sound": "a quick paper scrape",
+        "visual": "The clerk slides the matching ticket into the light beneath the sign."
+      },
+      {
+        "s": 8.0,
+        "sound": "a single padded stamp thump",
+        "visual": "A stamp lands beside the print. The ticket remains flat and clearly reads 'LUNA 27'."
+      }
+    ],
+    "magi": {
+      "file": "P07_10s.magi.md",
+      "prompt_sha256": "32dd44518ebaef4af59c776c4ea3683ff65ade7336f952a7abcea116b0f701ba"
+    },
+    "h3": {
+      "file": "P07_10s.h3.txt",
+      "prompt_sha256": "bd316e8ed6bc62b82390e63be63764f98300cbef07813bd189f51d69d98920e7"
+    }
+  },
+  {
+    "scene": "P07",
+    "title": "霓虹与票根",
+    "category": "detail",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "逐帧核对 LUNA 27 的字形、间距与数字；区分失焦和清晰但拼写错误。",
+    "events": [
+      {
+        "s": 1.8,
+        "sound": "one relay click, then a continuous low buzz",
+        "visual": "The entire neon inscription lights up at once and remains steady."
+      },
+      {
+        "s": 7.5,
+        "sound": "a quick paper scrape",
+        "visual": "The clerk slides the matching ticket into the light beneath the sign."
+      },
+      {
+        "s": 12.0,
+        "sound": "a single padded stamp thump",
+        "visual": "A stamp lands beside the print. The ticket remains flat and clearly reads 'LUNA 27'."
+      }
+    ],
+    "magi": {
+      "file": "P07_15s.magi.md",
+      "prompt_sha256": "4b22ef4536b6298dfc841ca4f3654c68014acf7628a837fc6dbc31ba5ddbdbeb"
+    },
+    "h3": {
+      "file": "P07_15s.h3.txt",
+      "prompt_sha256": "77c77e378f60c031389abe137a5371654690db3afb10b083eb01ca4009fb61ba"
+    }
+  },
+  {
+    "scene": "P08",
+    "title": "钢琴交指",
+    "category": "detail",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "顺序 C/D/E/F 与拇指穿指、琴键按下回弹、戒指归属；排查多指和键盘漂移。",
+    "events": [
+      {
+        "s": 0.6,
+        "sound": "isolated middle C",
+        "visual": "The thumb depresses middle C, the white key just left of two black keys."
+      },
+      {
+        "s": 1.6,
+        "sound": "one higher D at the key depression",
+        "visual": "The thumb releases as the index presses the adjacent white D."
+      },
+      {
+        "s": 2.6,
+        "sound": "a clean E",
+        "visual": "Middle finger plays E while the thumb curls under the palm towards F."
+      },
+      {
+        "s": 3.9,
+        "sound": "a clear F ringing out into the room",
+        "visual": "The thumb emerges past the middle finger onto F, then all keys rise."
+      }
+    ],
+    "magi": {
+      "file": "P08_5s.magi.md",
+      "prompt_sha256": "04ebb28b656fb3f85f1b3bfd033fe340fa71bb10e9ffed75630a43d783115b24"
+    },
+    "h3": {
+      "file": "P08_5s.h3.txt",
+      "prompt_sha256": "ff93dd6bb3bd30dddb95d924e635e5ea7866f0863a6aec1b1d6570f5d8e93778"
+    }
+  },
+  {
+    "scene": "P08",
+    "title": "钢琴交指",
+    "category": "detail",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "顺序 C/D/E/F 与拇指穿指、琴键按下回弹、戒指归属；排查多指和键盘漂移。",
+    "events": [
+      {
+        "s": 1.2,
+        "sound": "isolated middle C",
+        "visual": "The thumb depresses middle C, the white key just left of two black keys."
+      },
+      {
+        "s": 3.2,
+        "sound": "one higher D at the key depression",
+        "visual": "The thumb releases as the index presses the adjacent white D."
+      },
+      {
+        "s": 5.2,
+        "sound": "a clean E",
+        "visual": "Middle finger plays E while the thumb curls under the palm towards F."
+      },
+      {
+        "s": 7.8,
+        "sound": "a clear F ringing out into the room",
+        "visual": "The thumb emerges past the middle finger onto F, then all keys rise."
+      }
+    ],
+    "magi": {
+      "file": "P08_10s.magi.md",
+      "prompt_sha256": "360a4f666814188d53032e5d6a7d37227fab6e6faa2fa46e88be3eb3a7a0f2f4"
+    },
+    "h3": {
+      "file": "P08_10s.h3.txt",
+      "prompt_sha256": "3954f986c988e2eb94fed990a8fb4c438471a134fb58d0355a0815128ab4a57c"
+    }
+  },
+  {
+    "scene": "P08",
+    "title": "钢琴交指",
+    "category": "detail",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "顺序 C/D/E/F 与拇指穿指、琴键按下回弹、戒指归属；排查多指和键盘漂移。",
+    "events": [
+      {
+        "s": 1.8,
+        "sound": "isolated middle C",
+        "visual": "The thumb depresses middle C, the white key just left of two black keys."
+      },
+      {
+        "s": 4.8,
+        "sound": "one higher D at the key depression",
+        "visual": "The thumb releases as the index presses the adjacent white D."
+      },
+      {
+        "s": 7.8,
+        "sound": "a clean E",
+        "visual": "Middle finger plays E while the thumb curls under the palm towards F."
+      },
+      {
+        "s": 11.7,
+        "sound": "a clear F ringing out into the room",
+        "visual": "The thumb emerges past the middle finger onto F, then all keys rise."
+      }
+    ],
+    "magi": {
+      "file": "P08_15s.magi.md",
+      "prompt_sha256": "e60cc701684fb0e29e3bcb69bb789e42bca7f54bc3ea5c4544ccb4295393c577"
+    },
+    "h3": {
+      "file": "P08_15s.h3.txt",
+      "prompt_sha256": "ab0d968b76386aec165d80d6fcecead57638fefda88e6b812ef8b5b4b9a20434"
+    }
+  },
+  {
+    "scene": "P09",
+    "title": "门边抢答",
+    "category": "dialogue",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "核对 Max / Map / Back pocket / Move 的说话人和爆破音，关门及敲杯不得提前。",
+    "events": [
+      {
+        "s": 0.7,
+        "sound": "right woman calls \"Max!\" then the door slams on the left",
+        "visual": "The woman calls \"Max!\" and the man swings the door shut."
+      },
+      {
+        "s": 1.4,
+        "sound": "left man asks sharply, \"The map?\"",
+        "visual": "He turns, asking \"The map?\" with closed lips on the M."
+      },
+      {
+        "s": 2.4,
+        "sound": "right woman answers quickly, \"Back pocket!\"",
+        "visual": "She points at his jacket and replies \"Back pocket!\""
+      },
+      {
+        "s": 3.4,
+        "sound": "one high ringing cup strike",
+        "visual": "He taps the metal cup with a key."
+      },
+      {
+        "s": 4.2,
+        "sound": "left man says \"Move!\" then only footsteps",
+        "visual": "He says \"Move!\" as she nods silently."
+      }
+    ],
+    "magi": {
+      "file": "P09_5s.magi.md",
+      "prompt_sha256": "1fd99775e962f72795a35535ee1f10bf6ef3e01fc307bd75b5b218754654c690"
+    },
+    "h3": {
+      "file": "P09_5s.h3.txt",
+      "prompt_sha256": "6dcc6659535fd53efe4daa0d390f775351807314c57998a01f30a3481650986a"
+    }
+  },
+  {
+    "scene": "P09",
+    "title": "门边抢答",
+    "category": "dialogue",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "核对 Max / Map / Back pocket / Move 的说话人和爆破音，关门及敲杯不得提前。",
+    "events": [
+      {
+        "s": 1.4,
+        "sound": "right woman calls \"Max!\" then the door slams on the left",
+        "visual": "The woman calls \"Max!\" and the man swings the door shut."
+      },
+      {
+        "s": 2.8,
+        "sound": "left man asks sharply, \"The map?\"",
+        "visual": "He turns, asking \"The map?\" with closed lips on the M."
+      },
+      {
+        "s": 4.8,
+        "sound": "right woman answers quickly, \"Back pocket!\"",
+        "visual": "She points at his jacket and replies \"Back pocket!\""
+      },
+      {
+        "s": 6.8,
+        "sound": "one high ringing cup strike",
+        "visual": "He taps the metal cup with a key."
+      },
+      {
+        "s": 8.4,
+        "sound": "left man says \"Move!\" then only footsteps",
+        "visual": "He says \"Move!\" as she nods silently."
+      }
+    ],
+    "magi": {
+      "file": "P09_10s.magi.md",
+      "prompt_sha256": "87ce5cf8aba377db55217306359190c57761348c5e2212ee30bda2b2030e824d"
+    },
+    "h3": {
+      "file": "P09_10s.h3.txt",
+      "prompt_sha256": "4df333013740b1cd365eab2026bfc378871b400bb2f72e4faa3636e7d0caf674"
+    }
+  },
+  {
+    "scene": "P09",
+    "title": "门边抢答",
+    "category": "dialogue",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "核对 Max / Map / Back pocket / Move 的说话人和爆破音，关门及敲杯不得提前。",
+    "events": [
+      {
+        "s": 2.1,
+        "sound": "right woman calls \"Max!\" then the door slams on the left",
+        "visual": "The woman calls \"Max!\" and the man swings the door shut."
+      },
+      {
+        "s": 4.2,
+        "sound": "left man asks sharply, \"The map?\"",
+        "visual": "He turns, asking \"The map?\" with closed lips on the M."
+      },
+      {
+        "s": 7.2,
+        "sound": "right woman answers quickly, \"Back pocket!\"",
+        "visual": "She points at his jacket and replies \"Back pocket!\""
+      },
+      {
+        "s": 10.2,
+        "sound": "one high ringing cup strike",
+        "visual": "He taps the metal cup with a key."
+      },
+      {
+        "s": 12.6,
+        "sound": "left man says \"Move!\" then only footsteps",
+        "visual": "He says \"Move!\" as she nods silently."
+      }
+    ],
+    "magi": {
+      "file": "P09_15s.magi.md",
+      "prompt_sha256": "a0eac161a44dab034095e5664330ae40d0f98fbb1e63d6bf01662187c774a331"
+    },
+    "h3": {
+      "file": "P09_15s.h3.txt",
+      "prompt_sha256": "466b76f41de428a967fc4406882e8414dd1b10c4a99b049dfe352aaa51a6ca98"
+    }
+  },
+  {
+    "scene": "P10",
+    "title": "双人中文卡点",
+    "category": "dialogue",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "盯住左右说话人、闭口音和轮次；敲杯、拍鼓、关门三次瞬态需与动作对齐。",
+    "events": [
+      {
+        "s": 0.8,
+        "sound": "woman asks “准备好没？” then a single high porcelain ping",
+        "visual": "The woman asks “准备好没？” and taps the cup once."
+      },
+      {
+        "s": 1.7,
+        "sound": "man replies “没问题！” then one resonant low drum beat",
+        "visual": "The man replies “没问题！” and hits the red drum once."
+      },
+      {
+        "s": 2.4,
+        "sound": "woman stresses each syllable of “慢半拍。”",
+        "visual": "The woman clearly says “慢半拍。” and lifts one finger."
+      },
+      {
+        "s": 3.6,
+        "sound": "man calls “马上来！” then a second low drum beat",
+        "visual": "The man answers “马上来！” and strikes the drum again."
+      },
+      {
+        "s": 4.5,
+        "sound": "one loud door slam from behind them followed by room decay",
+        "visual": "The door swings shut behind them. Both turn towards it, mouths closed."
+      }
+    ],
+    "magi": {
+      "file": "P10_5s.magi.md",
+      "prompt_sha256": "b1ac533cea3e40055878379ebb4cd08a674c649fbf5adddf2259b6292b44af9f"
+    },
+    "h3": {
+      "file": "P10_5s.h3.txt",
+      "prompt_sha256": "b751620ff92fc6a8f1df3c7121747d4c4cbd7f41f5540085314f9319af55aa58"
+    }
+  },
+  {
+    "scene": "P10",
+    "title": "双人中文卡点",
+    "category": "dialogue",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "盯住左右说话人、闭口音和轮次；敲杯、拍鼓、关门三次瞬态需与动作对齐。",
+    "events": [
+      {
+        "s": 1.6,
+        "sound": "woman asks “准备好没？” then a single high porcelain ping",
+        "visual": "The woman asks “准备好没？” and taps the cup once."
+      },
+      {
+        "s": 3.4,
+        "sound": "man replies “没问题！” then one resonant low drum beat",
+        "visual": "The man replies “没问题！” and hits the red drum once."
+      },
+      {
+        "s": 4.8,
+        "sound": "woman stresses each syllable of “慢半拍。”",
+        "visual": "The woman clearly says “慢半拍。” and lifts one finger."
+      },
+      {
+        "s": 7.2,
+        "sound": "man calls “马上来！” then a second low drum beat",
+        "visual": "The man answers “马上来！” and strikes the drum again."
+      },
+      {
+        "s": 9.0,
+        "sound": "one loud door slam from behind them followed by room decay",
+        "visual": "The door swings shut behind them. Both turn towards it, mouths closed."
+      }
+    ],
+    "magi": {
+      "file": "P10_10s.magi.md",
+      "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11"
+    },
+    "h3": {
+      "file": "P10_10s.h3.txt",
+      "prompt_sha256": "288b5c6c6088caaf93f90c0a0fed98aea36d5c552bc85ae1fd3521fcb58320e7"
+    }
+  },
+  {
+    "scene": "P10",
+    "title": "双人中文卡点",
+    "category": "dialogue",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": null,
+    "inspect": "盯住左右说话人、闭口音和轮次；敲杯、拍鼓、关门三次瞬态需与动作对齐。",
+    "events": [
+      {
+        "s": 2.4,
+        "sound": "woman asks “准备好没？” then a single high porcelain ping",
+        "visual": "The woman asks “准备好没？” and taps the cup once."
+      },
+      {
+        "s": 5.1,
+        "sound": "man replies “没问题！” then one resonant low drum beat",
+        "visual": "The man replies “没问题！” and hits the red drum once."
+      },
+      {
+        "s": 7.2,
+        "sound": "woman stresses each syllable of “慢半拍。”",
+        "visual": "The woman clearly says “慢半拍。” and lifts one finger."
+      },
+      {
+        "s": 10.8,
+        "sound": "man calls “马上来！” then a second low drum beat",
+        "visual": "The man answers “马上来！” and strikes the drum again."
+      },
+      {
+        "s": 13.5,
+        "sound": "one loud door slam from behind them followed by room decay",
+        "visual": "The door swings shut behind them. Both turn towards it, mouths closed."
+      }
+    ],
+    "magi": {
+      "file": "P10_15s.magi.md",
+      "prompt_sha256": "8b40700b8e46168e3065d2111e840daefe7a9bb528b977d5aee1b9a44a9dd9c8"
+    },
+    "h3": {
+      "file": "P10_15s.h3.txt",
+      "prompt_sha256": "17c531206dcaa0bcb807458ce81ee1953521df66b358a4e24f2c39125f3f6154"
+    }
+  },
+  {
+    "scene": "P11",
+    "title": "峡谷热气球",
+    "category": "i2v",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": "prompts/P11.png",
+    "inspect": "检查首帧、绳索和吊篮；跟随上升、半环绕与俯瞰需有山脊视差。",
+    "events": [
+      {
+        "s": 0.6,
+        "sound": "a strong burner roar",
+        "visual": "The burner flashes gold and the basket lifts rapidly above the ridge."
+      },
+      {
+        "s": 2.4,
+        "sound": "a brief taut rope creak",
+        "visual": "The basket swings to the right beneath the rising envelope and the ropes grow taut."
+      },
+      {
+        "s": 4.1,
+        "sound": "a second short burner whoosh over stronger wind",
+        "visual": "The balloon clears the ridge. A second burst lights the lower stripes."
+      }
+    ],
+    "magi": {
+      "file": "P11_5s.magi.md",
+      "prompt_sha256": "fed70def455833519955547ca09bfb074921ca619d47078cc1a30a5c3b89b0da"
+    },
+    "h3": {
+      "file": "P11_5s.h3.txt",
+      "prompt_sha256": "bd0982e001681acfda1e181820eec08b37ec217a88b239213299cb56a405aca8"
+    },
+    "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984"
+  },
+  {
+    "scene": "P11",
+    "title": "峡谷热气球",
+    "category": "i2v",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": "prompts/P11.png",
+    "inspect": "检查首帧、绳索和吊篮；跟随上升、半环绕与俯瞰需有山脊视差。",
+    "events": [
+      {
+        "s": 1.2,
+        "sound": "a strong burner roar",
+        "visual": "The burner flashes gold and the basket lifts rapidly above the ridge."
+      },
+      {
+        "s": 4.8,
+        "sound": "a brief taut rope creak",
+        "visual": "The basket swings to the right beneath the rising envelope and the ropes grow taut."
+      },
+      {
+        "s": 8.2,
+        "sound": "a second short burner whoosh over stronger wind",
+        "visual": "The balloon clears the ridge. A second burst lights the lower stripes."
+      }
+    ],
+    "magi": {
+      "file": "P11_10s.magi.md",
+      "prompt_sha256": "9ea2145f82552eb6a789d3fcd7241b6812bc9c282ec3d52c0c8b835b272b6319"
+    },
+    "h3": {
+      "file": "P11_10s.h3.txt",
+      "prompt_sha256": "b6417d73eb5cf09464253fde8d4b1f96fd963d915c0c2f63b981ace2d8e135f5"
+    },
+    "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984"
+  },
+  {
+    "scene": "P11",
+    "title": "峡谷热气球",
+    "category": "i2v",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": "prompts/P11.png",
+    "inspect": "检查首帧、绳索和吊篮；跟随上升、半环绕与俯瞰需有山脊视差。",
+    "events": [
+      {
+        "s": 1.8,
+        "sound": "a strong burner roar",
+        "visual": "The burner flashes gold and the basket lifts rapidly above the ridge."
+      },
+      {
+        "s": 7.2,
+        "sound": "a brief taut rope creak",
+        "visual": "The basket swings to the right beneath the rising envelope and the ropes grow taut."
+      },
+      {
+        "s": 12.3,
+        "sound": "a second short burner whoosh over stronger wind",
+        "visual": "The balloon clears the ridge. A second burst lights the lower stripes."
+      }
+    ],
+    "magi": {
+      "file": "P11_15s.magi.md",
+      "prompt_sha256": "61646edec2aae7cd3be1c2856a5aa6baf1707916b3c18bf6f778adb7d8793e72"
+    },
+    "h3": {
+      "file": "P11_15s.h3.txt",
+      "prompt_sha256": "94b8fd75570fe99e91b2e9ef0c5ced8ce58324dd01b5b85cab68d889fc21aced"
+    },
+    "image_sha256": "d6b31bb6e2e283f4fad2947e687ecdb5ff0bed48c84fa72dfd3bc8c418e5a984"
+  },
+  {
+    "scene": "P12",
+    "title": "海港快艇",
+    "category": "i2v",
+    "seconds": 5,
+    "seed": 42,
+    "first_frame": "prompts/P12.png",
+    "inspect": "核对船体条纹与首帧、尾流方向、绕浮标转弯、灯塔稳定性及马达同步。",
+    "events": [
+      {
+        "s": 0.7,
+        "sound": "a sudden rising motor rev",
+        "visual": "The outboard starts and the bow rises; a white wake grows from the stern."
+      },
+      {
+        "s": 2.4,
+        "sound": "a clear single bell from the buoy",
+        "visual": "The boat sweeps around the buoy. The buoy rocks once in the wake."
+      },
+      {
+        "s": 4.0,
+        "sound": "a loud wash of spray, then the motor recedes",
+        "visual": "A high plume of spray falls. The boat accelerates away, leaving a curved white wake."
+      }
+    ],
+    "magi": {
+      "file": "P12_5s.magi.md",
+      "prompt_sha256": "2e5fee43261c33b17d5add28e572c55176ed4a511a475a6bcfde2fb148a074ed"
+    },
+    "h3": {
+      "file": "P12_5s.h3.txt",
+      "prompt_sha256": "526d451e8d48bb973e9eaddf96583a0b28fada7b5670edd7b015f32c55630550"
+    },
+    "image_sha256": "3bf04065e0cfc89e5d079845d6850c373c10179a98918f8be661bba898e914b8"
+  },
+  {
+    "scene": "P12",
+    "title": "海港快艇",
+    "category": "i2v",
+    "seconds": 10,
+    "seed": 42,
+    "first_frame": "prompts/P12.png",
+    "inspect": "核对船体条纹与首帧、尾流方向、绕浮标转弯、灯塔稳定性及马达同步。",
+    "events": [
+      {
+        "s": 1.4,
+        "sound": "a sudden rising motor rev",
+        "visual": "The outboard starts and the bow rises; a white wake grows from the stern."
+      },
+      {
+        "s": 4.8,
+        "sound": "a clear single bell from the buoy",
+        "visual": "The boat sweeps around the buoy. The buoy rocks once in the wake."
+      },
+      {
+        "s": 8.0,
+        "sound": "a loud wash of spray, then the motor recedes",
+        "visual": "A high plume of spray falls. The boat accelerates away, leaving a curved white wake."
+      }
+    ],
+    "magi": {
+      "file": "P12_10s.magi.md",
+      "prompt_sha256": "79274f2805d2eddb27296fa85f50da51e39fcd63da7b1d9fc702f4e7b7876b31"
+    },
+    "h3": {
+      "file": "P12_10s.h3.txt",
+      "prompt_sha256": "d5c6be6e49c41e10833e847a851c05ab470b51ba3721f4e3aeee2645a32bd4e7"
+    },
+    "image_sha256": "3bf04065e0cfc89e5d079845d6850c373c10179a98918f8be661bba898e914b8"
+  },
+  {
+    "scene": "P12",
+    "title": "海港快艇",
+    "category": "i2v",
+    "seconds": 15,
+    "seed": 42,
+    "first_frame": "prompts/P12.png",
+    "inspect": "核对船体条纹与首帧、尾流方向、绕浮标转弯、灯塔稳定性及马达同步。",
+    "events": [
+      {
+        "s": 2.1,
+        "sound": "a sudden rising motor rev",
+        "visual": "The outboard starts and the bow rises; a white wake grows from the stern."
+      },
+      {
+        "s": 7.2,
+        "sound": "a clear single bell from the buoy",
+        "visual": "The boat sweeps around the buoy. The buoy rocks once in the wake."
+      },
+      {
+        "s": 12.0,
+        "sound": "a loud wash of spray, then the motor recedes",
+        "visual": "A high plume of spray falls. The boat accelerates away, leaving a curved white wake."
+      }
+    ],
+    "magi": {
+      "file": "P12_15s.magi.md",
+      "prompt_sha256": "86d7824d6e0c17fa4b315a3e8caa160e694bf8b361485e7b59642aef25ae0a05"
+    },
+    "h3": {
+      "file": "P12_15s.h3.txt",
+      "prompt_sha256": "3a96a0bdd79870b7456d452be13cb30e3fb5f2443ae00ff19ecd5e7ebe41f0d7"
+    },
+    "image_sha256": "3bf04065e0cfc89e5d079845d6850c373c10179a98918f8be661bba898e914b8"
+  }
+]
