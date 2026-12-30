@@ -1,0 +1,361 @@
+{
+  "dit_layers": 40,
+  "policies": {
+    "om_4g_bf16_u4_r0": {
+      "engine": "vllm-omni",
+      "num_gpus": 4,
+      "tp": 1,
+      "ulysses": 4,
+      "dp": 1,
+      "sp": 4,
+      "text_encoder_tp_size": 4,
+      "vae_patch_parallel_size": 4,
+      "ulysses_a2a_backend": "auto",
+      "enable_distributed_layerwise_offload": true,
+      "dlo_use_allgather": false,
+      "resident": 0,
+      "pin_cpu_memory": true,
+      "magi2_dlo_retain_resident": false,
+      "magi2_dlo_striped": false
+    },
+    "om_4g_bf16_u4_r20": {
+      "engine": "vllm-omni",
+      "num_gpus": 4,
+      "tp": 1,
+      "ulysses": 4,
+      "dp": 1,
+      "sp": 4,
+      "text_encoder_tp_size": 4,
+      "vae_patch_parallel_size": 4,
+      "ulysses_a2a_backend": "copy_engine",
+      "enable_distributed_layerwise_offload": true,
+      "dlo_use_allgather": false,
+      "resident": 20,
+      "pin_cpu_memory": true,
+      "magi2_dlo_retain_resident": true,
+      "magi2_dlo_striped": true
+    },
+    "sg_4g_fp8_sol": {
+      "engine": "sglang",
+      "num_gpus": 4,
+      "tp": 1,
+      "ulysses": 4,
+      "dp": 1,
+      "sp": 4,
+      "pp": 1,
+      "ring": 1,
+      "enable_cfg_parallel": false,
+      "use_fsdp_inference": false,
+      "pin_cpu_memory": true,
+      "vae_cpu_offload": false,
+      "text_encoder": {
+        "layers": 62,
+        "resident": 0,
+        "prefetch_per_group": 1
+      },
+      "resident": 40,
+      "component_residency": {
+        "all": "component-offload",
+        "text_encoder": "layerwise-offload",
+        "dit": "resident"
+      },
+      "env": {
+        "SGLANG_MAGI2_BASE_TIER": "fp8_experts_fast",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "attention_backend": "sol_attn",
+      "attention_backend_config": {
+        "tau": 1.0,
+        "dense_steps": 3,
+        "kv_splits": "auto"
+      }
+    },
+    "sg_4g_fp8_sol_kvcpu": {
+      "engine": "sglang",
+      "num_gpus": 4,
+      "tp": 1,
+      "ulysses": 4,
+      "dp": 1,
+      "sp": 4,
+      "pp": 1,
+      "ring": 1,
+      "enable_cfg_parallel": false,
+      "use_fsdp_inference": false,
+      "pin_cpu_memory": true,
+      "vae_cpu_offload": false,
+      "text_encoder": {
+        "layers": 62,
+        "resident": 0,
+        "prefetch_per_group": 1
+      },
+      "resident": 40,
+      "component_residency": {
+        "all": "component-offload",
+        "text_encoder": "layerwise-offload",
+        "dit": "resident"
+      },
+      "env": {
+        "SGLANG_MAGI2_BASE_TIER": "fp8_experts_fast",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1",
+        "SGLANG_MAGI2_ASYM_KV_OFFLOAD": "always"
+      },
+      "attention_backend": "sol_attn",
+      "attention_backend_config": {
+        "tau": 1.0,
+        "dense_steps": 3,
+        "kv_splits": "auto"
+      }
+    },
+    "sg_4g_fp8_u4": {
+      "engine": "sglang",
+      "num_gpus": 4,
+      "tp": 1,
+      "ulysses": 4,
+      "dp": 1,
+      "sp": 4,
+      "pp": 1,
+      "ring": 1,
+      "enable_cfg_parallel": false,
+      "use_fsdp_inference": false,
+      "pin_cpu_memory": true,
+      "vae_cpu_offload": false,
+      "text_encoder": {
+        "layers": 62,
+        "resident": 0,
+        "prefetch_per_group": 1
+      },
+      "resident": 40,
+      "component_residency": {
+        "all": "component-offload",
+        "text_encoder": "layerwise-offload",
+        "dit": "resident"
+      },
+      "env": {
+        "SGLANG_MAGI2_BASE_TIER": "fp8_experts_fast",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "attention_backend": "fa",
+      "attention_backend_config": {}
+    },
+    "sg_4g_fp8_u4_part2": {
+      "engine": "sglang",
+      "num_gpus": 4,
+      "tp": 1,
+      "ulysses": 4,
+      "dp": 1,
+      "sp": 4,
+      "pp": 1,
+      "ring": 1,
+      "enable_cfg_parallel": false,
+      "use_fsdp_inference": false,
+      "pin_cpu_memory": true,
+      "vae_cpu_offload": false,
+      "text_encoder": {
+        "layers": 62,
+        "resident": 0,
+        "prefetch_per_group": 1
+      },
+      "resident": 40,
+      "component_residency": {
+        "all": "component-offload",
+        "text_encoder": "layerwise-offload",
+        "dit": "resident"
+      },
+      "env": {
+        "SGLANG_MAGI2_BASE_TIER": "fp8_experts_fast",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "attention_backend": "fa",
+      "attention_backend_config": {}
+    },
+    "sg_4g_nvfp4_cost": {
+      "engine": "sglang",
+      "num_gpus": 4,
+      "tp": 1,
+      "ulysses": 4,
+      "dp": 1,
+      "sp": 4,
+      "pp": 1,
+      "ring": 1,
+      "enable_cfg_parallel": false,
+      "use_fsdp_inference": false,
+      "pin_cpu_memory": true,
+      "vae_cpu_offload": false,
+      "text_encoder": {
+        "layers": 62,
+        "resident": 0,
+        "prefetch_per_group": 1
+      },
+      "resident": 40,
+      "component_residency": {
+        "all": "component-offload",
+        "text_encoder": "layerwise-offload",
+        "dit": "resident"
+      },
+      "env": {
+        "SGLANG_MAGI2_BASE_TIER": "nvfp4_cost",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "attention_backend": "fa",
+      "attention_backend_config": {}
+    },
+    "sg_4g_nvfp4_cost_sol": {
+      "engine": "sglang",
+      "num_gpus": 4,
+      "tp": 1,
+      "ulysses": 4,
+      "dp": 1,
+      "sp": 4,
+      "pp": 1,
+      "ring": 1,
+      "enable_cfg_parallel": false,
+      "use_fsdp_inference": false,
+      "pin_cpu_memory": true,
+      "vae_cpu_offload": false,
+      "text_encoder": {
+        "layers": 62,
+        "resident": 0,
+        "prefetch_per_group": 1
+      },
+      "resident": 40,
+      "component_residency": {
+        "all": "component-offload",
+        "text_encoder": "layerwise-offload",
+        "dit": "resident"
+      },
+      "env": {
+        "SGLANG_MAGI2_BASE_TIER": "nvfp4_cost",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "attention_backend": "sol_attn",
+      "attention_backend_config": {
+        "tau": 1.0,
+        "dense_steps": 3,
+        "kv_splits": "auto"
+      }
+    },
+    "sg_4g_nvfp4_w4a4": {
+      "engine": "sglang",
+      "num_gpus": 4,
+      "tp": 1,
+      "ulysses": 4,
+      "dp": 1,
+      "sp": 4,
+      "pp": 1,
+      "ring": 1,
+      "enable_cfg_parallel": false,
+      "use_fsdp_inference": false,
+      "pin_cpu_memory": true,
+      "vae_cpu_offload": false,
+      "text_encoder": {
+        "layers": 62,
+        "resident": 0,
+        "prefetch_per_group": 1
+      },
+      "resident": 40,
+      "component_residency": {
+        "all": "component-offload",
+        "text_encoder": "layerwise-offload",
+        "dit": "resident"
+      },
+      "env": {
+        "SGLANG_MAGI2_BASE_TIER": "nvfp4_w4a4",
+        "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+      },
+      "attention_backend": "fa",
+      "attention_backend_config": {}
+    }
+  },
+  "clip_to_policy": {
+    "01_lossless_bf16_vllm_r20": "om_4g_bf16_u4_r20",
+    "02_fp8_dense_sglang": "sg_4g_fp8_u4",
+    "03_fp8_sol_dense_sglang": "sg_4g_fp8_sol",
+    "04_nvfp4_mixed_dense_sglang": "sg_4g_nvfp4_cost",
+    "05_nvfp4_mixed_s5_sglang": "sg_4g_nvfp4_cost",
+    "06_nvfp4_mixed_sol_s5_sglang": "sg_4g_nvfp4_cost_sol",
+    "07_nvfp4_w4a4_s5_sglang": "sg_4g_nvfp4_w4a4",
+    "08_nvfp4_mixed_s5_540p12fps_sglang": "sg_4g_nvfp4_cost"
+  },
+  "benchmark_to_policy": {
+    "om_4g_bf16_u4_r0_720p_2s": "om_4g_bf16_u4_r0",
+    "om_4g_bf16_u4_r20_720p_2s": "om_4g_bf16_u4_r20",
+    "om_4g_bf16_u4_r20_720p_5s": "om_4g_bf16_u4_r20",
+    "sg_4g_fp8_sol_720p_10s_dense": "sg_4g_fp8_sol",
+    "sg_4g_fp8_sol_720p_5s_dense": "sg_4g_fp8_sol",
+    "sg_4g_fp8_sol_720p_5s_s5": "sg_4g_fp8_sol",
+    "sg_4g_fp8_u4_720p_10s_dense": "sg_4g_fp8_u4",
+    "sg_4g_fp8_u4_720p_15s_dense": "sg_4g_fp8_u4",
+    "sg_4g_fp8_u4_720p_2s_dense": "sg_4g_fp8_u4",
+    "sg_4g_fp8_u4_720p_5s_dense": "sg_4g_fp8_u4",
+    "sg_4g_fp8_u4_720p_5s_s5": "sg_4g_fp8_u4_part2",
+    "sg_4g_nvfp4_cost_540p_10s_s5": "sg_4g_nvfp4_cost",
+    "sg_4g_nvfp4_cost_720p_10s_dense": "sg_4g_nvfp4_cost",
+    "sg_4g_nvfp4_cost_720p_10s_s5": "sg_4g_nvfp4_cost",
+    "sg_4g_nvfp4_cost_720p_15s_s5": "sg_4g_nvfp4_cost",
+    "sg_4g_nvfp4_cost_720p_5s_dense": "sg_4g_nvfp4_cost",
+    "sg_4g_nvfp4_cost_720p_5s_s5": "sg_4g_nvfp4_cost",
+    "sg_4g_nvfp4_sol_720p_10s_dense": "sg_4g_nvfp4_cost_sol",
+    "sg_4g_nvfp4_sol_720p_10s_s5": "sg_4g_nvfp4_cost_sol",
+    "sg_4g_nvfp4_sol_720p_15s_s5": "sg_4g_nvfp4_cost_sol",
+    "sg_4g_nvfp4_sol_720p_5s_dense": "sg_4g_nvfp4_cost_sol",
+    "sg_4g_nvfp4_sol_720p_5s_s5": "sg_4g_nvfp4_cost_sol",
+    "sg_4g_nvfp4_w4a4_720p_10s_dense": "sg_4g_nvfp4_w4a4",
+    "sg_4g_nvfp4_w4a4_720p_10s_s5": "sg_4g_nvfp4_w4a4",
+    "sg_4g_nvfp4_w4a4_720p_5s_dense": "sg_4g_nvfp4_w4a4",
+    "sg_4g_fp8_sol_720p_10s_s5": "sg_4g_fp8_sol",
+    "sg_4g_fp8_sol_720p_15s_s5": "sg_4g_fp8_sol",
+    "sg_4g_fp8_sol_kvcpu_720p_10s_s5": "sg_4g_fp8_sol_kvcpu",
+    "sg_4g_fp8_u4_540p_10s_dense": "sg_4g_fp8_u4_part2",
+    "sg_4g_fp8_u4_540p_10s_s5": "sg_4g_fp8_u4_part2",
+    "sg_4g_fp8_u4_540p_5s_dense": "sg_4g_fp8_u4_part2",
+    "sg_4g_fp8_u4_720p_10s_s4": "sg_4g_fp8_u4_part2",
+    "sg_4g_fp8_u4_720p_10s_s5": "sg_4g_fp8_u4_part2",
+    "sg_4g_fp8_u4_720p_10s_s6": "sg_4g_fp8_u4_part2",
+    "sg_4g_fp8_u4_720p_20s_dense": "sg_4g_fp8_u4"
+  },
+  "warmup_only": {
+    "case_id": "sg_1g_bf16_u1_720p_2s_warmup_full",
+    "engine": "sglang",
+    "profile": "sg_1g_bf16_u1",
+    "num_gpus": 1,
+    "precision": "bf16",
+    "attn": "fa",
+    "resident": 0,
+    "parallel": {
+      "sp": 1,
+      "ulysses": 1,
+      "tp": 1,
+      "ring": 1
+    },
+    "component_residency": {
+      "all": "component-offload",
+      "text_encoder": "layerwise-offload",
+      "dit": "layerwise-offload"
+    },
+    "dit_offload_prefetch_size": 1,
+    "text_encoder": {
+      "layers": 62,
+      "resident": 0,
+      "prefetch_per_group": 1
+    },
+    "res": "720p",
+    "fps_cfg": 25,
+    "sec": 2,
+    "cache": "off",
+    "status": "ok",
+    "e2e_s": 207.49,
+    "encode_s": 2.158,
+    "denoise_s": 204.185,
+    "decode_s": 0.633,
+    "nb_frames": 50,
+    "fps_eff": 0.241,
+    "rtf": 103.745,
+    "vram_gib": 67.699,
+    "rss_gib": 929.79,
+    "power_w": 631.8,
+    "total_w": 631.8,
+    "util_pct": 100.0,
+    "cold_load_s": 80.03,
+    "note": "SGLang BF16 warmup, 16 steps. Extracted from runtime logs. Excluded from the benchmark series."
+  }
+}

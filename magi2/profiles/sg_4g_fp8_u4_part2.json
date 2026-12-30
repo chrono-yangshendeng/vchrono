@@ -1,0 +1,92 @@
+{
+  "name": "sg_4g_fp8_u4_part2",
+  "num_gpus": 4,
+  "ulysses": 4,
+  "tp": 1,
+  "precision": "fp8_experts_fast",
+  "attention_backend": "fa",
+  "resident_layers": 40,
+  "port": 30000,
+  "env": {
+    "SGLANG_MAGI2_BASE_TIER": "fp8_experts_fast",
+    "SGLANG_MAGI2_SM103_EP_OVERLAP": "1"
+  },
+  "extra_args": [
+    "--component-residency",
+    "all=component-offload",
+    "text_encoder=layerwise-offload",
+    "dit=resident"
+  ],
+  "warmups": [
+    {
+      "seconds": 2,
+      "resolution": "720p",
+      "fps": 25,
+      "quality": "high",
+      "enable_cache_dit": false
+    }
+  ],
+  "workloads": [
+    {
+      "case_id": "sg_4g_fp8_u4_720p_5s_s5",
+      "seconds": 5,
+      "resolution": "720p",
+      "fps": 25,
+      "quality": "high",
+      "enable_cache_dit": true,
+      "scm_preset": "magi2_s5"
+    },
+    {
+      "case_id": "sg_4g_fp8_u4_720p_10s_s4",
+      "seconds": 10,
+      "resolution": "720p",
+      "fps": 25,
+      "quality": "high",
+      "enable_cache_dit": true,
+      "scm_preset": "magi2_s4"
+    },
+    {
+      "case_id": "sg_4g_fp8_u4_720p_10s_s5",
+      "seconds": 10,
+      "resolution": "720p",
+      "fps": 25,
+      "quality": "high",
+      "enable_cache_dit": true,
+      "scm_preset": "magi2_s5"
+    },
+    {
+      "case_id": "sg_4g_fp8_u4_720p_10s_s6",
+      "seconds": 10,
+      "resolution": "720p",
+      "fps": 25,
+      "quality": "high",
+      "enable_cache_dit": true,
+      "scm_preset": "magi2_s6"
+    },
+    {
+      "case_id": "sg_4g_fp8_u4_540p_5s_dense",
+      "seconds": 5,
+      "resolution": "540p",
+      "fps": 12.5,
+      "quality": "high",
+      "enable_cache_dit": false
+    },
+    {
+      "case_id": "sg_4g_fp8_u4_540p_10s_dense",
+      "seconds": 10,
+      "resolution": "540p",
+      "fps": 12.5,
+      "quality": "high",
+      "enable_cache_dit": false
+    },
+    {
+      "case_id": "sg_4g_fp8_u4_540p_10s_s5",
+      "seconds": 10,
+      "resolution": "540p",
+      "fps": 12.5,
+      "quality": "high",
+      "enable_cache_dit": true,
+      "scm_preset": "magi2_s5"
+    }
+  ]
+}

@@ -1,4 +1,24 @@
 {
+  "sglang_four_gpu": {
+    "source": "Startup logs of 7 benchmark servers and 5 sample servers",
+    "sp_degree": 4,
+    "ulysses_degree": 4,
+    "ring_degree": 1,
+    "tp_size": 1,
+    "pp_size": 1,
+    "dp_size": 1,
+    "enable_cfg_parallel": false,
+    "use_fsdp_inference": false,
+    "pin_cpu_memory": true,
+    "vae_cpu_offload": false,
+    "text_encoder": {"layers": 62, "resident": 0, "prefetch_per_group": 1}
+  },
+  "vllm_omni_four_gpu": {
+    "source": "BF16 R0 and R20 benchmark logs and sample 01 log",
+    "sp_size": 4,
+    "generic_sp_hooks_applied": false,
+    "warning": "Sequence parallelism is enabled (sp_size=4) but no transformer with _sp_plan found. SP hooks not applied."
+  },
   "warmup": {
     "case_id": "sg_1g_bf16_u1_720p_2s_warmup_full",
     "engine": "sglang",
@@ -7,6 +27,10 @@
     "precision": "bf16",
     "attn": "fa",
     "resident": 0,
+    "parallel": {"sp": 1, "ulysses": 1, "tp": 1, "ring": 1},
+    "component_residency": {"all": "component-offload", "text_encoder": "layerwise-offload", "dit": "layerwise-offload"},
+    "dit_offload_prefetch_size": 1,
+    "text_encoder": {"layers": 62, "resident": 0, "prefetch_per_group": 1},
     "res": "720p",
     "fps_cfg": 25,
     "sec": 2,
