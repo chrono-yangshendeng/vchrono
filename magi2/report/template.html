@@ -11,7 +11,7 @@
 <body>
 <header><nav>
 <a class="brand" href="#top"><svg viewBox="0 0 30 24" width="29" aria-hidden="true"><path fill="currentColor" d="M0 2h6l8 15 8-15h7L17 23h-6z"/><path fill="var(--teal)" d="M10 2h8l-4 8z"/></svg>vchrono</a>
-<a href="#viewer">视频</a><a href="#quality">画质</a><a href="#scaling">性能</a><a href="#runs">数据</a>
+<a href="#viewer">视频</a><a href="#quality">画质</a><a href="#parallel">并行</a><a href="#scaling">性能</a><a href="#runs">数据</a>
 <a class="source" href="https://github.com/chrono-yangshendeng/vchrono/tree/main/magi2">GitHub ↗</a>
 </nav></header>
 <main id="top">
@@ -28,9 +28,11 @@
 </div>
 <div id="pair">
 <article><div class="caption"><label for="selA">A</label><select id="selA"></select><a id="fileA" target="_blank" rel="noopener">原片 ↗</a></div>
-<video id="a" playsinline preload="auto" aria-label="视频 A"></video><div id="capA" class="meta"></div></article>
+<video id="a" playsinline preload="auto" aria-label="视频 A"></video><div id="capA" class="meta"></div>
+<button id="configA" class="config-link"></button></article>
 <article><div class="caption"><label for="selB">B</label><select id="selB"></select><a id="fileB" target="_blank" rel="noopener">原片 ↗</a></div>
-<video id="b" playsinline preload="auto" muted aria-label="视频 B"></video><div id="capB" class="meta"></div></article>
+<video id="b" playsinline preload="auto" muted aria-label="视频 B"></video><div id="capB" class="meta"></div>
+<button id="configB" class="config-link"></button></article>
 </div>
 <div id="transport">
 <div class="timeline"><button id="play" class="primary">▶ 同步播放</button>
@@ -61,6 +63,18 @@
 <p>Sol D3 表示 Sol-Attn 前 3 步使用稠密注意力。S5 是 Cache-DiT 的 magi2_s5 预设。Mixed 对应 nvfp4_cost，W4A4 对应 nvfp4_w4a4。<a href="scripts/vivid_prompt.txt">完整提示词</a> · <a href="compare_videos/quality_metrics.json">指标 JSON</a></p>
 </details>
 </section>
+<section id="parallel">
+<div class="heading"><h2>并行与 Offload 配置</h2><a class="tag" href="parallel_offload.json" download>下载配置索引 JSON ↓</a></div>
+<p>四卡测试均配置为 <b>SP 4（Ulysses 4）· TP 1 · DP 1</b>。一个请求由 4 张卡分摊序列。图中标出 40 个 DiT 块里有多少常驻 GPU，其余块通过 CPU 逐层加载。</p>
+<div class="residency" id="residency"></div>
+<p class="note">色条仅表示层数占比，不代表实际层序或显存占比。R0、R20 同时改变了常驻层数、保留策略和通信后端。</p>
+<details><summary>查看并行组、通信和卸载参数</summary>
+<p><b>SGLang · 02–08</b>　Ring、PP、DP 和 TP 均为 1，关闭 CFG 并行与 FSDP 推理。DiT 常驻 GPU，文本编码器的 62 层按需加载，每组预取 1 层，常驻 0 层。VAE 的 CPU offload 关闭。环境变量 SGLANG_MAGI2_SM103_EP_OVERLAP 设为 1，仅表示请求该选项。</p>
+<p><b>vLLM-Omni · 01 与标准样例</b>　文本编码器 TP 4，VAE patch 并行度 4。分布式逐层卸载（DLO）启用 CPU 锁页，关闭 DLO AllGather。R20 开启交错常驻和常驻层保留，Ulysses All-to-All 使用 copy_engine。R0 未开启这两项，后端为 auto。</p>
+<p>vLLM-Omni 日志提示未应用通用 SP hooks。MAGI-2 有自己的 <a href="https://github.com/vllm-project/vllm-omni/blob/1588450c5eb89ad5d6827d4c22f6a9ae36e339a9/vllm_omni/diffusion/models/magi2/parallel.py#L53-L98">Ulysses 并行组实现</a>，TP 为 1 时 MoE 头并行复用该组。这里列的是启动配置，没有用通信追踪验证各算子的实际并行度。</p>
+<p id="warmconfig"></p>
+</details>
+</section>
 <section id="scaling">
 <div class="heading"><h2>视频时长与推理开销</h2><span class="tag">标准样例 · 4 × GB200 · 720p</span></div>
 <p>以下使用官方仓库的 sample_000.txt。选择指标或图例查看不同配置，点选时长读取实测值。各线仅连接已完成的测量点。</p>
@@ -72,11 +86,12 @@
 <section id="runs">
 <div class="heading"><h2>基准记录</h2><span id="count" class="tag"></span></div>
 <div class="filters"><select id="engine" aria-label="推理引擎"><option value="">全部引擎</option><option value="sglang">SGLang</option><option value="vllm-omni">vLLM-Omni</option></select>
+<select id="offload" aria-label="卸载策略"><option value="">全部 Offload</option><option value="full">DiT 全常驻</option><option value="r20">DLO R20</option><option value="r0">DLO R0</option><option value="kv">强制 KV 卸载</option></select>
 <select id="state" aria-label="运行状态"><option value="">全部状态</option><option value="ok">完成</option><option value="error">失败</option></select>
 <select id="duration" aria-label="目标时长"><option value="">全部时长</option><option value="2">2 s</option><option value="5">5 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select>
 <a href="summary_measured.json" download>汇总 JSON ↓</a></div>
-<div class="scroll raw"><table><thead><tr><th>配置</th><th>目标时长</th><th>输出尺寸</th><th>耗时</th><th>帧 / 秒</th><th>峰值 GiB</th><th>均功耗 W</th><th>状态 / 数据</th></tr></thead><tbody id="rrows"></tbody></table></div>
-<p class="note">峰值取 4 卡中最高的显存采样值，功耗为每卡平均值，采样间隔约 100 ms。失败行显示请求规格。点击状态可打开对应 JSON。</p>
+<div class="scroll raw"><table><thead><tr><th>配置 / 并行与 Offload</th><th>目标时长</th><th>输出尺寸</th><th>耗时</th><th>帧 / 秒</th><th>峰值 GiB</th><th>均功耗 W</th><th>状态 / 数据</th></tr></thead><tbody id="rrows"></tbody></table></div>
+<p class="note">点击配置名查看并行与卸载参数，点击状态打开结果 JSON。失败行列出请求的配置。峰值取 4 卡中最高的显存采样值，功耗为每卡平均值，采样间隔约 100 ms。</p>
 <details><summary>硬件范围与失败原因</summary>
 <p id="limits"></p>
 <p>四卡测试共用 957 GiB 主机内存，GPU 架构为 sm_100。没有 GB300、双卡或官方原生推理的完整对照结果。单卡 BF16 仅保留一次 2 秒预热记录，不参与四卡排名。这里的曲线反映视频时长的变化，不能用来推算卡数翻倍的收益。</p>
@@ -85,6 +100,13 @@
 </section>
 <footer><span>vchrono / MAGI-2</span><a href="https://github.com/chrono-yangshendeng/vchrono/tree/main/magi2">代码、原片和复现说明 ↗</a></footer>
 </main>
+<dialog id="configDialog" aria-labelledby="configTitle">
+<form method="dialog"><button aria-label="关闭配置">关闭 ×</button></form>
+<div id="configSource" class="tag"></div><h2 id="configTitle"></h2>
+<dl id="configFields"></dl><pre id="configCode"></pre>
+<a id="configFile" download>下载该组基准配置 JSON ↓</a>
+<p id="configNote" class="note"></p>
+</dialog>
 <script>const measurements = /* MEASUREMENTS */;
 /* SCRIPT */</script>
 </body>

@@ -162,3 +162,42 @@ footer{justify-content:space-between;padding:25px 0 40px}
   footer{font-size:12px}
 }
 @media(max-width:380px){nav{gap:9px}.kicker{letter-spacing:0;gap:6px}.brand svg{display:none}.stats>div{padding-right:5px}.moments{gap:4px}.moments button{padding:5px}}
+
+/* Parallelism and placement */
+.config-link{display:block;padding:0;color:var(--teal);font-size:13px;background:transparent;border:0;text-align:left}
+.config-link:hover,.run-config:hover small{text-decoration:underline;text-underline-offset:3px}
+.quality .config-link{font-size:12px;margin-top:4px;white-space:normal}
+.run-config small{color:var(--teal);font-size:12px}
+.residency{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;margin-top:20px;background:var(--panel)}
+.residency article{padding:20px;border-left:1px solid var(--line)}
+.residency article:first-child{border:0}
+.residency b{font-size:17px}
+.residency small,.residency p{display:block;color:var(--soft);font-size:13px}
+.residency p{margin-top:7px}
+.blocks{height:23px;margin:18px 0 6px;background:repeating-linear-gradient(to right,transparent 0 calc(2.5% - 2px),var(--panel) calc(2.5% - 2px) 2.5%),linear-gradient(to right,var(--c1) 0 var(--ratio),var(--line) var(--ratio) 100%)}
+.allocation{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:13px}
+dialog{width:min(560px,94%);max-height:90%;overflow:auto;border-radius:16px;border:1px solid var(--line);padding:24px;background:var(--panel);color:var(--ink);box-shadow:0 12px 64px #0002}
+dialog::backdrop{background:#101c18a6}
+dialog form{float:right;margin:0 0 8px 8px}
+dialog h2{font-size:22px;margin-top:5px}
+dialog dl{clear:both;display:grid;grid-template-columns:max-content 1fr;column-gap:18px;row-gap:8px;font-size:14px}
+dialog dt{color:var(--soft)}
+dialog dd{margin:0}
+dialog pre{padding:14px;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:8px}
+@media(max-width:900px){
+  .residency article{padding:14px}
+  .residency small{min-height:43px}
+  .config-link{font-size:12px}
+}
+@media(max-width:680px){
+  .residency{grid-template-columns:1fr}
+  .residency article{border-left:0;border-top:1px solid var(--line)}
+  .residency small{min-height:0}
+  .residency .blocks{margin-top:10px;height:17px}
+  nav{gap:9px}
+  .brand svg{display:none}
+  .config-link{margin-bottom:4px}
+  dialog{padding:16px}
+  dialog dl{font-size:13px;column-gap:10px}
+}
+@media(max-width:370px){nav{gap:6px;font-size:11px}.brand{font-size:15px}}

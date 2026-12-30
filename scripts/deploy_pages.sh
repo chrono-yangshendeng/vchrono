@@ -39,7 +39,7 @@ if [[ "${1:-all}" = all ]]; then
 fi
 
 # Deploy only committed report assets, never run logs or environment files.
-git archive HEAD magi2/index.html magi2/compare_videos magi2/results \
+git archive HEAD magi2/index.html magi2/compare_videos magi2/results magi2/profiles magi2/parallel_offload.json \
     magi2/summary_measured.json magi2/revisions.json magi2/log_observations.json \
     magi2/scripts/vivid_prompt.txt | tar -x -C "$TMP_DIR"
 

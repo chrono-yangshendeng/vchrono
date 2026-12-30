@@ -23,6 +23,23 @@
 
 **怎样读耗时**　01 计时到模型调用后 GPU 同步完成，不含封装。02–08 计时从提交到轮询完成，轮询间隔约 1 秒，不含下载。两种方式都排除加载、预热。06 是这组 720p 样片里最快的配置，耗时比 01 少 155.46 秒。跨引擎比值仅供参考。
 
+## 并行与 Offload 配置
+
+[配置索引](parallel_offload.json)把每条样片和每个基准请求映射到对应的并行与卸载策略。打开报告，点击播放器下方的参数或基准表里的配置名，即可查看启动选项。失败记录展示请求时的配置。
+
+四卡测试均配置 SP 4（Ulysses 4）、DiT TP 1、DP 1。常驻层数指每个 rank 在 GPU 保留的 DiT 块数，不能直接换算为显存比例。
+
+| 场景 | DiT 常驻 / 总层数 | 卸载与预取 | 其他并行与通信 |
+|---|---:|---|---|
+| SGLang · 样片 02–08 与四卡基准 | 40/40 | 文本编码器 0/62 层常驻，每组预取 1 层。VAE CPU 卸载关闭 | Ring 1，PP 1，CFG 并行与 FSDP 关闭 |
+| vLLM-Omni · 样片 01 与 [R20 基准](profiles/om_4g_bf16_u4_r20.json) | 20/40 | DLO 交错保留 20 层，另 20 层按需加载 | 文本编码器 TP 4，VAE patch 4，Ulysses All-to-All 用 `copy_engine` |
+| vLLM-Omni · [R0 基准](profiles/om_4g_bf16_u4_r0.json) | 0/40 | DLO 逐层加载，不启用交错与保留 | 文本编码器 TP 4，VAE patch 4，Ulysses All-to-All 用 `auto` |
+
+- SGLang 的 `--component-residency` 设置为 `all=component-offload text_encoder=layerwise-offload dit=resident`。四卡服务设置了 `SGLANG_MAGI2_SM103_EP_OVERLAP=1`，仅表示请求启用。只有 [KV 卸载对照](profiles/sg_4g_fp8_sol_kvcpu.json)显式设置 `SGLANG_MAGI2_ASYM_KV_OFFLOAD=always`，该请求仍因显存不足失败。
+- vLLM-Omni 两组均使用 `dlo_use_allgather=False`、`pin_cpu_memory=True`。R20 额外开启 `magi2_dlo_striped` 与 `magi2_dlo_retain_resident`。2 秒标准样例从 1,035.52 秒变为 139.45 秒，同时更改了常驻策略与通信后端，无法单独归因。
+- [运行日志摘录](log_observations.json)中，vLLM-Omni 提示未应用通用 SP hooks。MAGI-2 的[模型专用并行实现](https://github.com/vllm-project/vllm-omni/blob/1588450c5eb89ad5d6827d4c22f6a9ae36e339a9/vllm_omni/diffusion/models/magi2/parallel.py#L53-L98)在 TP 1 下复用 Ulysses 组做 MoE 头并行。表中记录启动配置，未用通信追踪验证每个算子的实际并行度。
+- 单卡 SGLang BF16 预热使用 SP 1、Ulysses 1、TP 1，DiT 和文本编码器均逐层卸载，各预取 1 层。
+
 ## 性能曲线与数据范围
 
 [标准样例](https://github.com/SandAI-org/MAGI-2/blob/7d76568cc97cae2c9788b4173a9a31cbf7e2f91c/assets/sample_000.txt)与夜市样片是两组独立请求。标准样例下，NVFP4 Mixed + Sol D3 + Cache-DiT S5 生成 5 / 10 / 15 秒 720p 视频分别用时 48.15 / 135.44 / 284.36 秒，单卡显存峰值为 139.31 / 163.70 / 184.90 GiB。15 秒时显存余量很小。

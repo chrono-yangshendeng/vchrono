@@ -3,7 +3,8 @@ const $ = id => document.getElementById(id);
 const {clips, rows, warmup} = measurements;
 const fixed = (x, n=2) => x == null ? "—" : x.toFixed(n);
 const number = i => String(i+1).padStart(2,"0");
-const file = c => "compare_videos/"+c.id+".mp4";
+const assetURL = typeof localURL==="function" ? localURL : path=>path;
+const file = c => assetURL("compare_videos/"+c.id+".mp4");
 const ref = clips[0];
 const fast = clips.slice(0,7).reduce((x,y)=>x.time < y.time ? x : y);
 const nearest = clips.slice(1,7).reduce((x,y)=>x.ssim > y.ssim ? x : y);
@@ -14,6 +15,84 @@ const stats = [
   ["最快档的 SSIM",fixed(fast.ssim,4),"与 01 比较 · "+fixed(fast.psnr_db)+" dB"]
 ];
 $("stats").innerHTML = stats.map(([label,value,sub])=>`<div><small>${label}</small><b>${value}</b><span>${sub}</span></div>`).join("");
+
+// Parallelism and placement are request settings, including for failed jobs.
+const {policies, layers}=measurements;
+const kvForced=p=>p.env?.SGLANG_MAGI2_ASYM_KV_OFFLOAD==="always";
+function strategy(p){
+  if(p.engine==="sglang")return "full";
+  return "r"+p.resident;
+}
+function policyLabel(p){
+  const placement=p.engine==="sglang"?"DiT 全常驻":`DLO R${p.resident}`;
+  return `Ulysses ${p.ulysses} · TP ${p.tp} · ${placement}${kvForced(p)?" · KV → CPU":""}`;
+}
+function showConfig(key,title,source,isClip=false){
+  stop();
+  $("gridMovie").pause();
+  const p=policies[key], sg=p.engine==="sglang";
+  const fields=[
+    ["设备",`${p.num_gpus} × GB200 · 185 GiB / 卡`],
+    ["DiT 并行",`SP ${p.sp}（Ulysses ${p.ulysses}）· TP ${p.tp} · DP ${p.dp}`],
+    ["DiT 权重",`常驻 ${p.resident}/${layers} 层 · 逐层加载 ${layers-p.resident} 层`],
+  ];
+  let code;
+  if(sg){
+    fields.push(["其他并行",`Ring ${p.ring} · PP ${p.pp} · CFG 并行与 FSDP 关闭`],
+                ["文本编码器",`常驻 ${p.text_encoder.resident}/${p.text_encoder.layers} 层 · 每组预取 ${p.text_encoder.prefetch_per_group} 层`],
+                ["VAE / 锁页","VAE CPU 卸载关闭 · CPU 锁页开启"],
+                ["KV 卸载",kvForced(p)?"强制启用（always）":"未显式指定"]);
+    const placement=Object.entries(p.component_residency).map(([k,v])=>k+"="+v).join(" ");
+    code=[...Object.entries(p.env).map(([k,v])=>k+"="+v),
+      `--num-gpus ${p.num_gpus} --ulysses-degree ${p.ulysses} --tp-size ${p.tp}`,
+      "--use-fsdp-inference false",
+      "--component-residency "+placement,
+      "--attention-backend "+p.attention_backend];
+    if(p.attention_backend==="sol_attn")code.push("--attention-backend-config '"+JSON.stringify(p.attention_backend_config)+"'");
+  }else{
+    fields.push(["编码 / 解码",`文本编码器 TP ${p.text_encoder_tp_size} · VAE patch 并行 ${p.vae_patch_parallel_size}`],
+                ["分布式卸载",`DLO 开启 · 交错与保留${p.magi2_dlo_striped?"开启":"关闭"}`],
+                ["通信",`All-to-All ${p.ulysses_a2a_backend} · DLO AllGather 关闭`],
+                ["主机内存","CPU 锁页开启"]);
+    code=[`sequence_parallel_size=${p.sp}, ulysses_degree=${p.ulysses}, tensor_parallel_size=${p.tp}`,
+      `text_encoder_tp_size=${p.text_encoder_tp_size}, vae_patch_parallel_size=${p.vae_patch_parallel_size}`,
+      `ulysses_a2a_backend="${p.ulysses_a2a_backend}"`,
+      "enable_distributed_layerwise_offload=True",
+      `dlo_resident_layers=${p.resident}, dlo_use_allgather=False, pin_cpu_memory=True`,
+      "custom_pipeline_args="+(p.magi2_dlo_striped?'{"magi2_dlo_striped": True, "magi2_dlo_retain_resident": True}':"{}")];
+  }
+  $("configTitle").textContent=title;
+  $("configSource").textContent=source;
+  $("configFields").innerHTML=fields.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+  $("configCode").textContent=code.join("\n");
+  const link=$("configFile");
+  link.hidden=isClip;
+  if(!isClip){
+    link.href=assetURL("profiles/"+key+".json");
+    link.download=key+".json";
+  }
+  $("configNote").textContent=(isClip?"夜市样片参数来自 gen_visual_compare.py。":"下载文件包含本组的基准请求和预热参数。")+
+    (sg?"这里只摘录环境变量和服务参数，S5 等缓存预设由具体请求指定。":"这里列出初始化参数。通用 SP hooks 未挂载，详情见并行说明。");
+  $("configDialog").showModal();
+  $("configDialog").scrollTop=0;
+}
+function showClipConfig(i){
+  const c=clips[i];
+  showConfig(c.policy,c.name,`夜市样片 ${number(i)} · ${c.engine} · ${fixed(c.time)} s`,true);
+}
+const plans=[
+  ["sg_4g_nvfp4_cost_sol","SGLang","样片 02–08 与四卡 SGLang 基准","DiT 全常驻，文本编码器逐层预取"],
+  ["om_4g_bf16_u4_r20","vLLM-Omni · R20","样片 01 与 BF16 R20 基准","交错保留常驻层，通信使用 copy_engine"],
+  ["om_4g_bf16_u4_r0","vLLM-Omni · R0","仅 BF16 R0 基准","全部块按需加载，通信后端为 auto"],
+];
+$("residency").innerHTML=plans.map(([key,label,scope,desc])=>{
+  const n=policies[key].resident;
+  return `<article><b>${label}</b><small>${scope}</small>
+    <div class="blocks" style="--ratio:${n/layers*100}%" aria-hidden="true"></div>
+    <div class="allocation"><strong>GPU 常驻 ${n} 层</strong><span>卸载 ${layers-n} 层</span></div>
+    <p>${desc}</p></article>`;
+}).join("");
+$("warmconfig").textContent=`另有单卡 SGLang BF16 预热记录，Ulysses ${warmup.parallel.ulysses}、TP ${warmup.parallel.tp}。DiT 常驻 ${warmup.resident}/${layers} 层，文本编码器常驻 0/62 层，均预取 1 层。该记录不计入四卡曲线。`;
 
 // The two original streams share a playhead. Only the selected stream is audible.
 const a=$("a"), b=$("b"), seek=$("seek"), pair=[a,b];
@@ -81,6 +160,8 @@ function loadClip(side,i){
   $("file"+side).href=file(c);
   const resolution=i===7?"896×512 · 12.5 fps":"720p · 25 fps";
   $("cap"+side).innerHTML=`<b>${fixed(c.time)} s</b><span>${c.engine} · ${resolution}</span><span>${i?"SSIM "+fixed(c.ssim,4):"BF16 参考"}</span>`;
+  $("config"+side).textContent=policyLabel(policies[c.policy])+"　›";
+  $("config"+side).onclick=()=>showClipConfig(i);
   v.onloadedmetadata=()=>{v.currentTime=position;};
   v.onerror=warn;
   v.src=file(c);
@@ -105,7 +186,8 @@ function gridMode(grid){
 $("pairMode").onclick=()=>gridMode(false);
 $("gridMode").onclick=()=>gridMode(true);
 $("qrows").innerHTML=clips.map((c,i)=>`<tr class="${i===7?"preview":c===fast?"highlight":""}">
-  <td><button class="choose" data-index="${i}" title="在 B 屏查看">${number(i)}　${c.name}<small>${c.engine} · ${i===7?"12.5 fps":"25 fps"}　↖ B 屏</small></button></td>
+  <td><button class="choose" data-index="${i}" title="在 B 屏查看">${number(i)}　${c.name}<small>${c.engine} · ${i===7?"12.5 fps":"25 fps"}　↖ B 屏</small></button>
+  <button class="config-link" data-plan="${i}">${policyLabel(policies[c.policy])}　›</button></td>
   <td><span class="bar"><i style="width:${100*c.time/ref.time}%"></i></span>${fixed(c.time)} s</td>
   <td>${i===7?"预览":fixed(ref.time/c.time)+"×"}</td>
   <td>${i?fixed(c.psnr_db)+" dB":"参考"}</td><td>${fixed(c.ssim,4)}</td><td>${fixed(c.pcm_cos,4)}</td>
@@ -113,6 +195,7 @@ $("qrows").innerHTML=clips.map((c,i)=>`<tr class="${i===7?"preview":c===fast?"hi
 $("qrows").onclick=e=>{
   const btn=e.target.closest("button");
   if(!btn)return;
+  if(btn.hasAttribute("data-plan"))return showClipConfig(+btn.dataset.plan);
   gridMode(false);
   loadClip("B",+btn.dataset.index);
   $("viewer").scrollIntoView();
@@ -211,16 +294,23 @@ function profile(r){
   return "SGLang "+s;
 }
 function filterRuns(){
-  const subset=rows.filter(r=>(!$("engine").value||r.engine===$("engine").value) &&
+  const off=$("offload").value;
+  const subset=rows.filter(r=> (!off || (off==="kv"?kvForced(policies[r.profile]):strategy(policies[r.profile])===off)) && (!$("engine").value||r.engine===$("engine").value) &&
     (!$("duration").value||r.sec===+$("duration").value) && (!$("state").value||r.status===$("state").value));
   $("count").textContent=`${subset.length} / ${rows.length} 条记录`;
   $("rrows").innerHTML=subset.map(r=>`<tr>
-    <td>${profile(r)}</td><td>${r.sec} s</td>
+    <td><button class="choose run-config" data-case="${r.case_id}">${profile(r)}<small>${policyLabel(policies[r.profile])}　›</small></button></td><td>${r.sec} s</td>
     <td>${r.status==="error"?r.res:r.res==="720p"?"1280×720":"896×512"}</td>
     <td>${r.e2e_s?fixed(r.e2e_s)+" s":"—"}</td><td>${fixed(r.fps_eff,3)}</td>
     <td>${fixed(r.vram_gib)}</td><td>${fixed(r.power_w,1)}</td>
-    <td><a href="results/${r.case_id}.json" title="${r.reason||r.case_id}" class="${r.failure?"bad":""}">${r.failure||"完成"} ↗</a></td></tr>`).join("") || '<tr><td colspan="8">没有匹配的记录</td></tr>';
+    <td><a href="${assetURL("results/"+r.case_id+".json")}" title="${r.reason||r.case_id}" class="${r.failure?"bad":""}">${r.failure||"完成"} ↗</a></td></tr>`).join("") || '<tr><td colspan="8">没有匹配的记录</td></tr>';
 }
-["engine","state","duration"].forEach(id=>$(id).onchange=filterRuns);
+$("rrows").onclick=e=>{
+  const btn=e.target.closest("[data-case]");
+  if(!btn)return;
+  const r=byId(btn.dataset.case);
+  showConfig(r.profile,profile(r),`标准样例 · ${r.res} · ${r.sec} s · ${r.failure || fixed(r.e2e_s)+" s"}`);
+};
+["engine","state","duration","offload"].forEach(id=>$(id).onchange=filterRuns);
 filterRuns();
 $("limits").textContent=`35 组四卡测试中有 ${ok.length} 组完成。4 组生成失败有对应的 CUDA 显存不足日志，另 6 组只记录了 HTTP 503，无法据此判断配置能否装入显存。单卡预热耗时 ${fixed(warmup.e2e_s)} 秒，单卡峰值 ${fixed(warmup.vram_gib)} GiB。`;
