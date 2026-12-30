@@ -4,11 +4,14 @@
 
 视频生成模型推理性能调研、稀疏注意力评测与算子级优化研究仓库。
 
+- **[MAGI-2 视频生成实测与双屏对比](https://chrono-yangshendeng.github.io/vchrono/magi2/)** — 4 × NVIDIA GB200，8 条同场景样片、耗时与显存曲线、画质和音频相似度。
 - **在线计算器与 56 组真机实测曲线（GitHub Pages）**：[https://chrono-yangshendeng.github.io/vchrono/](https://chrono-yangshendeng.github.io/vchrono/)
 - **在线交互图文版 Survey**：[https://chrono-yangshendeng.github.io/vchrono/minimax-h3/survey/](https://chrono-yangshendeng.github.io/vchrono/minimax-h3/survey/)
 - **在线 Archify 架构图**：[整体架构图](https://chrono-yangshendeng.github.io/vchrono/minimax-h3/diagrams/minimax-h3.html) · [单层算子瓶颈图](https://chrono-yangshendeng.github.io/vchrono/minimax-h3/diagrams/h3-operators.html)
 
 ## 研究专题
+
+- **[MAGI-2](magi2/)** — [基准脚本](magi2/scripts/) · [35 条基准记录](magi2/results/) · [8 条原片、六宫格与指标](magi2/compare_videos/) · [在线报告](https://chrono-yangshendeng.github.io/vchrono/magi2/)
 
 - **[`minimax-h3/`](minimax-h3/README.md)** — MiniMax H3（33B Dense 音视频 DiT）架构剖析、公开推理性能调研（SGLang / vLLM-Omni / InferenceX）、训练免微调与后训练稀疏注意力综述、交互式架构图及算子优化数值原型。
   - OpenAI 风格交互式显存与性能计算器：[`minimax-h3/calculator/index.html`](minimax-h3/calculator/index.html)

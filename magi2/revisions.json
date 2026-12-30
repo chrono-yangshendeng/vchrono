@@ -1,0 +1,20 @@
+{
+  "setup_envs_cmp": {
+    "MAGI-2": "7d76568cc97cae2c9788b4173a9a31cbf7e2f91c",
+    "Sana": "a95ad62f8ef298a4fab78476f7258751d7c3516e",
+    "vllm-omni": "1588450c5eb89ad5d6827d4c22f6a9ae36e339a9",
+    "sglang": "4775d5672993396156efed5e87f1d007e8715b3a"
+  },
+  "setup_envs_v2": {
+    "MAGI-2": "7d76568cc97cae2c9788b4173a9a31cbf7e2f91c",
+    "Sana": "a95ad62f8ef298a4fab78476f7258751d7c3516e",
+    "vllm-omni": "5cf4759ef1c5e43ff29b6c1edbf2faf8c1368624",
+    "sglang": "0bcaed99456df5bdaf9a7036ca66eac81d91e4a1"
+  },
+  "setup_envs": {
+    "MAGI-2": "7d76568cc97cae2c9788b4173a9a31cbf7e2f91c",
+    "Sana": "a95ad62f8ef298a4fab78476f7258751d7c3516e",
+    "vllm-omni": "bd1c72c6e32aa6c847f14bc0e49ea618d194a61a",
+    "sglang": "281051cee0cd898530686b0a2cc8ee1b15f18885"
+  }
+}

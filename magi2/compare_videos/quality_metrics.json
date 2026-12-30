@@ -1,0 +1,42 @@
+{
+  "01_lossless_bf16_vllm_r20": {
+    "psnr_db": "Ref",
+    "ssim": 1.0,
+    "pcm_cos": 1.0
+  },
+  "02_fp8_dense_sglang": {
+    "psnr_db": 23.89,
+    "ssim": 0.8154,
+    "pcm_cos": 0.9102
+  },
+  "03_fp8_sol_dense_sglang": {
+    "psnr_db": 23.52,
+    "ssim": 0.8031,
+    "pcm_cos": 0.8643
+  },
+  "04_nvfp4_mixed_dense_sglang": {
+    "psnr_db": 22.95,
+    "ssim": 0.7857,
+    "pcm_cos": 0.8746
+  },
+  "05_nvfp4_mixed_s5_sglang": {
+    "psnr_db": 23.0,
+    "ssim": 0.7865,
+    "pcm_cos": 0.8749
+  },
+  "06_nvfp4_mixed_sol_s5_sglang": {
+    "psnr_db": 22.65,
+    "ssim": 0.7744,
+    "pcm_cos": 0.8684
+  },
+  "07_nvfp4_w4a4_s5_sglang": {
+    "psnr_db": 20.08,
+    "ssim": 0.7193,
+    "pcm_cos": 0.8819
+  },
+  "08_nvfp4_mixed_s5_540p12fps_sglang": {
+    "psnr_db": 16.05,
+    "ssim": 0.5968,
+    "pcm_cos": 0.5142
+  }
+}

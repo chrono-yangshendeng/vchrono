@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MAGI-2 · 4 × GB200 视频生成实测 | vchrono</title>
+<meta name="description" content="在 4 张 NVIDIA GB200 上对比 MAGI-2 的 8 条同场景视频。同步试听，查看耗时、显存、功耗和相似度。">
+<style>/* STYLES */</style>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="#top"><svg viewBox="0 0 30 24" width="29" aria-hidden="true"><path fill="currentColor" d="M0 2h6l8 15 8-15h7L17 23h-6z"/><path fill="var(--teal)" d="M10 2h8l-4 8z"/></svg>vchrono</a>
+<a href="#viewer">视频</a><a href="#quality">画质</a><a href="#scaling">性能</a><a href="#runs">数据</a>
+<a class="source" href="https://github.com/chrono-yangshendeng/vchrono/tree/main/magi2">GitHub ↗</a>
+</nav></header>
+<main id="top">
+<div class="intro">
+<div class="kicker"><i></i> 4 × NVIDIA GB200 <span>185 GiB HBM3e / 卡</span></div>
+<h1>MAGI-2 <span>视频生成实测</span></h1>
+<p class="lead">同一段 10 秒雨夜夜市，换用不同精度和加速配置，画面和声音会变多少？</p>
+<div class="stats" id="stats"></div>
+</div>
+<section id="viewer">
+<div class="heading">
+<h2>同步看样片</h2>
+<div class="tabs"><button id="pairMode" aria-pressed="true">双屏 A/B</button><button id="gridMode" aria-pressed="false">六宫格</button></div>
+</div>
+<div id="pair">
+<article><div class="caption"><label for="selA">A</label><select id="selA"></select><a id="fileA" target="_blank" rel="noopener">原片 ↗</a></div>
+<video id="a" playsinline preload="auto" aria-label="视频 A"></video><div id="capA" class="meta"></div></article>
+<article><div class="caption"><label for="selB">B</label><select id="selB"></select><a id="fileB" target="_blank" rel="noopener">原片 ↗</a></div>
+<video id="b" playsinline preload="auto" muted aria-label="视频 B"></video><div id="capB" class="meta"></div></article>
+</div>
+<div id="transport">
+<div class="timeline"><button id="play" class="primary">▶ 同步播放</button>
+<input type="range" min="0" max="10" step="0.01" value="2.4" id="seek" aria-label="视频时间">
+<output id="clock">2.40 / 10 s</output></div>
+<div class="switches">
+<div class="tabs" aria-label="试听声道"><button id="audioA" aria-pressed="true">听 A</button><button id="audioB" aria-pressed="false">听 B</button><button id="mute" aria-pressed="false">静音</button></div>
+<div class="moments"><button data-at="0">片头</button><button data-at="2.4">2.4 s 火焰</button><button data-at="5">5 s 上菜</button><button data-at="7">7 s 对白</button></div>
+</div>
+<p id="notice" role="status" hidden></p>
+</div>
+<div id="grid" hidden>
+<video id="gridMovie" controls playsinline preload="none" poster="compare_videos/00_keyframe_flame_2.4s.png" src="compare_videos/00_side_by_side_6way_grid.mp4"></video>
+<p class="note">上排 01、02、03，下排 04、06、07。六宫格沿用 01 的音轨，合成后共 249 帧，比原片少 1 帧。<a href="compare_videos/00_side_by_side_6way_grid.mp4" download>下载六宫格 MP4 ↓</a></p>
+</div>
+<div class="framebar"><span>放大同帧对比</span><a target="_blank" rel="noopener" href="compare_videos/00_keyframe_flame_2.4s.png">2.4 s 锅边与火焰 ↗</a><a target="_blank" rel="noopener" href="compare_videos/00_keyframe_dialogue_7.0s.png">7.0 s 面部与口型 ↗</a></div>
+</section>
+<section id="quality">
+<div class="heading"><h2>速度与画质</h2><span class="tag">夜市样片 · seed 42 · 16 步</span></div>
+<p>选配置名可切换到 B 屏。前 7 条为 1280 × 720、25 fps，最后一条为 896 × 512、12.5 fps 的预览。跨引擎计时方式有差异，倍数仅供本场景参考。</p>
+<div class="scroll"><table class="quality">
+<thead><tr><th>配置 / 引擎</th><th>生成耗时 ↓</th><th>相对 01</th><th>PSNR ↑</th><th>SSIM ↑</th><th>音频余弦 ↑</th><th>原片</th></tr></thead>
+<tbody id="qrows"></tbody></table></div>
+<div class="insights" id="insights"></div>
+<details><summary>相似度和计时口径</summary>
+<p>01 是未额外量化的 BF16 推理参考。所有 MP4 都经过 H.264 与 AAC 编码。PSNR（dB）和 SSIM 衡量解码后的逐帧相似度，08 先经双三次缩放到 720p 并重采样为 25 fps。音频余弦按 44.1 kHz 双声道 PCM 的公共长度计算，对时间偏移很敏感。数值接近参考，并不能证明口型同步、语音准确或主观观感更好。</p>
+<p>01 用 vLLM-Omni 的模型调用到 GPU 同步完成计时，不含 MP4 封装。02 至 08 用 SGLang 提交请求到轮询完成计时，约每秒轮询一次，不含下载。均不含加载和预热。跨引擎的倍数仅比较本次记录，包含计时方式、推理实现及编码差异。每项仅有一个样本。</p>
+<p>Sol D3 表示 Sol-Attn 前 3 步使用稠密注意力。S5 是 Cache-DiT 的 magi2_s5 预设。Mixed 对应 nvfp4_cost，W4A4 对应 nvfp4_w4a4。<a href="scripts/vivid_prompt.txt">完整提示词</a> · <a href="compare_videos/quality_metrics.json">指标 JSON</a></p>
+</details>
+</section>
+<section id="scaling">
+<div class="heading"><h2>视频时长与推理开销</h2><span class="tag">标准样例 · 4 × GB200 · 720p</span></div>
+<p>以下使用官方仓库的 sample_000.txt。选择指标或图例查看不同配置，点选时长读取实测值。各线仅连接已完成的测量点。</p>
+<div class="tabs metrics" id="metrics"></div>
+<div class="plotwrap"><div id="plot"></div><div id="plotdata"><div class="tabs" id="seconds"></div><div id="legend"></div></div></div>
+<p class="note" id="chartnote"></p>
+<div class="insights" id="observations"></div>
+</section>
+<section id="runs">
+<div class="heading"><h2>基准记录</h2><span id="count" class="tag"></span></div>
+<div class="filters"><select id="engine" aria-label="推理引擎"><option value="">全部引擎</option><option value="sglang">SGLang</option><option value="vllm-omni">vLLM-Omni</option></select>
+<select id="state" aria-label="运行状态"><option value="">全部状态</option><option value="ok">完成</option><option value="error">失败</option></select>
+<select id="duration" aria-label="目标时长"><option value="">全部时长</option><option value="2">2 s</option><option value="5">5 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select>
+<a href="summary_measured.json" download>汇总 JSON ↓</a></div>
+<div class="scroll raw"><table><thead><tr><th>配置</th><th>目标时长</th><th>输出尺寸</th><th>耗时</th><th>帧 / 秒</th><th>峰值 GiB</th><th>均功耗 W</th><th>状态 / 数据</th></tr></thead><tbody id="rrows"></tbody></table></div>
+<p class="note">峰值取 4 卡中最高的显存采样值，功耗为每卡平均值，采样间隔约 100 ms。失败行显示请求规格。点击状态可打开对应 JSON。</p>
+<details><summary>硬件范围与失败原因</summary>
+<p id="limits"></p>
+<p>四卡测试共用 957 GiB 主机内存，GPU 架构为 sm_100。没有 GB300、双卡或官方原生推理的完整对照结果。单卡 BF16 仅保留一次 2 秒预热记录，不参与四卡排名。这里的曲线反映视频时长的变化，不能用来推算卡数翻倍的收益。</p>
+<p><a href="log_observations.json">日志摘录</a> · <a href="revisions.json">各轮代码版本</a> · <a href="results/ckpt_manifest.json">模型版本</a></p>
+</details>
+</section>
+<footer><span>vchrono / MAGI-2</span><a href="https://github.com/chrono-yangshendeng/vchrono/tree/main/magi2">代码、原片和复现说明 ↗</a></footer>
+</main>
+<script>const measurements = /* MEASUREMENTS */;
+/* SCRIPT */</script>
+</body>
+</html>

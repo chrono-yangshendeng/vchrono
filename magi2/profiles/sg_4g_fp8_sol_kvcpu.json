@@ -1,0 +1,47 @@
+{
+  "name": "sg_4g_fp8_sol_kvcpu",
+  "num_gpus": 4,
+  "ulysses": 4,
+  "tp": 1,
+  "precision": "fp8_experts_fast",
+  "attention_backend": "sol_attn",
+  "attention_backend_config": {
+    "tau": 1.0,
+    "dense_steps": 3,
+    "kv_splits": "auto"
+  },
+  "resident_layers": 40,
+  "port": 30001,
+  "env": {
+    "SGLANG_MAGI2_BASE_TIER": "fp8_experts_fast",
+    "SGLANG_MAGI2_SM103_EP_OVERLAP": "1",
+    "SGLANG_MAGI2_ASYM_KV_OFFLOAD": "always"
+  },
+  "extra_args": [
+    "--component-residency",
+    "all=component-offload",
+    "text_encoder=layerwise-offload",
+    "dit=resident"
+  ],
+  "warmups": [
+    {
+      "seconds": 5,
+      "resolution": "720p",
+      "fps": 25,
+      "quality": "high",
+      "enable_cache_dit": true,
+      "scm_preset": "magi2_s5"
+    }
+  ],
+  "workloads": [
+    {
+      "case_id": "sg_4g_fp8_sol_kvcpu_720p_10s_s5",
+      "seconds": 10,
+      "resolution": "720p",
+      "fps": 25,
+      "quality": "high",
+      "enable_cache_dit": true,
+      "scm_preset": "magi2_s5"
+    }
+  ]
+}

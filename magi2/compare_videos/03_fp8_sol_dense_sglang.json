@@ -1,0 +1,26 @@
+{
+  "id": "03_fp8_sol_dense_sglang",
+  "label": "FP8 + Sol-Attn D3",
+  "engine": "sglang",
+  "group": "fp8_sol",
+  "e2e_s": 177.29,
+  "meta": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "nb_frames": "250"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "nb_frames": "432"
+    },
+    "size_mb": 2.636
+  }
+}

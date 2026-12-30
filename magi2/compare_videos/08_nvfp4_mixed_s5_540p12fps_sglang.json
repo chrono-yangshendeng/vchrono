@@ -1,0 +1,26 @@
+{
+  "id": "08_nvfp4_mixed_s5_540p12fps_sglang",
+  "label": "NVFP4 Mixed + S5 (540p 12.5fps)",
+  "engine": "sglang",
+  "group": "nvfp4_mixed_fa4",
+  "e2e_s": 19.04,
+  "meta": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 896,
+      "height": 512,
+      "avg_frame_rate": "25/2",
+      "nb_frames": "125"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "nb_frames": "432"
+    },
+    "size_mb": 1.266
+  }
+}

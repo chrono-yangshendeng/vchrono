@@ -1,0 +1,34 @@
+{
+  "name": "om_4g_bf16_u4_r0",
+  "num_gpus": 4,
+  "ulysses": 4,
+  "tp": 1,
+  "dlo": true,
+  "dlo_resident_layers": 0,
+  "dlo_retain_resident": false,
+  "dlo_striped": false,
+  "pin_cpu_memory": true,
+  "copy_engine": false,
+  "text_encoder_tp_size": 4,
+  "vae_patch_parallel_size": 4,
+  "sol_attn": false,
+  "cache_dit": false,
+  "warmups": [
+    {
+      "case_id": "wu_om_4g_r0",
+      "seconds": 2,
+      "resolution": "720p",
+      "fps": 25,
+      "steps": 2
+    }
+  ],
+  "workloads": [
+    {
+      "case_id": "om_4g_bf16_u4_r0_720p_2s",
+      "seconds": 2,
+      "resolution": "720p",
+      "fps": 25,
+      "steps": 16
+    }
+  ]
+}

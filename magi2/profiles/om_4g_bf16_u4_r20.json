@@ -1,0 +1,41 @@
+{
+  "name": "om_4g_bf16_u4_r20",
+  "num_gpus": 4,
+  "ulysses": 4,
+  "tp": 1,
+  "dlo": true,
+  "dlo_resident_layers": 20,
+  "dlo_retain_resident": true,
+  "dlo_striped": true,
+  "pin_cpu_memory": true,
+  "copy_engine": true,
+  "text_encoder_tp_size": 4,
+  "vae_patch_parallel_size": 4,
+  "sol_attn": false,
+  "cache_dit": false,
+  "warmups": [
+    {
+      "case_id": "wu_om_4g_r20",
+      "seconds": 2,
+      "resolution": "720p",
+      "fps": 25,
+      "steps": 2
+    }
+  ],
+  "workloads": [
+    {
+      "case_id": "om_4g_bf16_u4_r20_720p_2s",
+      "seconds": 2,
+      "resolution": "720p",
+      "fps": 25,
+      "steps": 16
+    },
+    {
+      "case_id": "om_4g_bf16_u4_r20_720p_5s",
+      "seconds": 5,
+      "resolution": "720p",
+      "fps": 25,
+      "steps": 16
+    }
+  ]
+}

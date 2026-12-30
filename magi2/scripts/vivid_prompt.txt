@@ -1,0 +1,25 @@
+# global_caption
+
+core_caption:A 10-second continuous cinematic single-take shot at a vibrant, rain-slicked Asian night-market street-food stall, where a charismatic chef flame-tosses spicy noodles in a blazing iron wok with erupting sparks and rising steam, slides a steaming ceramic bowl onto the wet wooden counter, and looks straight up to deliver a warm spoken line to the camera.
+format_and_structure:10-second live-action naturalistic cinema sequence. Single uninterrupted push-in camera move with smooth rack-focus from sizzling wok flames and flying embers to the chef's expressive face as he speaks directly to the customer.
+aesthetics_and_lighting:Rich neon-noir documentary cinematography on a 35mm cinema lens with shallow depth of field. Warm fiery amber-orange glow from the gas burner and leaping wok flames contrasting dramatically against cool cyan and magenta neon signs reflected in rain puddles and wet asphalt. Open shadow detail, crisp specular highlights on steam, oil droplets, and metal surfaces.
+environment_and_props:A bustling open-air night-market stall under a translucent corrugated plastic awning streaming with rainwater. Red paper lanterns sway gently in the humid breeze; stacked ceramic bowls, chili oil jars, chopped scallions, and glistening stainless-steel ladles line the weathered dark wooden counter. Blurred passersby holding umbrellas move softly in the rainy alley behind.
+subject_description:An East Asian male street chef in his early thirties with short damp dark hair, lively dark eyes, light sheen of sweat on his brow, wearing a charcoal linen apron over a rolled-sleeve black t-shirt. Expressive hands gripping the wooden handle of a seasoned black cast-iron wok and a polished steel spatula.
+audio_baseline:Continuous 44.1 kHz stereo soundscape featuring steady rain pattering on the plastic awning, sizzling high-heat oil, distant muffled night-market murmur, crisp metallic wok foley, and clear close-mic spoken English dialogue.
+
+# timeline_segments
+
+## 00:00.0-00:03.5
+scene_action:The chef violently tosses glossy noodles, red chilies, and bright green scallions inside the scorching cast-iron wok over a roaring blue-orange gas burner. At 00:02.2, he tilts the wok toward the flame and a dramatic tall golden-orange flare erupts upward, illuminating his focused face and sending tiny glowing embers and thick swirling white steam into the rainy night air.
+camera_movement:Stabilized 35mm camera starts at medium shot across the wooden counter and smoothly pushes in toward the blazing wok, keeping the leaping flames and flying ingredients tack-sharp while neon bokeh glows behind.
+audio_events:Loud vigorous sizzling of hot oil and noodles; rhythmic metallic clanking and scraping of the steel spatula against the iron wok; at 00:02.2 a sudden deep roaring whoosh of the erupting flame coinciding exactly with the visual flare.
+
+## 00:03.5-00:06.0
+scene_action:The flame subsides as the chef skillfully scoops the steaming noodles into a dark glazed ceramic bowl, scatters fresh green scallions on top, and slides the bowl firmly forward onto the counter edge at 00:05.0, sending a dense curling ribbon of steam upward through the neon-lit air.
+camera_movement:Camera continues its smooth forward push-in and subtly tilts up, racking focus from the steaming bowl in the lower foreground onto the chef's shoulders and face.
+audio_events:Sizzling softens as the burner clicks down; soft wet scoop sound; at 00:05.0 a crisp, distinct ceramic-on-wood clack precisely synced to the bowl stopping on the counter; steady rain pattering on the awning remains audible underneath.
+
+## 00:06.0-00:10.0
+scene_action:The chef straightens up, wipes his right hand on his dark linen apron, lifts his gaze directly into the lens with a warm confident grin, speaks clearly with natural lip articulation from 00:06.2 to 00:08.5, then gives a friendly slight nod and brief chuckle as steam drifts between him and the lens.
+camera_movement:Push-in gently decelerates into an intimate medium close-up framing the chef's face and upper shoulders, with the steaming bowl softly visible at the bottom edge and rain-streaked red lanterns glowing behind.
+audio_events:Dialogue (00:06.2-00:08.5, East Asian male chef, warm clear energetic voice close to mic): "Watch out—extra spicy, fresh off the flame!" Followed at 00:08.7 by a short natural chuckle while rain on the awning and soft night-market ambience carry cleanly to the end.
