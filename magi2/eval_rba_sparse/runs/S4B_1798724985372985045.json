@@ -1,0 +1,186 @@
+{
+  "run": "S4B_1798724985372985045",
+  "profile": {
+    "engine": "sglang",
+    "n": 4,
+    "precision": "nvfp4_cost",
+    "resident": 40,
+    "sol": true,
+    "scm": "magi2_s5",
+    "trim_before_decode": true
+  },
+  "started": "2026-12-31T13:49:45.400+00:00",
+  "jobs": [
+    "S4B_P02_15s_720",
+    "S4B_P02_15s_720_repeat"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "afaf1925cff2fb4cbe4dcfe128d3f1674cc7b91fd3e467889ff3a3388fe7ee02",
+    "omni.py": "38b9e49a9d93c0d898a776b7e03818931ca240dec7dac00e6a5a656f340f7da6",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "8dbc4edc5fe4a1f409122297da6273109a81eb99f7dfd6009effa92ec1ca0aea",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "97b918f426aaa9438199267cef99db3f78be20265515002f883551659947c141",
+    "export.py": "a7516d0ee590d0182f93e188f54d28951ceb641748f80a5257f8b9d3cc6072bb",
+    "worker.py": "53c02ab4694b8b9db727193444b17b7cdf2d02614ddd67b0a5a198384679d11c"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "S4B",
+      "utc": "2026-12-31T13:49:48.450+00:00",
+      "tick": 454990.238421179
+    },
+    {
+      "state": "loaded",
+      "id": "S4B",
+      "utc": "2026-12-31T13:50:48.475+00:00",
+      "tick": 455050.263688418
+    },
+    {
+      "state": "warmed",
+      "id": "S4B",
+      "utc": "2026-12-31T13:51:27.772+00:00",
+      "tick": 455089.560480577,
+      "elapsed": 39.294246914971154,
+      "request": {
+        "prompt": "A bicycle mechanic turns a front wheel. Soft chain ticks.",
+        "seed": 11,
+        "num_inference_steps": 4,
+        "enable_cache_dit": false,
+        "output_compression": 64,
+        "quality": "high",
+        "guidance_scale": 1,
+        "target": {
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "fps": 25,
+          "duration_seconds": 5
+        }
+      }
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P02_15s_720",
+      "utc": "2026-12-31T13:51:27.775+00:00",
+      "tick": 455089.562773693
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T13:55:19.931+00:00",
+  "completed": [],
+  "init": {
+    "trace": "init_S4B_1798724985372985045.csv.gz",
+    "sha256": "f01aa7ae07220909312ad15a7437fad066973c4325ea080adb4c641bacb81e37",
+    "samples": 1022,
+    "mean_gap_ms": 100.22112120767959,
+    "max_gap_ms": 217.51617500558496,
+    "gaps_gt150": 2,
+    "peak_gib": 128.4033203125,
+    "by_gpu_gib": [
+      128.4033203125,
+      126.9560546875,
+      126.9560546875,
+      126.9599609375
+    ],
+    "rss_sum_peak_gib": 94.457119140625,
+    "available_min_gib": 1887.400390625,
+    "mean_w": 380.78577837573386,
+    "mean_util": 27.42367906066536
+  },
+  "failed": {
+    "trace": "failed_S4B_1798724985372985045.csv.gz",
+    "sha256": "82a69c3b148fc23c0336f6dc444db296ee9a69ba616573bd55a0e0d902aee188",
+    "samples": 2307,
+    "mean_gap_ms": 100.62458110625002,
+    "max_gap_ms": 1051.6796149895526,
+    "gaps_gt150": 5,
+    "peak_gib": 179.0595703125,
+    "by_gpu_gib": [
+      178.8720703125,
+      178.7255859375,
+      178.6904296875,
+      179.0595703125
+    ],
+    "rss_sum_peak_gib": 78.725361328125,
+    "available_min_gib": 1887.666015625,
+    "mean_w": 906.9179342219333,
+    "mean_util": 95.69115734720417
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "cache_dit",
+      "CUDA out of memory",
+      "torch.OutOfMemoryError",
+      "RuntimeError",
+      "OutOfMemoryError"
+    ],
+    "oom_request_total_free": [
+      "3.66 GiB",
+      "178.35 GiB",
+      "3.55 GiB"
+    ],
+    "steps": [],
+    "frames": [
+      "base.py:457:__call__",
+      "denoising.py:2229:forward",
+      "base_denoising.py:750:_denoise",
+      "base_denoising.py:1009:_denoise_once",
+      "module.py:1787:_wrapped_call_impl",
+      "module.py:1798:_call_impl",
+      "cache_adapter.py:411:new_forward_with_hf_hook",
+      "cache_adapter.py:399:new_forward",
+      "magi2_base.py:4359:forward",
+      "pattern_3_4_5.py:160:forward",
+      "pattern_3_4_5.py:232:call_Mn_blocks",
+      "magi2_base.py:3244:forward",
+      "magi2_base.py:870:forward",
+      "magi2_base.py:767:_run_branch",
+      "magi2_base.py:3073:_forward_parts",
+      "magi2_moe.py:1658:forward_beside",
+      "magi2_moe.py:1782:_forward_nccl",
+      "magi2_moe.py:1522:_run_local_experts",
+      "eval_frame.py:1552:_fn",
+      "magi2_moe.py:2312:_ranked_moe",
+      "magi2_moe_fp4_blackwell.py:622:forward",
+      "magi2_moe_fp4_blackwell.py:529:_run",
+      "magi2_moe_fp4_blackwell.py:516:_run_chunk",
+      "api_logging.py:2379:_auto_dump_wrapper",
+      "fused_moe.py:2087:run",
+      "autotuner.py:974:__call__",
+      "tuner.py:1182:forward",
+      "fused_moe.py:1755:_forward_with_tactic_weak",
+      "fused_moe.py:1872:_forward_with_tactic",
+      "fused_moe.py:1395:_moe_core_impl",
+      "gpu_worker.py:968:_execute_forward_common",
+      "gpu_worker.py:812:forward_request",
+      "_contextlib.py:158:no_grad",
+      "composed_pipeline_base.py:1253:forward",
+      "pipeline_executor.py:256:execute_with_profiling",
+      "parallel_executor.py:308:execute",
+      "parallel_executor.py:233:_execute_stages",
+      "pipeline_executor.py:195:_run_stage_with_executor_hooks",
+      "pipeline_executor.py:320:run_stage_with_context",
+      "gpu_worker.py:2868:run_scheduler_process",
+      "scheduler.py:1754:event_loop",
+      "scheduler.py:400:_dispatch_items",
+      "scheduler.py:389:_dispatch_single_request",
+      "scheduler.py:486:_handle_generation",
+      "gpu_worker.py:718:execute_forward",
+      "contextlib.py:81:inner",
+      "gpu_worker.py:1059:_execute_forward_common",
+      "logging.py:293:log_generation_timer",
+      "utils.py:836:process_generation_batch",
+      "scheduler_client.py:420:forward"
+    ]
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "run": "Stock_1798692263503461600",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "upstream",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "agy_hybrid",
+      "sparse_mode": "auto",
+      "b300_fa4_rebalance": "v5"
+    }
+  },
+  "started": "2026-12-31T04:44:23.503+00:00",
+  "jobs": [
+    "Stock_P02_4s_720",
+    "Stock_P02_5s_720",
+    "Stock_P02_10s_720"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "13bcd5d6c32d3ad441a963a7a3656b8577f83945ea4c462ad16e09daaf55c173",
+    "check_tile.py": "6a6182a1a9fee8448f1bc9be9bdef6ae30660155bb59fd31f487859cc9c7b182",
+    "replicas.py": "ef1e28eb53d3f6b9a664a5532c5d6852a3601acbabc87a3fd06f86d92da5d847",
+    "run.py": "31d369b4f09f377763bf9ee0d3a7a5279047cf7eee6c857a415b27c40fd89941",
+    "measure.py": "e1e1a85d7391a8325eb54b82cfd22e3b432d822acd8e7beae1c404041fe77141",
+    "export.py": "eba8a80a660825c336d786f1b1e020e2bc8f8be0c0ebaab48c8e2a4ab6c46fe0",
+    "worker.py": "06c2f3dab9316e216d8eb3908af445e55fafecd448a4891a058aefbed0c8a060"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "Stock",
+      "utc": "2026-12-31T04:44:36.798+00:00",
+      "tick": 422278.586040034,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "Stock",
+      "utc": "2026-12-31T04:44:39.181+00:00",
+      "tick": 422280.968841429,
+      "V": 115200,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "Stock",
+      "utc": "2026-12-31T04:44:39.184+00:00",
+      "tick": 422280.972220927,
+      "V": 226800,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "Stock",
+      "utc": "2026-12-31T04:44:39.186+00:00",
+      "tick": 422280.974099329,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "Stock",
+      "utc": "2026-12-31T04:44:39.189+00:00",
+      "tick": 422280.976699404,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "Stock",
+      "utc": "2026-12-31T04:45:36.813+00:00",
+      "tick": 422338.601484996
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T04:45:36.816+00:00",
+      "tick": 422338.60416547
+    },
+    {
+      "state": "warmed",
+      "id": "Stock",
+      "utc": "2026-12-31T04:45:52.958+00:00",
+      "tick": 422354.746402271,
+      "elapsed": 16.138647018990014,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "Stock_P02_4s_720",
+      "utc": "2026-12-31T04:45:52.969+00:00",
+      "tick": 422354.756957229
+    },
+    {
+      "state": "saved",
+      "id": "Stock_P02_4s_720",
+      "utc": "2026-12-31T04:46:27.835+00:00",
+      "tick": 422389.623045606,
+      "seconds": 34.031,
+      "frames": "102"
+    },
+    {
+      "state": "timing",
+      "id": "Stock_P02_5s_720",
+      "utc": "2026-12-31T04:46:27.849+00:00",
+      "tick": 422389.637396352
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T04:47:06.676+00:00",
+  "completed": [
+    "Stock_P02_4s_720"
+  ],
+  "init": {
+    "trace": "init_Stock_1798692263503461600.csv.gz",
+    "sha256": "28f9d6156b6d8cc8b40747d0a14844155099485e95c080e3a846ffc7beed3943",
+    "samples": 883,
+    "mean_gap_ms": 101.34396975739361,
+    "max_gap_ms": 287.4138129991479,
+    "gaps_gt150": 9,
+    "peak_gib": 167.8779296875,
+    "by_gpu_gib": [
+      167.8779296875,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375
+    ],
+    "rss_sum_peak_gib": 72.695322265625,
+    "available_min_gib": 1889.6455078125,
+    "mean_w": 261.01175537938843,
+    "mean_util": 8.827859569648924
+  },
+  "failed": {
+    "trace": "failed_Stock_1798692263503461600.csv.gz",
+    "sha256": "d38ddfc3254664e6b24de2fd25f5522d845292a749902b8d7160033032bb0cee",
+    "samples": 312,
+    "mean_gap_ms": 124.61077909968296,
+    "max_gap_ms": 3972.5738809793256,
+    "gaps_gt150": 8,
+    "peak_gib": 179.0283203125,
+    "by_gpu_gib": [
+      179.0283203125,
+      178.7041015625,
+      178.7041015625,
+      178.7041015625,
+      178.7041015625,
+      178.7041015625,
+      178.7041015625,
+      178.4111328125
+    ],
+    "rss_sum_peak_gib": 74.20841796875,
+    "available_min_gib": 1888.25390625,
+    "mean_w": 614.4712123397436,
+    "mean_util": 79.27764423076923
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "Protect requires 8 SM103 GPUs",
+      "CUDA out of memory",
+      "torch.OutOfMemoryError",
+      "OutOfMemoryError"
+    ],
+    "oom_request_total_free": [
+      "7.08 GiB",
+      "178.35 GiB",
+      "7.09 GiB"
+    ],
+    "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      1,
+      2,
+      3,
+      4
+    ],
+    "frames": [
+      "worker.py:394:main",
+      "worker.py:323:serve",
+      "worker.py:302:generate",
+      "_contextlib.py:124:decorate_context",
+      "__init__.py:319:generate",
+      "measure.py:227:timed",
+      "pipeline.py:199:denoise",
+      "worker.py:80:step",
+      "data_proxy.py:222:forward",
+      "module.py:1779:_wrapped_call_impl",
+      "module.py:1885:_call_impl",
+      "module.py:1833:inner",
+      "magi2.py:555:forward",
+      "module.py:1790:_call_impl",
+      "dit.py:194:forward",
+      "dit.py:182:compute",
+      "magi2.py:421:forward",
+      "neon_shared.py:95:forward",
+      "overlap.py:22:forward",
+      "ap_gatedirect.py:23:experts",
+      "ne_routerbf.py:15:experts",
+      "moe.py:20:activation",
+      "__init__.py:362:wrapper",
+      "run.py:990:main",
+      "run.py:981:run",
+      "api.py:170:__call__",
+      "api.py:317:launch_agent"
+    ]
+  }
+}

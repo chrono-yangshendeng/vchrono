@@ -1,0 +1,205 @@
+{
+  "id": "S4B_P10_10s_720",
+  "group": "S4B",
+  "scene": "P10",
+  "seconds": 10,
+  "size": 720,
+  "fps": 25,
+  "seed": 42,
+  "steps": 16,
+  "input": "P10_10",
+  "prompt_sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+  "panel": true,
+  "run": "S4B_1798720470345948076",
+  "utc": "2026-12-31T12:55:45.231+00:00",
+  "tick": [
+    451586.289908567,
+    451746.233869281
+  ],
+  "e2e_s": 159.94396071403753,
+  "fps_generated": 1.5630474503940346,
+  "stages": {
+    "Magi2BaseReferenceStage": 0.0007,
+    "Magi2BaseTextEncodingStage": 4.4686,
+    "Magi2BasePreparationStage": 0.0628,
+    "Magi2BaseDenoisingStage": 146.7668,
+    "Magi2BaseDecodingStage": 0.4093
+  },
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "10.000000",
+      "nb_frames": "250",
+      "nb_read_frames": "250"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "10.007800",
+      "nb_frames": "432",
+      "nb_read_frames": "431"
+    },
+    "bytes": 3848952,
+    "sha256": "ba10137eedb82479a9523302a248628e5097d88b96d38203b538edba36e33e38",
+    "crf": 18.0,
+    "bframes": 3
+  },
+  "evidence": {
+    "stage_clock": "SGLang native finished-in seconds",
+    "native_seconds": {
+      "Magi2BaseReferenceStage": "0.0007",
+      "Magi2BaseTextEncodingStage": "4.4686",
+      "Magi2BasePreparationStage": "0.0628",
+      "Magi2BaseDenoisingStage": "146.7668",
+      "Magi2BaseDecodingStage": "0.4093"
+    },
+    "scm": [],
+    "sol_active": [],
+    "sol_fallback": [],
+    "stage_ranks": {
+      "Magi2BaseReferenceStage": {
+        "0": 0.000392576009,
+        "1": 0.000604991972,
+        "2": 0.000601631999,
+        "3": 0.000565119982
+      },
+      "Magi2BaseTextEncodingStage": {
+        "0": 4.468213867188,
+        "1": 4.468706054688,
+        "2": 4.468727539062,
+        "3": 4.468715332031
+      },
+      "Magi2BasePreparationStage": {
+        "1": 0.04743894577,
+        "2": 0.048522911072,
+        "3": 0.050130496979,
+        "0": 0.062508735657
+      },
+      "Magi2BaseDenoisingStage": {
+        "3": 146.76628125,
+        "0": 146.7664375,
+        "2": 146.7661875,
+        "1": 146.766203125
+      },
+      "Magi2BaseDecodingStage": {
+        "3": 0.40553140258799997,
+        "2": 0.405617767334,
+        "1": 0.405772766113,
+        "0": 0.409062835693
+      }
+    },
+    "sol_by_step": {
+      "3": [
+        0,
+        0,
+        0,
+        40,
+        40,
+        40,
+        40,
+        40,
+        4,
+        40,
+        4,
+        4,
+        40,
+        4,
+        4,
+        40
+      ],
+      "0": [
+        0,
+        0,
+        0,
+        40,
+        40,
+        40,
+        40,
+        40,
+        4,
+        40,
+        4,
+        4,
+        40,
+        4,
+        4,
+        40
+      ],
+      "2": [
+        0,
+        0,
+        0,
+        40,
+        40,
+        40,
+        40,
+        40,
+        4,
+        40,
+        4,
+        4,
+        40,
+        4,
+        4,
+        40
+      ],
+      "1": [
+        0,
+        0,
+        0,
+        40,
+        40,
+        40,
+        40,
+        40,
+        4,
+        40,
+        4,
+        4,
+        40,
+        4,
+        4,
+        40
+      ]
+    },
+    "resident": 40,
+    "session_markers": {
+      "scm": [
+        "11 compute steps, 5 cache steps, policy=static"
+      ],
+      "sol_active": [
+        "cute_sm100"
+      ],
+      "sol_fallback": []
+    }
+  },
+  "boundary": "loopback POST to completed; no download",
+  "nvml": {
+    "trace": "S4B_P10_10s_720.csv.gz",
+    "sha256": "bba19676ea502d60640c56572bd4efad94109833cf174acf6786b6d2b126cf55",
+    "samples": 1591,
+    "mean_gap_ms": 100.5142979119588,
+    "max_gap_ms": 245.06833899067715,
+    "gaps_gt150": 7,
+    "peak_gib": 165.5595703125,
+    "by_gpu_gib": [
+      165.5595703125,
+      160.5947265625,
+      160.5947265625,
+      161.4736328125
+    ],
+    "rss_sum_peak_gib": 80.7428515625,
+    "available_min_gib": 1886.05078125,
+    "mean_w": 864.4388681646764,
+    "mean_util": 87.57055311125079
+  }
+}

@@ -1,0 +1,875 @@
+[
+  {
+    "scene": "P02",
+    "seconds": 5,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU",
+      "R4B"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      15,
+      48,
+      79,
+      114
+    ],
+    "sheet_sha256": "05cfd8ad49b11fbe5500fa0259487412eb4dadb0a378051f5c65bb41b5df478a",
+    "quads": [
+      {
+        "name": "P02_5s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "466447d4d6d7c6ec513116e0b309d512b442348dbb12fc2fcfe4591e592085a3",
+        "bytes": 6997065
+      },
+      {
+        "name": "P02_5s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "20271244be61ed6b3dbcb6f6c58534ad4fa06cb7aa28a57ff83f2b060c77f19a",
+        "bytes": 6959014
+      },
+      {
+        "name": "P02_5s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "e853d4b6e53fd7b91fe39d7b147139a0f6a07ec2732c021ef46f4e4a51a55701",
+        "bytes": 7087912
+      }
+    ]
+  },
+  {
+    "scene": "P03",
+    "seconds": 5,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      8,
+      45,
+      78,
+      117
+    ],
+    "sheet_sha256": "0d59e6a50982b57405125da9f3231eb4a5530bd2b3ccdad875f03ae21440c2a9",
+    "quads": [
+      {
+        "name": "P03_5s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "fec5f44630b472250ac3bfc8d966770074e3f9d919200dcb54a5f7d6d7aa1e01",
+        "bytes": 3761323
+      },
+      {
+        "name": "P03_5s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "42c22ec38c8ff8c081a44d12b3b371874f7bb756e9b0659c34165cd11b542325",
+        "bytes": 3689453
+      },
+      {
+        "name": "P03_5s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "80a6a81a57d192250a71363932d4bea312d1cc1e0e9745bbadbfd491452c2463",
+        "bytes": 3855094
+      }
+    ]
+  },
+  {
+    "scene": "P04",
+    "seconds": 5,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      18,
+      54,
+      75,
+      109
+    ],
+    "sheet_sha256": "de72155546cac6e09087648fb5344f3816dfe46e053fd0228db5325ef4d1a7e5",
+    "quads": [
+      {
+        "name": "P04_5s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "29fea65d0e054b92286eb636e0714e51786c5825dc46c7ec956cbac999bbb9ac",
+        "bytes": 4172967
+      },
+      {
+        "name": "P04_5s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "5d999e8d768e1bcfc8d3838b5d777b83b574cecf3288435a8a433da1c510cc7e",
+        "bytes": 4084196
+      },
+      {
+        "name": "P04_5s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "088ea71102308ff4e02e27ace55b78b6d04aa00c99de67dcbb590dddaa3e45a8",
+        "bytes": 4372221
+      }
+    ]
+  },
+  {
+    "scene": "P05",
+    "seconds": 5,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      22,
+      51,
+      78,
+      111
+    ],
+    "sheet_sha256": "907ed1faf014a70e34b56ddbbb74713b72395fcd76e2ad200e5b4891b6dcceaf",
+    "quads": [
+      {
+        "name": "P05_5s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "f26da605212c1326b61209e4b82c7b0360c63dac8a495b461fac5f053b0c6f48",
+        "bytes": 6002212
+      },
+      {
+        "name": "P05_5s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "164f3f02fe48d01d441ecfa399b362b0c3329e296bfea66fd27c0666353bd5d1",
+        "bytes": 5990285
+      },
+      {
+        "name": "P05_5s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "6e0d62356863f66f2a9bd9103cfb6633176c912ffb8f92d7347ea87c7e20de77",
+        "bytes": 6178531
+      }
+    ]
+  },
+  {
+    "scene": "P07",
+    "seconds": 5,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      18,
+      62,
+      90,
+      116
+    ],
+    "sheet_sha256": "b0370dec4362a84870f6b07c2d38bdf75cb7d84d0a129a82b5d7b2387a73f50f",
+    "quads": [
+      {
+        "name": "P07_5s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "373d4b5d4a72cdd36dd9d893b3ca013101d26d85a16122232abd2e2bc5cb1d3e",
+        "bytes": 4013952
+      },
+      {
+        "name": "P07_5s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "460d5f0d59a84f7f38608a1daea22b8ef108e029aae6e1a5dd03806265a0b6e2",
+        "bytes": 3951530
+      },
+      {
+        "name": "P07_5s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "352916dbb7812e3c730f164845e65618b8727088310a807da369b7818ec02239",
+        "bytes": 4223573
+      }
+    ]
+  },
+  {
+    "scene": "P08",
+    "seconds": 5,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      15,
+      40,
+      65,
+      98
+    ],
+    "sheet_sha256": "a8f57cba1da859d73b7e92ac639df89b33cd667c985f74bb31de313fbc7c837d",
+    "quads": [
+      {
+        "name": "P08_5s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "eccbea211243aa939720543232e117bd23f44ef07e403d447b45c5b0c5f05c57",
+        "bytes": 3523529
+      },
+      {
+        "name": "P08_5s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "9a3dfe6cca43b82cdf5d86eeb6bdf9c5cb21e396f3d463ff8d00ef9ecefdab2a",
+        "bytes": 3534410
+      },
+      {
+        "name": "P08_5s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "16a6a0752c8425bc7d988b4a364ae1eb29a685b1d897007139e425a26e24471a",
+        "bytes": 3647127
+      }
+    ]
+  },
+  {
+    "scene": "P09",
+    "seconds": 5,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      16,
+      36,
+      59,
+      111
+    ],
+    "sheet_sha256": "6acd623ab01912780af19e49db41fe0d686caac71c1baef3b3f6dbba86f17252",
+    "quads": [
+      {
+        "name": "P09_5s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "229091c3b249d9885f43c75588caca4a36ec3fcd17d916e3078047eb696d8ae0",
+        "bytes": 4310606
+      },
+      {
+        "name": "P09_5s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "ce569061cbf23da2c25f74ba4dfb5b856cb35aa9ca8040812f7b99ed767cdf92",
+        "bytes": 4259117
+      },
+      {
+        "name": "P09_5s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "b8638922d071cd37461d60c671fa7ff7a96d1a38d608645f5d128c2806c27468",
+        "bytes": 4470810
+      }
+    ]
+  },
+  {
+    "scene": "P10",
+    "seconds": 5,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      18,
+      38,
+      61,
+      90
+    ],
+    "sheet_sha256": "4337ad9c1f56cab9196e42291ebc56a49d40395cc3d9892b0b969e1deb73d2c1",
+    "quads": [
+      {
+        "name": "P10_5s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "7061571971a9edfa534534a847c15811404b5dfcb8a9e4acfd87584b766390f4",
+        "bytes": 4187002
+      },
+      {
+        "name": "P10_5s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "65bde2f5576516a4e6cc569a5a82780d19450cb0f1c83a9c660b54bd34d3e0c1",
+        "bytes": 4073359
+      },
+      {
+        "name": "P10_5s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "524e41c1d8b6b0ead25fd3f62de31318f4589d282daca57b2efef0cf6481ee36",
+        "bytes": 4222747
+      }
+    ]
+  },
+  {
+    "scene": "P02",
+    "seconds": 10,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU",
+      "R4B"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      30,
+      95,
+      158,
+      228
+    ],
+    "sheet_sha256": "e41a8e2290d099a8105e258db9039cae1034fdd612011be0de10f59141a0d53a",
+    "quads": [
+      {
+        "name": "P02_10s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "83c0829014ddc87af3497ab29dda81f9762ab8db5b00adbfffedb88d22d5dae9",
+        "bytes": 13105020
+      },
+      {
+        "name": "P02_10s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "74bd65a752432ed99372d32246cb8be3a5ee96a857ad1e2b55fd5b9721f7274d",
+        "bytes": 13084094
+      },
+      {
+        "name": "P02_10s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "2ed7f8be54645c942be52cd9b18c4605f22dd6995af337408df2b03cfed46bac",
+        "bytes": 13112287
+      }
+    ]
+  },
+  {
+    "scene": "P05",
+    "seconds": 10,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      45,
+      102,
+      155,
+      222
+    ],
+    "sheet_sha256": "7ff89f507c2989d668c98f05bdc5b09b550ac2aab17079cf0f132ebc1d82dbdb",
+    "quads": [
+      {
+        "name": "P05_10s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "4c0214bfde27dfdcac9ced4e7570663d38a73974f3ae345f889c475bb61bfe1c",
+        "bytes": 9390651
+      },
+      {
+        "name": "P05_10s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "2ed6ce4481c05c357af655c4028163670effc2153d37af1e35b6e36d969d830f",
+        "bytes": 9444842
+      },
+      {
+        "name": "P05_10s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "8f1a2d81015152a814ebbd7a82e9f1dbee5baf8504caceb1b1f212f7b89ace9a",
+        "bytes": 9685355
+      }
+    ]
+  },
+  {
+    "scene": "P10",
+    "seconds": 10,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      35,
+      75,
+      123,
+      180
+    ],
+    "sheet_sha256": "662e0fa58d1987588dc8b45e41830ebb391ac9014d75234036c6c83e239f9f83",
+    "quads": [
+      {
+        "name": "P10_10s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "8b5051ec0c3f1793dc4ef0de56c5e57ab042a784d6e643321bb5826a4693920a",
+        "bytes": 6887928
+      },
+      {
+        "name": "P10_10s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "d96bf31a30346625a3b26293094026d2241b07ad902366648fc74df7f24e2e25",
+        "bytes": 6649126
+      },
+      {
+        "name": "P10_10s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "ae696f43bd18c0dffb0af02af96b08e6f63158b16e35451bfa2fb44089fbdad0",
+        "bytes": 7265942
+      }
+    ]
+  },
+  {
+    "scene": "WOK",
+    "seconds": 10,
+    "rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P",
+      "S4B",
+      "O",
+      "ON"
+    ],
+    "keyframes": [
+      55,
+      123,
+      172,
+      203
+    ],
+    "sheet_sha256": "b170c86210203c911b38485a4b4345ad8fa8c31512559a84fbf57e78ace39cba",
+    "quads": [
+      {
+        "name": "WOK_10s.mp4",
+        "title": "RBA 与四卡 Mixed",
+        "order": [
+          "D",
+          "H",
+          "P",
+          "S4B"
+        ],
+        "sha256": "98666a69a699e56f5e1b9ada93d83dbad641579667b9bdb51d6dcb98f24c5152",
+        "bytes": 11501156
+      },
+      {
+        "name": "WOK_10s_omni.mp4",
+        "title": "RBA 与 Omni BF16 / NVFP4",
+        "order": [
+          "D",
+          "P",
+          "O",
+          "ON"
+        ],
+        "sha256": "6a538b5e2e71625b65d89847041d00b3801597ec406784c6eea891e89470a7db",
+        "bytes": 11354409
+      },
+      {
+        "name": "WOK_10s_sg.mp4",
+        "title": "SGLang 四档",
+        "order": [
+          "S",
+          "SF",
+          "SU",
+          "S4B"
+        ],
+        "sha256": "7d1ce372842cc8fd901118205d0e9503ce2a1d0bb56ba8cc88709011fbd65aff",
+        "bytes": 12015692
+      }
+    ]
+  },
+  {
+    "scene": "P02",
+    "seconds": 15,
+    "rows": [
+      "D",
+      "H",
+      "P15",
+      "S",
+      "SF",
+      "SU",
+      "R4B",
+      "R4B_repeat"
+    ],
+    "sheet_rows": [
+      "D",
+      "H",
+      "P15",
+      "S",
+      "SF",
+      "SU"
+    ],
+    "keyframes": [
+      45,
+      142,
+      236,
+      341
+    ],
+    "sheet_sha256": "71e5ad5b332931deec8366a8f4340bcc4be93a18b942fdc32393cbf6d19f1fb3",
+    "quads": [
+      {
+        "name": "P02_15s.mp4",
+        "title": "八卡宽表与 D3 + S5",
+        "order": [
+          "D",
+          "H",
+          "P15",
+          "SF"
+        ],
+        "sha256": "4feaac1ac125f6f0f78638ca2462d51fd911fb223db3f44f130260ef18f10ccb",
+        "bytes": 19343489
+      },
+      {
+        "name": "P02_15s_four.mp4",
+        "title": "四卡 FP8 首条与复测",
+        "order": [
+          "D",
+          "R4B",
+          "R4B_repeat",
+          "H"
+        ],
+        "sha256": "13b6a65562dafeee61d6bde7cc24e4a48bf1b1d20076da2a0a560e9358d5d53e",
+        "bytes": 19355518
+      }
+    ]
+  }
+]

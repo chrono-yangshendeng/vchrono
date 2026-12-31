@@ -1,0 +1,217 @@
+{
+  "run": "P15_1798691263020804947",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "sm100-wide",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "agy_hybrid",
+      "sparse_mode": "protect",
+      "b300_fa4_rebalance": "v5"
+    }
+  },
+  "started": "2026-12-31T04:27:43.021+00:00",
+  "jobs": [
+    "P15_P02_15s_720"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "13bcd5d6c32d3ad441a963a7a3656b8577f83945ea4c462ad16e09daaf55c173",
+    "check_tile.py": "6a6182a1a9fee8448f1bc9be9bdef6ae30660155bb59fd31f487859cc9c7b182",
+    "replicas.py": "ef1e28eb53d3f6b9a664a5532c5d6852a3601acbabc87a3fd06f86d92da5d847",
+    "run.py": "31d369b4f09f377763bf9ee0d3a7a5279047cf7eee6c857a415b27c40fd89941",
+    "measure.py": "e1e1a85d7391a8325eb54b82cfd22e3b432d822acd8e7beae1c404041fe77141",
+    "export.py": "eba8a80a660825c336d786f1b1e020e2bc8f8be0c0ebaab48c8e2a4ab6c46fe0",
+    "worker.py": "06c2f3dab9316e216d8eb3908af445e55fafecd448a4891a058aefbed0c8a060"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "P15",
+      "utc": "2026-12-31T04:27:56.612+00:00",
+      "tick": 421278.400595984,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "P15",
+      "utc": "2026-12-31T04:28:05.076+00:00",
+      "tick": 421286.864187754,
+      "V": 115200,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "P15",
+      "utc": "2026-12-31T04:28:05.078+00:00",
+      "tick": 421286.866493422,
+      "V": 226800,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "P15",
+      "utc": "2026-12-31T04:28:05.080+00:00",
+      "tick": 421286.868462616,
+      "V": 342000,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "P15",
+      "utc": "2026-12-31T04:28:05.083+00:00",
+      "tick": 421286.870902657,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "P15",
+      "utc": "2026-12-31T04:29:06.211+00:00",
+      "tick": 421347.999379872
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T04:29:06.214+00:00",
+      "tick": 421348.002666604
+    },
+    {
+      "state": "warmed",
+      "id": "P15",
+      "utc": "2026-12-31T04:29:21.290+00:00",
+      "tick": 421363.077984796,
+      "elapsed": 15.071523239952512,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "P15_P02_15s_720",
+      "utc": "2026-12-31T04:29:21.296+00:00",
+      "tick": 421363.084223819
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T04:31:40.267+00:00",
+  "completed": [],
+  "init": {
+    "trace": "init_P15_1798691263020804947.csv.gz",
+    "sha256": "86a0695df6692d84d973200fae32337b07cae1200a2a1133c1d3a2e553a24077",
+    "samples": 968,
+    "mean_gap_ms": 101.53452463388095,
+    "max_gap_ms": 273.6447869683616,
+    "gaps_gt150": 12,
+    "peak_gib": 168.0302734375,
+    "by_gpu_gib": [
+      168.0302734375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375
+    ],
+    "rss_sum_peak_gib": 72.691201171875,
+    "available_min_gib": 1890.2978515625,
+    "mean_w": 259.48726291322316,
+    "mean_util": 8.02815082644628
+  },
+  "failed": {
+    "trace": "failed_P15_1798691263020804947.csv.gz",
+    "sha256": "885fe0a77b4c5d92e27a4a148fc4d946249a69d7333cee2fdbacc1b524f88323",
+    "samples": 1318,
+    "mean_gap_ms": 105.49735980944237,
+    "max_gap_ms": 3344.2482629907317,
+    "gaps_gt150": 8,
+    "peak_gib": 179.0498046875,
+    "by_gpu_gib": [
+      179.0498046875,
+      176.6728515625,
+      176.6728515625,
+      176.6728515625,
+      176.6728515625,
+      176.6728515625,
+      176.6728515625,
+      176.3994140625
+    ],
+    "rss_sum_peak_gib": 76.349697265625,
+    "available_min_gib": 1886.611328125,
+    "mean_w": 838.5001408383915,
+    "mean_util": 85.72363429438543
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "CUDA out of memory",
+      "torch.OutOfMemoryError",
+      "OutOfMemoryError"
+    ],
+    "oom_request_total_free": [
+      "4.00 GiB",
+      "178.35 GiB",
+      "3.96 GiB"
+    ],
+    "steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frames": [
+      "worker.py:394:main",
+      "worker.py:323:serve",
+      "worker.py:302:generate",
+      "_contextlib.py:124:decorate_context",
+      "__init__.py:321:generate",
+      "measure.py:227:timed",
+      "pipeline.py:199:denoise",
+      "worker.py:80:step",
+      "data_proxy.py:222:forward",
+      "module.py:1779:_wrapped_call_impl",
+      "module.py:1885:_call_impl",
+      "module.py:1833:inner",
+      "magi2.py:555:forward",
+      "module.py:1790:_call_impl",
+      "dit.py:194:forward",
+      "dit.py:182:compute",
+      "magi2.py:421:forward",
+      "neon_shared.py:95:forward",
+      "overlap.py:22:forward",
+      "ap_gatedirect.py:18:experts",
+      "ap_gatedirect.py:29:experts",
+      "worker.py:54:wrapped",
+      "ap_direct.py:45:gated",
+      "__init__.py:362:wrapper",
+      "run.py:990:main",
+      "run.py:981:run",
+      "api.py:170:__call__",
+      "api.py:317:launch_agent"
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "S_P02_15s_720",
+  "group": "S",
+  "scene": "P02",
+  "seconds": 15,
+  "size": 720,
+  "fps": 25,
+  "seed": 42,
+  "steps": 16,
+  "input": "P02_15",
+  "prompt_sha256": "9af0f90c948b32b99a0c010825e380f2f90ca89252ba29f92f6497b0b849ca01",
+  "panel": false,
+  "run": "S_1798704701198987083",
+  "utc": "2026-12-31T08:37:59.010+00:00",
+  "tick": [
+    435986.907429209,
+    436279.189452588
+  ],
+  "e2e_s": 292.2820233789971,
+  "fps_generated": 1.293271463054893,
+  "stages": {
+    "Magi2BaseReferenceStage": 0.0084,
+    "Magi2BaseTextEncodingStage": 4.2895,
+    "Magi2BasePreparationStage": 0.1049,
+    "Magi2BaseDenoisingStage": 283.7248,
+    "Magi2BaseDecodingStage": 0.3872
+  },
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "15.120000",
+      "nb_frames": "378",
+      "nb_read_frames": "378"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "15.139410",
+      "nb_frames": "653",
+      "nb_read_frames": "652"
+    },
+    "bytes": 9761709,
+    "sha256": "44eb63688de46d89f16bc4bc36f16c14233195b2d5ebf57ef1c1a36695f9a743",
+    "crf": 18.0,
+    "bframes": 3
+  },
+  "evidence": {
+    "scm": [],
+    "sol_active": [],
+    "sol_fallback": [],
+    "session_markers": {
+      "scm": [],
+      "sol_active": [],
+      "sol_fallback": []
+    },
+    "stage_clock": "SGLang native finished-in seconds",
+    "native_seconds": {
+      "Magi2BaseReferenceStage": "0.0084",
+      "Magi2BaseTextEncodingStage": "4.2895",
+      "Magi2BasePreparationStage": "0.1049",
+      "Magi2BaseDenoisingStage": "283.7248",
+      "Magi2BaseDecodingStage": "0.3872"
+    },
+    "discarded": "interleaved per-rank CUDA stdout",
+    "pre_export_sha256": "281e6668701282e03f0bd6f9e3db02098e3b76026dca264ed29745f3681a910f"
+  },
+  "boundary": "loopback POST to completed; no download",
+  "nvml": {
+    "trace": "S_P02_15s_720.csv.gz",
+    "sha256": "386a143f293ec83dbb55bcb6215db56c47b73df97188b7015f56988a1e1d84f7",
+    "samples": 2921,
+    "mean_gap_ms": 100.0417500219032,
+    "max_gap_ms": 221.91326098982245,
+    "gaps_gt150": 1,
+    "peak_gib": 168.3447265625,
+    "by_gpu_gib": [
+      168.3447265625,
+      162.2900390625,
+      162.2880859375,
+      162.2880859375,
+      162.2900390625,
+      162.2900390625,
+      162.2880859375,
+      162.3291015625
+    ],
+    "rss_sum_peak_gib": 106.088896484375,
+    "available_min_gib": 1854.990234375,
+    "mean_w": 949.6298286545704,
+    "mean_util": 97.07741355700102
+  }
+}

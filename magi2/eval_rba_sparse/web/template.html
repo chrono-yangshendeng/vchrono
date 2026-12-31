@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>RBA-MAGI-2 与 SparseEngine · 实测报告</title>
+  <style>/* CSS */</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#speed" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 9h14l4 7H6zm8 10h16l4 7H14z"/></svg>MAGI-2 <span>/ B1</span></a>
+    <nav aria-label="报告章节">
+      <a href="#speed">时长与成本</a><a href="#ablation">逐项消融</a><a href="#quality">画质与对白</a><a href="#watch">同步看片</a><a href="#audit">配置与记录</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="speed">
+    <div class="intro">
+      <div><p class="eyebrow">同机 8 / 4 卡　·　B200-R / SM100　·　SEED 42</p>
+        <h1>RBA-MAGI-2 与 SparseEngine</h1>
+        <p id="lead" class="lead"></p>
+      </div>
+      <a class="link" href="#watch">查看配对样片 ↓</a>
+    </div>
+    <div id="summary" class="stats"></div>
+    <article>
+      <div class="tools">
+        <h2>时长扩展</h2>
+        <div class="filters">
+          <label>读数<select id="metric">
+            <option value="time_s">E2E / 秒</option><option value="fps">生成帧/s</option><option value="per_gpu">生成帧/s/卡</option>
+            <option value="cost">美元/成片分钟</option><option value="peak_gib">显存峰值 / GiB</option><option value="mean_w">卡均功耗 / W</option>
+          </select></label>
+          <label>时长<select id="window"><option value="main">5 / 10 / 15 s</option><option value="all">含 2 s</option><option value="540">540p · 10 s</option></select></label>
+          <label>取样<select id="heat"><option value="warm">优先同进程复测</option><option value="paired">同进程配对首条</option><option value="first">最早测量</option></select></label>
+          <label>美元/卡时<input type="number" min="0" step=".25" id="price" inputmode="decimal" value="5"></label>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div id="sets" class="segments">
+          <button data-set="focus">主对比</button><button data-set="rba">只看 RBA</button><button data-set="b1">本轮全部</button><button data-set="all">叠加历史及外部</button>
+        </div>
+        <label><input type="checkbox" id="log" checked> 对数刻度</label>
+      </div>
+      <div class="plotFrame">
+        <div><div id="chart"></div><div id="datum" role="status"></div></div>
+        <div id="legend" aria-label="选择曲线"></div>
+      </div>
+      <p class="note" id="clock"></p>
+    </article>
+    <div class="line"><h2>配置横向对比</h2>
+      <div class="filters"><label>请求长度<select id="sec"><option hidden disabled>2</option><option>5</option><option selected>10</option><option>15</option></select>秒</label>
+      <button id="csv">下载全部 CSV</button></div>
+    </div>
+    <div class="scroll" id="compare"></div>
+    <p class="note" id="dual"></p>
+    <div class="prose" id="decisions"></div>
+    <div class="prints wide" id="scalePrint"></div>
+    <div class="prints" id="perfPrints"></div>
+  </section>
+  <section id="ablation" hidden>
+    <h1>逐项消融</h1><p class="lead">原版、SM100 兼容版、长序列扩容版分开记录。打开关不等于执行了对应内核。</p>
+    <div id="ablationPrint" class="prints wide"></div>
+    <h2>执行证据</h2><div class="scroll" id="kernelTable"></div>
+    <p class="note">稀疏、分块、v5 为 rank 0 调用计数。调出行是全部 rank 的累计值，表示实际分工。KV 是每卡缓存张量字节数，不是 NVML 总量。</p>
+    <article><div class="tools"><h2>16 步时间线</h2><label>请求<select id="stepRun"></select></label></div>
+    <div id="steps"></div><p id="stepInfo" class="note"></p></article>
+    <h2>逐位核对</h2><div id="hashTable" class="scroll"></div>
+    <p class="note">逐步哈希在 5 秒样本、Dense / v5 的形状预热与 10 秒英语对白审计中采集。RGB 和 PCM 在 MP4 封装前计算。未采哈希不是验证通过。</p>
+    <div id="policy" class="prose"></div>
+    <h2>长镜头、四卡与缓存对照</h2>
+    <p class="note">参考在箭头右侧。四卡 FP8 另比同一进程、同一种子的首条与复测，不并入 12 条难例中位数。</p>
+    <div id="extended" class="scroll"></div>
+    <div id="longPrint" class="prints wide"></div>
+  </section>
+  <section id="quality" hidden>
+    <h1>画质与对白</h1>
+    <p class="lead">所有客观比较都用原片。相似度衡量与参考的差异，不能替代运镜、文字、动作与唇形判读。</p>
+    <div class="line"><h2>逐场景配对</h2><div class="filters">
+      <label>参照<select id="reference"></select></label>
+      <label>指标<select id="score"></select></label><button id="qcsv">导出配对 CSV</button>
+    </div></div>
+    <div id="medians" class="scroll"></div>
+    <p class="note" id="qualityNote"></p>
+    <h2>按镜头查看</h2>
+    <div id="heatmap" class="scroll"></div>
+    <h2>换参考后的配对差</h2>
+    <p class="note">各档用相同参考，左档减右档。每个场景内先平均，再对 9 个场景等权重采样 10,000 次；括号为 95% 区间。次数指左档更接近参考的片数。固定种子，不是人工偏好置信度。</p>
+    <div class="scroll" id="contrasts"></div>
+    <div id="qualityPrint" class="prints wide"></div>
+    <div class="line"><h2>说话人与音轨诊断</h2><label>场景<select id="utterance"></select></label></div>
+    <div id="transcripts" class="scroll"></div>
+    <p class="note">Whisper small · CPU int8，不提供原台词。CER 忽略标点和大小写。语音 STFT 只看 Dense 检出语音的时段。开口 MAE 在两片都检出双脸的帧上比较唇间距/嘴宽，不是口形同步分。≤1 列剔除任一比值大于 1 的帧，检查侧脸透视的影响。</p>
+    <div id="perception" class="prose"></div>
+    <div class="prints wide" id="speechPrint"></div>
+  </section>
+  <section id="watch" hidden>
+    <div class="line"><h1>同步看片</h1>
+      <div class="filters"><label>配对样本<select id="case"></select></label>
+        <label>对比组<select id="quad"></select></label>
+        <button id="blind">遮标重排</button></div>
+    </div>
+    <div id="viewer"></div>
+    <div id="transport">
+      <div class="timeBar"><button id="play">播放</button><output id="time">0.00s</output>
+        <input type="range" aria-label="定位到秒" id="seek" min="0" max="5" step=".04" value="0">
+        <button id="back" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
+        <select id="rate" aria-label="播放速度"><option>.25</option><option>.5</option><option selected>1</option><option>1.5</option></select>
+      </div>
+      <div id="cue"></div>
+      <p class="note" id="playInfo" role="status"></p>
+    </div>
+    <div id="reveal">
+      <div id="observations" class="prose"></div>
+      <div id="sheet" class="prints wide"></div>
+      <details><summary>提示词与文件指纹</summary><pre id="prompt"></pre></details>
+    </div>
+  </section>
+  <section id="audit" hidden>
+    <h1>配置与记录</h1>
+    <p id="coverage" class="lead"></p>
+    <div id="method" class="prose"></div>
+    <div class="line"><h2>逐请求记录</h2><div class="filters"><label>过滤<input type="search" id="search" placeholder="如 P10、S4B、540"></label>
+      <button id="json">下载原始 JSON</button></div></div>
+    <div id="records" class="scroll tall"></div>
+    <details open><summary>当前请求 · 参数、复现命令与分阶段数据</summary><pre id="raw"></pre></details>
+    <h2>未完成的请求与排查</h2><div class="scroll" id="failure"></div>
+    <details><summary>引擎、权重、机器与软件版本</summary><pre id="locks"></pre></details>
+    <h2>历史数据与外部参考</h2><div id="sources" class="prose"></div>
+  </section>
+  <footer><span>MAGI-2　/　B1 · 2026-12-31</span><a href="https://github.com/chrono-yangshendeng/vchrono/tree/main/magi2/eval_rba_sparse">GitHub 归档 ↗</a></footer>
+</main>
+<dialog id="lightbox"><form method="dialog"><button>关闭 ×</button></form><img alt="放大图"></dialog>
+<script type="application/json" id="dataset">__DATA__</script>
+<script type="application/json" id="assets">__ASSETS__</script>
+<script>/* APP */</script>
+</body>
+</html>

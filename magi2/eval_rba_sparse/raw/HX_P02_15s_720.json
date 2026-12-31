@@ -1,0 +1,946 @@
+{
+  "id": "HX_P02_15s_720",
+  "group": "HX",
+  "scene": "P02",
+  "seconds": 15,
+  "size": 720,
+  "fps": 25,
+  "seed": 42,
+  "steps": 16,
+  "input": "P02_15",
+  "prompt_sha256": "9af0f90c948b32b99a0c010825e380f2f90ca89252ba29f92f6497b0b849ca01",
+  "panel": false,
+  "run": "HX_1798694921604052668",
+  "utc": "2026-12-31T05:43:03.709+00:00",
+  "tick": [
+    425449.440209771,
+    425782.487307082
+  ],
+  "e2e_s": 333.0470973110059,
+  "fps_generated": 1.13497461185502,
+  "stages": {
+    "encode_s": 1.4658621826171876,
+    "step_00_s": 32.50523828125,
+    "step_01_s": 32.574765625,
+    "step_02_s": 32.5676328125,
+    "step_03_s": 32.50931640625,
+    "step_04_s": 32.61257421875,
+    "step_05_s": 7.9029755859375,
+    "step_06_s": 7.852646484375,
+    "step_07_s": 32.36489453125,
+    "step_08_s": 7.91976025390625,
+    "step_09_s": 7.83606201171875,
+    "step_10_s": 7.8993984375,
+    "step_11_s": 32.322388671875,
+    "step_12_s": 8.1949755859375,
+    "step_13_s": 7.82551220703125,
+    "step_14_s": 7.83882080078125,
+    "step_15_s": 32.27877734375,
+    "denoise_s": 323.019,
+    "video_decode_s": 5.6530390625,
+    "audio_decode_s": 0.08297203063964843,
+    "pipeline_s": 330.3541798419901,
+    "mux_s": 2.6929174690158106
+  },
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "15.120000",
+      "nb_frames": "378",
+      "nb_read_frames": "378"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "15.116190",
+      "nb_frames": "652",
+      "nb_read_frames": "651"
+    },
+    "bytes": 10195980,
+    "sha256": "d4f0250dcd788549456e00e6e43d0724b25db68423f702171a9cd61c31c5985b",
+    "crf": 18.0,
+    "bframes": 0
+  },
+  "evidence": {
+    "ranks": [
+      {
+        "alloc_gib": 122.90004301071167,
+        "reserved_gib": 126.083984375,
+        "calls": {
+          "steps": 16,
+          "mhc9_sink": 1280,
+          "split_qkv": 320,
+          "expert_stages": 288,
+          "EP_all_to_all": 1152,
+          "ap_router": 576,
+          "ap_gatedirect": 2016
+        },
+        "stages": {
+          "encode_s": 1.4658621826171876,
+          "step_00_s": 32.50523828125,
+          "step_01_s": 32.574765625,
+          "step_02_s": 32.5676328125,
+          "step_03_s": 32.50931640625,
+          "step_04_s": 32.61257421875,
+          "step_05_s": 7.9029755859375,
+          "step_06_s": 7.852646484375,
+          "step_07_s": 32.36489453125,
+          "step_08_s": 7.91976025390625,
+          "step_09_s": 7.83606201171875,
+          "step_10_s": 7.8993984375,
+          "step_11_s": 32.322388671875,
+          "step_12_s": 8.1949755859375,
+          "step_13_s": 7.82551220703125,
+          "step_14_s": 7.83882080078125,
+          "step_15_s": 32.27877734375,
+          "denoise_s": 323.019,
+          "video_decode_s": 5.6530390625,
+          "audio_decode_s": 0.08297203063964843
+        },
+        "port": "sm100",
+        "staging": {
+          "banks": 18,
+          "source": "pageable",
+          "slots": 1
+        },
+        "keep_steps": false,
+        "streaming_te": true,
+        "peer_weights": 0,
+        "V": 342000,
+        "A": 652,
+        "valid": 343240,
+        "padded": 343240,
+        "rows": 42905,
+        "cache": {
+          "full_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            11,
+            15
+          ],
+          "capture_steps": [
+            4,
+            7,
+            11
+          ],
+          "reuse_steps": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_cache_bytes": 7004160000,
+          "cache_bytes": 0,
+          "active_valid": 1240,
+          "active_total": 1240,
+          "saved_valid_queries": 2736000,
+          "cache_dit_hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_kv_gib": 6.523
+        },
+        "sparse": {
+          "sparse_calls": 0,
+          "local_fallbacks": 0,
+          "neon_long_calls": 0
+        },
+        "resolved": "off"
+      },
+      {
+        "alloc_gib": 119.24945259094238,
+        "reserved_gib": 122.45703125,
+        "calls": {
+          "steps": 16,
+          "mhc9_sink": 1280,
+          "split_qkv": 320,
+          "expert_stages": 288,
+          "EP_all_to_all": 1152,
+          "ap_router": 576,
+          "ap_gatedirect": 2016
+        },
+        "stages": {
+          "step_00_s": 32.49883203125,
+          "step_01_s": 32.57521484375,
+          "step_02_s": 32.56808203125,
+          "step_03_s": 32.509876953125,
+          "step_04_s": 32.613037109375,
+          "step_05_s": 7.90349755859375,
+          "step_06_s": 7.85317919921875,
+          "step_07_s": 32.365365234375,
+          "step_08_s": 7.9202353515625,
+          "step_09_s": 7.836560546875,
+          "step_10_s": 7.8998955078125,
+          "step_11_s": 32.32288671875,
+          "step_12_s": 8.1953203125,
+          "step_13_s": 7.82603759765625,
+          "step_14_s": 7.8393603515625,
+          "step_15_s": 32.279265625,
+          "denoise_s": 323.01159375
+        },
+        "port": "sm100",
+        "staging": {
+          "banks": 18,
+          "source": "pageable",
+          "slots": 1
+        },
+        "keep_steps": false,
+        "streaming_te": true,
+        "peer_weights": 0,
+        "V": 342000,
+        "A": 652,
+        "valid": 343240,
+        "padded": 343240,
+        "rows": 42905,
+        "cache": {
+          "full_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            11,
+            15
+          ],
+          "capture_steps": [
+            4,
+            7,
+            11
+          ],
+          "reuse_steps": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_cache_bytes": 7004160000,
+          "cache_bytes": 0,
+          "active_valid": 1240,
+          "active_total": 1240,
+          "saved_valid_queries": 2736000,
+          "cache_dit_hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_kv_gib": 6.523
+        },
+        "sparse": {
+          "sparse_calls": 0,
+          "local_fallbacks": 0,
+          "neon_long_calls": 0
+        },
+        "resolved": "off"
+      },
+      {
+        "alloc_gib": 119.24945259094238,
+        "reserved_gib": 122.45703125,
+        "calls": {
+          "steps": 16,
+          "mhc9_sink": 1280,
+          "split_qkv": 320,
+          "expert_stages": 288,
+          "EP_all_to_all": 1152,
+          "ap_router": 576,
+          "ap_gatedirect": 2016
+        },
+        "stages": {
+          "step_00_s": 32.502904296875,
+          "step_01_s": 32.575150390625,
+          "step_02_s": 32.56801953125,
+          "step_03_s": 32.509873046875,
+          "step_04_s": 32.612990234375,
+          "step_05_s": 7.9034990234375,
+          "step_06_s": 7.85316455078125,
+          "step_07_s": 32.3653359375,
+          "step_08_s": 7.9202294921875,
+          "step_09_s": 7.83655126953125,
+          "step_10_s": 7.8998896484375,
+          "step_11_s": 32.322869140625,
+          "step_12_s": 8.1952958984375,
+          "step_13_s": 7.8260341796875,
+          "step_14_s": 7.83934765625,
+          "step_15_s": 32.27923828125,
+          "denoise_s": 323.0155625
+        },
+        "port": "sm100",
+        "staging": {
+          "banks": 18,
+          "source": "pageable",
+          "slots": 1
+        },
+        "keep_steps": false,
+        "streaming_te": true,
+        "peer_weights": 0,
+        "V": 342000,
+        "A": 652,
+        "valid": 343240,
+        "padded": 343240,
+        "rows": 42905,
+        "cache": {
+          "full_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            11,
+            15
+          ],
+          "capture_steps": [
+            4,
+            7,
+            11
+          ],
+          "reuse_steps": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_cache_bytes": 7004160000,
+          "cache_bytes": 0,
+          "active_valid": 1240,
+          "active_total": 1240,
+          "saved_valid_queries": 2736000,
+          "cache_dit_hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_kv_gib": 6.523
+        },
+        "sparse": {
+          "sparse_calls": 0,
+          "local_fallbacks": 0,
+          "neon_long_calls": 0
+        },
+        "resolved": "off"
+      },
+      {
+        "alloc_gib": 119.24945259094238,
+        "reserved_gib": 122.45703125,
+        "calls": {
+          "steps": 16,
+          "mhc9_sink": 1280,
+          "split_qkv": 320,
+          "expert_stages": 288,
+          "EP_all_to_all": 1152,
+          "ap_router": 576,
+          "ap_gatedirect": 2016
+        },
+        "stages": {
+          "step_00_s": 32.50573046875,
+          "step_01_s": 32.575208984375,
+          "step_02_s": 32.56805859375,
+          "step_03_s": 32.509888671875,
+          "step_04_s": 32.61303125,
+          "step_05_s": 7.90350244140625,
+          "step_06_s": 7.8531533203125,
+          "step_07_s": 32.365349609375,
+          "step_08_s": 7.92022607421875,
+          "step_09_s": 7.8365556640625,
+          "step_10_s": 7.89989013671875,
+          "step_11_s": 32.322876953125,
+          "step_12_s": 8.1953017578125,
+          "step_13_s": 7.826029296875,
+          "step_14_s": 7.8393427734375,
+          "step_15_s": 32.279251953125,
+          "denoise_s": 323.01853125
+        },
+        "port": "sm100",
+        "staging": {
+          "banks": 18,
+          "source": "pageable",
+          "slots": 1
+        },
+        "keep_steps": false,
+        "streaming_te": true,
+        "peer_weights": 0,
+        "V": 342000,
+        "A": 652,
+        "valid": 343240,
+        "padded": 343240,
+        "rows": 42905,
+        "cache": {
+          "full_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            11,
+            15
+          ],
+          "capture_steps": [
+            4,
+            7,
+            11
+          ],
+          "reuse_steps": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_cache_bytes": 7004160000,
+          "cache_bytes": 0,
+          "active_valid": 1240,
+          "active_total": 1240,
+          "saved_valid_queries": 2736000,
+          "cache_dit_hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_kv_gib": 6.523
+        },
+        "sparse": {
+          "sparse_calls": 0,
+          "local_fallbacks": 0,
+          "neon_long_calls": 0
+        },
+        "resolved": "off"
+      },
+      {
+        "alloc_gib": 119.24945259094238,
+        "reserved_gib": 122.45703125,
+        "calls": {
+          "steps": 16,
+          "mhc9_sink": 1280,
+          "split_qkv": 320,
+          "expert_stages": 288,
+          "EP_all_to_all": 1152,
+          "ap_router": 576,
+          "ap_gatedirect": 2016
+        },
+        "stages": {
+          "step_00_s": 32.49882421875,
+          "step_01_s": 32.575138671875,
+          "step_02_s": 32.568017578125,
+          "step_03_s": 32.5098359375,
+          "step_04_s": 32.612982421875,
+          "step_05_s": 7.9034912109375,
+          "step_06_s": 7.85314306640625,
+          "step_07_s": 32.365296875,
+          "step_08_s": 7.92022021484375,
+          "step_09_s": 7.836541015625,
+          "step_10_s": 7.8998837890625,
+          "step_11_s": 32.32283203125,
+          "step_12_s": 8.1952998046875,
+          "step_13_s": 7.8260205078125,
+          "step_14_s": 7.83933447265625,
+          "step_15_s": 32.27920703125,
+          "denoise_s": 323.01121875
+        },
+        "port": "sm100",
+        "staging": {
+          "banks": 18,
+          "source": "pageable",
+          "slots": 1
+        },
+        "keep_steps": false,
+        "streaming_te": true,
+        "peer_weights": 0,
+        "V": 342000,
+        "A": 652,
+        "valid": 343240,
+        "padded": 343240,
+        "rows": 42905,
+        "cache": {
+          "full_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            11,
+            15
+          ],
+          "capture_steps": [
+            4,
+            7,
+            11
+          ],
+          "reuse_steps": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_cache_bytes": 7004160000,
+          "cache_bytes": 0,
+          "active_valid": 1240,
+          "active_total": 1240,
+          "saved_valid_queries": 2736000,
+          "cache_dit_hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_kv_gib": 6.523
+        },
+        "sparse": {
+          "sparse_calls": 0,
+          "local_fallbacks": 0,
+          "neon_long_calls": 0
+        },
+        "resolved": "off"
+      },
+      {
+        "alloc_gib": 119.24945259094238,
+        "reserved_gib": 122.45703125,
+        "calls": {
+          "steps": 16,
+          "mhc9_sink": 1280,
+          "split_qkv": 320,
+          "expert_stages": 288,
+          "EP_all_to_all": 1152,
+          "ap_router": 576,
+          "ap_gatedirect": 2016
+        },
+        "stages": {
+          "step_00_s": 32.49916796875,
+          "step_01_s": 32.5751875,
+          "step_02_s": 32.5680546875,
+          "step_03_s": 32.509861328125,
+          "step_04_s": 32.6130234375,
+          "step_05_s": 7.90348291015625,
+          "step_06_s": 7.85315185546875,
+          "step_07_s": 32.365341796875,
+          "step_08_s": 7.92022509765625,
+          "step_09_s": 7.83654833984375,
+          "step_10_s": 7.89989306640625,
+          "step_11_s": 32.322865234375,
+          "step_12_s": 8.19530859375,
+          "step_13_s": 7.82602880859375,
+          "step_14_s": 7.83934912109375,
+          "step_15_s": 32.2792578125,
+          "denoise_s": 323.012
+        },
+        "port": "sm100",
+        "staging": {
+          "banks": 18,
+          "source": "pageable",
+          "slots": 1
+        },
+        "keep_steps": false,
+        "streaming_te": true,
+        "peer_weights": 0,
+        "V": 342000,
+        "A": 652,
+        "valid": 343240,
+        "padded": 343240,
+        "rows": 42905,
+        "cache": {
+          "full_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            11,
+            15
+          ],
+          "capture_steps": [
+            4,
+            7,
+            11
+          ],
+          "reuse_steps": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_cache_bytes": 7004160000,
+          "cache_bytes": 0,
+          "active_valid": 1240,
+          "active_total": 1240,
+          "saved_valid_queries": 2736000,
+          "cache_dit_hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_kv_gib": 6.523
+        },
+        "sparse": {
+          "sparse_calls": 0,
+          "local_fallbacks": 0,
+          "neon_long_calls": 0
+        },
+        "resolved": "off"
+      },
+      {
+        "alloc_gib": 119.24945259094238,
+        "reserved_gib": 122.45703125,
+        "calls": {
+          "steps": 16,
+          "mhc9_sink": 1280,
+          "split_qkv": 320,
+          "expert_stages": 288,
+          "EP_all_to_all": 1152,
+          "ap_router": 576,
+          "ap_gatedirect": 2016
+        },
+        "stages": {
+          "step_00_s": 32.499392578125,
+          "step_01_s": 32.57516796875,
+          "step_02_s": 32.56804296875,
+          "step_03_s": 32.50983984375,
+          "step_04_s": 32.613009765625,
+          "step_05_s": 7.90349365234375,
+          "step_06_s": 7.85316845703125,
+          "step_07_s": 32.365322265625,
+          "step_08_s": 7.9202294921875,
+          "step_09_s": 7.83654931640625,
+          "step_10_s": 7.89988671875,
+          "step_11_s": 32.3228359375,
+          "step_12_s": 8.1953095703125,
+          "step_13_s": 7.82603125,
+          "step_14_s": 7.83934228515625,
+          "step_15_s": 32.279232421875,
+          "denoise_s": 323.01184375
+        },
+        "port": "sm100",
+        "staging": {
+          "banks": 18,
+          "source": "pageable",
+          "slots": 1
+        },
+        "keep_steps": false,
+        "streaming_te": true,
+        "peer_weights": 0,
+        "V": 342000,
+        "A": 652,
+        "valid": 343240,
+        "padded": 343240,
+        "rows": 42905,
+        "cache": {
+          "full_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            11,
+            15
+          ],
+          "capture_steps": [
+            4,
+            7,
+            11
+          ],
+          "reuse_steps": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_cache_bytes": 7004160000,
+          "cache_bytes": 0,
+          "active_valid": 1240,
+          "active_total": 1240,
+          "saved_valid_queries": 2736000,
+          "cache_dit_hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_kv_gib": 6.523
+        },
+        "sparse": {
+          "sparse_calls": 0,
+          "local_fallbacks": 0,
+          "neon_long_calls": 0
+        },
+        "resolved": "off"
+      },
+      {
+        "alloc_gib": 119.13592720031738,
+        "reserved_gib": 124.3515625,
+        "calls": {
+          "steps": 16,
+          "mhc9_sink": 1280,
+          "split_qkv": 320,
+          "expert_stages": 288,
+          "EP_all_to_all": 1152,
+          "ap_router": 576,
+          "ap_gatedirect": 2016
+        },
+        "stages": {
+          "step_00_s": 32.496935546875,
+          "step_01_s": 32.575240234375,
+          "step_02_s": 32.568119140625,
+          "step_03_s": 32.50991796875,
+          "step_04_s": 32.61307421875,
+          "step_05_s": 7.90348046875,
+          "step_06_s": 7.8531826171875,
+          "step_07_s": 32.365390625,
+          "step_08_s": 7.92021630859375,
+          "step_09_s": 7.836564453125,
+          "step_10_s": 7.89989892578125,
+          "step_11_s": 32.322919921875,
+          "step_12_s": 8.195310546875,
+          "step_13_s": 7.8260478515625,
+          "step_14_s": 7.83936279296875,
+          "step_15_s": 32.279296875,
+          "denoise_s": 323.01009375
+        },
+        "port": "sm100",
+        "staging": {
+          "banks": 18,
+          "source": "pageable",
+          "slots": 1
+        },
+        "keep_steps": false,
+        "streaming_te": true,
+        "peer_weights": 0,
+        "V": 342000,
+        "A": 652,
+        "valid": 343240,
+        "padded": 343240,
+        "rows": 42905,
+        "cache": {
+          "full_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            11,
+            15
+          ],
+          "capture_steps": [
+            4,
+            7,
+            11
+          ],
+          "reuse_steps": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_cache_bytes": 7004160000,
+          "cache_bytes": 0,
+          "active_valid": 1240,
+          "active_total": 1240,
+          "saved_valid_queries": 2736000,
+          "cache_dit_hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "hits": [
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "peak_kv_gib": 6.523
+        },
+        "sparse": {
+          "sparse_calls": 0,
+          "local_fallbacks": 0,
+          "neon_long_calls": 0
+        },
+        "resolved": "off"
+      }
+    ],
+    "rgb_sha256": "d07ad745d222e9ceb1d747b69d1496d5ba3ce9a6e5f3fedce3efc8313da0a63a",
+    "pcm_sha256": "87bf4f778fc75dcc03e049269d3f15bf048cd24082605d714540efc173284d33",
+    "velocity_hashes": []
+  },
+  "nvml": {
+    "trace": "HX_P02_15s_720.csv.gz",
+    "sha256": "de976a997a259eb4fdd8eda4bf0dce0c77673675a7c9147c88f110e53ae4615e",
+    "samples": 3330,
+    "mean_gap_ms": 100.03029260498053,
+    "max_gap_ms": 200.84890199359506,
+    "gaps_gt150": 1,
+    "peak_gib": 132.2236328125,
+    "by_gpu_gib": [
+      132.2236328125,
+      128.4638671875,
+      128.4638671875,
+      128.4638671875,
+      128.4638671875,
+      128.4638671875,
+      128.4638671875,
+      130.3603515625
+    ],
+    "rss_sum_peak_gib": 507.377861328125,
+    "available_min_gib": 1454.7685546875,
+    "mean_w": 690.4789075825826,
+    "mean_util": 74.20018768768769
+  }
+}

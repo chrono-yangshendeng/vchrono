@@ -1,0 +1,410 @@
+{
+  "run": "S4B_1798720470345948076",
+  "profile": {
+    "engine": "sglang",
+    "n": 4,
+    "precision": "nvfp4_cost",
+    "resident": 40,
+    "sol": true,
+    "scm": "magi2_s5"
+  },
+  "started": "2026-12-31T12:34:30.373+00:00",
+  "jobs": [
+    "S4B_P02_5s_720",
+    "S4B_P02_5s_720_repeat",
+    "S4B_P02_10s_720",
+    "S4B_P02_10s_720_repeat",
+    "S4B_P03_5s_720",
+    "S4B_P04_5s_720",
+    "S4B_P05_5s_720",
+    "S4B_P07_5s_720",
+    "S4B_P08_5s_720",
+    "S4B_P09_5s_720",
+    "S4B_P10_5s_720",
+    "S4B_P05_10s_720",
+    "S4B_P10_10s_720",
+    "S4B_WOK_10s_720",
+    "S4B_P02_15s_720",
+    "S4B_P02_15s_720_repeat"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "afaf1925cff2fb4cbe4dcfe128d3f1674cc7b91fd3e467889ff3a3388fe7ee02",
+    "omni.py": "38b9e49a9d93c0d898a776b7e03818931ca240dec7dac00e6a5a656f340f7da6",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "8dbc4edc5fe4a1f409122297da6273109a81eb99f7dfd6009effa92ec1ca0aea",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "97b918f426aaa9438199267cef99db3f78be20265515002f883551659947c141",
+    "export.py": "a7516d0ee590d0182f93e188f54d28951ceb641748f80a5257f8b9d3cc6072bb",
+    "worker.py": "53c02ab4694b8b9db727193444b17b7cdf2d02614ddd67b0a5a198384679d11c"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "S4B",
+      "utc": "2026-12-31T12:34:33.471+00:00",
+      "tick": 450475.259232891
+    },
+    {
+      "state": "loaded",
+      "id": "S4B",
+      "utc": "2026-12-31T12:35:55.501+00:00",
+      "tick": 450557.289146897
+    },
+    {
+      "state": "warmed",
+      "id": "S4B",
+      "utc": "2026-12-31T12:36:45.960+00:00",
+      "tick": 450607.748035863,
+      "elapsed": 50.45633166702464,
+      "request": {
+        "prompt": "A bicycle mechanic turns a front wheel. Soft chain ticks.",
+        "seed": 11,
+        "num_inference_steps": 4,
+        "enable_cache_dit": false,
+        "output_compression": 64,
+        "quality": "high",
+        "guidance_scale": 1,
+        "target": {
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "fps": 25,
+          "duration_seconds": 5
+        }
+      }
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P02_5s_720",
+      "utc": "2026-12-31T12:36:45.962+00:00",
+      "tick": 450607.750493489
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P02_5s_720",
+      "utc": "2026-12-31T12:37:42.370+00:00",
+      "tick": 450664.158482086,
+      "seconds": 55.802,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P02_5s_720_repeat",
+      "utc": "2026-12-31T12:37:42.372+00:00",
+      "tick": 450664.160101321
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P02_5s_720_repeat",
+      "utc": "2026-12-31T12:38:34.552+00:00",
+      "tick": 450716.340117085,
+      "seconds": 51.567,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P02_10s_720",
+      "utc": "2026-12-31T12:38:34.554+00:00",
+      "tick": 450716.341978581
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P02_10s_720",
+      "utc": "2026-12-31T12:41:04.869+00:00",
+      "tick": 450866.656966107,
+      "seconds": 149.218,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P02_10s_720_repeat",
+      "utc": "2026-12-31T12:41:04.871+00:00",
+      "tick": 450866.658844701
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P02_10s_720_repeat",
+      "utc": "2026-12-31T12:43:37.300+00:00",
+      "tick": 451019.088653222,
+      "seconds": 151.342,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P03_5s_720",
+      "utc": "2026-12-31T12:43:37.302+00:00",
+      "tick": 451019.0902769
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P03_5s_720",
+      "utc": "2026-12-31T12:44:39.262+00:00",
+      "tick": 451081.050155933,
+      "seconds": 61.513,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P04_5s_720",
+      "utc": "2026-12-31T12:44:39.264+00:00",
+      "tick": 451081.052160739
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P04_5s_720",
+      "utc": "2026-12-31T12:45:35.287+00:00",
+      "tick": 451137.07555601,
+      "seconds": 55.562,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P05_5s_720",
+      "utc": "2026-12-31T12:45:35.289+00:00",
+      "tick": 451137.077546368
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P05_5s_720",
+      "utc": "2026-12-31T12:46:32.150+00:00",
+      "tick": 451193.938367209,
+      "seconds": 56.364,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P07_5s_720",
+      "utc": "2026-12-31T12:46:32.152+00:00",
+      "tick": 451193.94006404
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P07_5s_720",
+      "utc": "2026-12-31T12:47:28.843+00:00",
+      "tick": 451250.630830673,
+      "seconds": 56.242,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P08_5s_720",
+      "utc": "2026-12-31T12:47:28.844+00:00",
+      "tick": 451250.63243728
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P08_5s_720",
+      "utc": "2026-12-31T12:48:33.281+00:00",
+      "tick": 451315.068975765,
+      "seconds": 64.024,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P09_5s_720",
+      "utc": "2026-12-31T12:48:33.283+00:00",
+      "tick": 451315.070728513
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P09_5s_720",
+      "utc": "2026-12-31T12:49:29.735+00:00",
+      "tick": 451371.523003322,
+      "seconds": 56.003,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P10_5s_720",
+      "utc": "2026-12-31T12:49:29.737+00:00",
+      "tick": 451371.524708143
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P10_5s_720",
+      "utc": "2026-12-31T12:50:31.487+00:00",
+      "tick": 451433.275305608,
+      "seconds": 61.303,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P05_10s_720",
+      "utc": "2026-12-31T12:50:31.489+00:00",
+      "tick": 451433.276956029
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P05_10s_720",
+      "utc": "2026-12-31T12:53:04.498+00:00",
+      "tick": 451586.286204317,
+      "seconds": 152.127,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P10_10s_720",
+      "utc": "2026-12-31T12:53:04.500+00:00",
+      "tick": 451586.288018403
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P10_10s_720",
+      "utc": "2026-12-31T12:55:45.236+00:00",
+      "tick": 451747.024618909,
+      "seconds": 159.944,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_WOK_10s_720",
+      "utc": "2026-12-31T12:55:45.238+00:00",
+      "tick": 451747.026341712
+    },
+    {
+      "state": "saved",
+      "id": "S4B_WOK_10s_720",
+      "utc": "2026-12-31T12:58:21.838+00:00",
+      "tick": 451903.62598987,
+      "seconds": 155.574,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P02_15s_720",
+      "utc": "2026-12-31T12:58:21.840+00:00",
+      "tick": 451903.627709628
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T13:02:17.032+00:00",
+  "completed": [
+    "S4B_P02_10s_720",
+    "S4B_P02_10s_720_repeat",
+    "S4B_P02_5s_720",
+    "S4B_P02_5s_720_repeat",
+    "S4B_P03_5s_720",
+    "S4B_P04_5s_720",
+    "S4B_P05_10s_720",
+    "S4B_P05_5s_720",
+    "S4B_P07_5s_720",
+    "S4B_P08_5s_720",
+    "S4B_P09_5s_720",
+    "S4B_P10_10s_720",
+    "S4B_P10_5s_720",
+    "S4B_WOK_10s_720"
+  ],
+  "init": {
+    "trace": "init_S4B_1798720470345948076.csv.gz",
+    "sha256": "cf4e0e10d529380b3f09d0c98f8ebd15715ff9ada92c575ba80bc97437217efb",
+    "samples": 1355,
+    "mean_gap_ms": 100.08837205689385,
+    "max_gap_ms": 222.87919296650216,
+    "gaps_gt150": 1,
+    "peak_gib": 130.0888671875,
+    "by_gpu_gib": [
+      130.0888671875,
+      127.0380859375,
+      127.0380859375,
+      127.0400390625
+    ],
+    "rss_sum_peak_gib": 93.75892578125,
+    "available_min_gib": 1887.1982421875,
+    "mean_w": 347.90187878228784,
+    "mean_util": 20.855350553505534
+  },
+  "failed": {
+    "trace": "failed_S4B_1798720470345948076.csv.gz",
+    "sha256": "9f12a14fe75375c4dbd1756080aa6881da4cf7b53999f82ba6a9b2f23e364db9",
+    "samples": 2337,
+    "mean_gap_ms": 100.6485312722461,
+    "max_gap_ms": 1033.7016200064681,
+    "gaps_gt150": 6,
+    "peak_gib": 179.0478515625,
+    "by_gpu_gib": [
+      178.9931640625,
+      179.0048828125,
+      179.0048828125,
+      179.0478515625
+    ],
+    "rss_sum_peak_gib": 79.920126953125,
+    "available_min_gib": 1886.7822265625,
+    "mean_w": 898.1989994651262,
+    "mean_util": 94.04535729567822
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "cache_dit",
+      "CUDA out of memory",
+      "torch.OutOfMemoryError",
+      "RuntimeError",
+      "OutOfMemoryError"
+    ],
+    "oom_request_total_free": [
+      "3.66 GiB",
+      "178.35 GiB",
+      "3.43 GiB"
+    ],
+    "steps": [],
+    "frames": [
+      "base.py:457:__call__",
+      "denoising.py:2229:forward",
+      "base_denoising.py:750:_denoise",
+      "base_denoising.py:1009:_denoise_once",
+      "module.py:1787:_wrapped_call_impl",
+      "module.py:1798:_call_impl",
+      "cache_adapter.py:411:new_forward_with_hf_hook",
+      "cache_adapter.py:399:new_forward",
+      "magi2_base.py:4359:forward",
+      "pattern_3_4_5.py:160:forward",
+      "pattern_3_4_5.py:232:call_Mn_blocks",
+      "magi2_base.py:3244:forward",
+      "magi2_base.py:870:forward",
+      "magi2_base.py:767:_run_branch",
+      "magi2_base.py:3073:_forward_parts",
+      "magi2_moe.py:1658:forward_beside",
+      "magi2_moe.py:1782:_forward_nccl",
+      "magi2_moe.py:1522:_run_local_experts",
+      "eval_frame.py:1552:_fn",
+      "magi2_moe.py:2312:_ranked_moe",
+      "magi2_moe_fp4_blackwell.py:622:forward",
+      "magi2_moe_fp4_blackwell.py:529:_run",
+      "magi2_moe_fp4_blackwell.py:516:_run_chunk",
+      "api_logging.py:2379:_auto_dump_wrapper",
+      "fused_moe.py:2087:run",
+      "autotuner.py:974:__call__",
+      "tuner.py:1182:forward",
+      "fused_moe.py:1755:_forward_with_tactic_weak",
+      "fused_moe.py:1872:_forward_with_tactic",
+      "fused_moe.py:1395:_moe_core_impl",
+      "gpu_worker.py:968:_execute_forward_common",
+      "gpu_worker.py:812:forward_request",
+      "_contextlib.py:158:no_grad",
+      "composed_pipeline_base.py:1253:forward",
+      "pipeline_executor.py:256:execute_with_profiling",
+      "parallel_executor.py:308:execute",
+      "parallel_executor.py:233:_execute_stages",
+      "pipeline_executor.py:195:_run_stage_with_executor_hooks",
+      "pipeline_executor.py:320:run_stage_with_context",
+      "gpu_worker.py:2868:run_scheduler_process",
+      "scheduler.py:1754:event_loop",
+      "scheduler.py:400:_dispatch_items",
+      "scheduler.py:389:_dispatch_single_request",
+      "scheduler.py:486:_handle_generation",
+      "gpu_worker.py:718:execute_forward",
+      "contextlib.py:81:inner",
+      "gpu_worker.py:1059:_execute_forward_common",
+      "logging.py:293:log_generation_timer",
+      "utils.py:836:process_generation_batch",
+      "scheduler_client.py:420:forward"
+    ]
+  }
+}

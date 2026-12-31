@@ -1,0 +1,104 @@
+{
+  "run": "D_1798685094332195011",
+  "events": [
+    {
+      "state": "loading",
+      "id": "D",
+      "utc": "2026-12-31T02:45:06.548+00:00",
+      "tick": 140184.293495966,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "D",
+      "utc": "2026-12-31T02:45:09.015+00:00",
+      "tick": 140186.760683942,
+      "V": 115200,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "D",
+      "utc": "2026-12-31T02:45:09.017+00:00",
+      "tick": 140186.763425759,
+      "V": 226800,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "D",
+      "utc": "2026-12-31T02:45:09.020+00:00",
+      "tick": 140186.765487122,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "D",
+      "utc": "2026-12-31T02:45:09.022+00:00",
+      "tick": 140186.768042215,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "D",
+      "utc": "2026-12-31T02:46:14.648+00:00",
+      "tick": 140252.393740569
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T02:46:14.651+00:00",
+      "tick": 140252.396541213
+    },
+    {
+      "state": "warmed",
+      "id": "D",
+      "utc": "2026-12-31T02:46:30.689+00:00",
+      "tick": 140268.43447376,
+      "elapsed": 16.03425746198627,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "D_P02_5s_720",
+      "utc": "2026-12-31T02:46:30.695+00:00",
+      "tick": 140268.440825359
+    },
+    {
+      "state": "saved",
+      "id": "D_P02_5s_720",
+      "utc": "2026-12-31T02:47:28.646+00:00",
+      "tick": 140326.392260989,
+      "seconds": 56.688,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "D_P02_10s_720",
+      "utc": "2026-12-31T02:47:28.657+00:00",
+      "tick": 140326.402564662
+    }
+  ],
+  "last_step_10s": 2,
+  "last_shared_log": "2026-12-31T02:47:53Z",
+  "exec": [
+    "no route to host",
+    "connection refused",
+    "container not found"
+  ],
+  "recovered_idle": "2026-12-31T02:55:21Z",
+  "work_directory_survived": false,
+  "note": "Only the 5 s request was committed. No extrapolation or attribution of the outage."
+}

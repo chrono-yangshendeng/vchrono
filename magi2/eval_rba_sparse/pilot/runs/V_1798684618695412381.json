@@ -1,0 +1,168 @@
+{
+  "run": "V_1798684618695412381",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "sm100",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "dense",
+      "sparse_mode": "off",
+      "b300_fa4_rebalance": "v5"
+    }
+  },
+  "started": "2026-12-31T02:36:58.695+00:00",
+  "jobs": [
+    "V_P02_5s_720",
+    "V_P02_10s_720"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "._worker.py": "3a71c6e88cf7103d4c2984c7e7165fa21d341d066afcdfec77ddaacab99d39b1",
+    "worker.py": "effd7051945a25872f30641a755a2e6b817441af835fc6e9fa221d2c9e8fd198",
+    "._run.py": "3a71c6e88cf7103d4c2984c7e7165fa21d341d066afcdfec77ddaacab99d39b1",
+    "run.py": "427f3096a9aa143064507582326e5f3f777dca5b622f866f2dfcded6e5be327c",
+    "._port.py": "3a71c6e88cf7103d4c2984c7e7165fa21d341d066afcdfec77ddaacab99d39b1",
+    "port.py": "bc0849f8f6ca73a003fc47566a13e24f7959f25bb8eb4924512dafbde3ec6468",
+    "._measure.py": "3a71c6e88cf7103d4c2984c7e7165fa21d341d066afcdfec77ddaacab99d39b1",
+    "measure.py": "e1e1a85d7391a8325eb54b82cfd22e3b432d822acd8e7beae1c404041fe77141"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "V",
+      "utc": "2026-12-31T02:37:14.082+00:00",
+      "tick": 139711.828118662,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "V",
+      "utc": "2026-12-31T02:37:16.431+00:00",
+      "tick": 139714.176937738,
+      "V": 115200,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "V",
+      "utc": "2026-12-31T02:37:16.434+00:00",
+      "tick": 139714.179947103,
+      "V": 226800,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "V",
+      "utc": "2026-12-31T02:37:16.436+00:00",
+      "tick": 139714.182299171,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "V",
+      "utc": "2026-12-31T02:37:16.439+00:00",
+      "tick": 139714.185312496,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "V",
+      "utc": "2026-12-31T02:38:21.446+00:00",
+      "tick": 139779.192307115
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T02:38:21.454+00:00",
+      "tick": 139779.19983823
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T02:38:34.554+00:00",
+  "completed": [],
+  "init": {
+    "trace": "init_V_1798684618695412381.csv.gz",
+    "sha256": "ea3a2a0d66e646e4d09a3c407e835fcb8d0fc64c12d42424757d707d09390679",
+    "samples": 893,
+    "mean_gap_ms": 107.40417485536993,
+    "max_gap_ms": 3351.560345996404,
+    "gaps_gt150": 12,
+    "peak_gib": 151.1318359375,
+    "by_gpu_gib": [
+      151.1318359375,
+      146.4150390625,
+      146.4150390625,
+      146.4150390625,
+      146.4150390625,
+      146.4150390625,
+      146.4150390625,
+      146.4169921875
+    ],
+    "rss_sum_peak_gib": 67.58302734375,
+    "available_min_gib": 1895.3642578125,
+    "mean_w": 242.20018197088464,
+    "mean_util": 5.675811870100784
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "cuda_utils.c",
+      "Python.h: No such file",
+      "Protect requires 8 SM103 GPUs"
+    ],
+    "oom_request_total_free": null,
+    "steps": [],
+    "frames": [
+      "worker.py:342:main",
+      "worker.py:278:serve",
+      "worker.py:260:generate",
+      "_contextlib.py:124:decorate_context",
+      "__init__.py:255:generate",
+      "__init__.py:228:_generate_dense",
+      "pipeline.py:337:generate",
+      "__init__.py:224:_wrapped_denoise",
+      "measure.py:227:timed",
+      "pipeline.py:199:denoise",
+      "worker.py:79:step",
+      "data_proxy.py:222:forward",
+      "module.py:1779:_wrapped_call_impl",
+      "module.py:1790:_call_impl",
+      "magi2.py:555:forward",
+      "magi2.py:418:forward",
+      "mhc9_exact.py:205:pre",
+      "norms.py:29:norm",
+      "jit.py:700:run",
+      "driver.py:28:active",
+      "driver.py:22:default",
+      "driver.py:10:_create_driver",
+      "driver.py:720:__init__",
+      "driver.py:62:__init__",
+      "build.py:93:compile_module_from_src",
+      "build.py:48:_build",
+      "subprocess.py:413:check_call",
+      "__init__.py:362:wrapper",
+      "run.py:990:main",
+      "run.py:981:run",
+      "api.py:170:__call__",
+      "api.py:317:launch_agent"
+    ]
+  }
+}

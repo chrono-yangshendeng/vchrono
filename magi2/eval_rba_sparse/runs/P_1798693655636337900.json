@@ -1,0 +1,204 @@
+{
+  "run": "P_1798693655636337900",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "sm100",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "agy_hybrid",
+      "sparse_mode": "protect",
+      "b300_fa4_rebalance": "v5"
+    }
+  },
+  "started": "2026-12-31T05:07:35.691+00:00",
+  "jobs": [
+    "P_P02_2s_720_prime",
+    "P_P02_2s_720_repeat",
+    "P_P02_10s_540_prime",
+    "P_P02_10s_540_repeat"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "fed60f5b4bacffb5322239548721f54b478a49335b85e9d60e5dc8cc1e7d2332",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "93602739490d2c563c8329cbd13385f5614cc3fe6fb38b754f80848b0885a253",
+    "export.py": "fd48d852cfffa8cbd8b262b4dee93d2d85170d195dc73e95003c6b7533702063",
+    "worker.py": "3453808506f9fd44b6a18b75b3e7db55f7094da39b037a82f764f6e8af92d08b"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "P",
+      "utc": "2026-12-31T05:07:49.148+00:00",
+      "tick": 423670.935952215,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "P",
+      "utc": "2026-12-31T05:07:51.583+00:00",
+      "tick": 423673.370898267,
+      "V": 115200,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "P",
+      "utc": "2026-12-31T05:07:51.585+00:00",
+      "tick": 423673.373361898,
+      "V": 226800,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "P",
+      "utc": "2026-12-31T05:07:51.587+00:00",
+      "tick": 423673.375385877,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "P",
+      "utc": "2026-12-31T05:07:51.589+00:00",
+      "tick": 423673.377675526,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "P",
+      "utc": "2026-12-31T05:08:49.985+00:00",
+      "tick": 423731.77329025
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T05:08:49.987+00:00",
+      "tick": 423731.775604756
+    },
+    {
+      "state": "warmed",
+      "id": "P",
+      "utc": "2026-12-31T05:09:07.615+00:00",
+      "tick": 423749.403655484,
+      "elapsed": 17.62455216801027,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "P_P02_2s_720_prime",
+      "utc": "2026-12-31T05:09:07.623+00:00",
+      "tick": 423749.411370376
+    },
+    {
+      "state": "saved",
+      "id": "P_P02_2s_720_prime",
+      "utc": "2026-12-31T05:09:24.747+00:00",
+      "tick": 423766.535659037,
+      "seconds": 16.721,
+      "frames": "50"
+    },
+    {
+      "state": "timing",
+      "id": "P_P02_2s_720_repeat",
+      "utc": "2026-12-31T05:09:24.756+00:00",
+      "tick": 423766.544518708
+    },
+    {
+      "state": "saved",
+      "id": "P_P02_2s_720_repeat",
+      "utc": "2026-12-31T05:09:35.034+00:00",
+      "tick": 423776.822628499,
+      "seconds": 9.871,
+      "frames": "50"
+    },
+    {
+      "state": "timing",
+      "id": "P_P02_10s_540_prime",
+      "utc": "2026-12-31T05:09:35.043+00:00",
+      "tick": 423776.830755764
+    },
+    {
+      "state": "saved",
+      "id": "P_P02_10s_540_prime",
+      "utc": "2026-12-31T05:09:48.136+00:00",
+      "tick": 423789.92437051,
+      "seconds": 12.46,
+      "frames": "125"
+    },
+    {
+      "state": "timing",
+      "id": "P_P02_10s_540_repeat",
+      "utc": "2026-12-31T05:09:48.146+00:00",
+      "tick": 423789.934387019
+    },
+    {
+      "state": "saved",
+      "id": "P_P02_10s_540_repeat",
+      "utc": "2026-12-31T05:10:00.937+00:00",
+      "tick": 423802.725272099,
+      "seconds": 12.16,
+      "frames": "125"
+    }
+  ],
+  "exit": 0,
+  "finished": "2026-12-31T05:10:14.380+00:00",
+  "completed": [
+    "P_P02_10s_540_prime",
+    "P_P02_10s_540_repeat",
+    "P_P02_2s_720_prime",
+    "P_P02_2s_720_repeat"
+  ],
+  "init": {
+    "trace": "init_P_1798693655636337900.csv.gz",
+    "sha256": "f1c95f038f560b04c73a22c2a6e06f12573ef1070d237aa47ff11f5044e8f1aa",
+    "samples": 906,
+    "mean_gap_ms": 101.54466179227816,
+    "max_gap_ms": 340.13401402626187,
+    "gaps_gt150": 10,
+    "peak_gib": 168.0419921875,
+    "by_gpu_gib": [
+      168.0419921875,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375
+    ],
+    "rss_sum_peak_gib": 72.370380859375,
+    "available_min_gib": 1889.9140625,
+    "mean_w": 259.4570458057395,
+    "mean_util": 9.487306843267108
+  },
+  "idle": true
+}

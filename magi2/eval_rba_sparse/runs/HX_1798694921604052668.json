@@ -1,0 +1,189 @@
+{
+  "run": "HX_1798694921604052668",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "sm100",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "agy_hybrid",
+      "sparse_mode": "off",
+      "b300_fa4_rebalance": "off"
+    },
+    "stage_experts": 18
+  },
+  "started": "2026-12-31T05:28:41.657+00:00",
+  "jobs": [
+    "HX_P02_5s_720",
+    "HX_P02_10s_720",
+    "HX_P02_15s_720"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "fed60f5b4bacffb5322239548721f54b478a49335b85e9d60e5dc8cc1e7d2332",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "93602739490d2c563c8329cbd13385f5614cc3fe6fb38b754f80848b0885a253",
+    "export.py": "fd48d852cfffa8cbd8b262b4dee93d2d85170d195dc73e95003c6b7533702063",
+    "worker.py": "3453808506f9fd44b6a18b75b3e7db55f7094da39b037a82f764f6e8af92d08b"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "HX",
+      "utc": "2026-12-31T05:28:55.045+00:00",
+      "tick": 424936.833116008,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "HX",
+      "utc": "2026-12-31T05:28:57.401+00:00",
+      "tick": 424939.189482999,
+      "V": 115200,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "HX",
+      "utc": "2026-12-31T05:28:57.405+00:00",
+      "tick": 424939.192794378,
+      "V": 226800,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "HX",
+      "utc": "2026-12-31T05:28:57.407+00:00",
+      "tick": 424939.19478021,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "HX",
+      "utc": "2026-12-31T05:28:57.409+00:00",
+      "tick": 424939.197422578,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "HX",
+      "utc": "2026-12-31T05:30:45.196+00:00",
+      "tick": 425046.98428903
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T05:30:47.486+00:00",
+      "tick": 425049.273716957
+    },
+    {
+      "state": "warmed",
+      "id": "HX",
+      "utc": "2026-12-31T05:31:17.211+00:00",
+      "tick": 425078.999642538,
+      "elapsed": 29.721904117963277,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "HX_P02_5s_720",
+      "utc": "2026-12-31T05:31:17.218+00:00",
+      "tick": 425079.005903677
+    },
+    {
+      "state": "saved",
+      "id": "HX_P02_5s_720",
+      "utc": "2026-12-31T05:33:47.967+00:00",
+      "tick": 425229.75563246,
+      "seconds": 149.77,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "HX_P02_10s_720",
+      "utc": "2026-12-31T05:33:47.980+00:00",
+      "tick": 425229.768532654
+    },
+    {
+      "state": "saved",
+      "id": "HX_P02_10s_720",
+      "utc": "2026-12-31T05:37:27.627+00:00",
+      "tick": 425449.414926944,
+      "seconds": 217.768,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "HX_P02_15s_720",
+      "utc": "2026-12-31T05:37:27.650+00:00",
+      "tick": 425449.438551837
+    },
+    {
+      "state": "saved",
+      "id": "HX_P02_15s_720",
+      "utc": "2026-12-31T05:43:03.715+00:00",
+      "tick": 425785.502952708,
+      "seconds": 333.047,
+      "frames": "378"
+    }
+  ],
+  "exit": 0,
+  "finished": "2026-12-31T05:43:19.948+00:00",
+  "completed": [
+    "HX_P02_10s_720",
+    "HX_P02_15s_720",
+    "HX_P02_5s_720"
+  ],
+  "init": {
+    "trace": "init_HX_1798694921604052668.csv.gz",
+    "sha256": "60fa02f7959eaf426a8a89b399a583cc24d59bbbe092bd78f71956a12af63edc",
+    "samples": 1542,
+    "mean_gap_ms": 100.93829788254467,
+    "max_gap_ms": 303.2273960416205,
+    "gaps_gt150": 12,
+    "peak_gib": 151.6806640625,
+    "by_gpu_gib": [
+      151.6806640625,
+      148.2177734375,
+      148.2177734375,
+      148.2177734375,
+      148.2177734375,
+      148.2177734375,
+      148.2177734375,
+      148.2177734375
+    ],
+    "rss_sum_peak_gib": 504.275859375,
+    "available_min_gib": 1457.96484375,
+    "mean_w": 257.6258193904021,
+    "mean_util": 9.894049935149157
+  },
+  "idle": true
+}

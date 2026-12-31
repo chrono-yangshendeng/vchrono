@@ -1,0 +1,156 @@
+{
+  "run": "S4B_1798716919378013133",
+  "profile": {
+    "engine": "sglang",
+    "n": 4,
+    "precision": "nvfp4_cost",
+    "resident": 40,
+    "sol": true,
+    "scm": "magi2_s5"
+  },
+  "started": "2026-12-31T11:35:19.405+00:00",
+  "jobs": [
+    "S4B_P02_5s_720",
+    "S4B_P02_5s_720_repeat",
+    "S4B_P02_10s_720",
+    "S4B_P02_10s_720_repeat"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "57d46bea30abed1746077f47fb994f8a1afc0410d9f5e07a1f372f34a977f19c",
+    "omni.py": "38b9e49a9d93c0d898a776b7e03818931ca240dec7dac00e6a5a656f340f7da6",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "8dbc4edc5fe4a1f409122297da6273109a81eb99f7dfd6009effa92ec1ca0aea",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "75bc27298f12892be8e78d05b123e3b5f801dbc96f96e5050d6bf673f6114a7d",
+    "export.py": "a7516d0ee590d0182f93e188f54d28951ceb641748f80a5257f8b9d3cc6072bb",
+    "worker.py": "53c02ab4694b8b9db727193444b17b7cdf2d02614ddd67b0a5a198384679d11c"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "S4B",
+      "utc": "2026-12-31T11:35:27.151+00:00",
+      "tick": 446928.938709299
+    },
+    {
+      "state": "loaded",
+      "id": "S4B",
+      "utc": "2026-12-31T11:38:59.208+00:00",
+      "tick": 447140.995899299
+    },
+    {
+      "state": "warmed",
+      "id": "S4B",
+      "utc": "2026-12-31T11:48:14.456+00:00",
+      "tick": 447696.243740634,
+      "elapsed": 555.2455196770024,
+      "request": {
+        "prompt": "A bicycle mechanic turns a front wheel. Soft chain ticks.",
+        "seed": 11,
+        "num_inference_steps": 4,
+        "enable_cache_dit": false,
+        "output_compression": 64,
+        "quality": "high",
+        "guidance_scale": 1,
+        "target": {
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "fps": 25,
+          "duration_seconds": 5
+        }
+      }
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P02_5s_720",
+      "utc": "2026-12-31T11:48:14.499+00:00",
+      "tick": 447696.286892134
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P02_5s_720",
+      "utc": "2026-12-31T11:49:15.720+00:00",
+      "tick": 447757.508247362,
+      "seconds": 60.614,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P02_5s_720_repeat",
+      "utc": "2026-12-31T11:49:15.722+00:00",
+      "tick": 447757.510066245
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P02_5s_720_repeat",
+      "utc": "2026-12-31T11:50:09.601+00:00",
+      "tick": 447811.389347624,
+      "seconds": 53.279,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P02_10s_720",
+      "utc": "2026-12-31T11:50:09.603+00:00",
+      "tick": 447811.391272399
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P02_10s_720",
+      "utc": "2026-12-31T11:52:46.576+00:00",
+      "tick": 447968.364595547,
+      "seconds": 155.867,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "S4B_P02_10s_720_repeat",
+      "utc": "2026-12-31T11:52:46.578+00:00",
+      "tick": 447968.366553694
+    },
+    {
+      "state": "saved",
+      "id": "S4B_P02_10s_720_repeat",
+      "utc": "2026-12-31T11:55:13.456+00:00",
+      "tick": 448115.244677181,
+      "seconds": 145.788,
+      "frames": "250"
+    }
+  ],
+  "exit": 0,
+  "finished": "2026-12-31T11:55:14.143+00:00",
+  "completed": [
+    "S4B_P02_10s_720",
+    "S4B_P02_10s_720_repeat",
+    "S4B_P02_5s_720",
+    "S4B_P02_5s_720_repeat"
+  ],
+  "init": {
+    "trace": "init_S4B_1798716919378013133.csv.gz",
+    "sha256": "a5aa3be819b391497164af3cbf58249f89f4ac715ceee9c0ac159afe8569edd6",
+    "samples": 7733,
+    "mean_gap_ms": 100.23924070227648,
+    "max_gap_ms": 285.35790398018435,
+    "gaps_gt150": 16,
+    "peak_gib": 130.0888671875,
+    "by_gpu_gib": [
+      130.0888671875,
+      127.0380859375,
+      127.0380859375,
+      127.0400390625
+    ],
+    "rss_sum_peak_gib": 94.54146484375,
+    "available_min_gib": 1812.931640625,
+    "mean_w": 267.3880064657959,
+    "mean_util": 3.8680654338549076
+  },
+  "idle": true
+}

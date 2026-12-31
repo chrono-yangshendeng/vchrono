@@ -1,0 +1,73 @@
+{
+  "run": "S4B_1798710204113445438",
+  "profile": {
+    "engine": "sglang",
+    "n": 4,
+    "precision": "nvfp4_cost",
+    "resident": 40,
+    "sol": true,
+    "scm": "magi2_s5"
+  },
+  "started": "2026-12-31T09:43:24.141+00:00",
+  "jobs": [
+    "S4B_P02_5s_720",
+    "S4B_P02_5s_720_repeat",
+    "S4B_P02_10s_720",
+    "S4B_P02_10s_720_repeat"
+  ],
+  "cards": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "d461e59160015d06bb41f1eea35fde5c9ddbb21e0ac8077545342922c15868e0",
+    "omni.py": "38b9e49a9d93c0d898a776b7e03818931ca240dec7dac00e6a5a656f340f7da6",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "fed60f5b4bacffb5322239548721f54b478a49335b85e9d60e5dc8cc1e7d2332",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "b95ffc89fd1804ddd024a56e81b252127d641f672aee8c99530398316ca17bb8",
+    "export.py": "a7516d0ee590d0182f93e188f54d28951ceb641748f80a5257f8b9d3cc6072bb",
+    "worker.py": "53c02ab4694b8b9db727193444b17b7cdf2d02614ddd67b0a5a198384679d11c"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "S4B",
+      "utc": "2026-12-31T09:43:31.151+00:00",
+      "tick": 440212.939525687
+    },
+    {
+      "state": "loaded",
+      "id": "S4B",
+      "utc": "2026-12-31T09:47:01.204+00:00",
+      "tick": 440422.991897226
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T09:50:07.270+00:00",
+  "completed": [],
+  "init": {
+    "trace": "init_S4B_1798710204113445438.csv.gz",
+    "sha256": "7c6a1ee3f19260cba354b1b07fcfb1154ff456feed6840b259e6769fbe72b8ad",
+    "samples": 4018,
+    "mean_gap_ms": 100.34745551381684,
+    "max_gap_ms": 242.85741697531193,
+    "gaps_gt150": 12,
+    "peak_gib": 128.3955078125,
+    "by_gpu_gib": [
+      128.3955078125,
+      126.9501953125,
+      126.9501953125,
+      126.9541015625
+    ],
+    "rss_sum_peak_gib": 94.3001171875,
+    "available_min_gib": 1814.91796875,
+    "mean_w": 250.17993852663017,
+    "mean_util": 2.5795793927327026
+  },
+  "idle": true
+}

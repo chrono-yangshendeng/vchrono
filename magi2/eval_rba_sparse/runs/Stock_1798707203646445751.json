@@ -1,0 +1,212 @@
+{
+  "run": "Stock_1798707203646445751",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "upstream",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "agy_hybrid",
+      "sparse_mode": "auto",
+      "b300_fa4_rebalance": "v5"
+    }
+  },
+  "started": "2026-12-31T08:53:23.702+00:00",
+  "jobs": [
+    "Stock_P02_10s_720"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "38b9e49a9d93c0d898a776b7e03818931ca240dec7dac00e6a5a656f340f7da6",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "fed60f5b4bacffb5322239548721f54b478a49335b85e9d60e5dc8cc1e7d2332",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "0a323f335b7c9f6d4c7cdbb99c7651d149e7e082f0804684b58b1e40d2017cdb",
+    "export.py": "fd48d852cfffa8cbd8b262b4dee93d2d85170d195dc73e95003c6b7533702063",
+    "worker.py": "53c02ab4694b8b9db727193444b17b7cdf2d02614ddd67b0a5a198384679d11c"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "Stock",
+      "utc": "2026-12-31T08:53:36.819+00:00",
+      "tick": 437218.606708906,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "Stock",
+      "utc": "2026-12-31T08:53:39.129+00:00",
+      "tick": 437220.917211163,
+      "V": 115200,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "Stock",
+      "utc": "2026-12-31T08:53:39.132+00:00",
+      "tick": 437220.920657817,
+      "V": 226800,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "Stock",
+      "utc": "2026-12-31T08:53:39.135+00:00",
+      "tick": 437220.922715342,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "Stock",
+      "utc": "2026-12-31T08:53:39.137+00:00",
+      "tick": 437220.925502414,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "Stock",
+      "utc": "2026-12-31T08:54:41.238+00:00",
+      "tick": 437283.026463965
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T08:54:41.241+00:00",
+      "tick": 437283.029123966
+    },
+    {
+      "state": "warmed",
+      "id": "Stock",
+      "utc": "2026-12-31T08:54:57.178+00:00",
+      "tick": 437298.965836582,
+      "elapsed": 15.933074555010535,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "Stock_P02_10s_720",
+      "utc": "2026-12-31T08:54:57.190+00:00",
+      "tick": 437298.978090581
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T08:55:16.929+00:00",
+  "completed": [],
+  "init": {
+    "trace": "init_Stock_1798707203646445751.csv.gz",
+    "sha256": "2e27ce953b2d2b0b54df6408ef711f1c22bf3f12fa1c5a1a9073097fcac57602",
+    "samples": 924,
+    "mean_gap_ms": 101.22933604116052,
+    "max_gap_ms": 414.39198999432847,
+    "gaps_gt150": 8,
+    "peak_gib": 167.8837890625,
+    "by_gpu_gib": [
+      167.8837890625,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375
+    ],
+    "rss_sum_peak_gib": 72.800341796875,
+    "available_min_gib": 1883.142578125,
+    "mean_w": 260.5140811688312,
+    "mean_util": 8.441017316017316
+  },
+  "failed": {
+    "trace": "failed_Stock_1798707203646445751.csv.gz",
+    "sha256": "1d2446701ebad5f5656b0d5fa63d7e6920a371917f5f76b926e8c5b8c81de336",
+    "samples": 103,
+    "mean_gap_ms": 192.8306463135717,
+    "max_gap_ms": 6907.476880995091,
+    "gaps_gt150": 7,
+    "peak_gib": 178.9970703125,
+    "by_gpu_gib": [
+      178.8505859375,
+      177.7255859375,
+      177.4521484375,
+      178.9931640625,
+      177.5302734375,
+      177.3740234375,
+      177.7626953125,
+      178.9970703125
+    ],
+    "rss_sum_peak_gib": 72.86140625,
+    "available_min_gib": 1883.1259765625,
+    "mean_w": 299.0933725728155,
+    "mean_util": 21.875
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "Protect requires 8 SM103 GPUs",
+      "CUDA out of memory",
+      "torch.OutOfMemoryError",
+      "OutOfMemoryError"
+    ],
+    "oom_request_total_free": [
+      "27.81 GiB",
+      "178.35 GiB",
+      "20.47 GiB"
+    ],
+    "steps": [],
+    "frames": [
+      "worker.py:397:main",
+      "worker.py:326:serve",
+      "worker.py:305:generate",
+      "_contextlib.py:124:decorate_context",
+      "__init__.py:319:generate",
+      "measure.py:241:timed",
+      "pipeline.py:199:denoise",
+      "worker.py:81:step",
+      "data_proxy.py:222:forward",
+      "module.py:1779:_wrapped_call_impl",
+      "module.py:1885:_call_impl",
+      "module.py:1833:inner",
+      "magi2.py:555:forward",
+      "module.py:1790:_call_impl",
+      "dit.py:194:forward",
+      "dit.py:182:compute",
+      "magi2.py:421:forward",
+      "neon_shared.py:95:forward",
+      "overlap.py:22:forward",
+      "ap_gatedirect.py:23:experts",
+      "ne_routerbf.py:13:experts",
+      "functional.py:6741:grouped_mm",
+      "__init__.py:362:wrapper",
+      "run.py:990:main",
+      "run.py:981:run",
+      "api.py:170:__call__",
+      "api.py:317:launch_agent"
+    ]
+  }
+}

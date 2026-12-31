@@ -1,0 +1,253 @@
+{
+  "run": "L_1798691502558152617",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "sm100",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "s8_legacy",
+      "sparse_mode": "off",
+      "b300_fa4_rebalance": "off"
+    }
+  },
+  "started": "2026-12-31T04:31:42.558+00:00",
+  "jobs": [
+    "L_P02_2s_720",
+    "L_P02_5s_720",
+    "L_P02_10s_720",
+    "L_P02_10s_540",
+    "L_P02_15s_720"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "13bcd5d6c32d3ad441a963a7a3656b8577f83945ea4c462ad16e09daaf55c173",
+    "check_tile.py": "6a6182a1a9fee8448f1bc9be9bdef6ae30660155bb59fd31f487859cc9c7b182",
+    "replicas.py": "ef1e28eb53d3f6b9a664a5532c5d6852a3601acbabc87a3fd06f86d92da5d847",
+    "run.py": "31d369b4f09f377763bf9ee0d3a7a5279047cf7eee6c857a415b27c40fd89941",
+    "measure.py": "e1e1a85d7391a8325eb54b82cfd22e3b432d822acd8e7beae1c404041fe77141",
+    "export.py": "eba8a80a660825c336d786f1b1e020e2bc8f8be0c0ebaab48c8e2a4ab6c46fe0",
+    "worker.py": "06c2f3dab9316e216d8eb3908af445e55fafecd448a4891a058aefbed0c8a060"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "L",
+      "utc": "2026-12-31T04:31:55.902+00:00",
+      "tick": 421517.690683706,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "L",
+      "utc": "2026-12-31T04:31:58.253+00:00",
+      "tick": 421520.041373093,
+      "V": 115200,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "L",
+      "utc": "2026-12-31T04:31:58.256+00:00",
+      "tick": 421520.04455137,
+      "V": 226800,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "L",
+      "utc": "2026-12-31T04:31:58.258+00:00",
+      "tick": 421520.046358769,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "L",
+      "utc": "2026-12-31T04:31:58.261+00:00",
+      "tick": 421520.048779514,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "L",
+      "utc": "2026-12-31T04:33:01.983+00:00",
+      "tick": 421583.771609167
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T04:33:01.988+00:00",
+      "tick": 421583.775889942
+    },
+    {
+      "state": "warmed",
+      "id": "L",
+      "utc": "2026-12-31T04:33:17.984+00:00",
+      "tick": 421599.771898529,
+      "elapsed": 15.992347881023306,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "L_P02_2s_720",
+      "utc": "2026-12-31T04:33:17.992+00:00",
+      "tick": 421599.780372804
+    },
+    {
+      "state": "saved",
+      "id": "L_P02_2s_720",
+      "utc": "2026-12-31T04:33:30.055+00:00",
+      "tick": 421611.842894672,
+      "seconds": 11.669,
+      "frames": "50"
+    },
+    {
+      "state": "timing",
+      "id": "L_P02_5s_720",
+      "utc": "2026-12-31T04:33:30.063+00:00",
+      "tick": 421611.851450398
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T04:34:02.459+00:00",
+  "completed": [
+    "L_P02_2s_720"
+  ],
+  "init": {
+    "trace": "init_L_1798691502558152617.csv.gz",
+    "sha256": "144d60b4ddec51957f3356685baa0b87669aa25e7784c9101db930f286f2b0ef",
+    "samples": 938,
+    "mean_gap_ms": 101.80952840129594,
+    "max_gap_ms": 381.85941899428144,
+    "gaps_gt150": 12,
+    "peak_gib": 168.0419921875,
+    "by_gpu_gib": [
+      168.0419921875,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375
+    ],
+    "rss_sum_peak_gib": 72.37046875,
+    "available_min_gib": 1890.30859375,
+    "mean_w": 260.0126544509595,
+    "mean_util": 8.093150319829425
+  },
+  "failed": {
+    "trace": "failed_L_1798691502558152617.csv.gz",
+    "sha256": "6fd77334e1afc6f940c3df650d814b75b2cfb373229fd4fca0b97bf30acf2e1d",
+    "samples": 253,
+    "mean_gap_ms": 128.10519382141396,
+    "max_gap_ms": 3191.6733590187505,
+    "gaps_gt150": 8,
+    "peak_gib": 178.8837890625,
+    "by_gpu_gib": [
+      178.8837890625,
+      178.6025390625,
+      178.6025390625,
+      178.6025390625,
+      178.6025390625,
+      178.6025390625,
+      178.6025390625,
+      178.5048828125
+    ],
+    "rss_sum_peak_gib": 73.724072265625,
+    "available_min_gib": 1889.02734375,
+    "mean_w": 690.3376595849802,
+    "mean_util": 80.69614624505928
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "neon_tile.project(",
+      "Protect requires 8 SM103 GPUs",
+      "CUDA out of memory",
+      "torch.OutOfMemoryError",
+      "OutOfMemoryError"
+    ],
+    "oom_request_total_free": [
+      "7.08 GiB",
+      "178.35 GiB",
+      "6.80 GiB"
+    ],
+    "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      1,
+      2,
+      3,
+      4
+    ],
+    "frames": [
+      "worker.py:394:main",
+      "worker.py:323:serve",
+      "worker.py:302:generate",
+      "_contextlib.py:124:decorate_context",
+      "__init__.py:321:generate",
+      "measure.py:227:timed",
+      "pipeline.py:199:denoise",
+      "worker.py:80:step",
+      "data_proxy.py:222:forward",
+      "module.py:1779:_wrapped_call_impl",
+      "module.py:1885:_call_impl",
+      "module.py:1833:inner",
+      "magi2.py:555:forward",
+      "module.py:1790:_call_impl",
+      "dit.py:194:forward",
+      "dit.py:182:compute",
+      "magi2.py:421:forward",
+      "neon_long.py:84:candidate",
+      "worker.py:54:wrapped",
+      "neon_long.py:116:run",
+      "neon_tile.py:72:project",
+      "__init__.py:362:wrapper",
+      "run.py:990:main",
+      "run.py:981:run",
+      "api.py:170:__call__",
+      "api.py:317:launch_agent"
+    ]
+  }
+}

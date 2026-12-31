@@ -1,0 +1,258 @@
+{
+  "run": "R4B_1798722146012831049",
+  "profile": {
+    "engine": "rba",
+    "n": 4,
+    "precision": "fp8",
+    "port": "hopper",
+    "options": {
+      "kernel_backend": "hopper",
+      "hopper_tier": "fp8_4g",
+      "sparse_mode": "off"
+    }
+  },
+  "started": "2026-12-31T13:02:26.040+00:00",
+  "jobs": [
+    "R4B_P02_2s_720",
+    "R4B_P02_5s_720",
+    "R4B_P02_5s_720_repeat",
+    "R4B_P02_10s_720",
+    "R4B_P02_10s_720_repeat",
+    "R4B_P02_10s_540",
+    "R4B_P02_15s_720",
+    "R4B_P02_15s_720_repeat"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "afaf1925cff2fb4cbe4dcfe128d3f1674cc7b91fd3e467889ff3a3388fe7ee02",
+    "omni.py": "38b9e49a9d93c0d898a776b7e03818931ca240dec7dac00e6a5a656f340f7da6",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "8dbc4edc5fe4a1f409122297da6273109a81eb99f7dfd6009effa92ec1ca0aea",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "97b918f426aaa9438199267cef99db3f78be20265515002f883551659947c141",
+    "export.py": "a7516d0ee590d0182f93e188f54d28951ceb641748f80a5257f8b9d3cc6072bb",
+    "worker.py": "53c02ab4694b8b9db727193444b17b7cdf2d02614ddd67b0a5a198384679d11c"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "R4B",
+      "utc": "2026-12-31T13:02:34.008+00:00",
+      "tick": 452155.795868325,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "4rank_stack9_rejected",
+      "id": "R4B",
+      "utc": "2026-12-31T13:02:36.947+00:00",
+      "tick": 452158.734697044,
+      "reason": "Expected one torchrun node with 8 Blackwell SM100/SM103 (B200/B300) GPUs"
+    },
+    {
+      "state": "selector",
+      "id": "R4B",
+      "utc": "2026-12-31T13:02:36.949+00:00",
+      "tick": 452158.737099429,
+      "V": 115200,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "R4B",
+      "utc": "2026-12-31T13:02:36.951+00:00",
+      "tick": 452158.739102355,
+      "V": 226800,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "R4B",
+      "utc": "2026-12-31T13:02:36.953+00:00",
+      "tick": 452158.740900912,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "loaded",
+      "id": "R4B",
+      "utc": "2026-12-31T13:04:44.906+00:00",
+      "tick": 452286.693711358
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T13:04:44.908+00:00",
+      "tick": 452286.696149027
+    },
+    {
+      "state": "warmed",
+      "id": "R4B",
+      "utc": "2026-12-31T13:05:02.613+00:00",
+      "tick": 452304.401106257,
+      "elapsed": 17.701335989986546,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "R4B_P02_2s_720",
+      "utc": "2026-12-31T13:05:02.621+00:00",
+      "tick": 452304.409469465
+    },
+    {
+      "state": "saved",
+      "id": "R4B_P02_2s_720",
+      "utc": "2026-12-31T13:05:48.396+00:00",
+      "tick": 452350.184580817,
+      "seconds": 45.376,
+      "frames": "50"
+    },
+    {
+      "state": "timing",
+      "id": "R4B_P02_5s_720",
+      "utc": "2026-12-31T13:05:48.404+00:00",
+      "tick": 452350.192328672
+    },
+    {
+      "state": "saved",
+      "id": "R4B_P02_5s_720",
+      "utc": "2026-12-31T13:08:18.784+00:00",
+      "tick": 452500.572463264,
+      "seconds": 149.352,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "R4B_P02_5s_720_repeat",
+      "utc": "2026-12-31T13:08:18.801+00:00",
+      "tick": 452500.588714249
+    },
+    {
+      "state": "saved",
+      "id": "R4B_P02_5s_720_repeat",
+      "utc": "2026-12-31T13:10:43.416+00:00",
+      "tick": 452645.204657808,
+      "seconds": 143.616,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "R4B_P02_10s_720",
+      "utc": "2026-12-31T13:10:43.433+00:00",
+      "tick": 452645.221007915
+    },
+    {
+      "state": "saved",
+      "id": "R4B_P02_10s_720",
+      "utc": "2026-12-31T13:16:53.205+00:00",
+      "tick": 453014.993062966,
+      "seconds": 367.755,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "R4B_P02_10s_720_repeat",
+      "utc": "2026-12-31T13:16:53.233+00:00",
+      "tick": 453015.021452536
+    },
+    {
+      "state": "saved",
+      "id": "R4B_P02_10s_720_repeat",
+      "utc": "2026-12-31T13:23:02.777+00:00",
+      "tick": 453384.565360246,
+      "seconds": 367.555,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "R4B_P02_10s_540",
+      "utc": "2026-12-31T13:23:02.807+00:00",
+      "tick": 453384.59495016
+    },
+    {
+      "state": "saved",
+      "id": "R4B_P02_10s_540",
+      "utc": "2026-12-31T13:24:01.591+00:00",
+      "tick": 453443.378762688,
+      "seconds": 58.16,
+      "frames": "125"
+    },
+    {
+      "state": "timing",
+      "id": "R4B_P02_15s_720",
+      "utc": "2026-12-31T13:24:01.600+00:00",
+      "tick": 453443.388540482
+    },
+    {
+      "state": "saved",
+      "id": "R4B_P02_15s_720",
+      "utc": "2026-12-31T13:36:03.107+00:00",
+      "tick": 454164.894972513,
+      "seconds": 718.469,
+      "frames": "378"
+    },
+    {
+      "state": "timing",
+      "id": "R4B_P02_15s_720_repeat",
+      "utc": "2026-12-31T13:36:03.149+00:00",
+      "tick": 454164.93766522
+    },
+    {
+      "state": "saved",
+      "id": "R4B_P02_15s_720_repeat",
+      "utc": "2026-12-31T13:48:07.790+00:00",
+      "tick": 454889.578220319,
+      "seconds": 721.535,
+      "frames": "378"
+    }
+  ],
+  "exit": 0,
+  "finished": "2026-12-31T13:48:20.238+00:00",
+  "completed": [
+    "R4B_P02_10s_540",
+    "R4B_P02_10s_720",
+    "R4B_P02_10s_720_repeat",
+    "R4B_P02_15s_720",
+    "R4B_P02_15s_720_repeat",
+    "R4B_P02_2s_720",
+    "R4B_P02_5s_720",
+    "R4B_P02_5s_720_repeat"
+  ],
+  "init": {
+    "trace": "init_R4B_1798722146012831049.csv.gz",
+    "sha256": "5fe4b9a78ddb009010e15264df19ceb06133843813d2d5a7b0314ec7e3e88e77",
+    "samples": 1561,
+    "mean_gap_ms": 100.32723991857776,
+    "max_gap_ms": 240.40723801590502,
+    "gaps_gt150": 4,
+    "peak_gib": 144.6103515625,
+    "by_gpu_gib": [
+      144.6103515625,
+      132.6767578125,
+      132.6767578125,
+      132.6767578125
+    ],
+    "rss_sum_peak_gib": 64.835009765625,
+    "available_min_gib": 1897.861328125,
+    "mean_w": 273.1429104740551,
+    "mean_util": 9.37011531069827
+  },
+  "idle": true
+}

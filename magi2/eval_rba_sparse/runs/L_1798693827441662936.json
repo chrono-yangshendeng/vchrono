@@ -1,0 +1,218 @@
+{
+  "run": "L_1798693827441662936",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "sm100",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "s8_legacy",
+      "sparse_mode": "off",
+      "b300_fa4_rebalance": "off"
+    }
+  },
+  "started": "2026-12-31T05:10:27.497+00:00",
+  "jobs": [
+    "L_P02_10s_720"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "fed60f5b4bacffb5322239548721f54b478a49335b85e9d60e5dc8cc1e7d2332",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "93602739490d2c563c8329cbd13385f5614cc3fe6fb38b754f80848b0885a253",
+    "export.py": "fd48d852cfffa8cbd8b262b4dee93d2d85170d195dc73e95003c6b7533702063",
+    "worker.py": "3453808506f9fd44b6a18b75b3e7db55f7094da39b037a82f764f6e8af92d08b"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "L",
+      "utc": "2026-12-31T05:10:41.854+00:00",
+      "tick": 423843.642488706,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "L",
+      "utc": "2026-12-31T05:10:44.196+00:00",
+      "tick": 423845.983869933,
+      "V": 115200,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "L",
+      "utc": "2026-12-31T05:10:44.198+00:00",
+      "tick": 423845.986513872,
+      "V": 226800,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "L",
+      "utc": "2026-12-31T05:10:44.200+00:00",
+      "tick": 423845.988545525,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "L",
+      "utc": "2026-12-31T05:10:44.203+00:00",
+      "tick": 423845.990854395,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "L",
+      "utc": "2026-12-31T05:11:43.951+00:00",
+      "tick": 423905.739089568
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T05:11:43.954+00:00",
+      "tick": 423905.741809771
+    },
+    {
+      "state": "warmed",
+      "id": "L",
+      "utc": "2026-12-31T05:11:59.021+00:00",
+      "tick": 423920.8089589,
+      "elapsed": 15.063483974023256,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "L_P02_10s_720",
+      "utc": "2026-12-31T05:11:59.030+00:00",
+      "tick": 423920.818072636
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T05:13:05.338+00:00",
+  "completed": [],
+  "init": {
+    "trace": "init_L_1798693827441662936.csv.gz",
+    "sha256": "2a9d9b6fae9981a400aeb2d324121362075bc76ff4f1714dc094191e15186a11",
+    "samples": 905,
+    "mean_gap_ms": 101.15552825879757,
+    "max_gap_ms": 423.23467595269904,
+    "gaps_gt150": 7,
+    "peak_gib": 168.0322265625,
+    "by_gpu_gib": [
+      168.0322265625,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375
+    ],
+    "rss_sum_peak_gib": 72.39986328125,
+    "available_min_gib": 1890.0185546875,
+    "mean_w": 258.4261099447514,
+    "mean_util": 8.358839779005525
+  },
+  "failed": {
+    "trace": "failed_L_1798693827441662936.csv.gz",
+    "sha256": "a035947f05b406f1257a53bad5d90e1b49e4a343336aca0ac51ebd31beb9f24f",
+    "samples": 589,
+    "mean_gap_ms": 112.73111171939658,
+    "max_gap_ms": 3381.5731669892557,
+    "gaps_gt150": 7,
+    "peak_gib": 179.0068359375,
+    "by_gpu_gib": [
+      178.5302734375,
+      179.0068359375,
+      179.0068359375,
+      179.0068359375,
+      179.0068359375,
+      179.0068359375,
+      179.0068359375,
+      178.8505859375
+    ],
+    "rss_sum_peak_gib": 73.281416015625,
+    "available_min_gib": 1889.1708984375,
+    "mean_w": 837.309966893039,
+    "mean_util": 88.866298811545
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "neon_tile.project(",
+      "Protect requires 8 SM103 GPUs",
+      "CUDA out of memory",
+      "torch.OutOfMemoryError",
+      "OutOfMemoryError"
+    ],
+    "oom_request_total_free": [
+      "4.00 GiB",
+      "178.35 GiB",
+      "3.66 GiB"
+    ],
+    "steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frames": [
+      "worker.py:397:main",
+      "worker.py:326:serve",
+      "worker.py:305:generate",
+      "_contextlib.py:124:decorate_context",
+      "__init__.py:321:generate",
+      "measure.py:237:timed",
+      "pipeline.py:199:denoise",
+      "worker.py:81:step",
+      "data_proxy.py:222:forward",
+      "module.py:1779:_wrapped_call_impl",
+      "module.py:1885:_call_impl",
+      "module.py:1833:inner",
+      "magi2.py:555:forward",
+      "module.py:1790:_call_impl",
+      "dit.py:194:forward",
+      "dit.py:182:compute",
+      "magi2.py:421:forward",
+      "neon_long.py:84:candidate",
+      "worker.py:55:wrapped",
+      "neon_long.py:108:run",
+      "neon_long.py:21:tiled_experts",
+      "neon_tile.py:72:project",
+      "__init__.py:362:wrapper",
+      "run.py:990:main",
+      "run.py:981:run",
+      "api.py:170:__call__",
+      "api.py:317:launch_agent"
+    ]
+  }
+}

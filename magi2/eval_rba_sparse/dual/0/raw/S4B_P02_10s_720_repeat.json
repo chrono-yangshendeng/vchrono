@@ -1,0 +1,206 @@
+{
+  "id": "S4B_P02_10s_720_repeat",
+  "group": "S4B",
+  "scene": "P02",
+  "seconds": 10,
+  "size": 720,
+  "fps": 25,
+  "seed": 42,
+  "steps": 16,
+  "input": "P02_10",
+  "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+  "panel": false,
+  "repeat_of": "S4B_P02_10s_720",
+  "run": "S4B_1798716919378013133",
+  "utc": "2026-12-31T11:55:13.454+00:00",
+  "tick": [
+    447968.368292201,
+    448114.156335987
+  ],
+  "e2e_s": 145.7880437859567,
+  "fps_generated": 1.7148182629231612,
+  "stages": {
+    "Magi2BaseReferenceStage": 0.0006,
+    "Magi2BaseTextEncodingStage": 4.626,
+    "Magi2BasePreparationStage": 0.0829,
+    "Magi2BaseDenoisingStage": 138.7895,
+    "Magi2BaseDecodingStage": 0.4218
+  },
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "10.000000",
+      "nb_frames": "250",
+      "nb_read_frames": "250"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "10.007800",
+      "nb_frames": "432",
+      "nb_read_frames": "431"
+    },
+    "bytes": 6775092,
+    "sha256": "9c367212959cadf80bd07bf620c0d771f9c7189eb1b4317c9e3f2f52590ad6b9",
+    "crf": 18.0,
+    "bframes": 3
+  },
+  "evidence": {
+    "stage_clock": "SGLang native finished-in seconds",
+    "native_seconds": {
+      "Magi2BaseReferenceStage": "0.0006",
+      "Magi2BaseTextEncodingStage": "4.6260",
+      "Magi2BasePreparationStage": "0.0829",
+      "Magi2BaseDenoisingStage": "138.7895",
+      "Magi2BaseDecodingStage": "0.4218"
+    },
+    "scm": [],
+    "sol_active": [],
+    "sol_fallback": [],
+    "stage_ranks": {
+      "Magi2BaseReferenceStage": {
+        "0": 0.000377664,
+        "2": 0.000968735993,
+        "1": 0.000604575992,
+        "3": 0.000597728014
+      },
+      "Magi2BaseTextEncodingStage": {
+        "2": 4.625337402344,
+        "3": 4.625336914062,
+        "0": 4.62521484375,
+        "1": 4.625380859375
+      },
+      "Magi2BasePreparationStage": {
+        "3": 0.07823212432900001,
+        "2": 0.081730140686,
+        "0": 0.082506492615,
+        "1": 0.08350985717800001
+      },
+      "Magi2BaseDenoisingStage": {
+        "2": 138.78915625,
+        "0": 138.789109375,
+        "1": 138.788921875,
+        "3": 138.78909375
+      },
+      "Magi2BaseDecodingStage": {
+        "2": 0.41839895629900004,
+        "3": 0.41840423584,
+        "1": 0.418494750977,
+        "0": 0.421536529541
+      }
+    },
+    "sol_by_step": {
+      "2": [
+        0,
+        0,
+        0,
+        40,
+        40,
+        40,
+        40,
+        40,
+        4,
+        40,
+        4,
+        4,
+        40,
+        4,
+        4,
+        40
+      ],
+      "0": [
+        0,
+        0,
+        0,
+        40,
+        40,
+        40,
+        40,
+        40,
+        4,
+        40,
+        4,
+        4,
+        40,
+        4,
+        4,
+        40
+      ],
+      "1": [
+        0,
+        0,
+        0,
+        40,
+        40,
+        40,
+        40,
+        40,
+        4,
+        40,
+        4,
+        4,
+        40,
+        4,
+        4,
+        40
+      ],
+      "3": [
+        0,
+        0,
+        0,
+        40,
+        40,
+        40,
+        40,
+        40,
+        4,
+        40,
+        4,
+        4,
+        40,
+        4,
+        4,
+        40
+      ]
+    },
+    "resident": 40,
+    "session_markers": {
+      "scm": [
+        "11 compute steps, 5 cache steps, policy=static"
+      ],
+      "sol_active": [
+        "cute_sm100"
+      ],
+      "sol_fallback": []
+    }
+  },
+  "boundary": "loopback POST to completed; no download",
+  "nvml": {
+    "trace": "S4B_P02_10s_720_repeat.csv.gz",
+    "sha256": "bee475fdf2eec3fd0bedb26339730e8e9a528eb1beea783e6b92a542a390e6b2",
+    "samples": 1458,
+    "mean_gap_ms": 100.00000017846621,
+    "max_gap_ms": 100.45572399394587,
+    "gaps_gt150": 0,
+    "peak_gib": 163.2333984375,
+    "by_gpu_gib": [
+      163.2333984375,
+      158.4248046875,
+      158.4248046875,
+      160.9580078125
+    ],
+    "rss_sum_peak_gib": 80.4089453125,
+    "available_min_gib": 1812.2685546875,
+    "mean_w": 916.5684573045266,
+    "mean_util": 95.29938271604938
+  }
+}

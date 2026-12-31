@@ -1,0 +1,19 @@
+{
+  "rank": 5,
+  "n": 227824,
+  "seed": 47,
+  "layer": 2,
+  "elements": 1866334208,
+  "routing": "synthetic top8; expert 0 boosted 1.1",
+  "ids_sha": "d1df010600d3dd538e8a56f0ec242b733dda9533b69fd1723f6e91f678419576",
+  "different_bf16": 0,
+  "whole_bytes": 22381450752,
+  "tiled_bytes": 12823518208,
+  "direct": {
+    "rows": 343240,
+    "elements": 351477760,
+    "different_bf16": 0,
+    "extra_32k_bytes": 3295529984,
+    "extra_64k_bytes": 5919067136
+  }
+}

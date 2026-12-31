@@ -1,0 +1,98 @@
+{
+  "run": "S4B_1798724903487541849",
+  "profile": {
+    "engine": "sglang",
+    "n": 4,
+    "precision": "nvfp4_cost",
+    "resident": 32,
+    "sol": true,
+    "scm": "magi2_s5",
+    "trim_before_decode": true
+  },
+  "started": "2026-12-31T13:48:23.514+00:00",
+  "jobs": [
+    "S4B_P02_15s_720",
+    "S4B_P02_15s_720_repeat"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "afaf1925cff2fb4cbe4dcfe128d3f1674cc7b91fd3e467889ff3a3388fe7ee02",
+    "omni.py": "38b9e49a9d93c0d898a776b7e03818931ca240dec7dac00e6a5a656f340f7da6",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "8dbc4edc5fe4a1f409122297da6273109a81eb99f7dfd6009effa92ec1ca0aea",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "97b918f426aaa9438199267cef99db3f78be20265515002f883551659947c141",
+    "export.py": "a7516d0ee590d0182f93e188f54d28951ceb641748f80a5257f8b9d3cc6072bb",
+    "worker.py": "53c02ab4694b8b9db727193444b17b7cdf2d02614ddd67b0a5a198384679d11c"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "S4B",
+      "utc": "2026-12-31T13:48:26.544+00:00",
+      "tick": 454908.332177245
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T13:48:59.507+00:00",
+  "completed": [],
+  "init": {
+    "trace": "init_S4B_1798724903487541849.csv.gz",
+    "sha256": "3374f06935c511aace72c83c99f28d8fae0db729af88dcb812a253853030c880",
+    "samples": 356,
+    "mean_gap_ms": 101.28882053508227,
+    "max_gap_ms": 241.0619059810415,
+    "gaps_gt150": 4,
+    "peak_gib": 3.1279296875,
+    "by_gpu_gib": [
+      3.1279296875,
+      3.1279296875,
+      3.1279296875,
+      3.1279296875
+    ],
+    "rss_sum_peak_gib": 10.17900390625,
+    "available_min_gib": 1953.9736328125,
+    "mean_w": 216.04638834269662,
+    "mean_util": 0.06671348314606741
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "cache_dit",
+      "ValueError",
+      "RuntimeError"
+    ],
+    "oom_request_total_free": null,
+    "steps": [],
+    "frames": [
+      "process.py:314:_bootstrap",
+      "process.py:108:run",
+      "worker_bootstrap.py:173:bootstrap_scheduler_process",
+      "gpu_worker.py:2856:run_scheduler_process",
+      "scheduler.py:225:__init__",
+      "gpu_worker.py:346:__init__",
+      "gpu_worker.py:590:init_device_and_model",
+      "__init__.py:74:build_pipeline",
+      "composed_pipeline_base.py:201:__init__",
+      "composed_pipeline_base.py:760:load_modules",
+      "component_loader.py:1038:load_component",
+      "component_loader.py:391:load",
+      "magi2_loader.py:3208:load_customized",
+      "server_args.py:2166:require_component_resident",
+      "main.py:48:main",
+      "serve.py:73:cmd",
+      "serve.py:57:execute_serve_cmd",
+      "launch_server.py:777:dispatch_launch",
+      "launch_server.py:275:launch_server",
+      "launch_server.py:227:_start_scheduler_processes",
+      "sg.py:300:main"
+    ]
+  }
+}

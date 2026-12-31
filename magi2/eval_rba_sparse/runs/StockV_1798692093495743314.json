@@ -1,0 +1,156 @@
+{
+  "run": "StockV_1798692093495743314",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "upstream",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "dense",
+      "sparse_mode": "off",
+      "b300_fa4_rebalance": "v5"
+    }
+  },
+  "started": "2026-12-31T04:41:33.496+00:00",
+  "jobs": [
+    "StockV_P02_5s_720"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "13bcd5d6c32d3ad441a963a7a3656b8577f83945ea4c462ad16e09daaf55c173",
+    "check_tile.py": "6a6182a1a9fee8448f1bc9be9bdef6ae30660155bb59fd31f487859cc9c7b182",
+    "replicas.py": "ef1e28eb53d3f6b9a664a5532c5d6852a3601acbabc87a3fd06f86d92da5d847",
+    "run.py": "31d369b4f09f377763bf9ee0d3a7a5279047cf7eee6c857a415b27c40fd89941",
+    "measure.py": "e1e1a85d7391a8325eb54b82cfd22e3b432d822acd8e7beae1c404041fe77141",
+    "export.py": "eba8a80a660825c336d786f1b1e020e2bc8f8be0c0ebaab48c8e2a4ab6c46fe0",
+    "worker.py": "06c2f3dab9316e216d8eb3908af445e55fafecd448a4891a058aefbed0c8a060"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "StockV",
+      "utc": "2026-12-31T04:41:47.568+00:00",
+      "tick": 422109.3560985,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "StockV",
+      "utc": "2026-12-31T04:41:49.931+00:00",
+      "tick": 422111.719012677,
+      "V": 115200,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "StockV",
+      "utc": "2026-12-31T04:41:49.934+00:00",
+      "tick": 422111.721891689,
+      "V": 226800,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "StockV",
+      "utc": "2026-12-31T04:41:49.936+00:00",
+      "tick": 422111.723897443,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "StockV",
+      "utc": "2026-12-31T04:41:49.938+00:00",
+      "tick": 422111.726615556,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "StockV",
+      "utc": "2026-12-31T04:42:48.409+00:00",
+      "tick": 422170.196892878
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T04:42:48.411+00:00",
+      "tick": 422170.199680821
+    },
+    {
+      "state": "warmed",
+      "id": "StockV",
+      "utc": "2026-12-31T04:43:04.600+00:00",
+      "tick": 422186.387759593,
+      "elapsed": 16.184316986997146,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "StockV_P02_5s_720",
+      "utc": "2026-12-31T04:43:04.609+00:00",
+      "tick": 422186.397438761
+    },
+    {
+      "state": "saved",
+      "id": "StockV_P02_5s_720",
+      "utc": "2026-12-31T04:44:08.731+00:00",
+      "tick": 422250.519092171,
+      "seconds": 62.744,
+      "frames": "126"
+    }
+  ],
+  "exit": 0,
+  "finished": "2026-12-31T04:44:21.616+00:00",
+  "completed": [
+    "StockV_P02_5s_720"
+  ],
+  "init": {
+    "trace": "init_StockV_1798692093495743314.csv.gz",
+    "sha256": "8f8c9baa370f9e53941584bea58ecf878048b1b0838e5d84196ae9bf025217f6",
+    "samples": 894,
+    "mean_gap_ms": 102.01752272904886,
+    "max_gap_ms": 303.0847199843265,
+    "gaps_gt150": 15,
+    "peak_gib": 167.8896484375,
+    "by_gpu_gib": [
+      167.8896484375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375,
+      159.1318359375
+    ],
+    "rss_sum_peak_gib": 72.728779296875,
+    "available_min_gib": 1889.5576171875,
+    "mean_w": 260.9669643456376,
+    "mean_util": 8.891498881431767
+  },
+  "idle": true
+}

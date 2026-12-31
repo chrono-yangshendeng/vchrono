@@ -1,0 +1,236 @@
+{
+  "run": "V_1798698175148275135",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "sm100",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "dense",
+      "sparse_mode": "off",
+      "b300_fa4_rebalance": "v5"
+    }
+  },
+  "started": "2026-12-31T06:22:55.202+00:00",
+  "jobs": [
+    "V_P02_2s_720_prime",
+    "V_P02_2s_720_repeat",
+    "V_P02_10s_540_prime",
+    "V_P02_10s_540_repeat",
+    "V_P02_15s_720_prime",
+    "V_P02_15s_720_repeat"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "fed60f5b4bacffb5322239548721f54b478a49335b85e9d60e5dc8cc1e7d2332",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "93602739490d2c563c8329cbd13385f5614cc3fe6fb38b754f80848b0885a253",
+    "export.py": "fd48d852cfffa8cbd8b262b4dee93d2d85170d195dc73e95003c6b7533702063",
+    "worker.py": "3453808506f9fd44b6a18b75b3e7db55f7094da39b037a82f764f6e8af92d08b"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "V",
+      "utc": "2026-12-31T06:23:11.616+00:00",
+      "tick": 428193.404005372,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "V",
+      "utc": "2026-12-31T06:23:13.994+00:00",
+      "tick": 428195.782657866,
+      "V": 115200,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "V",
+      "utc": "2026-12-31T06:23:13.998+00:00",
+      "tick": 428195.785683334,
+      "V": 226800,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "V",
+      "utc": "2026-12-31T06:23:14.000+00:00",
+      "tick": 428195.787876421,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "V",
+      "utc": "2026-12-31T06:23:14.002+00:00",
+      "tick": 428195.790318161,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "V",
+      "utc": "2026-12-31T06:24:15.157+00:00",
+      "tick": 428256.945368509
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T06:24:15.160+00:00",
+      "tick": 428256.948190918
+    },
+    {
+      "state": "warmed",
+      "id": "V",
+      "utc": "2026-12-31T06:24:30.633+00:00",
+      "tick": 428272.421579939,
+      "elapsed": 15.46962548198644,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "V_P02_2s_720_prime",
+      "utc": "2026-12-31T06:24:30.643+00:00",
+      "tick": 428272.431077704
+    },
+    {
+      "state": "saved",
+      "id": "V_P02_2s_720_prime",
+      "utc": "2026-12-31T06:24:47.420+00:00",
+      "tick": 428289.208243782,
+      "seconds": 16.267,
+      "frames": "50"
+    },
+    {
+      "state": "timing",
+      "id": "V_P02_2s_720_repeat",
+      "utc": "2026-12-31T06:24:47.431+00:00",
+      "tick": 428289.219484287
+    },
+    {
+      "state": "saved",
+      "id": "V_P02_2s_720_repeat",
+      "utc": "2026-12-31T06:25:04.074+00:00",
+      "tick": 428305.862276292,
+      "seconds": 16.234,
+      "frames": "50"
+    },
+    {
+      "state": "timing",
+      "id": "V_P02_10s_540_prime",
+      "utc": "2026-12-31T06:25:04.084+00:00",
+      "tick": 428305.871815969
+    },
+    {
+      "state": "saved",
+      "id": "V_P02_10s_540_prime",
+      "utc": "2026-12-31T06:25:27.500+00:00",
+      "tick": 428329.288660085,
+      "seconds": 22.662,
+      "frames": "125"
+    },
+    {
+      "state": "timing",
+      "id": "V_P02_10s_540_repeat",
+      "utc": "2026-12-31T06:25:27.514+00:00",
+      "tick": 428329.301694306
+    },
+    {
+      "state": "saved",
+      "id": "V_P02_10s_540_repeat",
+      "utc": "2026-12-31T06:25:49.102+00:00",
+      "tick": 428350.890092996,
+      "seconds": 20.962,
+      "frames": "125"
+    },
+    {
+      "state": "timing",
+      "id": "V_P02_15s_720_prime",
+      "utc": "2026-12-31T06:25:49.113+00:00",
+      "tick": 428350.900921736
+    },
+    {
+      "state": "saved",
+      "id": "V_P02_15s_720_prime",
+      "utc": "2026-12-31T06:32:41.293+00:00",
+      "tick": 428763.081194332,
+      "seconds": 407.216,
+      "frames": "378"
+    },
+    {
+      "state": "timing",
+      "id": "V_P02_15s_720_repeat",
+      "utc": "2026-12-31T06:32:41.347+00:00",
+      "tick": 428763.134865369
+    },
+    {
+      "state": "saved",
+      "id": "V_P02_15s_720_repeat",
+      "utc": "2026-12-31T06:39:31.133+00:00",
+      "tick": 429172.920712739,
+      "seconds": 406.973,
+      "frames": "378"
+    }
+  ],
+  "exit": 0,
+  "finished": "2026-12-31T06:39:44.899+00:00",
+  "completed": [
+    "V_P02_10s_540_prime",
+    "V_P02_10s_540_repeat",
+    "V_P02_15s_720_prime",
+    "V_P02_15s_720_repeat",
+    "V_P02_2s_720_prime",
+    "V_P02_2s_720_repeat"
+  ],
+  "init": {
+    "trace": "init_V_1798698175148275135.csv.gz",
+    "sha256": "8636394093edc4bff7a0295178c68c46186835a4c0f0a542da2d61002673ef35",
+    "samples": 936,
+    "mean_gap_ms": 102.02895782783348,
+    "max_gap_ms": 319.36823099385947,
+    "gaps_gt150": 14,
+    "peak_gib": 168.0400390625,
+    "by_gpu_gib": [
+      168.0400390625,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375
+    ],
+    "rss_sum_peak_gib": 72.3804296875,
+    "available_min_gib": 1889.9990234375,
+    "mean_w": 258.684344417735,
+    "mean_util": 8.112313034188034
+  },
+  "idle": true
+}

@@ -1,0 +1,148 @@
+{
+  "run": "Stock_1798684423353527125",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "upstream",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "agy_hybrid",
+      "sparse_mode": "auto",
+      "b300_fa4_rebalance": "v5"
+    }
+  },
+  "started": "2026-12-31T02:33:43.405+00:00",
+  "jobs": [
+    "Stock_P02_5s_720",
+    "Stock_P02_10s_720"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "._worker.py": "3a71c6e88cf7103d4c2984c7e7165fa21d341d066afcdfec77ddaacab99d39b1",
+    "worker.py": "b768817a13a831749b10a6b512e715a9c9072dee6c2771e2c22c5f67dd791a5b",
+    "._run.py": "3a71c6e88cf7103d4c2984c7e7165fa21d341d066afcdfec77ddaacab99d39b1",
+    "run.py": "427f3096a9aa143064507582326e5f3f777dca5b622f866f2dfcded6e5be327c",
+    "._port.py": "3a71c6e88cf7103d4c2984c7e7165fa21d341d066afcdfec77ddaacab99d39b1",
+    "port.py": "bc0849f8f6ca73a003fc47566a13e24f7959f25bb8eb4924512dafbde3ec6468",
+    "._measure.py": "3a71c6e88cf7103d4c2984c7e7165fa21d341d066afcdfec77ddaacab99d39b1",
+    "measure.py": "e1e1a85d7391a8325eb54b82cfd22e3b432d822acd8e7beae1c404041fe77141"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "Stock",
+      "utc": "2026-12-31T02:33:55.389+00:00",
+      "tick": 139513.135427315,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "Stock",
+      "utc": "2026-12-31T02:33:57.924+00:00",
+      "tick": 139515.669744512,
+      "V": 115200,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "Stock",
+      "utc": "2026-12-31T02:33:57.927+00:00",
+      "tick": 139515.672587845,
+      "V": 226800,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "Stock",
+      "utc": "2026-12-31T02:33:57.929+00:00",
+      "tick": 139515.674789197,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "loaded",
+      "id": "Stock",
+      "utc": "2026-12-31T02:35:05.326+00:00",
+      "tick": 139583.071711515
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T02:35:05.329+00:00",
+      "tick": 139583.074580694
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T02:35:16.915+00:00",
+  "completed": [],
+  "init": {
+    "trace": "init_Stock_1798684423353527125.csv.gz",
+    "sha256": "de6a97f864a735a1231f97e9b41b128addb4b4716b1410d1a771a1da9301675a",
+    "samples": 892,
+    "mean_gap_ms": 104.92281325254355,
+    "max_gap_ms": 1075.032695021946,
+    "gaps_gt150": 10,
+    "peak_gib": 178.9912109375,
+    "by_gpu_gib": [
+      178.9912109375,
+      152.7880859375,
+      152.7314453125,
+      152.7490234375,
+      152.8447265625,
+      152.7275390625,
+      152.7080078125,
+      152.8017578125
+    ],
+    "rss_sum_peak_gib": 62.233798828125,
+    "available_min_gib": 1948.0498046875,
+    "mean_w": 243.36557819506726,
+    "mean_util": 15.272281390134529
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "self.peer_weights.restore()",
+      "Protect requires 8 SM103 GPUs",
+      "CUDA out of memory",
+      "torch.OutOfMemoryError",
+      "OutOfMemoryError"
+    ],
+    "oom_request_total_free": [
+      "170.00 MiB",
+      "178.35 GiB",
+      "71.75 MiB"
+    ],
+    "steps": [],
+    "frames": [
+      "worker.py:325:main",
+      "worker.py:261:serve",
+      "worker.py:243:generate",
+      "_contextlib.py:124:decorate_context",
+      "__init__.py:253:generate",
+      "__init__.py:205:_generate_dense",
+      "pipeline.py:312:generate",
+      "peer_weights.py:49:restore",
+      "__init__.py:362:wrapper",
+      "run.py:990:main",
+      "run.py:981:run",
+      "api.py:170:__call__",
+      "api.py:317:launch_agent"
+    ]
+  }
+}

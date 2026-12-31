@@ -1,0 +1,231 @@
+{
+  "id": "ONS_P02_10s_720_repeat",
+  "group": "ONS",
+  "scene": "P02",
+  "seconds": 10,
+  "size": 720,
+  "fps": 25,
+  "seed": 42,
+  "steps": 16,
+  "input": "P02_10",
+  "prompt_sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+  "panel": false,
+  "repeat_of": "ONS_P02_10s_720",
+  "run": "ONS_1798702976641326484",
+  "utc": "2026-12-31T07:50:00.355+00:00",
+  "tick": [
+    433308.574011232,
+    433400.20156439
+  ],
+  "e2e_s": 91.62755315797403,
+  "fps_generated": 2.728436931727052,
+  "stages": {
+    "encode_s": 1.2355484619140624,
+    "denoise_s": 86.515265625,
+    "decode_s": 2.2571318359375,
+    "pipeline_s": 90.01127117400756,
+    "mux_s": 1.6162819839664735
+  },
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "10.000000",
+      "nb_frames": "250",
+      "nb_read_frames": "250"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "9.984580",
+      "nb_frames": "431",
+      "nb_read_frames": "430"
+    },
+    "bytes": 6926675,
+    "sha256": "a9f7b4a810b84538460adf7d73d7f76936504f5bcca288cb39bc6f63afb8768b",
+    "crf": 18.0,
+    "bframes": 0
+  },
+  "evidence": {
+    "ranks": [
+      {
+        "alloc_gib": 80.62969827651978,
+        "reserved_gib": 81.3046875,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.2355484619140624,
+          "denoise_s": 86.515265625,
+          "decode_s": 2.2571318359375
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.62969827651978,
+        "reserved_gib": 81.36328125,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.3352164306640626,
+          "denoise_s": 86.4153828125,
+          "decode_s": 2.257181640625
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.62969827651978,
+        "reserved_gib": 81.265625,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.3352669677734375,
+          "denoise_s": 86.4153671875,
+          "decode_s": 2.257218505859375
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.62969827651978,
+        "reserved_gib": 81.3046875,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.335450439453125,
+          "denoise_s": 86.415296875,
+          "decode_s": 2.25718408203125
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.62969827651978,
+        "reserved_gib": 81.28515625,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.3343887939453125,
+          "denoise_s": 86.4162109375,
+          "decode_s": 2.257102783203125
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.62969827651978,
+        "reserved_gib": 81.265625,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.3472152099609376,
+          "denoise_s": 86.403546875,
+          "decode_s": 2.25708984375
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.62969827651978,
+        "reserved_gib": 81.3046875,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.4806431884765625,
+          "denoise_s": 86.2700390625,
+          "decode_s": 2.257112548828125
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 79.131094455719,
+        "reserved_gib": 81.109375,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.4810023193359374,
+          "denoise_s": 86.269796875,
+          "decode_s": 2.2571298828125
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      }
+    ],
+    "rgb_sha256": "979c1ab6315f80c6e87fc4bbd8bac85a774428950a268bdf137c395f2356c4f4",
+    "pcm_sha256": "59cefc52647e3d3fd24e60f2cb5271fdc1160ff40d3478f89777c9b4ca6060c6",
+    "velocity_hashes": []
+  },
+  "nvml": {
+    "trace": "ONS_P02_10s_720_repeat.csv.gz",
+    "sha256": "0595c293c8421ffb04ae048380e9ff3e60004e7354605dfab635880847711eb5",
+    "samples": 915,
+    "mean_gap_ms": 100.11023285997933,
+    "max_gap_ms": 200.74846100760624,
+    "gaps_gt150": 1,
+    "peak_gib": 88.2451171875,
+    "by_gpu_gib": [
+      88.2451171875,
+      86.1552734375,
+      86.0576171875,
+      86.0966796875,
+      86.0771484375,
+      86.0576171875,
+      86.0966796875,
+      85.9013671875
+    ],
+    "rss_sum_peak_gib": 179.713583984375,
+    "available_min_gib": 1777.9091796875,
+    "mean_w": 901.4850784153006,
+    "mean_util": 96.14385245901639
+  }
+}

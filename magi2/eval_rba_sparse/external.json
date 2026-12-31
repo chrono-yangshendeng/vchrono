@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "rba": "https://ai4ai-for-anything.github.io/blog/magi-2/",
+    "rba_readme": "https://github.com/DAGroup-PKU/RBA-MAGI-2/blob/8745c3ca7bc9d9e8e7beca6e0e802b53a0c9f77e/README.md#1-nvidia-b300-8-gpu-agy-hybrid-shardedkv--sparseengine-protect104--agy-v5-fa4-rebalance",
+    "omni": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+    "sg": "https://github.com/sgl-project/sglang/blob/4775d5672993396156efed5e87f1d007e8715b3a/docs/cookbook/diffusion/SandAI/MAGI-2.mdx#6-check-speed-and-quality",
+    "sg_blog": "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support"
+  },
+  "notes": {
+    "rba": "8× B300, 雾中桦林，三次中位。条件编码 + 去噪 + 解码回传，未证实含 MP4。不能把此处的 203.22 GiB 换成新版 README 的 173.44。",
+    "rba_readme": "上游独立内存对照：203.53 → 173.44 GiB；v5 Dense 250 帧 120.37 → 117.72 s。未给出与博客同口径的封装计时。",
+    "omni": "8× B300，咖啡馆开发版权重，预热两步后一次离线，排除 MP4；显存取最高 PyTorch allocated。",
+    "sg": "SGLang 团队公开的是 4× B300（机场，3cd23d8b；BF16 部分常驻，FP8 + S5），计至解码，不含 HTTP、封装。8× B300 的 29.26 s 仅来自 RBA 报告的独立去噪对照。"
+  },
+  "points": [
+    {"source":"rba","label":"RBA S8 + Protect104","n":8,"seconds":10,"frames":250,"time":65.963,"peak":203.22,"boundary":"pipeline","denoise":56.945,"condition":7.917,"decode":1.106},
+    {"source":"omni","label":"Omni Native BF16","n":8,"seconds":10,"frames":250,"time":116.05,"peak":166.98,"boundary":"pipeline"},
+    {"source":"omni","label":"Omni FI BF16","n":8,"seconds":10,"frames":250,"time":113.36,"peak":173.42,"boundary":"pipeline"},
+    {"source":"omni","label":"Omni FI MXFP8","n":8,"seconds":10,"frames":250,"time":114.15,"peak":114.73,"boundary":"pipeline"},
+    {"source":"omni","label":"Omni FI NVFP4","n":8,"seconds":10,"frames":250,"time":111.58,"peak":89.41,"boundary":"pipeline"},
+    {"source":"sg","label":"SGLang BF16","n":4,"seconds":10,"frames":250,"time":229.79,"peak":214.75,"boundary":"pipeline"},
+    {"source":"sg","label":"SGLang FP8 + S5","n":4,"seconds":10,"frames":250,"time":153.47,"peak":192.39,"boundary":"pipeline"},
+    {"source":"sg","label":"SGLang FP8 D3 + S5","n":4,"seconds":10,"frames":250,"time":122.57,"peak":192.39,"boundary":"pipeline"},
+    {"source":"rba","label":"RBA BF16","n":8,"seconds":5,"frames":126,"time":38.80,"peak":null,"boundary":"denoise_only"},
+    {"source":"rba","label":"RBA paired dense","n":8,"seconds":4,"frames":102,"time":28.82,"peak":null,"boundary":"denoise_only"},
+    {"source":"rba","label":"SGLang measured by RBA","n":8,"seconds":4,"frames":102,"time":29.26,"peak":null,"boundary":"denoise_only"}
+  ]
+}

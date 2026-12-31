@@ -1,0 +1,402 @@
+{
+  "run": "O_1798695802398094829",
+  "profile": {
+    "engine": "omni",
+    "n": 8,
+    "precision": "bf16",
+    "quantization": null,
+    "moe_backend": "flashinfer_cutedsl",
+    "sol": false
+  },
+  "started": "2026-12-31T05:43:22.452+00:00",
+  "jobs": [
+    "O_P02_5s_720",
+    "O_P02_5s_720_repeat",
+    "O_P02_10s_720",
+    "O_P02_10s_720_repeat",
+    "O_P03_5s_720",
+    "O_P04_5s_720",
+    "O_P05_5s_720",
+    "O_P07_5s_720",
+    "O_P08_5s_720",
+    "O_P09_5s_720",
+    "O_P10_5s_720",
+    "O_P05_10s_720",
+    "O_P10_10s_720",
+    "O_WOK_10s_720",
+    "O_P02_15s_720",
+    "O_P02_15s_720_repeat"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "fed60f5b4bacffb5322239548721f54b478a49335b85e9d60e5dc8cc1e7d2332",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "93602739490d2c563c8329cbd13385f5614cc3fe6fb38b754f80848b0885a253",
+    "export.py": "fd48d852cfffa8cbd8b262b4dee93d2d85170d195dc73e95003c6b7533702063",
+    "worker.py": "3453808506f9fd44b6a18b75b3e7db55f7094da39b037a82f764f6e8af92d08b"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "O",
+      "utc": "2026-12-31T05:43:35.339+00:00",
+      "tick": 425817.127343072,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "loaded",
+      "id": "O",
+      "utc": "2026-12-31T05:45:46.452+00:00",
+      "tick": 425948.239935629
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T05:45:46.502+00:00",
+      "tick": 425948.290667324
+    },
+    {
+      "state": "warmed",
+      "id": "O",
+      "utc": "2026-12-31T05:46:10.584+00:00",
+      "tick": 425972.372173528,
+      "elapsed": 24.07767943199724,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "O_P02_5s_720",
+      "utc": "2026-12-31T05:46:10.587+00:00",
+      "tick": 425972.375312589
+    },
+    {
+      "state": "saved",
+      "id": "O_P02_5s_720",
+      "utc": "2026-12-31T05:46:59.099+00:00",
+      "tick": 426020.887188997,
+      "seconds": 47.47,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "O_P02_5s_720_repeat",
+      "utc": "2026-12-31T05:46:59.102+00:00",
+      "tick": 426020.889731739
+    },
+    {
+      "state": "saved",
+      "id": "O_P02_5s_720_repeat",
+      "utc": "2026-12-31T05:47:46.526+00:00",
+      "tick": 426068.313782563,
+      "seconds": 46.414,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "O_P02_10s_720",
+      "utc": "2026-12-31T05:47:46.528+00:00",
+      "tick": 426068.316196892
+    },
+    {
+      "state": "saved",
+      "id": "O_P02_10s_720",
+      "utc": "2026-12-31T05:50:09.547+00:00",
+      "tick": 426211.334898104,
+      "seconds": 141.059,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "O_P02_10s_720_repeat",
+      "utc": "2026-12-31T05:50:09.549+00:00",
+      "tick": 426211.337102421
+    },
+    {
+      "state": "saved",
+      "id": "O_P02_10s_720_repeat",
+      "utc": "2026-12-31T05:52:30.915+00:00",
+      "tick": 426352.703258494,
+      "seconds": 139.34,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "O_P03_5s_720",
+      "utc": "2026-12-31T05:52:30.918+00:00",
+      "tick": 426352.705906106
+    },
+    {
+      "state": "saved",
+      "id": "O_P03_5s_720",
+      "utc": "2026-12-31T05:53:17.542+00:00",
+      "tick": 426399.329856209,
+      "seconds": 45.767,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "O_P04_5s_720",
+      "utc": "2026-12-31T05:53:17.544+00:00",
+      "tick": 426399.332540558
+    },
+    {
+      "state": "saved",
+      "id": "O_P04_5s_720",
+      "utc": "2026-12-31T05:54:04.715+00:00",
+      "tick": 426446.503536055,
+      "seconds": 46.23,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "O_P05_5s_720",
+      "utc": "2026-12-31T05:54:04.718+00:00",
+      "tick": 426446.506014526
+    },
+    {
+      "state": "saved",
+      "id": "O_P05_5s_720",
+      "utc": "2026-12-31T05:54:53.402+00:00",
+      "tick": 426495.190378021,
+      "seconds": 47.785,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "O_P07_5s_720",
+      "utc": "2026-12-31T05:54:53.404+00:00",
+      "tick": 426495.19267682
+    },
+    {
+      "state": "saved",
+      "id": "O_P07_5s_720",
+      "utc": "2026-12-31T05:55:40.132+00:00",
+      "tick": 426541.920608636,
+      "seconds": 45.869,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "O_P08_5s_720",
+      "utc": "2026-12-31T05:55:40.135+00:00",
+      "tick": 426541.922894144
+    },
+    {
+      "state": "saved",
+      "id": "O_P08_5s_720",
+      "utc": "2026-12-31T05:56:26.848+00:00",
+      "tick": 426588.635879553,
+      "seconds": 45.907,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "O_P09_5s_720",
+      "utc": "2026-12-31T05:56:26.850+00:00",
+      "tick": 426588.638261955
+    },
+    {
+      "state": "saved",
+      "id": "O_P09_5s_720",
+      "utc": "2026-12-31T05:57:13.575+00:00",
+      "tick": 426635.362761561,
+      "seconds": 45.896,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "O_P10_5s_720",
+      "utc": "2026-12-31T05:57:13.577+00:00",
+      "tick": 426635.36514374
+    },
+    {
+      "state": "saved",
+      "id": "O_P10_5s_720",
+      "utc": "2026-12-31T05:58:00.386+00:00",
+      "tick": 426682.173693485,
+      "seconds": 45.967,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "O_P05_10s_720",
+      "utc": "2026-12-31T05:58:00.388+00:00",
+      "tick": 426682.176261072
+    },
+    {
+      "state": "saved",
+      "id": "O_P05_10s_720",
+      "utc": "2026-12-31T06:00:21.682+00:00",
+      "tick": 426823.470138526,
+      "seconds": 139.426,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "O_P10_10s_720",
+      "utc": "2026-12-31T06:00:21.685+00:00",
+      "tick": 426823.472831653
+    },
+    {
+      "state": "saved",
+      "id": "O_P10_10s_720",
+      "utc": "2026-12-31T06:02:43.524+00:00",
+      "tick": 426965.312623296,
+      "seconds": 140.186,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "O_WOK_10s_720",
+      "utc": "2026-12-31T06:02:43.527+00:00",
+      "tick": 426965.315528689
+    },
+    {
+      "state": "saved",
+      "id": "O_WOK_10s_720",
+      "utc": "2026-12-31T06:05:06.277+00:00",
+      "tick": 427108.064944641,
+      "seconds": 140.842,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "O_P02_15s_720",
+      "utc": "2026-12-31T06:05:06.280+00:00",
+      "tick": 427108.067938229
+    }
+  ],
+  "exit": 1,
+  "finished": "2026-12-31T06:05:41.881+00:00",
+  "completed": [
+    "O_P02_10s_720",
+    "O_P02_10s_720_repeat",
+    "O_P02_5s_720",
+    "O_P02_5s_720_repeat",
+    "O_P03_5s_720",
+    "O_P04_5s_720",
+    "O_P05_10s_720",
+    "O_P05_5s_720",
+    "O_P07_5s_720",
+    "O_P08_5s_720",
+    "O_P09_5s_720",
+    "O_P10_10s_720",
+    "O_P10_5s_720",
+    "O_WOK_10s_720"
+  ],
+  "init": {
+    "trace": "init_O_1798695802398094829.csv.gz",
+    "sha256": "1330dc58847356e2823449e14d8c39d5b3a66d43ee9992ecba268445dab29484",
+    "samples": 1665,
+    "mean_gap_ms": 101.02301564365217,
+    "max_gap_ms": 320.57664199965075,
+    "gaps_gt150": 13,
+    "peak_gib": 164.1943359375,
+    "by_gpu_gib": [
+      162.3857421875,
+      164.1943359375,
+      155.4658203125,
+      155.4658203125,
+      155.4658203125,
+      155.4658203125,
+      155.4658203125,
+      155.4658203125
+    ],
+    "rss_sum_peak_gib": 897.378857421875,
+    "available_min_gib": 1085.6005859375,
+    "mean_w": 256.70631486486485,
+    "mean_util": 6.817792792792793
+  },
+  "failed": {
+    "trace": "failed_O_1798695802398094829.csv.gz",
+    "sha256": "e141e334ea68f1740618aab092a95bd7a89471573d71366fba713f8ff764d991",
+    "samples": 209,
+    "mean_gap_ms": 170.68613796632584,
+    "max_gap_ms": 9009.386905003339,
+    "gaps_gt150": 3,
+    "peak_gib": 179.0419921875,
+    "by_gpu_gib": [
+      178.5712890625,
+      178.7880859375,
+      178.8857421875,
+      178.7880859375,
+      178.9833984375,
+      179.0419921875,
+      178.7880859375,
+      179.0048828125
+    ],
+    "rss_sum_peak_gib": 178.669794921875,
+    "available_min_gib": 1784.697265625,
+    "mean_w": 294.54553708133966,
+    "mean_util": 28.119617224880383
+  },
+  "idle": true,
+  "failure": {
+    "markers": [
+      "CUDA out of memory",
+      "torch.OutOfMemoryError",
+      "OutOfMemoryError"
+    ],
+    "oom_request_total_free": [
+      "5.30 GiB",
+      "178.35 GiB",
+      "3.42 GiB"
+    ],
+    "steps": [],
+    "frames": [
+      "worker.py:402:main",
+      "worker.py:326:serve",
+      "_contextlib.py:124:decorate_context",
+      "omni.py:135:generate",
+      "module.py:1783:_wrapped_call_impl",
+      "module.py:1794:_call_impl",
+      "pipeline.py:1522:forward",
+      "pipeline.py:1334:_generate",
+      "measure.py:237:timed",
+      "pipeline.py:1213:_denoise",
+      "sampler.py:142:denoise",
+      "sampler.py:115:advance",
+      "data_proxy.py:295:forward",
+      "modeling.py:1614:forward",
+      "modeling.py:158:_run_module",
+      "modeling.py:1510:forward",
+      "modeling.py:1373:forward",
+      "modeling.py:1197:forward",
+      "modeling.py:1140:forward",
+      "modeling.py:980:_local_experts",
+      "module.py:1889:_call_impl",
+      "module.py:1837:inner",
+      "flashinfer_moe.py:65:forward",
+      "api_logging.py:2379:_auto_dump_wrapper",
+      "api.py:523:multi_head_latent_moe",
+      "_sm100.py:382:run_experts_sm100",
+      "__init__.py:380:wrapper",
+      "run.py:1138:main",
+      "run.py:1129:run",
+      "api.py:197:__call__",
+      "api.py:386:launch_agent"
+    ]
+  }
+}

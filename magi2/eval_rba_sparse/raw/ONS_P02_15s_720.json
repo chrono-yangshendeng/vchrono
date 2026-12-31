@@ -1,0 +1,230 @@
+{
+  "id": "ONS_P02_15s_720",
+  "group": "ONS",
+  "scene": "P02",
+  "seconds": 15,
+  "size": 720,
+  "fps": 25,
+  "seed": 42,
+  "steps": 16,
+  "input": "P02_15",
+  "prompt_sha256": "9af0f90c948b32b99a0c010825e380f2f90ca89252ba29f92f6497b0b849ca01",
+  "panel": false,
+  "run": "ONS_1798702976641326484",
+  "utc": "2026-12-31T07:53:20.406+00:00",
+  "tick": [
+    433402.152766151,
+    433599.251003258
+  ],
+  "e2e_s": 197.09823710698402,
+  "fps_generated": 1.917825372506114,
+  "stages": {
+    "encode_s": 1.285030517578125,
+    "denoise_s": 189.81053125,
+    "decode_s": 3.102125,
+    "pipeline_s": 194.20429233601317,
+    "mux_s": 2.8939447709708475
+  },
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "15.120000",
+      "nb_frames": "378",
+      "nb_read_frames": "378"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "15.116190",
+      "nb_frames": "652",
+      "nb_read_frames": "651"
+    },
+    "bytes": 11088570,
+    "sha256": "873d21f2f6ec8203fd06479b79a4a175406539e4422e68d7be6228237f902312",
+    "crf": 18.0,
+    "bframes": 0
+  },
+  "evidence": {
+    "ranks": [
+      {
+        "alloc_gib": 80.85731029510498,
+        "reserved_gib": 83.296875,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.285030517578125,
+          "denoise_s": 189.81053125,
+          "decode_s": 3.102125
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.85731029510498,
+        "reserved_gib": 83.236328125,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.30417626953125,
+          "denoise_s": 189.791203125,
+          "decode_s": 3.10209375
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.85731029510498,
+        "reserved_gib": 83.296875,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.33838330078125,
+          "denoise_s": 189.756375,
+          "decode_s": 3.102063232421875
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.85731029510498,
+        "reserved_gib": 83.296875,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.3380633544921876,
+          "denoise_s": 189.75671875,
+          "decode_s": 3.101990478515625
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.6719160079956,
+        "reserved_gib": 82.787109375,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.33796875,
+          "denoise_s": 189.757453125,
+          "decode_s": 3.101913818359375
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.6719160079956,
+        "reserved_gib": 82.30078125,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.3388363037109374,
+          "denoise_s": 189.75678125,
+          "decode_s": 3.102011474609375
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.6719160079956,
+        "reserved_gib": 82.787109375,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.3409266357421874,
+          "denoise_s": 189.7553125,
+          "decode_s": 3.10206201171875
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 80.6719160079956,
+        "reserved_gib": 85.033203125,
+        "calls": {
+          "sol": 640,
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.339005859375,
+          "denoise_s": 189.756203125,
+          "decode_s": 3.102146484375
+        },
+        "banks": 36,
+        "precision": "nvfp4",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      }
+    ],
+    "rgb_sha256": "a4a5b1d7bf27e05f3b5383231bc42925910046eaf182ed93e2384dd89f243032",
+    "pcm_sha256": "55b821b8bbb7d6984f23d19d3ae290e0b1acc97bebc865a8e6c2f11b99d66c38",
+    "velocity_hashes": []
+  },
+  "nvml": {
+    "trace": "ONS_P02_15s_720.csv.gz",
+    "sha256": "5323b217b9aca008fd96421b24455b7d86be168e5ed41b7def379f5606c825a4",
+    "samples": 1971,
+    "mean_gap_ms": 99.99999386243059,
+    "max_gap_ms": 100.23017396451905,
+    "gaps_gt150": 0,
+    "peak_gib": 90.5107421875,
+    "by_gpu_gib": [
+      90.5107421875,
+      88.3017578125,
+      88.3623046875,
+      88.3623046875,
+      87.8525390625,
+      87.3662109375,
+      87.8525390625,
+      90.0986328125
+    ],
+    "rss_sum_peak_gib": 180.169365234375,
+    "available_min_gib": 1777.4189453125,
+    "mean_w": 887.0877590055809,
+    "mean_util": 95.19304921359716
+  }
+}

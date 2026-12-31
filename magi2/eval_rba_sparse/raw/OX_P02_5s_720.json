@@ -1,0 +1,222 @@
+{
+  "id": "OX_P02_5s_720",
+  "group": "OX",
+  "scene": "P02",
+  "seconds": 5,
+  "size": 720,
+  "fps": 25,
+  "seed": 42,
+  "steps": 16,
+  "input": "P02_5",
+  "prompt_sha256": "1c1340325be5d3000f099514f238cd8eefca934e6bc9e5b488277f2557a376ab",
+  "panel": true,
+  "run": "OX_1798701826106666807",
+  "utc": "2026-12-31T07:27:11.730+00:00",
+  "tick": [
+    431984.909325633,
+    432032.497564944
+  ],
+  "e2e_s": 47.588239310949575,
+  "fps_generated": 2.647713002716801,
+  "stages": {
+    "encode_s": 1.2632540283203124,
+    "denoise_s": 43.54752734375,
+    "decode_s": 1.753107177734375,
+    "pipeline_s": 46.56704665196594,
+    "mux_s": 1.0211926589836366
+  },
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "5.040000",
+      "nb_frames": "126",
+      "nb_read_frames": "126"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "5.038730",
+      "nb_frames": "218",
+      "nb_read_frames": "217"
+    },
+    "bytes": 3746405,
+    "sha256": "72892496b8b4f2d77c35648bf30187d48a493e8e9562c317d5a8e5682821fcb0",
+    "crf": 18.0,
+    "bframes": 0
+  },
+  "evidence": {
+    "ranks": [
+      {
+        "alloc_gib": 105.9031834602356,
+        "reserved_gib": 108.47265625,
+        "calls": {
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.2632540283203124,
+          "denoise_s": 43.54752734375,
+          "decode_s": 1.753107177734375
+        },
+        "banks": 36,
+        "precision": "mxfp8",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 105.9031834602356,
+        "reserved_gib": 108.66796875,
+        "calls": {
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.268969970703125,
+          "denoise_s": 43.541734375,
+          "decode_s": 1.753072509765625
+        },
+        "banks": 36,
+        "precision": "mxfp8",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 105.9031834602356,
+        "reserved_gib": 108.2578125,
+        "calls": {
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.307006591796875,
+          "denoise_s": 43.50371484375,
+          "decode_s": 1.7530010986328124
+        },
+        "banks": 36,
+        "precision": "mxfp8",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 103.0192723274231,
+        "reserved_gib": 105.521484375,
+        "calls": {
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.3073983154296875,
+          "denoise_s": 43.5033046875,
+          "decode_s": 1.7529912109375
+        },
+        "banks": 36,
+        "precision": "mxfp8",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 104.2552342414856,
+        "reserved_gib": 106.75390625,
+        "calls": {
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.308145751953125,
+          "denoise_s": 43.5026171875,
+          "decode_s": 1.753008544921875
+        },
+        "banks": 36,
+        "precision": "mxfp8",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 99.56737422943115,
+        "reserved_gib": 99.666015625,
+        "calls": {
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.3078360595703125,
+          "denoise_s": 43.5029453125,
+          "decode_s": 1.753060546875
+        },
+        "banks": 36,
+        "precision": "mxfp8",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 99.56737422943115,
+        "reserved_gib": 99.666015625,
+        "calls": {
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.30708349609375,
+          "denoise_s": 43.50365234375,
+          "decode_s": 1.7530853271484375
+        },
+        "banks": 36,
+        "precision": "mxfp8",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      },
+      {
+        "alloc_gib": 99.56737422943115,
+        "reserved_gib": 99.666015625,
+        "calls": {
+          "flashinfer": 576
+        },
+        "stages": {
+          "encode_s": 1.3078504638671875,
+          "denoise_s": 43.50302734375,
+          "decode_s": 1.753070556640625
+        },
+        "banks": 36,
+        "precision": "mxfp8",
+        "flashinfer_api": "0.7.8.post1",
+        "sequence_degree": 8,
+        "parallel_world": 8
+      }
+    ],
+    "rgb_sha256": "7b4a13ead49c1c645546cf4068f85bf1cccebcc604ec319a3ea490d174682014",
+    "pcm_sha256": "9fa374add826868013489135cd1aea1a713a5b1ecd6036100d7bf730fd8534dd",
+    "velocity_hashes": []
+  },
+  "nvml": {
+    "trace": "OX_P02_5s_720.csv.gz",
+    "sha256": "0caa40612cf9929cfe76c8762d9e0761634fe769551dec6f28478321a2363db4",
+    "samples": 476,
+    "mean_gap_ms": 100.00002526739416,
+    "max_gap_ms": 100.11939500691369,
+    "gaps_gt150": 0,
+    "peak_gib": 115.1416015625,
+    "by_gpu_gib": [
+      115.1416015625,
+      113.1923828125,
+      112.7822265625,
+      110.0439453125,
+      111.2783203125,
+      104.0185546875,
+      104.0185546875,
+      104.0185546875
+    ],
+    "rss_sum_peak_gib": 178.29390625,
+    "available_min_gib": 1778.970703125,
+    "mean_w": 895.4149167542016,
+    "mean_util": 92.96533613445378
+  }
+}

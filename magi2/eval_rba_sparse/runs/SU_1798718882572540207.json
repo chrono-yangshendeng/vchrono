@@ -1,0 +1,134 @@
+{
+  "run": "SU_1798718882572540207",
+  "profile": {
+    "engine": "sglang",
+    "n": 8,
+    "precision": "bf16",
+    "resident": 32,
+    "sol": true,
+    "scm": "magi2_s7",
+    "dense_steps": 0,
+    "trim_before_decode": true
+  },
+  "started": "2026-12-31T12:08:02.629+00:00",
+  "jobs": [
+    "SU_P02_15s_720",
+    "SU_P02_15s_720_repeat"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "afaf1925cff2fb4cbe4dcfe128d3f1674cc7b91fd3e467889ff3a3388fe7ee02",
+    "omni.py": "38b9e49a9d93c0d898a776b7e03818931ca240dec7dac00e6a5a656f340f7da6",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "8dbc4edc5fe4a1f409122297da6273109a81eb99f7dfd6009effa92ec1ca0aea",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "97b918f426aaa9438199267cef99db3f78be20265515002f883551659947c141",
+    "export.py": "a7516d0ee590d0182f93e188f54d28951ceb641748f80a5257f8b9d3cc6072bb",
+    "worker.py": "53c02ab4694b8b9db727193444b17b7cdf2d02614ddd67b0a5a198384679d11c"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "SU",
+      "utc": "2026-12-31T12:08:12.451+00:00",
+      "tick": 448894.239038897
+    },
+    {
+      "state": "loaded",
+      "id": "SU",
+      "utc": "2026-12-31T12:11:12.514+00:00",
+      "tick": 449074.301811741
+    },
+    {
+      "state": "warmed",
+      "id": "SU",
+      "utc": "2026-12-31T12:11:54.887+00:00",
+      "tick": 449116.675229648,
+      "elapsed": 42.370308957004454,
+      "request": {
+        "prompt": "A bicycle mechanic turns a front wheel. Soft chain ticks.",
+        "seed": 11,
+        "num_inference_steps": 4,
+        "enable_cache_dit": false,
+        "output_compression": 64,
+        "quality": "high",
+        "guidance_scale": 1,
+        "target": {
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "fps": 25,
+          "duration_seconds": 5
+        }
+      }
+    },
+    {
+      "state": "timing",
+      "id": "SU_P02_15s_720",
+      "utc": "2026-12-31T12:11:54.889+00:00",
+      "tick": 449116.677591213
+    },
+    {
+      "state": "saved",
+      "id": "SU_P02_15s_720",
+      "utc": "2026-12-31T12:15:03.511+00:00",
+      "tick": 449305.299371466,
+      "seconds": 186.928,
+      "frames": "378"
+    },
+    {
+      "state": "timing",
+      "id": "SU_P02_15s_720_repeat",
+      "utc": "2026-12-31T12:15:03.513+00:00",
+      "tick": 449305.301305615
+    },
+    {
+      "state": "saved",
+      "id": "SU_P02_15s_720_repeat",
+      "utc": "2026-12-31T12:18:03.761+00:00",
+      "tick": 449485.548703605,
+      "seconds": 178.544,
+      "frames": "378"
+    }
+  ],
+  "exit": 0,
+  "finished": "2026-12-31T12:18:04.661+00:00",
+  "completed": [
+    "SU_P02_15s_720",
+    "SU_P02_15s_720_repeat"
+  ],
+  "init": {
+    "trace": "init_SU_1798718882572540207.csv.gz",
+    "sha256": "08e4219568f8d54d934c2f358bcb2876853cb5885843fe041b1fa4ef54fb2464",
+    "samples": 2308,
+    "mean_gap_ms": 100.67213126614155,
+    "max_gap_ms": 252.86372198024765,
+    "gaps_gt150": 13,
+    "peak_gib": 138.2529296875,
+    "by_gpu_gib": [
+      138.2529296875,
+      136.8056640625,
+      136.8056640625,
+      136.8056640625,
+      136.8056640625,
+      136.8056640625,
+      136.8056640625,
+      136.8076171875
+    ],
+    "rss_sum_peak_gib": 1178.819775390625,
+    "available_min_gib": 785.0009765625,
+    "mean_w": 272.1899836438475,
+    "mean_util": 7.149805025996534
+  },
+  "idle": true
+}

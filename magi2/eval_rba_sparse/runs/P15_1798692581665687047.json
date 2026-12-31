@@ -1,0 +1,173 @@
+{
+  "run": "P15_1798692581665687047",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "sm100-wide-32k",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "agy_hybrid",
+      "sparse_mode": "protect",
+      "b300_fa4_rebalance": "v5"
+    },
+    "ep_tile": 32768
+  },
+  "started": "2026-12-31T04:49:41.718+00:00",
+  "jobs": [
+    "P15_P02_15s_720",
+    "P15_P02_15s_720_repeat"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "fed60f5b4bacffb5322239548721f54b478a49335b85e9d60e5dc8cc1e7d2332",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "93602739490d2c563c8329cbd13385f5614cc3fe6fb38b754f80848b0885a253",
+    "export.py": "fd48d852cfffa8cbd8b262b4dee93d2d85170d195dc73e95003c6b7533702063",
+    "worker.py": "3453808506f9fd44b6a18b75b3e7db55f7094da39b037a82f764f6e8af92d08b"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "P15",
+      "utc": "2026-12-31T04:49:55.033+00:00",
+      "tick": 422596.821614367,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "P15",
+      "utc": "2026-12-31T04:49:57.970+00:00",
+      "tick": 422599.758513201,
+      "V": 115200,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "P15",
+      "utc": "2026-12-31T04:49:57.973+00:00",
+      "tick": 422599.76143353,
+      "V": 226800,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "P15",
+      "utc": "2026-12-31T04:49:57.975+00:00",
+      "tick": 422599.763260539,
+      "V": 342000,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "P15",
+      "utc": "2026-12-31T04:49:57.977+00:00",
+      "tick": 422599.76555323,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "P15",
+      "utc": "2026-12-31T04:50:56.739+00:00",
+      "tick": 422658.527415361
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T04:50:56.742+00:00",
+      "tick": 422658.530198547
+    },
+    {
+      "state": "warmed",
+      "id": "P15",
+      "utc": "2026-12-31T04:51:15.132+00:00",
+      "tick": 422676.920433243,
+      "elapsed": 18.38627669302514,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "P15_P02_15s_720",
+      "utc": "2026-12-31T04:51:15.141+00:00",
+      "tick": 422676.928957111
+    },
+    {
+      "state": "saved",
+      "id": "P15_P02_15s_720",
+      "utc": "2026-12-31T04:54:21.702+00:00",
+      "tick": 422863.490680841,
+      "seconds": 183.759,
+      "frames": "378"
+    },
+    {
+      "state": "timing",
+      "id": "P15_P02_15s_720_repeat",
+      "utc": "2026-12-31T04:54:21.748+00:00",
+      "tick": 422863.535739941
+    },
+    {
+      "state": "saved",
+      "id": "P15_P02_15s_720_repeat",
+      "utc": "2026-12-31T04:57:21.754+00:00",
+      "tick": 423043.542261738,
+      "seconds": 177.125,
+      "frames": "378"
+    }
+  ],
+  "exit": 0,
+  "finished": "2026-12-31T04:57:34.708+00:00",
+  "completed": [
+    "P15_P02_15s_720",
+    "P15_P02_15s_720_repeat"
+  ],
+  "init": {
+    "trace": "init_P15_1798692581665687047.csv.gz",
+    "sha256": "058775945a1bd6c3a3f32df76abc99ae84bc821295c18f35123792e111569771",
+    "samples": 919,
+    "mean_gap_ms": 101.67475171573105,
+    "max_gap_ms": 569.9673450435512,
+    "gaps_gt150": 9,
+    "peak_gib": 168.0341796875,
+    "by_gpu_gib": [
+      168.0341796875,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375,
+      153.5458984375
+    ],
+    "rss_sum_peak_gib": 72.308310546875,
+    "available_min_gib": 1890.0361328125,
+    "mean_w": 259.18366512513603,
+    "mean_util": 8.332426550598477
+  },
+  "idle": true
+}

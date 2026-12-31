@@ -1,0 +1,188 @@
+{
+  "hardware_pool": "B200-R",
+  "date_utc": "2026-12-31 03:00:25.479872+00:00",
+  "arch": "x86_64",
+  "cpus": 256,
+  "gpus": [
+    {
+      "index": "0",
+      "name": "NVIDIA L20A",
+      "compute_cap": "10.0",
+      "memory.total": "183359",
+      "power.limit": "1000.00",
+      "pci.device_id": "0x290110DE",
+      "driver_version": "580.105.08"
+    },
+    {
+      "index": "1",
+      "name": "NVIDIA L20A",
+      "compute_cap": "10.0",
+      "memory.total": "183359",
+      "power.limit": "1000.00",
+      "pci.device_id": "0x290110DE",
+      "driver_version": "580.105.08"
+    },
+    {
+      "index": "2",
+      "name": "NVIDIA L20A",
+      "compute_cap": "10.0",
+      "memory.total": "183359",
+      "power.limit": "1000.00",
+      "pci.device_id": "0x290110DE",
+      "driver_version": "580.105.08"
+    },
+    {
+      "index": "3",
+      "name": "NVIDIA L20A",
+      "compute_cap": "10.0",
+      "memory.total": "183359",
+      "power.limit": "1000.00",
+      "pci.device_id": "0x290110DE",
+      "driver_version": "580.105.08"
+    },
+    {
+      "index": "4",
+      "name": "NVIDIA L20A",
+      "compute_cap": "10.0",
+      "memory.total": "183359",
+      "power.limit": "1000.00",
+      "pci.device_id": "0x290110DE",
+      "driver_version": "580.105.08"
+    },
+    {
+      "index": "5",
+      "name": "NVIDIA L20A",
+      "compute_cap": "10.0",
+      "memory.total": "183359",
+      "power.limit": "1000.00",
+      "pci.device_id": "0x290110DE",
+      "driver_version": "580.105.08"
+    },
+    {
+      "index": "6",
+      "name": "NVIDIA L20A",
+      "compute_cap": "10.0",
+      "memory.total": "183359",
+      "power.limit": "1000.00",
+      "pci.device_id": "0x290110DE",
+      "driver_version": "580.105.08"
+    },
+    {
+      "index": "7",
+      "name": "NVIDIA L20A",
+      "compute_cap": "10.0",
+      "memory.total": "183359",
+      "power.limit": "1000.00",
+      "pci.device_id": "0x290110DE",
+      "driver_version": "580.105.08"
+    }
+  ],
+  "topology": [
+    [
+      "GPU0",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU1",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU2",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU3",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU4",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU5",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU6",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18"
+    ],
+    [
+      "GPU7",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X"
+    ]
+  ],
+  "memory_kib": 2111005224,
+  "sha256": {
+    "current.tar": "788e5385bb1d95adb0cef39c63df21d32bf4894b2ce030551b54f13ac0310a6f",
+    "source.tar": "2831806f56372fe40ffc64ed8e34cd7cf92d4b40cf92b7bba9036c12bc8c1429",
+    "fi-overlay.tar": "df5e8e29ddcc74689e0545cf5b63b306c53707d09819c52fb119496ff55a90a9",
+    "sol/sol_attn/interface.py": "d4781c3a4e7c05e8f9248e32eddc2d76f82bef098a19cd37df5457485dca513c",
+    "bin/ffprobe": "576c21674291ec1948d507ea8ab0d78eb6621a0be8c6f1a6db0f50c5fcb1e0f9",
+    "bin/ffmpeg": "0d709a0bed1a43f24cd2c420878c63afea4580671b6949ad19ed124572f3bc3d"
+  },
+  "precheck": [
+    "Passed 960 geometries, frozen tables, explicit and automatic modes",
+    "Passed 96 front(0/1/2) x rank/geometry trajectories with 104 schedule visits",
+    "Passed real Gloo collectives on 8 CPU ranks, 8 layouts; compact and full output order and valid RoPE positions verified",
+    "Passed six Neon workspace selection and method restoration cases with mock MoE",
+    "Passed four complete 16-step CPU backend flows with AGY-Hybrid-ShardedKV (F0B0) + Protect"
+  ],
+  "ffprobe": "ffprobe version N-66595-gc2b38619c0-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2007-2023 the FFmpeg developers",
+  "ffmpeg": "ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers"
+}

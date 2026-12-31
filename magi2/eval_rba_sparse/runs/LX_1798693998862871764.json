@@ -1,0 +1,189 @@
+{
+  "run": "LX_1798693998862871764",
+  "profile": {
+    "engine": "rba",
+    "n": 8,
+    "precision": "bf16",
+    "port": "sm100",
+    "options": {
+      "kernel_backend": "b300",
+      "b300_preset": "stack9",
+      "b300_step_cache": "s8_legacy",
+      "sparse_mode": "off",
+      "b300_fa4_rebalance": "off"
+    },
+    "stage_experts": 18
+  },
+  "started": "2026-12-31T05:13:19.008+00:00",
+  "jobs": [
+    "LX_P02_5s_720",
+    "LX_P02_10s_720",
+    "LX_P02_15s_720"
+  ],
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "quack_disabled": "1",
+  "script_sha": {
+    "sg.py": "9af047238b47fb5924585f640483638e931d64047f032ce36078f38ccae073de",
+    "omni.py": "f6d0ba5ef9843cc26123cd26b328e21161a3d7e300eee8169c34096dc136df9e",
+    "port.py": "d0bb27e453c2b24f69163f0cba2449d5d4f7aedbaecd4ad4490a3e3797c6545a",
+    "check_tile.py": "c1b43ceda462e90760d51d3fe17ea782930627cfe9879a2ae901d0628fceaab4",
+    "replicas.py": "fed60f5b4bacffb5322239548721f54b478a49335b85e9d60e5dc8cc1e7d2332",
+    "run.py": "5f88b633be6bc9e7a79cf710c1e472f86fc4ea843cdc5256f8b878a848b4aeeb",
+    "measure.py": "93602739490d2c563c8329cbd13385f5614cc3fe6fb38b754f80848b0885a253",
+    "export.py": "fd48d852cfffa8cbd8b262b4dee93d2d85170d195dc73e95003c6b7533702063",
+    "worker.py": "3453808506f9fd44b6a18b75b3e7db55f7094da39b037a82f764f6e8af92d08b"
+  },
+  "events": [
+    {
+      "state": "loading",
+      "id": "LX",
+      "utc": "2026-12-31T05:13:32.007+00:00",
+      "tick": 424013.795231584,
+      "device": "NVIDIA L20A",
+      "SMs": 148
+    },
+    {
+      "state": "selector",
+      "id": "LX",
+      "utc": "2026-12-31T05:13:34.393+00:00",
+      "tick": 424016.181661186,
+      "V": 115200,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "LX",
+      "utc": "2026-12-31T05:13:34.397+00:00",
+      "tick": 424016.185084556,
+      "V": 226800,
+      "mode": "protect",
+      "auto": "late384"
+    },
+    {
+      "state": "selector",
+      "id": "LX",
+      "utc": "2026-12-31T05:13:34.399+00:00",
+      "tick": 424016.187020908,
+      "V": 342000,
+      "mode": "Protect requires 8 SM103 GPUs, stack9, 16 T2V steps, at least 256 video positions and at most 262144 valid positions",
+      "auto": "late384"
+    },
+    {
+      "state": "encoder",
+      "id": "LX",
+      "utc": "2026-12-31T05:13:34.401+00:00",
+      "tick": 424016.189559829,
+      "strategy": "Hopper BF16 layer streaming; no peer copy"
+    },
+    {
+      "state": "loaded",
+      "id": "LX",
+      "utc": "2026-12-31T05:15:20.984+00:00",
+      "tick": 424122.772084647
+    },
+    {
+      "state": "warming",
+      "id": "warm",
+      "utc": "2026-12-31T05:15:21.462+00:00",
+      "tick": 424123.25042023
+    },
+    {
+      "state": "warmed",
+      "id": "LX",
+      "utc": "2026-12-31T05:15:52.340+00:00",
+      "tick": 424154.1283462,
+      "elapsed": 30.87423813698115,
+      "request": {
+        "id": "warm",
+        "seconds": 2,
+        "seed": 11,
+        "steps": 2,
+        "size": 720,
+        "fps": 25
+      }
+    },
+    {
+      "state": "timing",
+      "id": "LX_P02_5s_720",
+      "utc": "2026-12-31T05:15:52.347+00:00",
+      "tick": 424154.135324176
+    },
+    {
+      "state": "saved",
+      "id": "LX_P02_5s_720",
+      "utc": "2026-12-31T05:18:31.878+00:00",
+      "tick": 424313.665964325,
+      "seconds": 158.545,
+      "frames": "126"
+    },
+    {
+      "state": "timing",
+      "id": "LX_P02_10s_720",
+      "utc": "2026-12-31T05:18:31.890+00:00",
+      "tick": 424313.678496419
+    },
+    {
+      "state": "saved",
+      "id": "LX_P02_10s_720",
+      "utc": "2026-12-31T05:22:23.370+00:00",
+      "tick": 424545.157861145,
+      "seconds": 229.399,
+      "frames": "250"
+    },
+    {
+      "state": "timing",
+      "id": "LX_P02_15s_720",
+      "utc": "2026-12-31T05:22:23.401+00:00",
+      "tick": 424545.189337368
+    },
+    {
+      "state": "saved",
+      "id": "LX_P02_15s_720",
+      "utc": "2026-12-31T05:28:20.478+00:00",
+      "tick": 424902.266064978,
+      "seconds": 354.27,
+      "frames": "378"
+    }
+  ],
+  "exit": 0,
+  "finished": "2026-12-31T05:28:38.878+00:00",
+  "completed": [
+    "LX_P02_10s_720",
+    "LX_P02_15s_720",
+    "LX_P02_5s_720"
+  ],
+  "init": {
+    "trace": "init_LX_1798693998862871764.csv.gz",
+    "sha256": "015a12073067ff0d245dac0bc6c233ba6423ce0eb137605137fb3698a77f0efa",
+    "samples": 1520,
+    "mean_gap_ms": 100.94322483739684,
+    "max_gap_ms": 343.8396900310181,
+    "gaps_gt150": 12,
+    "peak_gib": 151.6806640625,
+    "by_gpu_gib": [
+      151.6806640625,
+      148.2177734375,
+      148.2177734375,
+      148.2177734375,
+      148.2177734375,
+      148.2177734375,
+      148.2177734375,
+      148.2177734375
+    ],
+    "rss_sum_peak_gib": 504.280439453125,
+    "available_min_gib": 1457.96484375,
+    "mean_w": 257.8299451480263,
+    "mean_util": 10.42171052631579
+  },
+  "idle": true
+}
