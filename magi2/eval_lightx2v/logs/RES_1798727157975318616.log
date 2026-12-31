@@ -1,0 +1,369 @@
+2026-12-31 22:26:05.208 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/magi2_8gpu_sp8_ep8.json
+2026-12-31 22:26:05.209 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/magi2_8gpu_sp8_ep8.json
+2026-12-31 22:26:05.209 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/magi2_8gpu_sp8_ep8.json
+2026-12-31 22:26:05.210 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/magi2_8gpu_sp8_ep8.json
+2026-12-31 22:26:05.211 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/magi2_8gpu_sp8_ep8.json
+2026-12-31 22:26:05.212 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/magi2_8gpu_sp8_ep8.json
+2026-12-31 22:26:05.214 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/magi2_8gpu_sp8_ep8.json
+2026-12-31 22:26:05.214 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/magi2_8gpu_sp8_ep8.json
+2026-12-31 22:26:06.288 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:26:06.296 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:26:06.306 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:26:06.311 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:26:06.311 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:26:06.313 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:26:06.314 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:26:06.318 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:26:12.491 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:26:12.643 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:26:12.845 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:26:12.861 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:26:12.892 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:26:12.937 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:26:12.995 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:26:13.034 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:26:20.507 +08:00 | INFO     | lightx2v.utils.config_logging:print_config:13 - Startup config:
+{
+    "model_cls": "magi2",
+    "attn_type": "flash_attn3",
+    "sage2_load_balance": true,
+    "use_turbo_vae": true,
+    "vae_decode_parallel": true,
+    "text_encoder_cpu_offload": true,
+    "vae_cpu_offload": false,
+    "cpu_offload": false,
+    "offload_granularity": "block",
+    "cpu_offload_block_contiguous": false,
+    "pre_post_resident": true,
+    "first_block_resident": true,
+    "pin_cpu_weights": true,
+    "use_compile": true,
+    "warmup": true,
+    "enable_cfg": false,
+    "audio_latent_fps": 43.06640625,
+    "time_pos_fps": 5.0,
+    "task": "t2av",
+    "model_path": "${BF16}",
+    "config_json": "${LIGHTX}/configs/magi2/magi2_8gpu_sp8_ep8.json",
+    "parallel": {
+        "cfg_p_size": 1,
+        "seq_p_size": 8,
+        "seq_p_attn_type": "ulysses",
+        "ep_size": 8,
+        "overlap_ep": true
+    },
+    "request_defaults": {
+        "seed": 42,
+        "seconds": 10.0,
+        "resolution": "720p",
+        "fps": 25.0,
+        "aspect_ratio": "16:9",
+        "size": [],
+        "infer_steps": 16,
+        "progressive_resolution": false,
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "generate_audio": true,
+        "video_decoder": "turbo",
+        "reference_groups": []
+    },
+    "base_ckpt": "${BF16}/base",
+    "audio_latent_stats_path": "${BF16}/base/audio_latent_stats.safetensors",
+    "text_encoder_ckpt": "${BF16}/text_encoder",
+    "video_vae_ckpt": "${BF16}/vae/Wan2.2_VAE.pth",
+    "audio_vae_ckpt": "${BF16}/ear_vae",
+    "turbo_vae_ckpt": "${BF16}/turbo_vae",
+    "device_mesh": "DeviceMesh((cfg_p=1, seq_p=8), 'cuda', stride=((), 1))",
+    "tensor_parallel": false,
+    "seq_parallel": true,
+    "cfg_parallel": false,
+    "pipefusion_parallel": false
+}
+2026-12-31 22:26:20.514 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:26:20.514 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:26:20.515 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:26:20.515 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:26:20.515 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:26:20.515 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:26:20.515 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:26:20.515 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:26:20.515 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:26:20.516 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:26:20.516 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:26:20.516 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:26:20.516 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:26:20.517 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:26:20.517 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:26:20.518 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+2026-12-31 22:26:21.641 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:21.644 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:21.644 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:26:21.645 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:26:21.647 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:21.647 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:26:21.647 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:26:21.650 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:26:21.650 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:26:21.659 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:21.662 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:26:21.662 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:26:21.683 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:21.683 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:21.685 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:21.686 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:21.686 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:26:21.686 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:26:21.686 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:26:21.687 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:26:21.688 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:26:21.689 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:26:21.689 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:26:21.689 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:26:22.279 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.279 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.279 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.297 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.318 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:26:22.318 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:26:22.318 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:26:22.319 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:26:22.319 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:26:22.319 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:26:22.319 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:26:22.319 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:26:22.320 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:26:22.334 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.334 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.335 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.336 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:26:22.336 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:26:22.336 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:26:22.344 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.347 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.349 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.349 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.351 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.382 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:26:22.382 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:26:22.382 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:26:22.387 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:26:22.387 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:26:22.387 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:26:22.388 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:26:22.388 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:26:22.388 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:26:22.389 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:26:22.389 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:26:22.389 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:26:22.397 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.402 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.404 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:26:22.404 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank6]:W1231 22:26:23.132000 80676 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank7]:W1231 22:26:23.154000 80677 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank4]:W1231 22:26:23.168000 80674 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank0]:W1231 22:26:23.197000 80670 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank1]:W1231 22:26:23.252000 80671 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank5]:W1231 22:26:23.262000 80675 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank3]:W1231 22:26:23.262000 80673 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank2]:W1231 22:26:23.264000 80672 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank6]:W1231 22:26:24.344000 80676 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank7]:W1231 22:26:24.369000 80677 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank4]:W1231 22:26:24.387000 80674 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank0]:W1231 22:26:24.410000 80670 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank1]:W1231 22:26:24.477000 80671 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank5]:W1231 22:26:24.480000 80675 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank2]:W1231 22:26:24.483000 80672 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank3]:W1231 22:26:24.484000 80673 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+2026-12-31 22:26:25.285 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=6] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:26:25.308 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=7] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:26:25.330 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=4] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:26:25.364 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=0] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:26:25.459 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=1] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:26:25.463 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=5] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:26:25.468 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=2] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:26:25.468 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=3] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:26:39.377 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 10/42 units (blocks.8) from ${BF16}/base in 14.0s
+2026-12-31 22:26:53.972 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 20/42 units (blocks.18) from ${BF16}/base in 28.6s
+2026-12-31 22:27:10.780 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 30/42 units (blocks.28) from ${BF16}/base in 45.4s
+2026-12-31 22:27:17.421 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:255 - [magi2] loaded magi2 (ep=8): 142.56 GiB
+2026-12-31 22:27:17.440 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:255 - [magi2] loaded magi2 (ep=8): 142.56 GiB
+2026-12-31 22:27:17.663 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2TransformerInfer
+2026-12-31 22:27:17.687 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2TransformerInfer
+2026-12-31 22:27:18.704 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${BF16}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:27:18.704 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level2_Log Load models cost 53.244381 seconds
+2026-12-31 22:27:18.724 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${BF16}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:27:18.724 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level2_Log Load models cost 53.255683 seconds
+2026-12-31 22:27:19.778 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:255 - [magi2] loaded magi2 (ep=8): 142.56 GiB
+2026-12-31 22:27:20.006 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2TransformerInfer
+2026-12-31 22:27:21.175 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${BF16}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:27:21.175 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level2_Log Load models cost 55.889771 seconds
+2026-12-31 22:27:22.502 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:255 - [magi2] loaded magi2 (ep=8): 142.56 GiB
+2026-12-31 22:27:22.545 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:255 - [magi2] loaded magi2 (ep=8): 142.56 GiB
+2026-12-31 22:27:22.735 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2TransformerInfer
+2026-12-31 22:27:22.783 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2TransformerInfer
+2026-12-31 22:27:23.293 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 40/42 units (blocks.38) from ${BF16}/base in 57.9s
+2026-12-31 22:27:23.458 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:255 - [magi2] loaded magi2 (ep=8): 142.56 GiB
+2026-12-31 22:27:23.630 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:255 - [magi2] loaded magi2 (ep=8): 142.56 GiB
+2026-12-31 22:27:23.686 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2TransformerInfer
+2026-12-31 22:27:23.792 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${BF16}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:27:23.793 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level2_Log Load models cost 58.324831 seconds
+2026-12-31 22:27:23.834 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${BF16}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:27:23.834 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level2_Log Load models cost 58.371261 seconds
+2026-12-31 22:27:23.872 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2TransformerInfer
+2026-12-31 22:27:23.947 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 42/42 units (post_adapter) from ${BF16}/base in 58.6s
+2026-12-31 22:27:23.949 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:255 - [magi2] loaded magi2 (ep=8): 142.56 GiB
+2026-12-31 22:27:24.171 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2TransformerInfer
+2026-12-31 22:27:24.171 +08:00 | INFO     | lightx2v.models.networks.magi2.infer.transformer_infer:__init__:346 - [magi2] attention=flash_attn3
+2026-12-31 22:27:24.709 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${BF16}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:27:24.709 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level2_Log Load models cost 59.379093 seconds
+2026-12-31 22:27:24.856 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${BF16}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:27:24.856 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level2_Log Load models cost 59.547742 seconds
+2026-12-31 22:27:47.874 +08:00 | INFO     | lightx2v.models.input_encoders.hf.magi2.joint_qwen35_encoder:_load_rank0_model:306 - [magi2] loaded multimodal Qwen3.5-27B encoder on rank 0 (62/64 active layers + visual tower, cpu_offload=True, None linears=0)
+2026-12-31 22:27:48.829 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${BF16}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:27:48.829 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level2_Log Load models cost 83.465290 seconds
+2026-12-31 22:27:48.843 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:27:48.843 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:27:48.843 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:27:48.843 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:27:48.843 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:27:48.843 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:27:48.843 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:27:48.843 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:27:48.845 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:27:48.845 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:27:48.845 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:27:48.846 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:27:48.846 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:27:48.846 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:27:48.846 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:27:48.847 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+2026-12-31 22:27:50.691 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log Run Text Encoder cost 1.844649 seconds
+2026-12-31 22:27:50.692 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log Run VAE Encoder cost 0.000414 seconds
+2026-12-31 22:27:50.692 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level2_Log Run Encoders cost 1.845940 seconds
+2026-12-31 22:27:50.700 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:27:50.701 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:27:50.701 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log step_pre cost 0.000132 seconds
+2026-12-31 22:27:50.706 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log Run Text Encoder cost 1.859545 seconds
+2026-12-31 22:27:50.706 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log Run Text Encoder cost 1.859459 seconds
+2026-12-31 22:27:50.706 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log Run Text Encoder cost 1.859142 seconds
+2026-12-31 22:27:50.706 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log Run Text Encoder cost 1.860394 seconds
+2026-12-31 22:27:50.706 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log Run Text Encoder cost 1.859904 seconds
+2026-12-31 22:27:50.706 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log Run Text Encoder cost 1.860203 seconds
+2026-12-31 22:27:50.707 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log Run VAE Encoder cost 0.000703 seconds
+2026-12-31 22:27:50.706 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log Run Text Encoder cost 1.858848 seconds
+2026-12-31 22:27:50.707 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log Run VAE Encoder cost 0.000850 seconds
+2026-12-31 22:27:50.707 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log Run VAE Encoder cost 0.000521 seconds
+2026-12-31 22:27:50.707 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level2_Log Run Encoders cost 1.860891 seconds
+2026-12-31 22:27:50.707 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level2_Log Run Encoders cost 1.861407 seconds
+2026-12-31 22:27:50.708 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level2_Log Run Encoders cost 1.861090 seconds
+2026-12-31 22:27:50.708 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log Run VAE Encoder cost 0.001207 seconds
+2026-12-31 22:27:50.708 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log Run VAE Encoder cost 0.000832 seconds
+2026-12-31 22:27:50.708 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log Run VAE Encoder cost 0.001061 seconds
+2026-12-31 22:27:50.708 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log Run VAE Encoder cost 0.000546 seconds
+2026-12-31 22:27:50.708 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level2_Log Run Encoders cost 1.862967 seconds
+2026-12-31 22:27:50.709 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level2_Log Run Encoders cost 1.862999 seconds
+2026-12-31 22:27:50.709 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level2_Log Run Encoders cost 1.862910 seconds
+2026-12-31 22:27:50.709 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level2_Log Run Encoders cost 1.861974 seconds
+2026-12-31 22:27:50.773 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:27:50.780 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:27:50.781 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:27:50.782 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:27:50.785 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:27:50.785 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:27:50.786 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:27:50.786 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:27:50.786 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:27:50.786 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log step_pre cost 0.000158 seconds
+2026-12-31 22:27:50.787 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log step_pre cost 0.000133 seconds
+2026-12-31 22:27:50.787 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log step_pre cost 0.000159 seconds
+2026-12-31 22:27:50.787 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:27:50.788 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:27:50.788 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:27:50.788 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:27:50.788 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:27:50.789 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log step_pre cost 0.000150 seconds
+2026-12-31 22:27:50.789 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log step_pre cost 0.000146 seconds
+2026-12-31 22:27:50.789 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log step_pre cost 0.000148 seconds
+2026-12-31 22:27:50.789 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log step_pre cost 0.000150 seconds
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+2026-12-31 22:28:04.493 +08:00 | WARNING  | lightx2v.models.networks.magi2.kernels:_warn_fa3_fallback:2572 - [magi2] flash_attn_interface is unavailable. Using the PyTorch reference attention instead of flash_attn3. Long sequences can be extremely slow.
+W1231 22:28:19.654000 80645 torch/distributed/elastic/agent/server/api.py:752] Received 15 death signal, shutting down workers
+W1231 22:28:19.655000 80645 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 80670 closing signal SIGTERM
+W1231 22:28:19.656000 80645 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 80671 closing signal SIGTERM
+W1231 22:28:19.657000 80645 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 80672 closing signal SIGTERM
+W1231 22:28:19.658000 80645 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 80673 closing signal SIGTERM
+W1231 22:28:19.660000 80645 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 80674 closing signal SIGTERM
+W1231 22:28:19.661000 80645 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 80675 closing signal SIGTERM
+W1231 22:28:19.662000 80645 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 80676 closing signal SIGTERM
+W1231 22:28:19.663000 80645 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 80677 closing signal SIGTERM
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1142, in <module>
+    main()
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 377, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 744, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 922, in _invoke_run
+    time.sleep(monitor_interval)
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 80645 got signal: 15

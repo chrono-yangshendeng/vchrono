@@ -1,0 +1,806 @@
+2026-12-31 22:15:51.201 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_offload.json
+2026-12-31 22:15:51.201 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_offload.json
+2026-12-31 22:15:51.202 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_offload.json
+2026-12-31 22:15:51.203 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_offload.json
+2026-12-31 22:15:51.206 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_offload.json
+2026-12-31 22:15:51.207 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_offload.json
+2026-12-31 22:15:51.247 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_offload.json
+2026-12-31 22:15:51.248 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_offload.json
+2026-12-31 22:15:52.557 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:15:52.557 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:15:52.563 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:15:52.574 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:15:52.626 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:15:52.632 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:15:52.827 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:15:52.829 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:15:56.288 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:15:56.355 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:15:56.491 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:15:56.517 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:15:56.529 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:15:56.566 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:15:56.583 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:15:56.617 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:16:05.620 +08:00 | INFO     | lightx2v.utils.config_logging:print_config:13 - Startup config:
+{
+    "model_cls": "magi2",
+    "attn_type": "flash_attn3",
+    "sage2_load_balance": true,
+    "use_turbo_vae": true,
+    "vae_decode_parallel": true,
+    "text_encoder_cpu_offload": true,
+    "vae_cpu_offload": true,
+    "cpu_offload": true,
+    "offload_granularity": "block",
+    "cpu_offload_block_contiguous": false,
+    "pre_post_resident": true,
+    "first_block_resident": true,
+    "pin_cpu_weights": true,
+    "use_compile": true,
+    "warmup": true,
+    "enable_cfg": false,
+    "audio_latent_fps": 43.06640625,
+    "time_pos_fps": 5.0,
+    "task": "t2av",
+    "model_path": "${BF16}",
+    "config_json": "${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_offload.json",
+    "parallel": {
+        "cfg_p_size": 1,
+        "seq_p_size": 8,
+        "seq_p_attn_type": "ulysses",
+        "ep_size": 8,
+        "overlap_ep": true
+    },
+    "request_defaults": {
+        "seed": 42,
+        "seconds": 10.0,
+        "resolution": "720p",
+        "fps": 25.0,
+        "aspect_ratio": "16:9",
+        "size": [],
+        "infer_steps": 16,
+        "progressive_resolution": false,
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "generate_audio": true,
+        "video_decoder": "turbo",
+        "reference_groups": []
+    },
+    "base_ckpt": "${BF16}/base",
+    "audio_latent_stats_path": "${BF16}/base/audio_latent_stats.safetensors",
+    "text_encoder_ckpt": "${BF16}/text_encoder",
+    "video_vae_ckpt": "${BF16}/vae/Wan2.2_VAE.pth",
+    "audio_vae_ckpt": "${BF16}/ear_vae",
+    "turbo_vae_ckpt": "${BF16}/turbo_vae",
+    "device_mesh": "DeviceMesh((cfg_p=1, seq_p=8), 'cuda', stride=((), 1))",
+    "tensor_parallel": false,
+    "seq_parallel": true,
+    "cfg_parallel": false,
+    "pipefusion_parallel": false
+}
+2026-12-31 22:16:05.642 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:16:05.642 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:16:05.642 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:16:05.642 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:16:05.642 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:16:05.642 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:16:05.642 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:16:05.643 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:16:05.643 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:16:05.644 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:16:05.644 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:16:05.644 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:16:05.644 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:16:05.644 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:16:05.644 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:16:05.645 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+2026-12-31 22:16:06.177 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+spas_sage_attn is not installed.
+2026-12-31 22:16:06.177 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.178 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+spas_sage_attn is not installed.
+2026-12-31 22:16:06.178 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+spas_sage_attn is not installed.
+2026-12-31 22:16:06.184 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:16:06.184 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:16:06.184 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:16:06.184 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+spas_sage_attn is not installed.
+2026-12-31 22:16:06.201 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.201 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.203 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.203 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.203 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.203 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.204 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.204 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.207 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:16:06.207 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:16:06.209 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.209 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:16:06.209 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.210 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:16:06.210 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:16:06.210 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+spas_sage_attn is not installed.
+2026-12-31 22:16:06.215 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:16:06.215 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:16:06.215 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.216 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.222 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:16:06.222 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:16:06.226 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.228 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.229 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.234 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.237 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.237 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.241 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.243 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:16:06.244 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:16:06.262 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:24 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.791 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.818 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.831 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:16:06.831 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:16:06.831 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:16:06.831 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.841 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.850 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.856 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:16:06.856 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:16:06.857 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:16:06.866 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.870 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:16:06.871 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:16:06.871 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:16:06.874 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:12 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.875 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.876 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.880 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:16:06.880 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:16:06.881 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:16:06.890 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:16:06.890 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:16:06.891 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:16:06.898 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:12 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.898 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.902 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:16:06.903 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:16:06.903 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:16:06.912 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.913 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:16:06.913 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:16:06.914 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:16:06.940 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:12 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.940 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.944 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:12 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.945 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.947 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:12 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.948 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.952 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:16:06.953 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:16:06.953 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:16:06.953 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:12 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.953 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:06.955 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:12 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:06.955 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:16:07.014 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:12 - FlashAttention 4 is unavailable: No module named 'cutlass'
+2026-12-31 22:16:07.015 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank3]:W1231 22:16:07.689000 79337 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank0]:W1231 22:16:07.744000 79334 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank6]:W1231 22:16:07.755000 79340 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank7]:W1231 22:16:07.763000 79341 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank4]:W1231 22:16:07.779000 79338 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank5]:W1231 22:16:07.815000 79339 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank1]:W1231 22:16:07.838000 79335 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank2]:W1231 22:16:07.869000 79336 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank3]:W1231 22:16:09.042000 79337 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank0]:W1231 22:16:09.048000 79334 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank5]:W1231 22:16:09.115000 79339 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank6]:W1231 22:16:09.120000 79340 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank7]:W1231 22:16:09.120000 79341 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank1]:W1231 22:16:09.128000 79335 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank4]:W1231 22:16:09.145000 79338 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank2]:W1231 22:16:09.210000 79336 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+2026-12-31 22:16:10.061 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=0] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:16:10.061 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=3] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:16:10.071 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0]
+2026-12-31 22:16:10.072 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0]
+2026-12-31 22:16:10.098 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=5] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:16:10.108 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0]
+2026-12-31 22:16:10.119 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=6] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:16:10.123 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=7] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:16:10.130 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0]
+2026-12-31 22:16:10.133 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=1] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:16:10.134 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0]
+2026-12-31 22:16:10.135 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=4] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:16:10.143 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0]
+2026-12-31 22:16:10.146 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0]
+2026-12-31 22:16:10.198 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=2] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:16:10.211 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0]
+2026-12-31 22:17:29.695 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 10/42 units (blocks.8) from ${BF16}/base in 79.6s
+2026-12-31 22:18:29.081 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level2_Log Load models cost 139.019511 seconds
+2026-12-31 22:18:36.192 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level2_Log Load models cost 146.058657 seconds
+2026-12-31 22:18:42.519 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level2_Log Load models cost 152.383108 seconds
+2026-12-31 22:18:45.546 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level2_Log Load models cost 155.422685 seconds
+2026-12-31 22:18:59.016 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level2_Log Load models cost 168.817167 seconds
+2026-12-31 22:19:00.063 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level2_Log Load models cost 170.000863 seconds
+2026-12-31 22:21:13.989 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level2_Log Load models cost 303.890327 seconds
+2026-12-31 22:21:13.990 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level2_Log Load models cost 303.871143 seconds
+2026-12-31 22:21:14.029 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log Total Cost cost 308.399037 seconds
+2026-12-31 22:21:14.029 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log Total Cost cost 308.399086 seconds
+2026-12-31 22:21:14.029 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log Total Cost cost 308.399061 seconds
+2026-12-31 22:21:14.029 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log Total Cost cost 308.399101 seconds
+2026-12-31 22:21:14.030 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log Total Cost cost 308.399228 seconds
+2026-12-31 22:21:14.030 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log Total Cost cost 308.399240 seconds
+2026-12-31 22:21:14.030 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log Total Cost cost 308.398523 seconds
+2026-12-31 22:21:14.030 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log Total Cost cost 308.399360 seconds
+2026-12-31 22:21:14.626 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank6]:   File "<frozen runpy>", line 88, in _run_code
+[rank6]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank6]:     main()
+[rank6]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank6]:     runner = build_runner(startup_config)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank6]:     runner.init_modules()
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 78, in init_modules
+[rank6]:     result = init_modules_fn(self, *args, **kwargs)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 138, in init_modules
+[rank6]:     self.load_model()
+[rank6]:   File "${LIGHTX}/lightx2v/utils/profiler.py", line 93, in sync_wrapper
+[rank6]:     return func(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 115, in load_model
+[rank6]:     self._load_dit()
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 127, in _load_dit
+[rank6]:     self.model = Magi2Model(
+[rank6]:                  ^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 52, in __init__
+[rank6]:     super().__init__(
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 145, in __init__
+[rank6]:     self._init_weights(weight_dict=weight_dict)
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/base_model.py", line 259, in _init_weights
+[rank6]:     self._init_weights_impl(weight_dict)
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 242, in _init_weights_impl
+[rank6]:     self._load_from_checkpoint_streaming()
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 389, in _load_from_checkpoint_streaming
+[rank6]:     self._load_streamed_block(block_idx, unit_dict)
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 323, in _load_streamed_block
+[rank6]:     self.transformer_weights.blocks[block_idx].load(unit_dict)
+[rank6]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank6]:     module.load(weight_dict)
+[rank6]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank6]:     module.load(weight_dict)
+[rank6]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 38, in load
+[rank6]:     parameter.load(weight_dict)
+[rank6]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 42, in load
+[rank6]:     self._load_default_tensors(weight_dict)
+[rank6]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 52, in _load_default_tensors
+[rank6]:     self.pin_tensor = self._create_cpu_pin_tensor(tensor)
+[rank6]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 70, in _create_cpu_pin_tensor
+[rank6]:     pin_tensor = torch.empty(tensor.shape, pin_memory=True, dtype=tensor.dtype)
+[rank6]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]: torch.AcceleratorError: CUDA error: invalid argument
+[rank6]: Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+[rank6]: The CUDA driver logged these messages, which may provide useful details:
+[rank6]: Failed to allocate physical memory
+[rank6]: Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuMemHostAlloc
+
+
+2026-12-31 22:21:14.740 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank5]:   File "<frozen runpy>", line 88, in _run_code
+[rank5]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank5]:     main()
+[rank5]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank5]:     runner = build_runner(startup_config)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank5]:     runner.init_modules()
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 78, in init_modules
+[rank5]:     result = init_modules_fn(self, *args, **kwargs)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 138, in init_modules
+[rank5]:     self.load_model()
+[rank5]:   File "${LIGHTX}/lightx2v/utils/profiler.py", line 93, in sync_wrapper
+[rank5]:     return func(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 115, in load_model
+[rank5]:     self._load_dit()
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 127, in _load_dit
+[rank5]:     self.model = Magi2Model(
+[rank5]:                  ^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 52, in __init__
+[rank5]:     super().__init__(
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 145, in __init__
+[rank5]:     self._init_weights(weight_dict=weight_dict)
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/base_model.py", line 259, in _init_weights
+[rank5]:     self._init_weights_impl(weight_dict)
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 242, in _init_weights_impl
+[rank5]:     self._load_from_checkpoint_streaming()
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 389, in _load_from_checkpoint_streaming
+[rank5]:     self._load_streamed_block(block_idx, unit_dict)
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 323, in _load_streamed_block
+[rank5]:     self.transformer_weights.blocks[block_idx].load(unit_dict)
+[rank5]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank5]:     module.load(weight_dict)
+[rank5]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank5]:     module.load(weight_dict)
+[rank5]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 38, in load
+[rank5]:     parameter.load(weight_dict)
+[rank5]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 42, in load
+[rank5]:     self._load_default_tensors(weight_dict)
+[rank5]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 52, in _load_default_tensors
+[rank5]:     self.pin_tensor = self._create_cpu_pin_tensor(tensor)
+[rank5]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 70, in _create_cpu_pin_tensor
+[rank5]:     pin_tensor = torch.empty(tensor.shape, pin_memory=True, dtype=tensor.dtype)
+[rank5]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]: torch.AcceleratorError: CUDA error: invalid argument
+[rank5]: Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+[rank5]: The CUDA driver logged these messages, which may provide useful details:
+[rank5]: Failed to allocate physical memory
+[rank5]: Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuMemHostAlloc
+
+
+2026-12-31 22:21:14.749 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank1]:     main()
+[rank1]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank1]:     runner = build_runner(startup_config)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank1]:     runner.init_modules()
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 78, in init_modules
+[rank1]:     result = init_modules_fn(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 138, in init_modules
+[rank1]:     self.load_model()
+[rank1]:   File "${LIGHTX}/lightx2v/utils/profiler.py", line 93, in sync_wrapper
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 115, in load_model
+[rank1]:     self._load_dit()
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 127, in _load_dit
+[rank1]:     self.model = Magi2Model(
+[rank1]:                  ^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 52, in __init__
+[rank1]:     super().__init__(
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 145, in __init__
+[rank1]:     self._init_weights(weight_dict=weight_dict)
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/base_model.py", line 259, in _init_weights
+[rank1]:     self._init_weights_impl(weight_dict)
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 242, in _init_weights_impl
+[rank1]:     self._load_from_checkpoint_streaming()
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 389, in _load_from_checkpoint_streaming
+[rank1]:     self._load_streamed_block(block_idx, unit_dict)
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 323, in _load_streamed_block
+[rank1]:     self.transformer_weights.blocks[block_idx].load(unit_dict)
+[rank1]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank1]:     module.load(weight_dict)
+[rank1]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank1]:     module.load(weight_dict)
+[rank1]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 38, in load
+[rank1]:     parameter.load(weight_dict)
+[rank1]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 42, in load
+[rank1]:     self._load_default_tensors(weight_dict)
+[rank1]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 52, in _load_default_tensors
+[rank1]:     self.pin_tensor = self._create_cpu_pin_tensor(tensor)
+[rank1]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 70, in _create_cpu_pin_tensor
+[rank1]:     pin_tensor = torch.empty(tensor.shape, pin_memory=True, dtype=tensor.dtype)
+[rank1]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.AcceleratorError: CUDA error: invalid argument
+[rank1]: Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+[rank1]: The CUDA driver logged these messages, which may provide useful details:
+[rank1]: Failed to allocate physical memory
+[rank1]: Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuMemHostAlloc
+
+
+2026-12-31 22:21:14.751 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank7]:   File "<frozen runpy>", line 88, in _run_code
+[rank7]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank7]:     main()
+[rank7]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank7]:     runner = build_runner(startup_config)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank7]:     runner.init_modules()
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 78, in init_modules
+[rank7]:     result = init_modules_fn(self, *args, **kwargs)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 138, in init_modules
+[rank7]:     self.load_model()
+[rank7]:   File "${LIGHTX}/lightx2v/utils/profiler.py", line 93, in sync_wrapper
+[rank7]:     return func(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 115, in load_model
+[rank7]:     self._load_dit()
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 127, in _load_dit
+[rank7]:     self.model = Magi2Model(
+[rank7]:                  ^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 52, in __init__
+[rank7]:     super().__init__(
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 145, in __init__
+[rank7]:     self._init_weights(weight_dict=weight_dict)
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/base_model.py", line 259, in _init_weights
+[rank7]:     self._init_weights_impl(weight_dict)
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 242, in _init_weights_impl
+[rank7]:     self._load_from_checkpoint_streaming()
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 389, in _load_from_checkpoint_streaming
+[rank7]:     self._load_streamed_block(block_idx, unit_dict)
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 323, in _load_streamed_block
+[rank7]:     self.transformer_weights.blocks[block_idx].load(unit_dict)
+[rank7]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank7]:     module.load(weight_dict)
+[rank7]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank7]:     module.load(weight_dict)
+[rank7]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 38, in load
+[rank7]:     parameter.load(weight_dict)
+[rank7]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 42, in load
+[rank7]:     self._load_default_tensors(weight_dict)
+[rank7]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 52, in _load_default_tensors
+[rank7]:     self.pin_tensor = self._create_cpu_pin_tensor(tensor)
+[rank7]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 70, in _create_cpu_pin_tensor
+[rank7]:     pin_tensor = torch.empty(tensor.shape, pin_memory=True, dtype=tensor.dtype)
+[rank7]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]: torch.AcceleratorError: CUDA error: invalid argument
+[rank7]: Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+[rank7]: The CUDA driver logged these messages, which may provide useful details:
+[rank7]: Failed to allocate physical memory
+[rank7]: Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuMemHostAlloc
+
+
+2026-12-31 22:21:14.853 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank4]:   File "<frozen runpy>", line 88, in _run_code
+[rank4]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank4]:     main()
+[rank4]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank4]:     runner = build_runner(startup_config)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank4]:     runner.init_modules()
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 78, in init_modules
+[rank4]:     result = init_modules_fn(self, *args, **kwargs)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 138, in init_modules
+[rank4]:     self.load_model()
+[rank4]:   File "${LIGHTX}/lightx2v/utils/profiler.py", line 93, in sync_wrapper
+[rank4]:     return func(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 115, in load_model
+[rank4]:     self._load_dit()
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 127, in _load_dit
+[rank4]:     self.model = Magi2Model(
+[rank4]:                  ^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 52, in __init__
+[rank4]:     super().__init__(
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 145, in __init__
+[rank4]:     self._init_weights(weight_dict=weight_dict)
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/base_model.py", line 259, in _init_weights
+[rank4]:     self._init_weights_impl(weight_dict)
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 242, in _init_weights_impl
+[rank4]:     self._load_from_checkpoint_streaming()
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 389, in _load_from_checkpoint_streaming
+[rank4]:     self._load_streamed_block(block_idx, unit_dict)
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 323, in _load_streamed_block
+[rank4]:     self.transformer_weights.blocks[block_idx].load(unit_dict)
+[rank4]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank4]:     module.load(weight_dict)
+[rank4]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank4]:     module.load(weight_dict)
+[rank4]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 38, in load
+[rank4]:     parameter.load(weight_dict)
+[rank4]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 42, in load
+[rank4]:     self._load_default_tensors(weight_dict)
+[rank4]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 52, in _load_default_tensors
+[rank4]:     self.pin_tensor = self._create_cpu_pin_tensor(tensor)
+[rank4]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 70, in _create_cpu_pin_tensor
+[rank4]:     pin_tensor = torch.empty(tensor.shape, pin_memory=True, dtype=tensor.dtype)
+[rank4]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]: torch.AcceleratorError: CUDA error: invalid argument
+[rank4]: Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+[rank4]: The CUDA driver logged these messages, which may provide useful details:
+[rank4]: Failed to allocate physical memory
+[rank4]: Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuMemHostAlloc
+
+
+2026-12-31 22:21:14.871 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank2]:   File "<frozen runpy>", line 88, in _run_code
+[rank2]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank2]:     main()
+[rank2]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank2]:     runner = build_runner(startup_config)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank2]:     runner.init_modules()
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 78, in init_modules
+[rank2]:     result = init_modules_fn(self, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 138, in init_modules
+[rank2]:     self.load_model()
+[rank2]:   File "${LIGHTX}/lightx2v/utils/profiler.py", line 93, in sync_wrapper
+[rank2]:     return func(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 115, in load_model
+[rank2]:     self._load_dit()
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 127, in _load_dit
+[rank2]:     self.model = Magi2Model(
+[rank2]:                  ^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 52, in __init__
+[rank2]:     super().__init__(
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 145, in __init__
+[rank2]:     self._init_weights(weight_dict=weight_dict)
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/base_model.py", line 259, in _init_weights
+[rank2]:     self._init_weights_impl(weight_dict)
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 242, in _init_weights_impl
+[rank2]:     self._load_from_checkpoint_streaming()
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 389, in _load_from_checkpoint_streaming
+[rank2]:     self._load_streamed_block(block_idx, unit_dict)
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 323, in _load_streamed_block
+[rank2]:     self.transformer_weights.blocks[block_idx].load(unit_dict)
+[rank2]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank2]:     module.load(weight_dict)
+[rank2]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank2]:     module.load(weight_dict)
+[rank2]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 38, in load
+[rank2]:     parameter.load(weight_dict)
+[rank2]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 42, in load
+[rank2]:     self._load_default_tensors(weight_dict)
+[rank2]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 52, in _load_default_tensors
+[rank2]:     self.pin_tensor = self._create_cpu_pin_tensor(tensor)
+[rank2]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 70, in _create_cpu_pin_tensor
+[rank2]:     pin_tensor = torch.empty(tensor.shape, pin_memory=True, dtype=tensor.dtype)
+[rank2]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.AcceleratorError: CUDA error: invalid argument
+[rank2]: Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+[rank2]: The CUDA driver logged these messages, which may provide useful details:
+[rank2]: Failed to allocate physical memory
+[rank2]: Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuMemHostAlloc
+
+
+2026-12-31 22:21:14.902 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank0]:     main()
+[rank0]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank0]:     runner = build_runner(startup_config)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank0]:     runner.init_modules()
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 78, in init_modules
+[rank0]:     result = init_modules_fn(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 138, in init_modules
+[rank0]:     self.load_model()
+[rank0]:   File "${LIGHTX}/lightx2v/utils/profiler.py", line 93, in sync_wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 115, in load_model
+[rank0]:     self._load_dit()
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 127, in _load_dit
+[rank0]:     self.model = Magi2Model(
+[rank0]:                  ^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 52, in __init__
+[rank0]:     super().__init__(
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 145, in __init__
+[rank0]:     self._init_weights(weight_dict=weight_dict)
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/base_model.py", line 259, in _init_weights
+[rank0]:     self._init_weights_impl(weight_dict)
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 242, in _init_weights_impl
+[rank0]:     self._load_from_checkpoint_streaming()
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 389, in _load_from_checkpoint_streaming
+[rank0]:     self._load_streamed_block(block_idx, unit_dict)
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 323, in _load_streamed_block
+[rank0]:     self.transformer_weights.blocks[block_idx].load(unit_dict)
+[rank0]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank0]:     module.load(weight_dict)
+[rank0]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank0]:     module.load(weight_dict)
+[rank0]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 38, in load
+[rank0]:     parameter.load(weight_dict)
+[rank0]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 42, in load
+[rank0]:     self._load_default_tensors(weight_dict)
+[rank0]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 52, in _load_default_tensors
+[rank0]:     self.pin_tensor = self._create_cpu_pin_tensor(tensor)
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 70, in _create_cpu_pin_tensor
+[rank0]:     pin_tensor = torch.empty(tensor.shape, pin_memory=True, dtype=tensor.dtype)
+[rank0]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.AcceleratorError: CUDA error: invalid argument
+[rank0]: Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+[rank0]: The CUDA driver logged these messages, which may provide useful details:
+[rank0]: Failed to allocate physical memory
+[rank0]: Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuMemHostAlloc
+
+
+2026-12-31 22:21:14.906 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank3]:   File "<frozen runpy>", line 88, in _run_code
+[rank3]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank3]:     main()
+[rank3]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank3]:     runner = build_runner(startup_config)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank3]:     runner.init_modules()
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 78, in init_modules
+[rank3]:     result = init_modules_fn(self, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 138, in init_modules
+[rank3]:     self.load_model()
+[rank3]:   File "${LIGHTX}/lightx2v/utils/profiler.py", line 93, in sync_wrapper
+[rank3]:     return func(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 115, in load_model
+[rank3]:     self._load_dit()
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 127, in _load_dit
+[rank3]:     self.model = Magi2Model(
+[rank3]:                  ^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 52, in __init__
+[rank3]:     super().__init__(
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 145, in __init__
+[rank3]:     self._init_weights(weight_dict=weight_dict)
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/base_model.py", line 259, in _init_weights
+[rank3]:     self._init_weights_impl(weight_dict)
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 242, in _init_weights_impl
+[rank3]:     self._load_from_checkpoint_streaming()
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 389, in _load_from_checkpoint_streaming
+[rank3]:     self._load_streamed_block(block_idx, unit_dict)
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 323, in _load_streamed_block
+[rank3]:     self.transformer_weights.blocks[block_idx].load(unit_dict)
+[rank3]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank3]:     module.load(weight_dict)
+[rank3]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 34, in load
+[rank3]:     module.load(weight_dict)
+[rank3]:   File "${LIGHTX}/lightx2v/common/modules/weight_module.py", line 38, in load
+[rank3]:     parameter.load(weight_dict)
+[rank3]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 42, in load
+[rank3]:     self._load_default_tensors(weight_dict)
+[rank3]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 52, in _load_default_tensors
+[rank3]:     self.pin_tensor = self._create_cpu_pin_tensor(tensor)
+[rank3]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/common/ops/tensor/tensor.py", line 70, in _create_cpu_pin_tensor
+[rank3]:     pin_tensor = torch.empty(tensor.shape, pin_memory=True, dtype=tensor.dtype)
+[rank3]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.AcceleratorError: CUDA error: invalid argument
+[rank3]: Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+[rank3]: The CUDA driver logged these messages, which may provide useful details:
+[rank3]: Failed to allocate physical memory
+[rank3]: Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuMemHostAlloc
+
+
+W1231 22:22:26.845000 79323 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 79334 closing signal SIGTERM
+W1231 22:22:26.846000 79323 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 79335 closing signal SIGTERM
+W1231 22:22:26.846000 79323 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 79337 closing signal SIGTERM
+W1231 22:22:26.847000 79323 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 79338 closing signal SIGTERM
+W1231 22:22:26.847000 79323 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 79339 closing signal SIGTERM
+W1231 22:22:26.847000 79323 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 79340 closing signal SIGTERM
+W1231 22:22:26.847000 79323 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 79341 closing signal SIGTERM
+W1231 22:22:56.848000 79323 torch/distributed/elastic/multiprocessing/api.py:1047] Unable to shutdown process 79334 via 15, forcefully exiting via 9
+E1231 22:23:26.848000 79323 torch/distributed/elastic/multiprocessing/api.py:1061] Process 79334 did not exit after SIGKILL within 30s; abandoning and continuing teardown. Worker may be in uninterruptible kernel sleep (e.g. wedged on GPU/NIC); host may need to be recycled.
+W1231 22:23:26.849000 79323 torch/distributed/elastic/multiprocessing/api.py:1047] Unable to shutdown process 79335 via 15, forcefully exiting via 9
+E1231 22:23:43.486000 79323 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 2 (pid: 79336) of binary: ${WORK}/env/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1142, in <module>
+    main()
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+lightx2v.infer FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-31_22:23:43
+  host      : <node>
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 79334) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-31_22:23:43
+  host      : <node>
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 79335) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-12-31_22:23:43
+  host      : <node>
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 79337) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2026-12-31_22:23:43
+  host      : <node>
+  rank      : 4 (local_rank: 4)
+  exitcode  : 1 (pid: 79338) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2026-12-31_22:23:43
+  host      : <node>
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 79339) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2026-12-31_22:23:43
+  host      : <node>
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 79340) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[7]:
+  time      : 2026-12-31_22:23:43
+  host      : <node>
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 79341) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-31_22:22:26
+  host      : <node>
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 79336) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

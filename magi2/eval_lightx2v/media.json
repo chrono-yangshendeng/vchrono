@@ -1,0 +1,1644 @@
+{
+  "P01_5s": {
+    "frames": [
+      10,
+      35,
+      62,
+      115
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P01_5s_B.mp4",
+        "sha256": "1ee18a39602ddad0737d762c0b09ea7117eea9e348b811f90ea2a5c629af6e69",
+        "source": "1e5d2dda7325385f7a1ea67e587fcd57b5871135b845446b2f0a5a15abe8c5e0"
+      },
+      "T": {
+        "path": "clips/P01_5s_T.mp4",
+        "sha256": "4bf73cb8823ca937f533d490690a958e0b8d920775fac75103c0edc5bed3596e",
+        "source": "aff9846d326d6638e2c8b1dd12c887b3e9f4b49e6929c95a14cd2e5d636aa7a6"
+      },
+      "S80": {
+        "path": "clips/P01_5s_S80.mp4",
+        "sha256": "4b054793b662602ed8eb9c9580323faee7c57c54340b9ded00c8ecde2389aded",
+        "source": "f9d4910fa02573fcaeed26f87fb6f68a83aecbfad808f04adeb782133fcd80d5"
+      },
+      "S90": {
+        "path": "clips/P01_5s_S90.mp4",
+        "sha256": "5142a8c2028e1234486a3ebf03b5267c5fdba188579830becc62ec51a23ca0b5",
+        "source": "c8feb062ef274ced7df3b012473b4537ebcc2160abce1d4ea0587ffeb516d15c"
+      },
+      "S95": {
+        "path": "clips/P01_5s_S95.mp4",
+        "sha256": "e17fea6b4124e1a7e2e44dbf1a165da6be06a244d79c0c7822b3fd4b36da3b1d",
+        "source": "fd8401f21eae7d9f5661c7352ade6f1d0b5431e78ebf21618dcb498ab89e4c11"
+      },
+      "H4": {
+        "path": "clips/P01_5s_H4.mp4",
+        "sha256": "74194f8494cf9cedbec0b83d97cd8770b447235e0fc5e50bfcecf384ddb28c94",
+        "source": "c5507d278815d28a286645cc6bef113474997a84df69f2cde70fca47fe41d695"
+      },
+      "HS": {
+        "path": "clips/P01_5s_HS.mp4",
+        "sha256": "fed7445e89f013cf400ab067c8dbe8bcebe61234cdf89c7bcb782f275c30b301",
+        "source": "4350ae01eb15eb7f527419e8f0e99b3490ccdbc22ed9f6b028b5677f830b2961"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P01_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "af5061697dc122a3af35c3a9b13723ef61cb5a0d74c205519ea644db1f130349",
+        "size": 6116124
+      },
+      "sweep": {
+        "path": "grids/P01_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "9be500637250b04ebbc3872d7e5e0ee25a5e04d3c09bfe729c08582d7ebe479c",
+        "size": 6072193
+      }
+    },
+    "sheet": "sheets/P01_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95"
+    ],
+    "sha256": "f331667531fdfa96f5ed83223c35f71441a04236ea5bb4297d29973b08d2a378"
+  },
+  "P02_5s": {
+    "frames": [
+      15,
+      48,
+      79,
+      114
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P02_5s_B.mp4",
+        "sha256": "992fcf0cbd6861e0e298245e3a5311a20492fcab29c33d8eae19f0b1ae2a104e",
+        "source": "75ad322ca56d3a25bfe06a4c37d2bbb8e288cc7791596251c8b29b4fb31afbc1"
+      },
+      "T": {
+        "path": "clips/P02_5s_T.mp4",
+        "sha256": "bf20b0403e9e09c04da06ad418e0114e3437009e9e697ea5a64c42dd0aad7e71",
+        "source": "f67c509dddb9cce8e3c32986772f0e4dca520926ed4dac86f3af880bc8c368fa"
+      },
+      "S80": {
+        "path": "clips/P02_5s_S80.mp4",
+        "sha256": "3ec952ed126d5aeac1b93472d1794dd212c7261af946b80a262d07488746396b",
+        "source": "9d760999eb064ae2fd5a3ab76200fe2137b500ab557cf3c29d7bb5551a201a6d"
+      },
+      "S90": {
+        "path": "clips/P02_5s_S90.mp4",
+        "sha256": "c64a621f05ba2c66702bf9287b1febd691ce355e3b1895ab99a48acff13d3010",
+        "source": "4a5f2ec5c414af2d1a427009f9f79fefee30fc65323cfaf7ffb6708f771bf28b"
+      },
+      "S95": {
+        "path": "clips/P02_5s_S95.mp4",
+        "sha256": "99711dd21c51a77f214682ab696d7f800b7b4dd9fae00f6e709b5f3a9d321123",
+        "source": "3a1c76c5d94459023124171941c7f6e433459234ffc2fac0c2639c2f1d0fae9e"
+      },
+      "P": {
+        "path": "clips/P02_5s_P.mp4",
+        "sha256": "2545f102f968b135f69ea80eba85144c39c809a470530a90cafdbaec8ed098ef",
+        "source": "b86f0fc3077ed23a11e67e312de1e9b24196e5b753a8e31b4c5811168c326892"
+      },
+      "SF": {
+        "path": "clips/P02_5s_SF.mp4",
+        "sha256": "16cb8558cde4e3098a9ab1a1a4e7dc89116b9802c6c169c558247f731c6deabb",
+        "source": "ffa60f90d3413cc4df03d3222b278c85d769c74b1203858f09e56a12899eeedc"
+      },
+      "H4": {
+        "path": "clips/P02_5s_H4.mp4",
+        "sha256": "361d08eb0ed20e66fe421ce05d1919f4e2cf3addf611b3ddb167e7db4f8a6217",
+        "source": "f9153cfd58b4878d57bbc181a280ac6f8e14cc07fb7456ecfb74056e864df128"
+      },
+      "HS": {
+        "path": "clips/P02_5s_HS.mp4",
+        "sha256": "c63c7f7cf9081e54cd2bd1e26831ffdda16466d122a31b718d522d9ec273af4a",
+        "source": "8dbf1c24a2462bcf76fa2bbc982088239b214f2924bea7ca3560550acfbedc2c"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P02_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "333bcc305709ba348b735b9177387ac5bd6f67ebdeb47df853d79ee041ff7088",
+        "size": 7244939
+      },
+      "sweep": {
+        "path": "grids/P02_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "5cb690d10d11024433fa57de5cd167ac342ea3288c93705307b69e5d738af76d",
+        "size": 7265471
+      },
+      "cross": {
+        "path": "grids/P02_5s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "06e5be6c484f880f528feb8bc7d4a39e4f5b231a1027d50ce80a740e2a6b1dc8",
+        "size": 7141899
+      }
+    },
+    "sheet": "sheets/P02_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "b0e60991f3835d54dcbd5947e4fc5333395d3d2e5c5d5726e872079bfb54b950"
+  },
+  "P03_5s": {
+    "frames": [
+      8,
+      45,
+      78,
+      117
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P03_5s_B.mp4",
+        "sha256": "0d3b79c1e2e289f0c9b540c5631f4db2194681fc78fa056ab0461ee228326735",
+        "source": "a9cec0e64acfb0cb3467f4873437402422b9b52b0e53a193b4c5a08b6027f46e"
+      },
+      "T": {
+        "path": "clips/P03_5s_T.mp4",
+        "sha256": "3226f8f8e3d98ae9ddcd4f0a774a3f8f0f8046d680861681263813fbf28d1719",
+        "source": "8b9c79b014119c7f21c6ccb9523ebdc75b6993dfafd97a97f960bbcb0bd31200"
+      },
+      "S80": {
+        "path": "clips/P03_5s_S80.mp4",
+        "sha256": "18cc2f6f12c6affea057389943c353c8f384b2f95426e59a0336ddbf562a6d66",
+        "source": "02f0e2a3abfb84f7d88a5c1ffc3bf88e2835b2c1cd6f36b6d42dd400afc8ec41"
+      },
+      "S90": {
+        "path": "clips/P03_5s_S90.mp4",
+        "sha256": "184f13f27fd1f85a65284dfaa115b64f5ce119c58920eb2ac6158f3bf1e935a4",
+        "source": "104dbc18c237ce98abe42dcbeef3a02d6760a32b74fa2731cf64eb0b51067fc5"
+      },
+      "S95": {
+        "path": "clips/P03_5s_S95.mp4",
+        "sha256": "f85565de761f91d11ba7944596e217a95b4bdec100f1b541fed85237c400f8b6",
+        "source": "ca91df465ee36d05a3f37269aea4f0c190dcdcd65e3de8ebcb9c0b02fbdc26ab"
+      },
+      "P": {
+        "path": "clips/P03_5s_P.mp4",
+        "sha256": "caabe514785d461a1777e6f8d9308e45852b81684e1a86cb5e6e96527fe5992e",
+        "source": "b775f79c7287b8e55317020ee7a8a467bebf8e0694e1e370e9e84cde26a2677b"
+      },
+      "SF": {
+        "path": "clips/P03_5s_SF.mp4",
+        "sha256": "16beb2c16c25f24089fab94356cf9953d99209ce0b2651ca8036a36d9d79ffcc",
+        "source": "b3388dc2abc4f19627bd4692e2533a3d93810e52b283ab5a108dfed6305069ac"
+      },
+      "H4": {
+        "path": "clips/P03_5s_H4.mp4",
+        "sha256": "3fbf1afa235e08cad3ee275dfda2f3bd350f322ff1d35af11f8a5527eafdf651",
+        "source": "f83aa5f9a87a80c30c4b37353b57f9b7314be0a9d5b83593264491c1f7d77a72"
+      },
+      "HS": {
+        "path": "clips/P03_5s_HS.mp4",
+        "sha256": "d158b11e3b08d156d2596b6f110db9ad2b01672474fdf44029151ccac615aded",
+        "source": "f27fa6bc8d6548bd36425f8f740514cbb8bb8b6f44b755df2330c38582844fc4"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P03_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "a672494f0f26064ede7ad0b1687481df84a7a565e07196a18873c2a5398d1d6b",
+        "size": 3776107
+      },
+      "sweep": {
+        "path": "grids/P03_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "8904e05fb5612d50316810e84fafe43febc158ee07c35601fe68555adcd3f026",
+        "size": 3805190
+      },
+      "cross": {
+        "path": "grids/P03_5s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "f47cde10a24c1d064f2e162c8ffb89b53c9beef71d97e1839e579003872379dc",
+        "size": 3818014
+      }
+    },
+    "sheet": "sheets/P03_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "5ba960dba5a43da7258f3f231c8cde9ee4c6f25fdcd086d740ff1a2b24c2937a"
+  },
+  "P04_5s": {
+    "frames": [
+      18,
+      54,
+      75,
+      109
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P04_5s_B.mp4",
+        "sha256": "8318a7d93ae748fc85b7335cea8a28c7c2874c05e2ab79b6f685496941ed7a3c",
+        "source": "db8e18b9dc55021053f7a50ec62044f3e69fe24787fc6d309ee3339d25e0e1e2"
+      },
+      "T": {
+        "path": "clips/P04_5s_T.mp4",
+        "sha256": "c3dcb6700afea77f390abf246e080f67aafb80c56043c36c73ef95560dab20a0",
+        "source": "d22a3cac252887d691ea609c3ed63d86fdc7c440e1aa6f9c333cd5ceb33fab84"
+      },
+      "S80": {
+        "path": "clips/P04_5s_S80.mp4",
+        "sha256": "87edec9da54ec94f1fc8e2be64c1a5b91d8a10b55bf32d50073f9a182bbb38a9",
+        "source": "c7b05a1b6357727c8ae9438beedda495417623494e2b5155a97d9387f00e7d9f"
+      },
+      "S90": {
+        "path": "clips/P04_5s_S90.mp4",
+        "sha256": "9d6ee7ee00207b543b3b832075bf067933a528eb5900549cb009206690d91eee",
+        "source": "e088925aa8e6a85997e5b8f250b18347efeae6be9c39ff343d1b4095eba66b8a"
+      },
+      "S95": {
+        "path": "clips/P04_5s_S95.mp4",
+        "sha256": "9cc5e97e14816c55252b447ac346c92a22fef795c0cdfc708f581c58d53fdf74",
+        "source": "9d0a33def72c742974d703856abd7c8fd7954202e0d9ba370d607465c5b425d9"
+      },
+      "P": {
+        "path": "clips/P04_5s_P.mp4",
+        "sha256": "09efa0c06d605d321af0b3789053a18c6511773f4d07d360cdfef6febc7c5265",
+        "source": "59e26d555b2f22fe965903ff1520916b78bb5c263037e7d3e3aca165ef3e0995"
+      },
+      "SF": {
+        "path": "clips/P04_5s_SF.mp4",
+        "sha256": "4dba4679bb335e5ba6fd6d0ad8dd3033a84992590584bf779e9a3a1ed678f4ac",
+        "source": "2f1d97797c4f243fe497eed6b522d60cfc2e6751f4158b400bfe77284e6f9203"
+      },
+      "H4": {
+        "path": "clips/P04_5s_H4.mp4",
+        "sha256": "57a8af742e2ebc99f1dfb7b00b126e695b0925435a3eb9aafa40cc25bd73aac1",
+        "source": "96e55ca337e212463be6879ece0a30a60e21a054c6b1cd8295597b7b60a62c32"
+      },
+      "HS": {
+        "path": "clips/P04_5s_HS.mp4",
+        "sha256": "d78ac750a3edc0757f3ee9d86513506a872af81fc9fb8a0f00ae1d8a0373c4e4",
+        "source": "aec297fa2744429d65cbb38f4c9f22916a5abdad6ac84b8ea31b8c77ea8b936d"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P04_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "83df7841b1d14dfcfde197c07db1b9309b6cb5aae80b03cefe907606b2793167",
+        "size": 4625157
+      },
+      "sweep": {
+        "path": "grids/P04_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "02adfc3ea87efc4a6a3db6c52aa038a4214400a4c06dde29c485d12e8d936c59",
+        "size": 4608089
+      },
+      "cross": {
+        "path": "grids/P04_5s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "58e27e9a0cf59a70fd5daf2e59a0b10a2f5b0eff691115647d7362d12229b630",
+        "size": 4441417
+      }
+    },
+    "sheet": "sheets/P04_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "d129b971990aa901b2acdba51845f7cf454aa997cc27b74b9c96a6381fc85d29"
+  },
+  "P05_5s": {
+    "frames": [
+      22,
+      51,
+      78,
+      111
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P05_5s_B.mp4",
+        "sha256": "5f0e2e807ed12bccddd6fea75e422a9a89ec72b0656cb2cfdb2b7d52b6b2947a",
+        "source": "5a3043d5d0f7d66e6c2f73de19bd62ad13e16dd43d03421e83e468402f33edd7"
+      },
+      "T": {
+        "path": "clips/P05_5s_T.mp4",
+        "sha256": "2d8dde7953d009484031638b00ff8c74840a5cc99c3ebb6a8eb1686f700ee7a0",
+        "source": "8df83b3c46cb197a418f8f3f6def82f40e3d49238d80766ee6515d8f73ac32e8"
+      },
+      "S80": {
+        "path": "clips/P05_5s_S80.mp4",
+        "sha256": "d698d5bccba3155a92eb9a04e38df066c28a8e7284f730f51a23dc4b8d4dd169",
+        "source": "2887d0a3ae37497dc9c79cc6aea43977d240ca35b66d1c2380e51673beaee8d7"
+      },
+      "S90": {
+        "path": "clips/P05_5s_S90.mp4",
+        "sha256": "3aa691605e124469616f13e8d08a8c606e7d4fc3bcf8066ba51cd3a5e0d10290",
+        "source": "719bebba866280ac72582bd9698391cefbc34291fa29a95022fd594a7ad58533"
+      },
+      "S95": {
+        "path": "clips/P05_5s_S95.mp4",
+        "sha256": "2f2998d1bfce53d044f5c95940c7bec7934e1afe2ebf20b4f5f53422b5b9673d",
+        "source": "1af85157d98de7ac42fd8e36b1d5ca9922c9d5a54ccd42d2825b15544518a86e"
+      },
+      "P": {
+        "path": "clips/P05_5s_P.mp4",
+        "sha256": "1fc699f653ae5546bfda2b750c3e78340777bdc4b8b9115118e485f6719df86d",
+        "source": "1669a3b51e1393448515451779dd3160a6e6b2e974f720899cdf2b88d2d5f1d0"
+      },
+      "SF": {
+        "path": "clips/P05_5s_SF.mp4",
+        "sha256": "95071f087eb76f70989a466da472f0b26c0d8a7e209a1addd70e39ada553d2cf",
+        "source": "ed3ba29dd865f701f7dcbb06db9df816bfaba5866019f811cfe4d7c581713a0b"
+      },
+      "H4": {
+        "path": "clips/P05_5s_H4.mp4",
+        "sha256": "a8a453d6e5f7815b608d62958d2bfed0fd7c52a200f07a9d3b771949a0b878d0",
+        "source": "52849f49e38215e756fcbce93ff578ce676cfcd5bf597c5f628eae774c7b2b27"
+      },
+      "HS": {
+        "path": "clips/P05_5s_HS.mp4",
+        "sha256": "010637eff68951eb1e8b9dadb16124ec10fec516564edab8ced5ae75f6eaa5e3",
+        "source": "1713317712fe19bd5353aab5cd61aa1b29b3416e0d109aad005e4252b1f0d767"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P05_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "44c282b8ed24de6d8d3f6e6b759b7b9d4e3ebba6e17932bdb809a2cb8f4afe85",
+        "size": 5995812
+      },
+      "sweep": {
+        "path": "grids/P05_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "6102d951524ea89bcb25c71fcc83b7e05bc11f7caa7161a6c5c456df2db1ddae",
+        "size": 6034345
+      },
+      "cross": {
+        "path": "grids/P05_5s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "35fe4b55e1977cc4c95c9d360d5b7497971b68918a558e1dbf05708a4cfeb3b7",
+        "size": 5946897
+      }
+    },
+    "sheet": "sheets/P05_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "5ba9d3fc89e403f59b2de0a021cf68f61801c54a294b6b58a86dd335a0a053ad"
+  },
+  "P06_5s": {
+    "frames": [
+      12,
+      55,
+      85,
+      114
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P06_5s_B.mp4",
+        "sha256": "56bddd24cc21281c2b3ac7c1fccee2a1b488006c727345889bb325fe7fa1b1d2",
+        "source": "fa4da91c43253cfa435b0ff47543f96ae3f0c629901dd594668383fe1bbab026"
+      },
+      "T": {
+        "path": "clips/P06_5s_T.mp4",
+        "sha256": "83794208394478dc9034a7e7f4e7e43fae7c8a2619c0e9f5a9af79af0db452b3",
+        "source": "65262d383accf58acf95cbdaaef2e7a4a543fdd675c48668e47c0bc9aaeb8f42"
+      },
+      "S80": {
+        "path": "clips/P06_5s_S80.mp4",
+        "sha256": "96a96f9198672357872940196f3ff91e2933090745fe289fd320bf8b2a82ec0b",
+        "source": "f5ecc48c35505e3292379b74b463e9f9eb02f1b37c9e53b2e4d4772b3db47aa4"
+      },
+      "S90": {
+        "path": "clips/P06_5s_S90.mp4",
+        "sha256": "2862c7ab233d28dca2ba4370a2175bf52944b3ce36a70c522fb504a275b93e66",
+        "source": "40748e78c0800ed1733ce1a7e3526f1586a048f3c79c0e6f90a545acb9b741a0"
+      },
+      "S95": {
+        "path": "clips/P06_5s_S95.mp4",
+        "sha256": "93092f0c0ad845d6380c45fd75d39d7f27b36f47ba6221580d143158b9a1d168",
+        "source": "8dbaa61248b9e5871e8fcd8805a0eee1606df534aac95ab5e6a6b0b83a802641"
+      },
+      "H4": {
+        "path": "clips/P06_5s_H4.mp4",
+        "sha256": "58431f7f0d40a42c369244d60394ead2243a6c11df688332f856919b216c2a9b",
+        "source": "62513c3532f8d26ec42df90d46f34325e58946d361f39ac99c927e668ed929d5"
+      },
+      "HS": {
+        "path": "clips/P06_5s_HS.mp4",
+        "sha256": "b32d825dc2c1823151f6aa966cb0fd091701a3b53ca31fd3604b4b58cebd4859",
+        "source": "07cc3c848e8b1b0bda0ed7883889c1c8720bd6423a10faf6281142be8411da18"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P06_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "e3196309bcc9fcbcd792e389b3e1d24426288ce2025fa2b71a95b6f1d546557c",
+        "size": 7547037
+      },
+      "sweep": {
+        "path": "grids/P06_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "b4508ba0b95091f543b3ca761620ad049df76e399fe2c8edff659a421e752e83",
+        "size": 7530884
+      }
+    },
+    "sheet": "sheets/P06_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95"
+    ],
+    "sha256": "b543eccd95924bab914ad7892a68feeafc2dca1aab4c772e50cd7e0e51b46b27"
+  },
+  "P07_5s": {
+    "frames": [
+      18,
+      62,
+      90,
+      116
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P07_5s_B.mp4",
+        "sha256": "7b5844ad4a68ebcc03b5113b09679eebd7d29607a35d7222ddb35ca3e2c34be2",
+        "source": "863266560983e339577278e08d1e0c96d8edd08cd0b3fe445ded359979685b3e"
+      },
+      "T": {
+        "path": "clips/P07_5s_T.mp4",
+        "sha256": "f6fb5b25eea92ec65d73e7d362cc1a05bd640b9e75b90844184f618582a03200",
+        "source": "1f90d80c15cecd464cf475c3edf472759b02e481e1dc7a2935c8734b6dd3ad1b"
+      },
+      "S80": {
+        "path": "clips/P07_5s_S80.mp4",
+        "sha256": "4091cf165195c2d8064455b16f767674301e95a7c111c84d5da1a86c2e22452a",
+        "source": "155e76de2c27288daf6b9fce7e9cdf97b939fc3e1999b466c2edc3d722e6be4e"
+      },
+      "S90": {
+        "path": "clips/P07_5s_S90.mp4",
+        "sha256": "3e8f40a8d7f09b4d8c450fd66c84bc03a010f0e3db0bb766d008d092eba2c6c9",
+        "source": "5d3451f371e34e1e2e405b664c9c309392d8520e05653e12eb39dbba3975c844"
+      },
+      "S95": {
+        "path": "clips/P07_5s_S95.mp4",
+        "sha256": "93ecdc8ee1928505eb84b36ecdf53f5b2308f040eff9340d5fa77f7e3fdc9b38",
+        "source": "c832f8b1217b1ab0e4f50cb286a748b3573a488a50b8d6bb39da01d551f8f679"
+      },
+      "P": {
+        "path": "clips/P07_5s_P.mp4",
+        "sha256": "1284947ed023e78027b1e64c221e5651f80e7a3bb58caa633cc12990dd24443c",
+        "source": "f6d723d40c84ec43a5977bb05c8667baa8515320f8c2eba12c178b80e9fa5f9b"
+      },
+      "SF": {
+        "path": "clips/P07_5s_SF.mp4",
+        "sha256": "c4b2efb8b5cafb5042aeabaf9d012098805aedad42f8d0db48f7c71b8ae9abb8",
+        "source": "558c7d91875f7fbf9e8634443cbc7600b40f5d2845a81f72641be6313539bd34"
+      },
+      "H4": {
+        "path": "clips/P07_5s_H4.mp4",
+        "sha256": "7692670852f83db872ad18893d60af02ad5eaec02e9041eacb84909c77552c00",
+        "source": "74d7408486f600d25e7bf068ea49b2a45c519c0639496a8983a6eddf3f0c2c2d"
+      },
+      "HS": {
+        "path": "clips/P07_5s_HS.mp4",
+        "sha256": "f0f7aff75821e681edab33b6f0db7a342195a710c19b08d0b79b845fd0defdb3",
+        "source": "0683b3878c22ae041c2df6356523e24025d0a1a3ed625105dae9e1e38b3e74fc"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P07_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "a3faab06c913b1b1be8d669e6df6e54c5dfa6e74092d6bb00998e88a37beca39",
+        "size": 4290772
+      },
+      "sweep": {
+        "path": "grids/P07_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "95ca5d52d5c17e23d842e3e38739690edbe9725a5ecd19d4d3e110c00e7b8ecd",
+        "size": 4301769
+      },
+      "cross": {
+        "path": "grids/P07_5s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "c3e48f0a1e2ba83c019be9c7f3fbffb9223aa06ed30544a05596edca7709e267",
+        "size": 4146385
+      }
+    },
+    "sheet": "sheets/P07_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "767dc451650125428037ba6e109dafb99ffacd46296063c3a7b295d3eff85341"
+  },
+  "P08_5s": {
+    "frames": [
+      15,
+      40,
+      65,
+      98
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P08_5s_B.mp4",
+        "sha256": "e3c0fab188861b68d9f2a605587e80686310a9b49dc98fe21b067ec441727ce0",
+        "source": "107a464c1dbcc772da8f8039ef7080c9f405f4583d3c3f53926577918589bc7c"
+      },
+      "T": {
+        "path": "clips/P08_5s_T.mp4",
+        "sha256": "0275a831f8e6cb4eebd8f6884721a7606b7ecf2e051459b61d59a288e9f22731",
+        "source": "14e572c24094a4850a3ba31591356f281aca1924ccfbf8ed6761fd129689887d"
+      },
+      "S80": {
+        "path": "clips/P08_5s_S80.mp4",
+        "sha256": "666468dd22e450d9f95a1f4802f6f094adf57f0c57aa4bc4aab27717d1ff4eda",
+        "source": "341705a1c88f4d1f3e12c570597ef88483e7e31bc711a78f1a606b0edebce058"
+      },
+      "S90": {
+        "path": "clips/P08_5s_S90.mp4",
+        "sha256": "6c15fc307be80c96f4b32cbd76a89beaa76772a6ecc9d2f98b053960ede98dfc",
+        "source": "c6e72f389554c36ab4307dd6c84cdfffe30e04e8cc6dfa7f5825df0cfe2af10d"
+      },
+      "S95": {
+        "path": "clips/P08_5s_S95.mp4",
+        "sha256": "d57a0d238994f6cf5efade6232cf61933c9a39a5eaa850168f0cb2ed66afe2b5",
+        "source": "6991dab1e604d881a1ab6aa626db6453c0708c4c217d3b1ca62546f99b4aaa49"
+      },
+      "P": {
+        "path": "clips/P08_5s_P.mp4",
+        "sha256": "d28aa17c6f4e4c7bd18cf445e84ae90867e2478954154e190879cc8cb5b95560",
+        "source": "8619fb011b328468e97ae5bd170e4f383c7a2bd4bf31c641632c7ac3c3939c54"
+      },
+      "SF": {
+        "path": "clips/P08_5s_SF.mp4",
+        "sha256": "13934c30a2950d32a619b13e61ec1b2c447dac72d6499366502b8ed227e12a07",
+        "source": "388ef05eae3da922a5f50113b8d2dd0a1ee257933c52714a3104019cd3d92f10"
+      },
+      "H4": {
+        "path": "clips/P08_5s_H4.mp4",
+        "sha256": "0caa043e03c82909679ad52ce43cde8a3039b885e44a97a3d3d085dcfd2a3da1",
+        "source": "6ec3e9162417df97aa9f998a76d9bb8c95eaf81c7b9eaf887bec14990b922a15"
+      },
+      "HS": {
+        "path": "clips/P08_5s_HS.mp4",
+        "sha256": "97d3a310c1194f32f8f33df25651cb6e73dc5eb083f416e26fee2fe793a8571e",
+        "source": "8e2ff40701378d0c349240e1210d21c274373580acb25ec767b31180fefc4192"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P08_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "7abbb140d2bb9b59da91eef442f55d0b64f5009034035a1bd58c70ad762d9816",
+        "size": 4366030
+      },
+      "sweep": {
+        "path": "grids/P08_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "2a911c736db6602e486c6e4fa0c25243cee912985858eb298dc02580fcc4cc63",
+        "size": 4361982
+      },
+      "cross": {
+        "path": "grids/P08_5s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "ba656d69619c181ee54bb2faf34d37ac12922a31e924d03d0ca1c31bb5bc5f6d",
+        "size": 3979527
+      }
+    },
+    "sheet": "sheets/P08_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "c470cae5a8c2bdf7e9229d101f3d9be64756fcbe5a3cc0a85fa59174e69019b7"
+  },
+  "P09_5s": {
+    "frames": [
+      16,
+      36,
+      59,
+      111
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P09_5s_B.mp4",
+        "sha256": "009dc88f2a7fd048bab5c8ec219e063c5c41b2f1df65f4e0d3b1ccc3651d16f2",
+        "source": "3bacc0eeb56efb14f538fa6f9a09697aaeff7c85abad23f0531bdef3ee927613"
+      },
+      "T": {
+        "path": "clips/P09_5s_T.mp4",
+        "sha256": "7b02b3a06d9cf7a4882b9c3ccef3ca25ccbc81a425195ced761c9f3ac68a9859",
+        "source": "4865aa3fe8ed5b6f159cc8daf44cd68737d1eae56af519a36fd7df2589cc0a79"
+      },
+      "S80": {
+        "path": "clips/P09_5s_S80.mp4",
+        "sha256": "63ceac38f9781dc5252a36a27dbdf3b4fa2855f0a76cafa03aa68525d14f81b8",
+        "source": "678434c3a9af6ca880a389b58d6fe0a56a8afdb8701d548ba0909b78eb962c96"
+      },
+      "S90": {
+        "path": "clips/P09_5s_S90.mp4",
+        "sha256": "de6ee91a50ec0e4e382af446d2202c39f93e0898a97a890c5670cc219566f7d4",
+        "source": "a7b62441cc9552f301ad1916e4a23c85f791e4e6982804c3eeeef72d49a64ee9"
+      },
+      "S95": {
+        "path": "clips/P09_5s_S95.mp4",
+        "sha256": "ef1b9defee265624aecd2e48f9b2bf7dbad838716ef144c581b594b948cff774",
+        "source": "2a25b2c014520ec242b71e1a99d826d25228f2f71f92ae3828ebb06f32e31fa4"
+      },
+      "P": {
+        "path": "clips/P09_5s_P.mp4",
+        "sha256": "2bc9529cade2d7bec25be8fd168dd4005589a681c0402fb70b49e6305afa8a87",
+        "source": "80b6cc5048cd5def7ebce89fdeea2d0ff95e51d2577f9eeabc3b1692b66b6ded"
+      },
+      "SF": {
+        "path": "clips/P09_5s_SF.mp4",
+        "sha256": "d99b09123942948fa2dc05699cc233baf1e39a862ba9f455d3bce7e39aac2936",
+        "source": "05b24e93c84ddaaee206b06994413f8fed36f13336a5ba5feb926e463838811a"
+      },
+      "H4": {
+        "path": "clips/P09_5s_H4.mp4",
+        "sha256": "c89fb89a5e72519d1bd3622461bf581a7b00e170ed2bd5026ec40f81115f4fa9",
+        "source": "0a7a8147d670ac54841159438ecbca135a177ee9f3eee334b290144f25058461"
+      },
+      "HS": {
+        "path": "clips/P09_5s_HS.mp4",
+        "sha256": "f22c866b0a7010995d0dc003c051af6916c9b3646d6b389caf7e2d23cd51f84b",
+        "source": "c19702996d1fb4f4056c873dd8c75b3df29a473346f3fe5fdb5109a4beda40fd"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P09_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "8d91f29bf748c196baf8768f7d4e35cf00cc6962fdb8387dd719202273cfc61b",
+        "size": 4832345
+      },
+      "sweep": {
+        "path": "grids/P09_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "3b5acb5fa42143a9615eeacb7a495a58afaa02d995ac8323d3929ec8f7768941",
+        "size": 4814404
+      },
+      "cross": {
+        "path": "grids/P09_5s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "20ea8a8515094387c2a0f21c5c1faad965d5ed0b31784a38b94dd1c6b259c74a",
+        "size": 4444062
+      }
+    },
+    "sheet": "sheets/P09_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "abfe776c72bf3ead4d6f2b6e6a376713f520a965286e341a3908f717c569e3bc"
+  },
+  "P10_5s": {
+    "frames": [
+      18,
+      38,
+      61,
+      90
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P10_5s_B.mp4",
+        "sha256": "c5de3235dffbcec4fc742bb3404226e3cce31fed45ac5bd66f42e368ecb043cd",
+        "source": "1af7b08dd8f2e757e6737a3669340b3f55d345a625a1abcda38455d76588dced"
+      },
+      "T": {
+        "path": "clips/P10_5s_T.mp4",
+        "sha256": "b32ad51b1841a8fcbd0196f5d8001d6a79a8f3ba9ecf81eac58b3af8271ae279",
+        "source": "4dd64a506ac33f35668581159da9744c6f2f7abc7d34ccf643c423984e7f74b5"
+      },
+      "S80": {
+        "path": "clips/P10_5s_S80.mp4",
+        "sha256": "acd97ea1ee23a0e3f53e020c3b288433495b634f40eb1b689603933b93abadfc",
+        "source": "1e987047fcb38d17ed0ef0d78db1302d1ad32f1fb1238c231dd40e325ab7e4f3"
+      },
+      "S90": {
+        "path": "clips/P10_5s_S90.mp4",
+        "sha256": "9f0fdb1afba4acfb468ff1e7a87564b8f86b6224f720c02231855510fdab7ef1",
+        "source": "2135021d6eefc1a28b54733504609302e64d081549aef20fb604fdb7ede6e967"
+      },
+      "S95": {
+        "path": "clips/P10_5s_S95.mp4",
+        "sha256": "a467ef3ad9fb6e6d684f56224e1c62ea473ecb566402256a9971884ec2a24ad5",
+        "source": "9b80a8318601806cedaa2cd26ad53ca6c1387fcc93c1eeb0fbd1599a5c7a6c15"
+      },
+      "P": {
+        "path": "clips/P10_5s_P.mp4",
+        "sha256": "3912856198cfe7bb6e770a135bb3b3f5131183b621a5052c7f241c4b8b92a925",
+        "source": "c909716c09c2227b286ffb3bf769f4ce13d5925dc813cbfa3d944598fffe27bb"
+      },
+      "SF": {
+        "path": "clips/P10_5s_SF.mp4",
+        "sha256": "130824ca29524d83218d3f79981e81dfd41d991341fb6bfc02849bee5af32abf",
+        "source": "c0a7935d717f41eaeae7b186a055cb27c3a65db18e475dcdb559d8dfb4f82e4c"
+      },
+      "H4": {
+        "path": "clips/P10_5s_H4.mp4",
+        "sha256": "29e96b63eb274e4153a53d54b0bfbfe766e751bdf9069d729c4becce0b16a619",
+        "source": "0e401224e0799df2832c6366972234f94d22da543ce03574b8eaf2e6a24eeb41"
+      },
+      "HS": {
+        "path": "clips/P10_5s_HS.mp4",
+        "sha256": "e280e710d981240d89b3c0a82d47408e6e525635dc7433f4160f133631515883",
+        "source": "1d5af9ae5c7c0b1f56a54deccdeb963b871ae7480b23c8546296ecb090c2591e"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P10_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "ad89bc149b7f052e2bd6895f9f24d596464796627ae3869e85df32c141a380ac",
+        "size": 4233849
+      },
+      "sweep": {
+        "path": "grids/P10_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "7a4d0b9caee9067ff73b735bfc901c67ac6bd8bcb8b6fafb14e1071cc2088035",
+        "size": 4240042
+      },
+      "cross": {
+        "path": "grids/P10_5s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "2e7f3e802af5e3ca666aeb5e24f8643e6bd6a57eff240362cb51482087ed2cd8",
+        "size": 4112023
+      }
+    },
+    "sheet": "sheets/P10_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "2c901746b9df4b953a530c8e2ee897c024e26658e9917e7fc1c24e27b9604a4a"
+  },
+  "P11_5s": {
+    "frames": [
+      0,
+      28,
+      60,
+      108
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P11_5s_B.mp4",
+        "sha256": "7eb63fcff1fb1e76c4e252c9699ddb27539b6d542f92d045606c0a557a40de23",
+        "source": "75a4d0b9cc617eeb97933c50bd8b41da4a869e41efb695362894d7de06a0d102"
+      },
+      "T": {
+        "path": "clips/P11_5s_T.mp4",
+        "sha256": "77d9f3b7b161f1b79740784bd8f8e475ec0bec5bdc78a05206ca4e0106e9a7fc",
+        "source": "fb0195f1d89170b83fb6de9771ba14b291f213c2eda7f20437471a509e4eaf38"
+      },
+      "S80": {
+        "path": "clips/P11_5s_S80.mp4",
+        "sha256": "de17aad16ccda34f41b8b40582d8933df4f644c8a34dc2ee8fa6ed8500458b17",
+        "source": "26f4c89e83fb0709f38236ccd46dd51d5d1846395267ea46c2fb8a627c51e22c"
+      },
+      "S90": {
+        "path": "clips/P11_5s_S90.mp4",
+        "sha256": "e95775eb51bb42ac1828d2cb8935232df7ad6791036ed9d5e5b55a17aa10e755",
+        "source": "ce30759566344a1540240f92cb96c685ae0e217dd526fdccb78dc892f92bb21b"
+      },
+      "S95": {
+        "path": "clips/P11_5s_S95.mp4",
+        "sha256": "5dc06c946011c9381bb66b7e931f3e54b202fdd3995f8d5388a0fb5d8e02be57",
+        "source": "ce325168a1480fef613ecf0fe415704943f92cf2d20427751e0678b49edb3687"
+      },
+      "H4": {
+        "path": "clips/P11_5s_H4.mp4",
+        "sha256": "6929b7e414ecb4ba92b65f7c788bed81af3538c66c82ba7102b47489c8202f6a",
+        "source": "2da38228e94485798dd0eb31e269ed87b24c2dd974cde12200fdf50d5cf9d683"
+      },
+      "HS": {
+        "path": "clips/P11_5s_HS.mp4",
+        "sha256": "f019da58368326bdc7ab59c494737e1a57f847fa3b2dfb95705d221f23471d6f",
+        "source": "38b78cf982b18623fc71f17d606e2b90bd1680d22e4d33c8d0c18ebe49cd82b0"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P11_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "f77af2991088e125ea6e471205af99c6a4c57243306150345298d28f72d35e45",
+        "size": 4039758
+      },
+      "sweep": {
+        "path": "grids/P11_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "061dacda2f081a22ef20e8cb5bb87bc30b7bb19fba77fb2ab71d334d73b951d7",
+        "size": 4058001
+      }
+    },
+    "sheet": "sheets/P11_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95"
+    ],
+    "sha256": "9018690b5aeff9c82ce911c9d60dbf23998298077f7221be86cbc6beabacfb04"
+  },
+  "P12_5s": {
+    "frames": [
+      0,
+      28,
+      60,
+      110
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P12_5s_B.mp4",
+        "sha256": "b3b25fd269e68fe61fb3868515933ffd4fc26f8c185c14b9153445025284a686",
+        "source": "8aef7f33443b07010e22e17b5fd4100a5c3ad03a83167a47def506a5fab49cf7"
+      },
+      "T": {
+        "path": "clips/P12_5s_T.mp4",
+        "sha256": "b220f7807b58fcc19f835883904480130f57f3034410a72587a99501e28b6b2c",
+        "source": "b3fc1fbe5c67c68b3120f861cff2f7b0d9e2b78e8a5919b89e955558cddd4937"
+      },
+      "S80": {
+        "path": "clips/P12_5s_S80.mp4",
+        "sha256": "09402d707c1f16d3d9bfd93af44a8bddff74c6692fbc3c0c309896684f77cee6",
+        "source": "e6b75149a2ac859c1e0798343c2922de13da704007845708d70c67751b3ac0ca"
+      },
+      "S90": {
+        "path": "clips/P12_5s_S90.mp4",
+        "sha256": "5fe5175783f4445b8112b78d4f7d7aefb41b678d353ec72df1af8c44b0229410",
+        "source": "ec8fe6662f44cac4f0ccb0359cd19e0d61fc73a7128a10f03620f14229acb0f4"
+      },
+      "S95": {
+        "path": "clips/P12_5s_S95.mp4",
+        "sha256": "818595372061d0c25cca9f647f773251cec60a853bcb02a1c6c393792a022821",
+        "source": "c23cf174c576dde66bc43acc8d462822c64b9ea2da15fb58a43cc80a281b8a8c"
+      },
+      "H4": {
+        "path": "clips/P12_5s_H4.mp4",
+        "sha256": "2e65657dc250e341a25caffd9e94e7a9a98d59df32ed6639e1f98de6c9fb6347",
+        "source": "d309f44e4e2faf0f5c2fe15eb3eac7ae6f05acc5efca6e6c48526c9119c5b3f5"
+      },
+      "HS": {
+        "path": "clips/P12_5s_HS.mp4",
+        "sha256": "ec2ada345744a7ec623642d1d7eda16a5ca98fe7ec24dfa2d998899e328814f2",
+        "source": "c592fac2a03f318380cc176bced9d55c14c6360a076dc6e6f3d88a9b7dea63e4"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P12_5s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "ad76c2dbf49e1a6210a1189c48f405eec4a99f64c0b9d6970a6ac49e8958755c",
+        "size": 5306121
+      },
+      "sweep": {
+        "path": "grids/P12_5s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "610463d0a8a2d3453074e1a3ca11b68f5a25100a8b140a20366976840b128c83",
+        "size": 5378675
+      }
+    },
+    "sheet": "sheets/P12_5s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95"
+    ],
+    "sha256": "64ee14c1f7fbba4bcb560c6786135a3635eecd68c9f89e7621990923481dcea7"
+  },
+  "P02_10s": {
+    "frames": [
+      30,
+      95,
+      158,
+      228
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P02_10s_B.mp4",
+        "sha256": "276d2aee456486e76202d4b7016d11766f0fdfa6e6d08ff810fcd96901584bac",
+        "source": "8f7c77e90efdf42998e4e474adf81a52a1590dd7b9dd28026b69b89e1e010930"
+      },
+      "T": {
+        "path": "clips/P02_10s_T.mp4",
+        "sha256": "dcf8884c0aaf5c6e3595b548901c9e1263bf2c78638a879d39041c1e8924767c",
+        "source": "a6f0d5c295d1f284d6807c8d133ad388939d357f808f90f929c101bc8128ce5a"
+      },
+      "S80": {
+        "path": "clips/P02_10s_S80.mp4",
+        "sha256": "88771493de60c8b769654fd71d6b0c841058ddad66a2899a5a66dd95343c444e",
+        "source": "6eb2327c2d9084e35439624f287070b5ae6f044f7f73c137d4edfc0f4fbd899c"
+      },
+      "S90": {
+        "path": "clips/P02_10s_S90.mp4",
+        "sha256": "ad840fe07b78cbe9e02560d71a676c8e569b6c69041a447c387dc76a5ca6fb9d",
+        "source": "2a264ae4c82451829f112fd74edb4ac8b100165f7103320d00501526621b9de9"
+      },
+      "S95": {
+        "path": "clips/P02_10s_S95.mp4",
+        "sha256": "48bad84b0e73941a7f724426922a2c33a0c375b219e4dec4d821b2e60da110fd",
+        "source": "d4b6f51f1ff5236611e717e4e19126ac8a4a29dc370f795cce63d0388bbae264"
+      },
+      "P": {
+        "path": "clips/P02_10s_P.mp4",
+        "sha256": "0924e87dc6f4e106846b0a462808d6da4f00d322bd7cef16d2e934c799ae6675",
+        "source": "c47a1fa2e2e3dccd70848a57e259c1c7f0cabb4d2c0065cd7b1ee95874c751f5"
+      },
+      "SF": {
+        "path": "clips/P02_10s_SF.mp4",
+        "sha256": "ae9e177a4d57174a68fd000db575c15a283be5ff3fb5804af3b7e27910d6b537",
+        "source": "a0014b18ecae1bb6376bc061169dafdce6f3769a0d432687e008d49d1c6efa29"
+      },
+      "H4": {
+        "path": "clips/P02_10s_H4.mp4",
+        "sha256": "5b687361861826877798d46cbd4b603402ccc3e43ebe449bd10878d82a3c07b9",
+        "source": "dc6c6eca59f922d8f6ffb33acfa97879a3bd311193b9f7b3d0cbf64176153a3e"
+      },
+      "HS": {
+        "path": "clips/P02_10s_HS.mp4",
+        "sha256": "45535a181b620a6efbaef003aebb9261b265dacd40b31f919c27c8265810365d",
+        "source": "74e2bf1209d907453d9d877267965e8be95558bb80ed3f5c0ba4b44e5be710ca"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P02_10s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "a56980c0cf076bbc1efdc0a497f9924239829c0e8244941a06ec605518f5bc4a",
+        "size": 13835313
+      },
+      "sweep": {
+        "path": "grids/P02_10s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "21a79ae65cf605048574db744f044961994fb31e13f03ea250e02304243bcb3b",
+        "size": 13869207
+      },
+      "cross": {
+        "path": "grids/P02_10s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "bd14850ce4d7a6c835eac0a91190bf9f564376b683a41896cfede0119ac57c41",
+        "size": 13333090
+      }
+    },
+    "sheet": "sheets/P02_10s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "14c312cd53eabe1c03c6a8b45280b84baf5b25fdc3b58adaa2c477e92061b911"
+  },
+  "P05_10s": {
+    "frames": [
+      45,
+      102,
+      155,
+      222
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P05_10s_B.mp4",
+        "sha256": "db99a1d299c5b48debf421f933ae6098882476bdf8e9366cb4e5d93a23ee1728",
+        "source": "5efd9386926a003addab34ad2e7ef232f200bb2e94f9ad7f6928c34fc9c4c5bc"
+      },
+      "T": {
+        "path": "clips/P05_10s_T.mp4",
+        "sha256": "150612d83812df6fd6eb83e68ae7104439fa3ba913853e87a35f151633d1000c",
+        "source": "22cad72b95d92846a28c217e10ed3ac0d7e1194e35bbbcd2b0b9add58d5eb004"
+      },
+      "S80": {
+        "path": "clips/P05_10s_S80.mp4",
+        "sha256": "1fbc8b3eaead08a564788b110c9901a5b2a08333d6b6f5a6eb41ece8794af57f",
+        "source": "74bb452545e21705c9a60518e091bbc3b1e6c0f372d9790d32373c98a03c4a9e"
+      },
+      "S90": {
+        "path": "clips/P05_10s_S90.mp4",
+        "sha256": "c1827f758c15b36467db2597e9bc9a6d2fd72741fa46cbe88b037ffe8b3efcec",
+        "source": "272baf2d5d03fca070cbc7ba19fc2c3f685300419da41dcaf7fb33a969dff074"
+      },
+      "S95": {
+        "path": "clips/P05_10s_S95.mp4",
+        "sha256": "112cbd87f17e19590bf66d8338c855e489b4c61b0bcff7ef8ecfbe43dff090fa",
+        "source": "138d1dee612ef3cf605a22c77a554158b3c5dd270c2f83a43789e8798150c653"
+      },
+      "P": {
+        "path": "clips/P05_10s_P.mp4",
+        "sha256": "433e95210f79379de374b1bc6a3cb398afe7c4f086b185dd4ed69530cbbed859",
+        "source": "8a58753aad48e304956bcab277af8f09a7763964ce0425e475bddcc35194a268"
+      },
+      "SF": {
+        "path": "clips/P05_10s_SF.mp4",
+        "sha256": "cf196367e70b383f40531aace65e91c8447404f195a5e1d9b529e089b1eaba6f",
+        "source": "823cb0c70ae5cd3d4e3edbbce9d64f6e7d3f364a66984c53049b3650a4764fbf"
+      },
+      "H4": {
+        "path": "clips/P05_10s_H4.mp4",
+        "sha256": "84fc460ce0f96afae787aae0fb63fb3c19c6c859f307a14c367bb0063483f890",
+        "source": "46295de22644199697ed2cf1da5234814f0284a26b7e9aa2b2a5231e8992656a"
+      },
+      "HS": {
+        "path": "clips/P05_10s_HS.mp4",
+        "sha256": "b271821987123495764ae78aa043d80c58ee1c29ca85d29efab9bca3d88d3260",
+        "source": "859c577189c065fd3c98874e5e8677851dbb0895077dc2670efc4ae47cd565da"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P05_10s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "e459710568fb9c4d6eef60dfa1134221223114334e68e8a619fae699c66fb3d8",
+        "size": 9298957
+      },
+      "sweep": {
+        "path": "grids/P05_10s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "c7a24848bac38fc46c780539216b12db9609f59e9bf0fc9bec3bd4d7923ef13f",
+        "size": 9351072
+      },
+      "cross": {
+        "path": "grids/P05_10s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "dcb2a6bf1998bf572ce2af6c04d959bde5071beb7f3f02cf9c4f90a22f72ab7d",
+        "size": 9251563
+      }
+    },
+    "sheet": "sheets/P05_10s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "5d7790f79adbb03ed26e099c7d7f5c9a9a0c62608ae8fc6f8458c13622573652"
+  },
+  "P10_10s": {
+    "frames": [
+      35,
+      75,
+      123,
+      180
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P10_10s_B.mp4",
+        "sha256": "0b67f331a8988289cdaacb7fd2ea65d16650deb4b13e2b57159347569b06ca32",
+        "source": "8638fe5588b8b9678cff30b5af9fd5fd3214ea12c7eb2e07c187ef57b4e81ec1"
+      },
+      "T": {
+        "path": "clips/P10_10s_T.mp4",
+        "sha256": "7e08bac4343e7dec2946645d9381c98e8a466c1ae42c951d269257cfac4f5d0a",
+        "source": "47ff6e69eff8f4d8f08134798ffd51a5c4cca6c1778042c866f3046fd49a66a6"
+      },
+      "S80": {
+        "path": "clips/P10_10s_S80.mp4",
+        "sha256": "5cb3ddeb66e66cf70a60667f0889e020cdafc73ed20e71e7a2be38b3ea9754c7",
+        "source": "c50c28ca18f95d91e39e1e7c941ebe714021f0a5c5c2a6c9a387f72db958d9a6"
+      },
+      "S90": {
+        "path": "clips/P10_10s_S90.mp4",
+        "sha256": "5412255e39c3a75d03f357d51fc23e9b4301e0ca3681a6646b862039bb0ed3d3",
+        "source": "3ab9309be50a65908b93f421ab7e44df7f9be0a041d64ac16307703a2ffe55ed"
+      },
+      "S95": {
+        "path": "clips/P10_10s_S95.mp4",
+        "sha256": "ec2ffa30e0b10a20d3f32cc969950b8e30bdd964ab2e101d0c3f54dd120d322d",
+        "source": "215651cc1388fab159656c121c4898abb476f62fe2481acb51c67229ede04c9b"
+      },
+      "P": {
+        "path": "clips/P10_10s_P.mp4",
+        "sha256": "1e600948a0d65d8cd996794e58bb1ded95c114553224e34a2aecd7da4740e0fc",
+        "source": "3de8d42ee294b19250bb50262efb1697054582875892e728e39a38a05575b2fa"
+      },
+      "SF": {
+        "path": "clips/P10_10s_SF.mp4",
+        "sha256": "aad80b9323b0d43d1f4bda63cc177266ca910a914ed40d4c4d101103b3ba42bc",
+        "source": "42e9342fdee18b5ede1827c93c959cf84eb78bc38a6a6424132d0373d0c29c13"
+      },
+      "H4": {
+        "path": "clips/P10_10s_H4.mp4",
+        "sha256": "7134048560a4bbf7624fd76bafd7673f840f350b9be7841bc911af7b0ecb9984",
+        "source": "a93f0c52c1324df6d747017a533a80dbde1ac43f69edd3bdf321a7e5301f7238"
+      },
+      "HS": {
+        "path": "clips/P10_10s_HS.mp4",
+        "sha256": "d635129ac9bfa9f6566a1c275fa367e21274f8ddb025cc4033cbb8865923bd96",
+        "source": "6c3d1d6a4ea3ad64b7eeac8a95f8ce7ccbcbbb9f6b46ee202e25018ac41af609"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P10_10s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "c9cb294a65643840e280495ef2cabdc6150510a26ac00fac3c489e23050b3ec6",
+        "size": 7199135
+      },
+      "sweep": {
+        "path": "grids/P10_10s_sweep.mp4",
+        "tracks": [
+          "T",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "12958c1fdb724e5cfbcf083470909c68d6bd901094efe94bde68858fb0c90f77",
+        "size": 7195121
+      },
+      "cross": {
+        "path": "grids/P10_10s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "4334a53c8bbcf0703c3929c5e4db963e4cfa105b03e80e7345400ce80d9aa537",
+        "size": 7021194
+      }
+    },
+    "sheet": "sheets/P10_10s.png",
+    "order": [
+      "B",
+      "T",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "8b5be0e432dd970dbdf04c45b0dda270230ee45fd9d557aeac3e215a0b42c072"
+  },
+  "P11_10s": {
+    "frames": [
+      0,
+      55,
+      120,
+      215
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P11_10s_B.mp4",
+        "sha256": "a4c111fdcc7f6bcb571c35c0cfbab76c96cfe67a758c50b5ff7454195f554d62",
+        "source": "2ff6831606e7c6272d19fdadeffdbf7c7c7ed14b7319e7eee63b1388fc8ecf81"
+      },
+      "S80": {
+        "path": "clips/P11_10s_S80.mp4",
+        "sha256": "2d2063bfeeb2be9428c62d288502d0b754dd80971ca09decebae9b28eb59f255",
+        "source": "11b3883330617b4d88d4f8c6464516122487c2cb0b998b275341d0b6ae3f9f1f"
+      },
+      "S90": {
+        "path": "clips/P11_10s_S90.mp4",
+        "sha256": "431ad77a8577d95b62f21392a6f56f67338b81647905980c992fd77c1dfd68c8",
+        "source": "8066f5ee02cc58ff3882636f273cf9a0cdc73b12a62b45bf00a8fae8cb26618a"
+      },
+      "S95": {
+        "path": "clips/P11_10s_S95.mp4",
+        "sha256": "c4fe4141921fe262b8553d65b72fb929bf497f5fbc4c8332fdba4217f343ed15",
+        "source": "068680d410e3093790a689c5a3f93d88442dfc221b0dae7841053a803b558762"
+      },
+      "H4": {
+        "path": "clips/P11_10s_H4.mp4",
+        "sha256": "e8a910894f628d9d4492f82dc2e914a186990953bbeab8c0c33f81c4e622cefd",
+        "source": "ea82ff0aa5cdfc4ad41ff936075afe1b016290cce6f3be5b118be75f9d8b9741"
+      },
+      "HS": {
+        "path": "clips/P11_10s_HS.mp4",
+        "sha256": "0168e8595a3ab476732d226e105855ef4414c72acde2409381447d512398b74e",
+        "source": "9d1db74bb1899f32870e2c2b68d224509126848d19f1abaf310b3365fff8d719"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P11_10s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "8c5e5a90c03ad18824c1cc76278d0352bc02cf95ebe6340007cb2e34b0b8744c",
+        "size": 7011230
+      }
+    },
+    "sheet": "sheets/P11_10s.png",
+    "order": [
+      "B",
+      "S80",
+      "S90",
+      "S95"
+    ],
+    "sha256": "4ec0496e3b3db61b6a759e9874d1566c47762e42ec6d145353ebfca5f4c7d747"
+  },
+  "WOK_10s": {
+    "frames": [
+      55,
+      123,
+      172,
+      203
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/WOK_10s_B.mp4",
+        "sha256": "3be9a717888a1a0c018373eec527194e3999cd950bd884353f62a6860334cea3",
+        "source": "81caaa3ef0dc3b2130c4123401c3fd5fc0e230ee9e60ef269b08256dc93fa626"
+      },
+      "S80": {
+        "path": "clips/WOK_10s_S80.mp4",
+        "sha256": "24ca7677a9da27f3952d88dec28e3402a15e96d0527a27aa9c55edbca440f38f",
+        "source": "5a9e4b272cfc4de4751976965f1c7b55f264e055121cef6dbc8c2ea1dff542f8"
+      },
+      "S90": {
+        "path": "clips/WOK_10s_S90.mp4",
+        "sha256": "0437f344ed80235a766e3151b86bd6679cc2b3fdb93c94ff8eb9dc7e9e54de24",
+        "source": "38a8943851fe0d550355261a679a97f460721e767f619ad7d141d1e847c87b37"
+      },
+      "S95": {
+        "path": "clips/WOK_10s_S95.mp4",
+        "sha256": "230783248bdcf161679fec708ab617c74cd7ddfc7b5b140d5b79236aac6faa92",
+        "source": "0496cc2905db0debf5d3a24866712e962f4737cd3b81542e873134d24378f182"
+      },
+      "P": {
+        "path": "clips/WOK_10s_P.mp4",
+        "sha256": "db2661f0621cc8b292e9d8bac01175f68309eb41d262260e635f0fb2a013f23c",
+        "source": "16332a40aabdb8bc2d072bedeb5d496c4b2727bbcc9850036903ca1227b30c9a"
+      },
+      "SF": {
+        "path": "clips/WOK_10s_SF.mp4",
+        "sha256": "0c324a5212df19bb8e97fcb9cd3e8e0c4c9e37635499067c18795a18a8bc323f",
+        "source": "c4e68d43886e1f8f0ac540a644a8997790c34ef5e215f748bb1e3f531925d2ce"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/WOK_10s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "25c9675c07f6a17924fc8c81a063647e287bf4b52234f90b86582192ed76fa26",
+        "size": 11078717
+      },
+      "cross": {
+        "path": "grids/WOK_10s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "45e237a49043d2b028f5bc34de8a5c25cabe300bcf61ddb7f7a2a8815d6f1fe9",
+        "size": 11266420
+      }
+    },
+    "sheet": "sheets/WOK_10s.png",
+    "order": [
+      "B",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "46195cd42d0060553cb803dd55ebfd1f10540ff6ad9860336e04bc309a7e44a7"
+  },
+  "P02_15s": {
+    "frames": [
+      45,
+      142,
+      236,
+      341
+    ],
+    "clips": {
+      "B": {
+        "path": "clips/P02_15s_B.mp4",
+        "sha256": "5babbabbfec51b99fbee0be9bdea60281ae284e3f9d82d738bc26af70d16671e",
+        "source": "03bfa08313ea6e5180324e82bf73154b05ac9e46a68ef746cf6758c1b1ba0e1b"
+      },
+      "S80": {
+        "path": "clips/P02_15s_S80.mp4",
+        "sha256": "7fc09d3db26e17fefe180162c892c481e221b7858093e5d03e2dcaab16e275ef",
+        "source": "62b86f6b9b2172559b68e2fe83ccce0801104750f0a59685953ce33260669c1a"
+      },
+      "S90": {
+        "path": "clips/P02_15s_S90.mp4",
+        "sha256": "9181bda35fe7da8dbca0d61310b1451e263056611232c383bb8444ac18442a23",
+        "source": "7191ecf99d3ca7206aec5e84c8feab15e3a1b82e2ce9309e0e64566e78644d9e"
+      },
+      "S95": {
+        "path": "clips/P02_15s_S95.mp4",
+        "sha256": "27310d7803b5e41216d8bd2f3ffc37f29246538e707c58d661818ca324650400",
+        "source": "d7e5cecdfc7f27b29d63c36c24969b399f531497c00368f5f921f467607a5e26"
+      },
+      "P": {
+        "path": "clips/P02_15s_P.mp4",
+        "sha256": "0737a8f99cc6129dfe2346200d417378e3f9b159ba56ab69c44800a200b96eb4",
+        "source": "8b69cb5659cde7c0679629c943a9530d84e5368cf750cc7feca8225992821960"
+      },
+      "SF": {
+        "path": "clips/P02_15s_SF.mp4",
+        "sha256": "eda784640971d1933b5932594d06de36443aa686945bdbe544c430ea3c8cde7e",
+        "source": "088eac626d5148866b6f6fc53efd860d49dfff3d7a60ff580fcf95905e60a955"
+      },
+      "H4": {
+        "path": "clips/P02_15s_H4.mp4",
+        "sha256": "de9ea1f1b63269d9493c45b28d2b6b7bf5b422bd96738aa6cf66361e686a76a6",
+        "source": "77c9c8c505928c0f4c246bbf788b4190651b041b2cc12a9dde2d3921007131b2"
+      },
+      "HS": {
+        "path": "clips/P02_15s_HS.mp4",
+        "sha256": "85bbccd8728312404b1b9b863b0fdd61bd396eb7e061ed42913882a8f2a7dd83",
+        "source": "9d6beabecd097c3bd46c76d70f431c115f9ae69bec7b7819ba199b85e0a3c469"
+      }
+    },
+    "grids": {
+      "core": {
+        "path": "grids/P02_15s_core.mp4",
+        "tracks": [
+          "B",
+          "S80",
+          "S90",
+          "S95"
+        ],
+        "sha256": "e2cb08cb607ba1226b6e9aee55a634384f89377cbfc1b5459417db16808e732c",
+        "size": 20117032
+      },
+      "cross": {
+        "path": "grids/P02_15s_cross.mp4",
+        "tracks": [
+          "B",
+          "S90",
+          "P",
+          "SF"
+        ],
+        "sha256": "fe53f633c6183641c14fff91aa0516dabc907f6125ae668debf3666aed29b156",
+        "size": 19599446
+      }
+    },
+    "sheet": "sheets/P02_15s.png",
+    "order": [
+      "B",
+      "S80",
+      "S90",
+      "S95",
+      "P",
+      "SF"
+    ],
+    "sha256": "49adeca0aee0192ddb1583e123935997353927ee57ff9b6f1a7ec016cc99344b"
+  }
+}

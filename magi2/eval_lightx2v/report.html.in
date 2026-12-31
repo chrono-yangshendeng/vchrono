@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>LightX2V · MAGI-2 在 SM100 上的推理与画质</title>
+<style>
+:root{--bg:#f6f7f9;--surface:white;--ink:#162940;--sub:#536478;--line:#dae1e9;--accent:#006958;--soft:#e4f3ef;--chart:#fafbfc;--warn:#9c4b20;--focus:#1976cb}
+@media(prefers-color-scheme:dark){:root{--bg:#101922;--surface:#172331;--ink:#ecf3fc;--sub:#b1c0d2;--line:#344459;--accent:#79e2cf;--soft:#193e3e;--chart:#14202c;--warn:#ffc18b;--focus:#86c5ff;--lift:38%}}
+*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;line-height:1.6}
+body{margin:0}button,input,select{font:inherit;font-size:14px;color:inherit;border:1px solid var(--line);background:var(--surface);border-radius:7px;min-height:38px;padding:6px 11px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,select:hover,a:hover{color:var(--accent);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}a{color:var(--accent);text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.2vw,40px);letter-spacing:-.025em;line-height:1.25;margin:10px 0 12px}h2{font-size:21px;line-height:1.45}h3{font-size:17px}
+p{max-width:87ch}small,.note{font-size:14px;color:var(--sub)}.note{margin:6px 0 0}.wrap{width:min(1360px,94%);margin:auto}header{background:var(--surface);border-bottom:1px solid var(--line)}header .wrap{padding:30px 0 0}
+.meta{font-size:13px;color:var(--sub);display:flex;gap:14px;align-items:center;flex-wrap:wrap}.meta strong{color:var(--accent);letter-spacing:.08em}.lead{font-size:16px;max-width:84ch}
+nav{display:flex;gap:28px;margin-top:20px;overflow:auto;scrollbar-width:thin}nav a{padding:11px 0;text-decoration:none;color:var(--sub);border-bottom:3px solid transparent;font-size:15px;font-weight:550;white-space:nowrap}nav a[aria-current]{border-color:var(--accent);color:var(--accent)}
+main.wrap{margin:24px auto 56px}section[hidden],[hidden]{display:none!important}.panel{padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:20px;min-width:0}.row,.spread{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between;gap:14px}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}.toolbar label{color:var(--sub);font-size:14px}.toolbar select,.toolbar input{color:var(--ink);margin-left:4px}.selected,[aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--accent)}
+.prime{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:600}.prime:hover{color:var(--surface);filter:brightness(1.14)}.scroll{overflow:auto;scrollbar-width:thin;max-width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:11px}.stat strong{display:block;color:var(--accent);font-size:clamp(21px,2vw,29px);line-height:1.4;letter-spacing:-.02em}
+.plot{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin:16px 0}.graph{align-self:start;min-width:0}.legend{max-height:490px;border-bottom:1px solid var(--line)}#plot{width:100%;display:block;overflow:visible}
+.chartbg{fill:var(--chart)}svg text{font-family:inherit;fill:var(--sub)}.dot{cursor:pointer;stroke:var(--surface);stroke-width:1.3}.dot:hover,.dot:focus{stroke:var(--ink);stroke-width:2.4}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;line-height:1.5}th,td{padding:10px 11px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;z-index:1;background:var(--chart);color:var(--sub);font-weight:550}td:first-child,th:first-child{text-align:left}tbody tr:hover>td{background:var(--soft)}
+td button{padding:0;min-height:26px;white-space:nowrap;border:0;background:transparent;border-radius:0;text-align:left;color:var(--accent)}.legend td{padding:5px 8px;font-size:13px}.legend button{color:var(--ink);font-size:13px}.muted{opacity:.45}.swatch{display:inline-block;width:17px;height:3px;margin:0 9px 4px 0;vertical-align:middle;background:var(--c)}
+.fact{background:var(--soft);color:var(--ink);border-radius:9px;padding:14px 16px;font-size:14px;min-height:70px;overflow-wrap:anywhere}.fact strong{color:var(--accent)}.note b{color:var(--ink)}
+.figure{display:block;padding:0;border:1px solid var(--line);overflow:hidden;margin:18px auto 0;width:100%;line-height:0}.figure img{width:100%;height:auto}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+dialog{width:min(97%,1700px);max-height:95vh;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}dialog::backdrop{background:#0e1729b5}dialog img{width:100%;display:block}dialog .scroll{max-height:79vh}dialog img.large{width:max-content}
+code,pre{font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow:auto;background:var(--chart);border:1px solid var(--line);padding:14px;border-radius:9px;max-height:440px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}summary{color:var(--accent);font-weight:550;font-size:14px}ul{padding-left:22px;margin:12px 0 0}li{margin:5px 0}#players{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#0e1925;border-radius:11px;padding:10px}
+.player{min-width:0;color:#edf7ff;background:#1e3041;overflow:hidden;border-radius:6px}.deck{display:flex;align-items:center;gap:8px;padding:6px 10px}.deck select{flex:1;min-width:0;background:#1e3041;color:#f3f9ff;border-color:#415365;min-height:32px;padding:3px 6px}
+.deck button{font-size:13px;border-color:#627283;color:#d1dce7;background:#1e3041;min-height:32px;padding:3px 9px;white-space:nowrap}.deck button[aria-pressed=true]{color:#9ff0d5;border-color:#76d7bc;background:#173e3e}
+video{display:block;aspect-ratio:16/9;width:100%;background:#090f14;object-fit:contain}.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 8px}.controls input{flex:1;min-width:120px;accent-color:var(--accent);padding:0}.controls output{min-width:106px;text-align:right;font-size:14px}.shot{color:var(--sub);font-size:14px;line-height:1.55}
+#evidence td{white-space:normal;min-width:140px;text-align:left;vertical-align:top}#evidence th{text-align:left}#evidence td:nth-child(2){color:var(--warn);width:26%}.active{background:var(--soft)}#records{max-height:405px}.tag{color:var(--accent);font-weight:600}
+footer{color:var(--sub);font-size:13px;padding:0 0 35px}
+@media(max-width:1030px){.plot{grid-template-columns:1fr}.legend{max-height:355px}.graph{width:min(100%,730px);margin:auto}.stats{grid-template-columns:repeat(2,1fr)}.pair{grid-template-columns:1fr}.panel{padding:19px 17px}}
+@media(max-width:640px){.wrap{width:94%}header .wrap{padding-top:18px}nav{gap:6px;justify-content:space-between}nav a{font-size:clamp(12px,3.6vw,14px)}main.wrap{margin-top:15px}.lead{font-size:15px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:24px}.stat:nth-child(3) strong{font-size:clamp(16px,4.8vw,22px);line-height:34px}.stat small{font-size:12px}
+.panel{padding:16px 12px;margin-bottom:13px}.row,.toolbar{gap:7px}.toolbar{margin:12px 0}th,td{padding:9px}.legend td{padding:6px 7px}h2{font-size:18px}.deck{padding:3px;gap:3px;flex-wrap:wrap}.deck select{font-size:12px;flex-basis:100%;width:100%}.deck button{font-size:12px;min-height:31px;flex:1}#players{padding:4px;gap:5px}.controls input{flex:1 1 100%;order:2}.controls{gap:7px}.controls output{min-width:90px}.controls button{padding:5px 8px}.meta{gap:7px}.note{font-size:13px}}
+</style></head>
+<body><header><div class="wrap">
+  <div class="meta"><strong>MAGI-2　/　B2</strong><span>Blackwell · SM100</span><span>8 卡实测 · 4 卡为历史对照</span><span id="revision"></span></div>
+  <h1>LightX2V 推理与画质实测</h1>
+  <p class="lead" id="lead"></p>
+  <nav aria-label="报告章节"><a href="#speed">性能横评</a><a href="#trade">稀疏与保护</a><a href="#watch">同步看样</a><a href="#quality">质量度量</a><a href="#audit">原版与复现</a></nav>
+</div></header>
+<main class="wrap">
+<section id="speed"><div class="stats" id="summary"></div>
+<div class="panel"><div class="spread"><h2>5 / 10 / 15 秒 · 跨系统缩放</h2><button id="reset">显示所有曲线</button></div>
+<p class="note">P02 穿窗追骑。B2 与 B1 在同一节点分别做进程内热复测；历史 GB200 为单次，其中首轮使用不同文本。实线 8 卡，虚线 4 卡。</p>
+<div class="toolbar">
+ <label>指标 <select id="metric"><option value="time_s">端到端 · 秒</option><option value="fps">帧 / 秒</option><option value="per_gpu">帧 / 秒 / 卡</option><option value="peak_gib">峰值 GiB / 卡</option><option value="mean_w">平均 W / 卡</option><option value="cost">USD / 视频分钟</option></select></label>
+ <label>范围 <select id="pool"><option value="all">所有系统</option><option value="8">同机 8 卡</option><option value="4">同机 4 卡</option><option value="lx">仅 LightX2V</option><option value="gb">历史 GB200</option></select></label>
+ <label>USD / 卡时 <input id="price" type="number" min="0" value="5" max="9999" step=".5" style="width:80px"></label>
+ <button id="log" aria-pressed="true">对数轴</button>
+</div>
+<div class="plot"><div class="graph"><svg id="plot" role="group" aria-label="实测点折线图"></svg><div class="fact" id="point" aria-live="polite"></div></div><div class="scroll legend"><table id="series"></table></div></div>
+<p class="note">选择名称隐藏或恢复曲线，点数值查看该请求。折线只连接实测点。H3 为 1280×704 / 24 fps；MAGI 为 1280×720 / 25 fps。星号表示有单独的容量适配。</p>
+</div>
+<div class="panel"><h2>同机成本与显存</h2><p class="note">图中固定按 5 USD / 卡时估算。上方可调单价；所有插图可点开查看原图。</p><div class="pair" id="speedfig"></div></div>
+<div class="panel"><h2>部署取舍</h2><ul id="decisions"></ul></div></section>
+<section id="trade" hidden>
+<div class="panel"><h2>稀疏率不是端到端加速比</h2><p class="note">0% 取 FP8 Dense Sage2，不使用选择器。80 / 90 / 95% 共享选块路径，音频、文本与末块占用预算。“保证块”指每个查询块必选的 KV 块数。</p>
+<div class="toolbar"><label>规格 <select id="shape"><option value="10_720">10 秒 · 720p</option><option value="5_720">5 秒 · 720p</option><option value="15_720">15 秒 · 720p</option><option value="10_540">10 秒 · 540p / 12.5</option></select></label><button data-download="effects">下载加速比 CSV</button></div>
+<div class="scroll"><table id="ablation"></table></div><div class="fact" id="wave"></div><div id="sweepfig"></div></div>
+<div class="panel"><h2>实测边界</h2><p>原实例在 Dense Sage2 的 P11 十秒请求中结束。已完成请求有完整的时钟、双流及采样窗口；未完成请求不计入任何图表。没有 LightX2V 四卡数据，不能计算 4 → 8 卡扩展效率；20 / 30 秒及百万 token 收益也未验证。</p>
+<p class="note">Wave 仅完成独立强制迁移校验，不代表自动调度提速。FP8 FA、Wave 开、0% 全选校验路径与 Progressive 的适配成片均缺测。NVFP4 的两个上游算子明确拒绝 SM100。</p></div>
+</section>
+<section id="watch" hidden><div class="panel">
+<div class="spread"><h2>同一时刻，四路生成结果</h2><span class="shot" id="loadStatus" role="status"></span></div>
+<div class="toolbar"><label>样例 <select id="case"></select></label><label>组合 <select id="layout"></select></label><button id="blind">遮标随机排布</button><button id="reveal" hidden>揭晓</button></div>
+<div id="players"></div>
+<div class="controls"><button id="play" class="prime">播放</button><button id="prev" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
+ <input type="range" id="seek" min="0" max="124" step="1" value="0" aria-label="定位帧">
+ <output id="time"></output><select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></div>
+<div class="row" id="marks"></div>
+<p class="note">只有选中的一路出声。各格可换引擎。预览统一为 448×252 / 25 fps，H3 仅展示时按时间戳转换。帧号从 0 开始，原生全长片用于评分。视频均为模型生成。</p>
+<div id="observations"></div>
+<details><summary>原提示词、首帧信息和目标事件</summary><pre id="prompt"></pre></details>
+</div><div class="panel" id="speechPanel"><h2>对白检查</h2><p class="note">原片无词表提示 ASR。开度为双脸同时可见时，各目标台词窗的左右嘴唇间距 / 嘴宽 P90；— 表示有效帧不足。两者均非自动口型同步判决。</p><div class="scroll"><table id="speech"></table></div></div></section>
+<section id="quality" hidden><div class="panel"><h2>画质与声音 · 逐片证据</h2><p class="note">SSIM、PSNR、LPIPS 和音频相似度不衡量指令完成度。点引擎名切到对应样例；汇总行默认打开 P02。</p>
+<div class="toolbar"><label>面板 <select id="qcase"></select></label><label>参考 <select id="qbase"><option value="bf16">各模型 BF16</option><option value="fp8">固定 FP8 · Dense Sage2</option></select></label><button data-download="quality">下载逐片 CSV</button><button data-download="controls">下载同权重 CSV</button><button data-download="bridge">B1 参考切换 CSV</button></div>
+<p class="fact" id="basis" aria-live="polite"></p>
+<div class="scroll"><table id="scores"></table></div><p class="note">光流：折合 1280 宽的像素 / 秒；闪烁：运动补偿后灰度残差 &gt;10 的帧间占比，快速遮挡也会触发。锐度为 640×360 灰度拉普拉斯方差的中位数。</p>
+</div><div class="panel"><h2>十二题分布与共同八题横评</h2><div id="qfig"></div></div><div class="panel"><h2>逐帧观察</h2><div id="notes"></div></div></section>
+<section id="audit" hidden>
+<div class="panel"><h2>上游原版与 SM100 适配</h2><p class="note">未修改的入口、单独的算子探针和进入横评的实测分开记录。失败与主动终止都不产生延迟点。</p><div class="scroll"><table id="evidence"></table></div>
+<details><summary>环境、固定版本和启动参数</summary><pre id="config"></pre></details></div>
+<div class="panel"><div class="spread"><h2>逐请求测量</h2><div class="row"><button data-download="measurements">实测 CSV</button><button data-download="history">历史 CSV</button><button data-download="data">汇总 JSON</button></div></div>
+<div class="toolbar"><label>筛选 <input type="search" id="query" placeholder="如 P02、S90、repeat"></label><span id="nrows" class="note"></span></div>
+<div id="records" class="scroll"><table id="runs"></table></div><pre id="raw"></pre>
+<p class="note">目标 100 ms 采样。峰值取窗口内最忙卡，功率为各卡各样本均值，进程树 RSS 可能重复计入共享映射。首次、复测和预热分别存放。点击请求 ID 查看时钟与内核证据。</p></div></section>
+</main>
+<footer class="wrap">MAGI-2 · B2　/　单请求测量，不报告不存在的 P50 或 P95。离线预览与数据已内嵌，高清文件链接指向归档中的同级目录。</footer>
+<dialog id="zoom"><div class="spread"><h3 id="caption"></h3><div class="row"><button id="fit">原始尺寸</button><button id="close">关闭</button></div></div><div class="scroll"><img id="zoomimg" alt=""></div></dialog>
+<script id="payload" type="application/json">__REPORT__</script>
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],D=JSON.parse($('payload').textContent),M=D.data,N=D.names;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,n=2)=>Number.isFinite(x)?x.toFixed(n):'—',opt=(id,t)=>`<option value="${esc(id)}">${esc(t)}</option>`,median=xs=>{let a=xs.filter(Number.isFinite).sort((x,y)=>x-y),n=a.length;return n?(a[n>>1]+a[(n-1)>>1])/2:null};
+const table=(id,head,rows)=>{$(id).innerHTML='<thead><tr>'+head.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')+'</tbody>'};
+const val=(r,k)=>k==='cost'?Math.min(9999,Math.max(0,+$('price').value))*r.n*r.time_s/(60*r.sec):r[k];
+const name=r=>(r.source==='B2'?'LX · ':'')+r.label, group=r=>r.group==='P15'?'P':r.group;
+const color=r=>`color-mix(in srgb, ${D.palette[group(r)]}, white var(--lift,0%))`;
+const links={duration:'时长曲线 · 全系统',resources:'延迟、显存与成本',sparsity:'稀疏率与音画保真',panel:'十二条难例 · 光流、闪烁和保真',quality_speed:'画质与速度'};
+const png=k=>'data:image/png;base64,'+D.images[k];
+function figures(id,keys){for(let k of keys){let b=document.createElement('button');b.className='figure';b.innerHTML=`<img alt="${links[k]}" loading="lazy">`;b.firstChild.src=png(k);b.onclick=()=>{$('caption').textContent=links[k];$('zoomimg').src=png(k);$('zoomimg').className='';$('fit').textContent='原始尺寸';$('zoom').showModal()};$(id).append(b)}}
+figures('speedfig',['duration','resources']);figures('sweepfig',['sparsity']);figures('qfig',['panel','quality_speed']);
+$('fit').onclick=()=>{$('fit').textContent=$('zoomimg').classList.toggle('large')?'适应宽度':'原始尺寸'};$('close').onclick=()=>$('zoom').close();
+$('lead').textContent=D.findings.lead;$('revision').textContent='LightX2V '+M.lightx2v.slice(0,8);
+$('summary').innerHTML=D.findings.stats.map(([k,x,n])=>`<div class="stat"><small>${esc(k)}</small><strong>${esc(x)}</strong><small>${esc(n)}</small></div>`).join('');
+$('decisions').innerHTML=D.findings.decisions.map(s=>`<li>${esc(s)}</li>`).join('');
+const excluded=new Set();let focusId='';
+function point(id){
+ const r=M.comparisons.find(x=>x.id===id); if(!r)return; focusId=id;
+ $('point').innerHTML=`<strong>${esc(name(r))} · ${r.n}× ${r.gpu} · ${r.sec} 秒</strong><br>${fmt(r.time_s)} s　/　${r.frames} 帧　/　${fmt(r.peak_gib)} GiB　/　${fmt(r.mean_w,0)} W　/　$${fmt(val(r,'cost'))} 每视频分钟<br>${esc(r.clock)}　${r.role==='repeat'?'热复测':'历史单次'}${r.change?'<br>容量适配：'+esc(r.change):''}`;
+}
+function draw(){
+ let pool=$('pool').value,k=$('metric').value,log=$('log').getAttribute('aria-pressed')==='true',rows=M.comparisons.filter(r=>r.target===720&&r.sec<=15&&(pool==='all'||(pool==='lx'?r.source==='B2':pool==='gb'?r.gpu==='GB200':r.n===+pool&&r.gpu!=='GB200')));
+ let sets={};for(const r of rows){const id=`${r.source}-${group(r)}-${r.n}`;(sets[id]??=[]).push(r)}
+ const keys=Object.keys(sets).sort((i,j)=>(sets[i].find(r=>r.sec===10)?.time_s??1e6)-(sets[j].find(r=>r.sec===10)?.time_s??1e6));
+ let vis=keys.filter(id=>!excluded.has(id)); if(!vis.length&&keys.length){excluded.delete(keys[0]);vis=[keys[0]]}
+ const values=vis.flatMap(id=>sets[id].map(r=>val(r,k))).filter(Number.isFinite);
+ if(!values.length){$('plot').replaceChildren();$('series').replaceChildren();$('point').textContent='没有符合该条件的点';return}
+ if(Math.min(...values)<=0)log=false;
+ const small=window.innerWidth<620,w=small?360:640,h=small?282:396,l=small?54:69,t=22,b=h-40,x=s=>l+15+(s-5)*(w-l-52)/10;
+ const transform=z=>log?Math.log(z):z,lo=log?transform(Math.min(...values))-.12:0,hi=log?transform(Math.max(...values))+.14:Math.max(...values,1)*1.07,y=z=>b-(b-t)*(transform(z)-lo)/(hi-lo);
+ const svg=$('plot');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ let html=`<rect x="${l}" y="${t}" width="${w-l-18}" height="${b-t}" class="chartbg" rx="3"/>`;
+ for(let i=0;i<=5;i++){let z=lo+(hi-lo)*i/5,v=log?Math.exp(z):z;html+=`<path d="M${l} ${y(v)}H${w-18}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" font-size="12" text-anchor="end">${fmt(v,v<1?3:v<15?2:1)}</text>`}
+ for(let sec of [5,10,15])html+=`<text x="${x(sec)}" y="${h-12}" text-anchor="middle" font-size="13">${sec} 秒</text>`;
+ for(let id of vis){const a=sets[id].sort((a,b)=>a.sec-b.sec),c=color(a[0]),width=a[0].source==='B2'?2.5:1.65;
+ let path='';a.forEach((r,i)=>{path+=(i&&r.sec-a[i-1].sec===5?'L':'M')+x(r.sec)+' '+y(val(r,k))});
+ html+=`<g data-s="${id}"><path d="${path}" fill="none" stroke="${c}" stroke-width="${width}" ${a[0].n===4?'stroke-dasharray="6 4"':''}/>`;
+ for(let r of a)html+=`<circle tabindex="0" class="dot" role="button" data-point="${esc(r.id)}" aria-label="${esc(name(r))} ${r.sec}s ${fmt(val(r,k))}" cx="${x(r.sec)}" cy="${y(val(r,k))}" r="${small?4:5}" fill="${c}"><title>${esc(name(r))} · ${fmt(val(r,k))}</title></circle>`;html+='</g>'}
+ svg.innerHTML=html;
+ table('series',['系统 / 卡数','5 s','10 s','15 s'],keys.map(id=>{let r=sets[id][0];return [`<button data-line="${id}" class="${excluded.has(id)?'muted':''}" title="${r.gpu}"><i class="swatch" style="--c:${color(r)}"></i>${r.n}× ${esc(name(r))}</button>`,...[5,10,15].map(s=>{let v=sets[id].find(a=>a.sec===s);return v?`<button data-point="${v.id}">${fmt(val(v,k),k==='per_gpu'?3:2)}${v.change?'*':''}</button>`:'—'})]}));
+ for(let button of all('[data-point]')){const show=()=>point(button.dataset.point);button.onclick=button.onfocus=button.onmouseenter=show;button.onkeydown=e=>{if(e.key==='Enter')show()}}
+ for(let button of all('[data-line]')){let id=button.dataset.line;button.onclick=()=>{excluded.has(id)?excluded.delete(id):excluded.add(id);draw()};button.onmouseenter=()=>all('#plot g').forEach(g=>g.style.opacity=g.dataset.s===id?1:.14);button.onmouseleave=()=>all('#plot g').forEach(g=>g.style.opacity=1)}
+ let candidates=vis.flatMap(id=>sets[id]);point((candidates.find(r=>r.id===focusId)||candidates.find(r=>r.sec===10&&r.source==='B2')||candidates[0]).id)
+}
+for(let id of ['metric','pool','price'])$(id).oninput=draw;
+$('reset').onclick=()=>{excluded.clear();$('pool').value='all';draw()};$('log').onclick=()=>{$('log').setAttribute('aria-pressed',$('log').getAttribute('aria-pressed')!=='true');draw()};
+function compare(){
+ const [s,t]=$('shape').value.split('_').map(Number),a=M.comparisons.filter(r=>r.source==='B2'&&r.n===8&&r.sec===s&&r.target===t),ctrl=a.find(r=>r.group==='T'),base=a.find(r=>r.group==='B');
+ const order=['B','F','T','W','Z','S80','S90','S95','G'];
+ a.sort((p,q)=>order.indexOf(p.group)-order.indexOf(q.group));
+ table('ablation',['档位','E2E / s','去噪 / s','秒 / 步','步速比 vs Dense','E2E vs Dense','E2E vs BF16','实际丢块','保证块','GiB / 卡'],a.map(r=>[esc(r.label),fmt(r.time_s),fmt(r.denoise_s),fmt(r.step_s,3),ctrl?fmt(ctrl.step_s/r.step_s)+'×':'—',ctrl?fmt(ctrl.time_s/r.time_s)+'×':'—',fmt(base.time_s/r.time_s)+'×',r.actual_sparsity==null?'—':fmt(100*r.actual_sparsity)+'%',r.protected??'—',fmt(r.peak_gib)]));
+ const count=a.reduce((sum,r)=>sum+r.checked_lists,0);
+ $('wave').textContent=`实际 ${base.width}×${base.height}，${base.frames} 帧，${base.max_tokens.toLocaleString()} 个有效 token。三档热复测共核查 ${count.toLocaleString()} 张实际选块表，保证块均命中。${ctrl?'提速为对照耗时除以本行耗时。':'15 秒未取得 FP8 Dense，不填该列。'}独立参考段只按预算保证锚点；I2AV 首帧不等于该参考段。`
+}
+$('shape').onchange=compare;compare();
+const layouts={core:'BF16 与三档稀疏',sweep:'固定 FP8 权重',cross:'RBA / SGLang',progressive:'变分辨率',h3:'MiniMax H3'},frames=D.media;
+let views=[],audio=0,playing=false,raf,blind=false,current=[],epoch=0;
+const entry=()=>frames[$('case').value],pos=()=>+$('seek').value;
+$('case').innerHTML=Object.entries(frames).map(([k,v])=>opt(k,v.title)).join('');
+$('qcase').innerHTML=opt('avg','12 条 5 秒 · 中位数')+opt('common','共同 8 条 · 中位数')+$('case').innerHTML;
+function stop(){playing=false;cancelAnimationFrame(raf);views.forEach(v=>v.pause());$('play').textContent='播放'}
+function stamp(f){f=Math.min(+$('seek').max,Math.max(0,f));$('seek').value=f;$('time').value=`f${f} · ${(f/25).toFixed(2)} s`}
+function seek(f){stop();stamp(f);for(let v of views)if(v.readyState>=1)v.currentTime=pos()/25}
+function tick(){
+ if(!playing)return;
+ const v=views[audio],t=v.currentTime;
+ if(t>=entry().sec-.015||v.ended){seek(+$('seek').max);return}
+ for(let w of views)if(w!==v&&Math.abs(w.currentTime-t)>.065)w.currentTime=t;
+ stamp(Math.floor(t*25+.001));raf=requestAnimationFrame(tick)
+}
+function chooseSound(i){audio=i;views.forEach((v,k)=>v.muted=k!==i);all('[data-audio]').forEach((el,k)=>el.setAttribute('aria-pressed',k===i))}
+function readiness(){
+ let ok=views.length===4&&views.every(v=>v.readyState>=2);
+ $('play').disabled=!ok;$('loadStatus').textContent=views.some(v=>v.error)?'解码失败，请用支持 H.264 / AAC 的浏览器':ok?'四路已就绪':'加载本地预览…'
+}
+function decks(){
+ stop();const me=entry(),frame=pos();epoch++;const id=epoch;
+ for(let v of views){v.removeAttribute('src');v.load()}views=[];
+ $('players').innerHTML=current.map((tag,i)=>`<div class="player"><div class="deck"><select aria-label="画面 ${i+1}" data-box="${i}" ${blind?'disabled':''}>${blind?opt(tag,'样片 '+String.fromCharCode(65+i)):Object.keys(me.clips).map(k=>opt(k,N[k])).join('')}</select><button data-audio="${i}">音轨 ${i+1}</button></div><video preload="auto" muted playsinline aria-label="预览 ${i+1}"></video></div>`).join('');
+ views=all('#players video');
+ views.forEach((v,i)=>{let tag=current[i];v.muted=i!==audio;v.playbackRate=+$('rate').value;
+  v.onloadedmetadata=()=>{if(id===epoch)v.currentTime=frame/25};
+  v.onloadeddata=v.oncanplay=v.onerror=()=>{if(id===epoch)readiness()};
+  v.src='data:video/mp4;base64,'+me.clips[tag];
+  const s=all('[data-box]')[i];s.value=tag;s.onchange=()=>{current[i]=s.value;decks()};
+  all('[data-audio]')[i].onclick=()=>chooseSound(i)
+ });
+ chooseSound(audio);readiness();
+ $('reveal').hidden=!blind;$('blind').hidden=blind;$('layout').disabled=blind;
+ $('observations').hidden=blind;$('speechPanel').hidden=blind||!me.speech.length
+}
+function scene(layout){
+ stop();blind=false;const me=entry();audio=0;
+ $('seek').max=me.sec*25-1;stamp(0);
+ $('layout').innerHTML=Object.keys(me.layouts).map(k=>opt(k,layouts[k])).join('');
+ if(layout&&me.layouts[layout])$('layout').value=layout;
+ current=[...me.layouts[$('layout').value]];
+ $('marks').innerHTML=me.frames.map(i=>`<button data-frame="${i}">f${i} · ${(i/25).toFixed(2)}s</button>`).join('');
+ all('[data-frame]').forEach(b=>b.onclick=()=>seek(+b.dataset.frame));
+ $('prompt').textContent=me.prompt;
+ $('observations').innerHTML=`<p class="fact" style="margin:16px 0 10px">${esc(me.note)}</p><div class="row"><a href="${esc(me.sheet)}">高清关键帧</a>${Object.entries(me.grids).map(([k,v])=>`<a href="${esc(v.path)}">${layouts[k]} MP4</a>`).join('')}</div>`;
+ table('speech',['引擎','识别文本','CER','双脸有效帧','左右开度 P90'],me.speech.map(r=>[N[r.group],esc(r.text),fmt(r.cer*100,1)+'%',esc(r.valid),esc(r.gap)]));decks()
+}
+$('case').onchange=()=>scene($('layout').value);$('layout').onchange=()=>{current=[...entry().layouts[$('layout').value]];decks()};
+$('blind').onclick=()=>{for(let i=current.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[current[i],current[j]]=[current[j],current[i]]}blind=true;decks()};
+$('reveal').onclick=()=>{blind=false;decks()};
+$('play').onclick=async()=>{if(playing){stop();return}if(pos()>=+$('seek').max)seek(0);playing=true;$('play').textContent='暂停';try{await Promise.all(views.map(v=>v.play()));if(playing)tick()}catch(e){stop();$('loadStatus').textContent='播放失败，请检查浏览器解码或声音权限'}};
+$('seek').oninput=()=>seek(pos());$('next').onclick=()=>seek(pos()+1);$('prev').onclick=()=>seek(pos()-1);
+$('rate').onchange=()=>views.forEach(v=>v.playbackRate=+$('rate').value);
+function jump(key,tag){
+ $('case').value=key;scene(tag==='P'||tag==='SF'?'cross':tag==='H4'||tag==='HS'?'h3':tag==='T'||$('qbase').value==='fp8'?'sweep':'core');
+ if(tag&&entry().clips[tag]&&!current.includes(tag)){current[1]=tag;decks()}location.hash='watch'
+}
+function quality(){
+ let k=$('qcase').value,m=k==='avg'||k==='common',a=M.quality.filter(r=>r.main&&(m?r.seconds===5&&(k!=='common'||D.common.includes(r.scene)):`${r.scene}_${r.seconds}s`===k));
+ const paired=$('qbase').value==='fp8';
+ if(paired)a=a.filter(r=>D.paired[r.id]).map(r=>({...r,...D.paired[r.id]}));
+ $('basis').textContent=!a.length?'这个场景没有完整的 FP8 Dense 原片，不能同权重配对。请选择 BF16 参考。':paired?'同一 FP8 权重、文本、首帧、种子、时长和帧率。仅列有 Dense 原片的 12 条五秒题和 3 条十秒题；运动和锐度不依赖参考。':'MAGI 各组（含 B1）对本次 LightX2V BF16 FA4，H3 对自己的 BF16；参考自身不填相似度。共同八题为 P02、03、04、05、07、08、09、10。';
+ const fields=['psnr_db','ssim','lpips','pcm_cos','stft_cos','mean_flow_px_s','flicker_pct','lap_var'];
+ const entries=Object.keys(N).map(g=>{let sub=a.filter(r=>r.group===g||(g==='P'&&r.group==='P15'));if(!sub.length||(m&&sub.length!==(k==='avg'?12:8)))return;
+ return [`<button data-go="${m?'P02_5s':k}" data-tag="${g}">${esc(N[g])}</button>`,sub.length,...fields.map((f,i)=>fmt(median(sub.map(r=>r[f])),i>0&&i<5?3:2))]});
+ table('scores',['引擎','n','PSNR','SSIM','LPIPS','PCM','STFT','光流','闪烁 %','锐度'],entries.filter(Boolean));
+ all('#scores [data-go]').forEach(b=>b.onclick=()=>jump(b.dataset.go,b.dataset.tag))
+}
+$('qcase').onchange=$('qbase').onchange=quality;quality();
+$('notes').innerHTML=Object.entries(frames).map(([k,v])=>`<details><summary>${esc(v.title)}</summary><p>${esc(v.note)}</p><button data-go="${k}">看样</button></details>`).join('');
+all('#notes [data-go]').forEach(b=>b.onclick=()=>jump(b.dataset.go));
+table('evidence',['入口','实机结果','边界与证据'],D.findings.audit.map(r=>r.map(esc)));
+$('config').textContent=D.config;
+function records(){
+ let q=$('query').value.trim().toLowerCase(),rows=M.measured.filter(r=>[r.id,r.label,r.run,r.role].join(' ').toLowerCase().includes(q));
+ $('nrows').textContent=`${rows.length} 条记录`;table('runs',['请求 ID','角色','E2E 秒','编码','去噪','中间处理','解码','封装等','GiB / 卡','W / 卡','RSS GiB','采样数'],rows.map(r=>[`<button data-id="${r.id}">${r.id}</button>`,esc(r.role),...['time_s','encode_s','denoise_s','bridge_s','decode_s','mux_s','peak_gib','mean_w','rss_gib'].map(k=>fmt(r[k])),r.samples]));
+ const details=r=>$('raw').textContent=JSON.stringify({...r,...D.details[r.id]},null,2);
+ all('#runs [data-id]').forEach((b,i)=>b.onclick=()=>details(rows[i]));if(rows.length)details(rows[0]);else $('raw').textContent='没有匹配记录'
+}
+$('query').oninput=records;records();
+for(let button of all('[data-download]'))button.onclick=()=>{let key=button.dataset.download,a=document.createElement('a');a.download=key+(key==='data'?'.json':'.csv');a.href=URL.createObjectURL(new Blob([key==='data'?JSON.stringify(M):D.csv[key]],{type:'application/octet-stream'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+function route(){
+ let id=location.hash.slice(1);if(!['speed','trade','watch','quality','audit'].includes(id))id='speed';
+ all('main section').forEach(x=>x.hidden=x.id!==id);all('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(id!=='watch')stop();else if(!views.length){$('case').value='P02_5s';scene()}
+ if(id==='speed')draw();window.scrollTo(0,0)
+}
+window.onhashchange=route;window.onresize=()=>{if(!$('speed').hidden)draw()};route();
+</script></body></html>

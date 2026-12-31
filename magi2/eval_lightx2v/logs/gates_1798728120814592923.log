@@ -1,0 +1,755 @@
+2026-12-31 22:42:23.738 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:42:23.738 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:42:23.738 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:42:23.738 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:42:23.738 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:42:23.738 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:42:23.739 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:42:23.739 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:42:23.739 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:42:23.739 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:42:23.739 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:42:23.739 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:42:23.740 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:42:23.740 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:42:23.740 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:42:23.740 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:42:23.741 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:42:23.741 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:42:23.741 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:42:23.741 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:42:23.742 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:42:23.742 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:42:23.742 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:42:23.742 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:42:23.742 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:42:23.742 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:42:23.743 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:42:23.743 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:42:23.743 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:42:23.743 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:42:23.743 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:42:23.744 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+2026-12-31 22:42:25.274 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.277 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:42:25.277 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:42:25.281 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.284 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:42:25.284 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:42:25.285 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.286 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.288 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:42:25.288 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:42:25.289 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:42:25.289 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:42:25.322 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.325 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:42:25.325 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:42:25.327 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.327 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.330 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:42:25.330 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:42:25.330 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:42:25.330 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:42:25.398 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.402 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:42:25.402 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:42:25.901 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.920 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.922 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.922 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.938 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:42:25.938 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:42:25.938 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:42:25.953 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.958 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:42:25.958 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:42:25.959 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:42:25.961 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:42:25.961 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:42:25.961 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:42:25.961 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:42:25.962 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:42:25.962 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:42:25.967 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.973 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.974 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.976 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.976 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:25.977 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:26.004 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:42:26.004 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:42:26.004 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:42:26.012 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:42:26.012 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:42:26.012 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:42:26.014 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:42:26.014 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:42:26.014 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:42:26.018 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:26.027 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:26.029 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:26.072 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:42:26.111 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:42:26.111 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:42:26.111 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:42:26.126 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank5]:W1231 22:42:26.769000 84684 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank7]:W1231 22:42:26.806000 84686 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank6]:W1231 22:42:26.806000 84685 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank4]:W1231 22:42:26.809000 84683 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank1]:W1231 22:42:26.859000 84680 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank0]:W1231 22:42:26.875000 84679 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank3]:W1231 22:42:26.887000 84682 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank2]:W1231 22:42:27.012000 84681 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank5]:W1231 22:42:27.992000 84684 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank6]:W1231 22:42:28.042000 84685 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank4]:W1231 22:42:28.042000 84683 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank7]:W1231 22:42:28.042000 84686 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank1]:W1231 22:42:28.087000 84680 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank0]:W1231 22:42:28.090000 84679 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank3]:W1231 22:42:28.093000 84682 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank2]:W1231 22:42:28.264000 84681 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+{'gpu': 'NVIDIA L20A', 'major': 10, 'minor': 0, 'sms': 148, 'cuda': '13.2', 'torch': '2.15.0+cu132', 'mode': 'gates', 'rank': 0, 'fa4_signature': '(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, qv: Optional[torch.Tensor] = None, gather_kv_indices: Optional[torch.Tensor] = None, softmax_scale: Optional[float] = None, causal: bool = False, window_size: Tuple[Optional[int], Optional[int]] = (None, None), learnable_sink: Optional[torch.Tensor] = None, softcap: float = 0.0, num_splits: int = 1, pack_gqa: Optional[bool] = None, deterministic: bool = False, score_mod: Optional[Callable] = None, score_mod_bwd: Optional[Callable] = None, mask_mod: Optional[Callable] = None, aux_tensors: Optional[list] = None, aux_scalars: Optional[tuple] = None, block_sparse_tensors: Optional[flash_attn.cute.block_sparsity.BlockSparseTensorsTorch] = None, block_sparse_tensors_bwd: Optional[flash_attn.cute.block_sparsity.BlockSparseTensorsTorch] = None, return_lse: bool = False, gather_bwd_recompute_p: bool = False, gather_bwd_token_chunk: Optional[int] = None)'}
+2026-12-31 22:42:29.326 +08:00 | WARNING  | lightx2v.models.networks.magi2.kernels:_warn_fa3_fallback:2572 - [magi2] flash_attn_interface is unavailable. Using the PyTorch reference attention instead of flash_attn3. Long sequences can be extremely slow.
+fa3 {'cos': 0.9999986886978149, 'relative_l2': 0.0016569095896556973, 'max_error': 0.00047479569911956787, 'finite': True}
+gluon_supported False
+2026-12-31 22:42:30.494 +08:00 | WARNING  | lightx2v.models.networks.magi2.sage2_dispatch:_warn_fallback:32 - [magi2] sage_attn2_triton unavailable (unsupported GPU, kernel or tensor layout on at least one rank). Using sage_attn2 with sage2_load_balance=False.
+negotiation [False, False]
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 112, in <lambda>
+    run("dense", lambda: K._run_sage_with_sinks(q, k, v, s, n, scale, group, use_triton=True))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+    out, lse = get_magi2_sage_attn2().apply_with_lse(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+    output, lse = sageattn(
+                  ^^^^^^^^^
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 112, in <lambda>
+    run("dense", lambda: K._run_sage_with_sinks(q, k, v, s, n, scale, group, use_triton=True))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+    raise ValueError(f"Unsupported CUDA architecture: {arch}")
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 112, in <lambda>
+    run("dense", lambda: K._run_sage_with_sinks(q, k, v, s, n, scale, group, use_triton=True))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+    out, lse = get_magi2_sage_attn2().apply_with_lse(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 112, in <lambda>
+    run("dense", lambda: K._run_sage_with_sinks(q, k, v, s, n, scale, group, use_triton=True))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+    out, lse = get_magi2_sage_attn2().apply_with_lse(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unsupported CUDA architecture: sm100
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+    out, lse = get_magi2_sage_attn2().apply_with_lse(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+    output, lse = sageattn(
+                  ^^^^^^^^^
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 112, in <lambda>
+    run("dense", lambda: K._run_sage_with_sinks(q, k, v, s, n, scale, group, use_triton=True))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+    out, lse = get_magi2_sage_attn2().apply_with_lse(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+    raise ValueError(f"Unsupported CUDA architecture: {arch}")
+  File "${WORK}/run/probe.py", line 112, in <lambda>
+    run("dense", lambda: K._run_sage_with_sinks(q, k, v, s, n, scale, group, use_triton=True))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+    out, lse = get_magi2_sage_attn2().apply_with_lse(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 112, in <lambda>
+    run("dense", lambda: K._run_sage_with_sinks(q, k, v, s, n, scale, group, use_triton=True))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+    output, lse = sageattn(
+                  ^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+    output, lse = sageattn(
+                  ^^^^^^^^^
+  File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+    raise ValueError(f"Unsupported CUDA architecture: {arch}")
+  File "${WORK}/run/probe.py", line 112, in <lambda>
+    run("dense", lambda: K._run_sage_with_sinks(q, k, v, s, n, scale, group, use_triton=True))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unsupported CUDA architecture: sm100
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+    out, lse = get_magi2_sage_attn2().apply_with_lse(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+    output, lse = sageattn(
+                  ^^^^^^^^^
+  File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+    raise ValueError(f"Unsupported CUDA architecture: {arch}")
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 113, in <lambda>
+    run("sparse", lambda: sparse.sage_attn2_sparse(q, k, v, s, n, scale))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unsupported CUDA architecture: sm100
+  File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+    output, lse = sageattn(
+                  ^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+    raise ValueError(f"Unsupported CUDA architecture: {arch}")
+ValueError: Unsupported CUDA architecture: sm100
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+    out, lse = get_magi2_sage_attn2().apply_with_lse(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+    raise ValueError(f"Unsupported CUDA architecture: {arch}")
+  File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+    output, lse = sageattn(
+                  ^^^^^^^^^
+  File "${LIGHTX}/lightx2v_kernel/nvidia/triton/sage_attn2_sparse/__init__.py", line 83, in sage_attn2_sparse
+    raise ValueError(f"Sparse Sage2 requires 1–{MAX_KV_TOKENS} valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks")
+ValueError: Sparse Sage2 requires 1–1048576 valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks
+  File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+    output, lse = sageattn(
+                  ^^^^^^^^^
+ValueError: Unsupported CUDA architecture: sm100
+  File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+    raise ValueError(f"Unsupported CUDA architecture: {arch}")
+Traceback (most recent call last):
+  File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+    raise ValueError(f"Unsupported CUDA architecture: {arch}")
+ValueError: Unsupported CUDA architecture: sm100
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+ValueError: Unsupported CUDA architecture: sm100
+ValueError: Unsupported CUDA architecture: sm100
+  File "${WORK}/run/probe.py", line 113, in <lambda>
+    run("sparse", lambda: sparse.sage_attn2_sparse(q, k, v, s, n, scale))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+dense   File "${LIGHTX}/lightx2v_kernel/nvidia/triton/sage_attn2_sparse/__init__.py", line 83, in sage_attn2_sparse
+    raise ValueError(f"Sparse Sage2 requires 1–{MAX_KV_TOKENS} valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks")
+{'error': 'ValueError', 'reason': 'Unsupported CUDA architecture: sm100'}
+ValueError: Sparse Sage2 requires 1–1048576 valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 113, in <lambda>
+    run("sparse", lambda: sparse.sage_attn2_sparse(q, k, v, s, n, scale))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v_kernel/nvidia/triton/sage_attn2_sparse/__init__.py", line 83, in sage_attn2_sparse
+    raise ValueError(f"Sparse Sage2 requires 1–{MAX_KV_TOKENS} valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks")
+ValueError: Sparse Sage2 requires 1–1048576 valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 113, in <lambda>
+    run("sparse", lambda: sparse.sage_attn2_sparse(q, k, v, s, n, scale))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v_kernel/nvidia/triton/sage_attn2_sparse/__init__.py", line 83, in sage_attn2_sparse
+    raise ValueError(f"Sparse Sage2 requires 1–{MAX_KV_TOKENS} valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks")
+ValueError: Sparse Sage2 requires 1–1048576 valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 113, in <lambda>
+    run("sparse", lambda: sparse.sage_attn2_sparse(q, k, v, s, n, scale))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v_kernel/nvidia/triton/sage_attn2_sparse/__init__.py", line 83, in sage_attn2_sparse
+    raise ValueError(f"Sparse Sage2 requires 1–{MAX_KV_TOKENS} valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks")
+ValueError: Sparse Sage2 requires 1–1048576 valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 113, in <lambda>
+    run("sparse", lambda: sparse.sage_attn2_sparse(q, k, v, s, n, scale))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v_kernel/nvidia/triton/sage_attn2_sparse/__init__.py", line 83, in sage_attn2_sparse
+    raise ValueError(f"Sparse Sage2 requires 1–{MAX_KV_TOKENS} valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks")
+ValueError: Sparse Sage2 requires 1–1048576 valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 113, in <lambda>
+    run("sparse", lambda: sparse.sage_attn2_sparse(q, k, v, s, n, scale))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v_kernel/nvidia/triton/sage_attn2_sparse/__init__.py", line 83, in sage_attn2_sparse
+    raise ValueError(f"Sparse Sage2 requires 1–{MAX_KV_TOKENS} valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks")
+ValueError: Sparse Sage2 requires 1–1048576 valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 113, in <lambda>
+    run("sparse", lambda: sparse.sage_attn2_sparse(q, k, v, s, n, scale))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v_kernel/nvidia/triton/sage_attn2_sparse/__init__.py", line 83, in sage_attn2_sparse
+    raise ValueError(f"Sparse Sage2 requires 1–{MAX_KV_TOKENS} valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks")
+ValueError: Sparse Sage2 requires 1–1048576 valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks
+sparse {'error': 'ValueError', 'reason': 'Sparse Sage2 requires 1–1048576 valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks'}
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 115, in <lambda>
+    run("nvfp4_attn", lambda: flashinfer_nvfp4_with_sinks(q, k, v, s, n, scale))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/flashinfer_nvfp4.py", line 86, in flashinfer_nvfp4_with_sinks
+    raise ValueError("MAGI-2 NVFP4 attention requires SM120 and head_dim=128")
+ValueError: MAGI-2 NVFP4 attention requires SM120 and head_dim=128
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 115, in <lambda>
+    run("nvfp4_attn", lambda: flashinfer_nvfp4_with_sinks(q, k, v, s, n, scale))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/flashinfer_nvfp4.py", line 86, in flashinfer_nvfp4_with_sinks
+    raise ValueError("MAGI-2 NVFP4 attention requires SM120 and head_dim=128")
+ValueError: MAGI-2 NVFP4 attention requires SM120 and head_dim=128
+reduced_fp8 SM90 or SM120 is required, but the current CUDA capability is SM100
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 115, in <lambda>
+    run("nvfp4_attn", lambda: flashinfer_nvfp4_with_sinks(q, k, v, s, n, scale))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/flashinfer_nvfp4.py", line 86, in flashinfer_nvfp4_with_sinks
+    raise ValueError("MAGI-2 NVFP4 attention requires SM120 and head_dim=128")
+ValueError: MAGI-2 NVFP4 attention requires SM120 and head_dim=128
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 115, in <lambda>
+    run("nvfp4_attn", lambda: flashinfer_nvfp4_with_sinks(q, k, v, s, n, scale))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/flashinfer_nvfp4.py", line 86, in flashinfer_nvfp4_with_sinks
+    raise ValueError("MAGI-2 NVFP4 attention requires SM120 and head_dim=128")
+ValueError: MAGI-2 NVFP4 attention requires SM120 and head_dim=128
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 123, in <lambda>
+    run("nvfp4_moe", lambda: K.magi2_mh_moe_ranked_op(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 877, in __call__
+    return self._opoverload(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+    result = redispatch_no_grad(keyset, args, keyword_only_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+    return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 115, in <lambda>
+    run("nvfp4_attn", lambda: flashinfer_nvfp4_with_sinks(q, k, v, s, n, scale))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/flashinfer_nvfp4.py", line 86, in flashinfer_nvfp4_with_sinks
+    raise ValueError("MAGI-2 NVFP4 attention requires SM120 and head_dim=128")
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: MAGI-2 NVFP4 attention requires SM120 and head_dim=128
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 1154, in magi2_mh_moe_ranked_op
+    raise ValueError("MAGI-2 NVFP4 ranked experts require SM120")
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 115, in <lambda>
+    run("nvfp4_attn", lambda: flashinfer_nvfp4_with_sinks(q, k, v, s, n, scale))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: MAGI-2 NVFP4 ranked experts require SM120
+  File "${LIGHTX}/lightx2v/common/ops/attn/flashinfer_nvfp4.py", line 86, in flashinfer_nvfp4_with_sinks
+    raise ValueError("MAGI-2 NVFP4 attention requires SM120 and head_dim=128")
+ValueError: MAGI-2 NVFP4 attention requires SM120 and head_dim=128
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 115, in <lambda>
+    run("nvfp4_attn", lambda: flashinfer_nvfp4_with_sinks(q, k, v, s, n, scale))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/flashinfer_nvfp4.py", line 86, in flashinfer_nvfp4_with_sinks
+    raise ValueError("MAGI-2 NVFP4 attention requires SM120 and head_dim=128")
+ValueError: MAGI-2 NVFP4 attention requires SM120 and head_dim=128
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 115, in <lambda>
+    run("nvfp4_attn", lambda: flashinfer_nvfp4_with_sinks(q, k, v, s, n, scale))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/common/ops/attn/flashinfer_nvfp4.py", line 86, in flashinfer_nvfp4_with_sinks
+    raise ValueError("MAGI-2 NVFP4 attention requires SM120 and head_dim=128")
+Traceback (most recent call last):
+ValueError: MAGI-2 NVFP4 attention requires SM120 and head_dim=128
+nvfp4_attn   File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 123, in <lambda>
+    run("nvfp4_moe", lambda: K.magi2_mh_moe_ranked_op(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+{'error': 'ValueError', 'reason': 'MAGI-2 NVFP4 attention requires SM120 and head_dim=128'}
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 877, in __call__
+    return self._opoverload(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+    result = redispatch_no_grad(keyset, args, keyword_only_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+    return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 1154, in magi2_mh_moe_ranked_op
+    raise ValueError("MAGI-2 NVFP4 ranked experts require SM120")
+Traceback (most recent call last):
+ValueError: MAGI-2 NVFP4 ranked experts require SM120
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 123, in <lambda>
+    run("nvfp4_moe", lambda: K.magi2_mh_moe_ranked_op(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 877, in __call__
+    return self._opoverload(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+    result = redispatch_no_grad(keyset, args, keyword_only_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 123, in <lambda>
+    run("nvfp4_moe", lambda: K.magi2_mh_moe_ranked_op(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 877, in __call__
+    return self._opoverload(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+    return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 123, in <lambda>
+    run("nvfp4_moe", lambda: K.magi2_mh_moe_ranked_op(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+    result = redispatch_no_grad(keyset, args, keyword_only_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 877, in __call__
+    return self._opoverload(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+    return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+    result = redispatch_no_grad(keyset, args, keyword_only_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 1154, in magi2_mh_moe_ranked_op
+    raise ValueError("MAGI-2 NVFP4 ranked experts require SM120")
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: MAGI-2 NVFP4 ranked experts require SM120
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+    return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 1154, in magi2_mh_moe_ranked_op
+    raise ValueError("MAGI-2 NVFP4 ranked experts require SM120")
+  File "${WORK}/run/probe.py", line 123, in <lambda>
+    run("nvfp4_moe", lambda: K.magi2_mh_moe_ranked_op(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 877, in __call__
+    return self._opoverload(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${WORK}/run/probe.py", line 123, in <lambda>
+    run("nvfp4_moe", lambda: K.magi2_mh_moe_ranked_op(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+Traceback (most recent call last):
+ValueError: MAGI-2 NVFP4 ranked experts require SM120
+  File "${WORK}/run/probe.py", line 98, in run
+    x = fn()
+        ^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+    result = redispatch_no_grad(keyset, args, keyword_only_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 877, in __call__
+    return self._opoverload(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${WORK}/run/probe.py", line 123, in <lambda>
+    run("nvfp4_moe", lambda: K.magi2_mh_moe_ranked_op(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 1154, in magi2_mh_moe_ranked_op
+    raise ValueError("MAGI-2 NVFP4 ranked experts require SM120")
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+    result = redispatch_no_grad(keyset, args, keyword_only_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 877, in __call__
+    return self._opoverload(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: MAGI-2 NVFP4 ranked experts require SM120
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+    return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+    return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+    result = redispatch_no_grad(keyset, args, keyword_only_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+    return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 1154, in magi2_mh_moe_ranked_op
+    raise ValueError("MAGI-2 NVFP4 ranked experts require SM120")
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: MAGI-2 NVFP4 ranked experts require SM120
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 1154, in magi2_mh_moe_ranked_op
+    raise ValueError("MAGI-2 NVFP4 ranked experts require SM120")
+ValueError: MAGI-2 NVFP4 ranked experts require SM120
+  File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 1154, in magi2_mh_moe_ranked_op
+    raise ValueError("MAGI-2 NVFP4 ranked experts require SM120")
+ValueError: MAGI-2 NVFP4 ranked experts require SM120
+nvfp4_moe {'error': 'ValueError', 'reason': 'MAGI-2 NVFP4 ranked experts require SM120'}

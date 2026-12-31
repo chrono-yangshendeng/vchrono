@@ -1,0 +1,153 @@
+2026-12-31 22:29:52.507 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/5090/magi2_5090_8gpu_sp8_ep8_nvfp4.json
+2026-12-31 22:29:52.508 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/5090/magi2_5090_8gpu_sp8_ep8_nvfp4.json
+2026-12-31 22:29:52.509 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/5090/magi2_5090_8gpu_sp8_ep8_nvfp4.json
+2026-12-31 22:29:52.510 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/5090/magi2_5090_8gpu_sp8_ep8_nvfp4.json
+2026-12-31 22:29:52.510 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/5090/magi2_5090_8gpu_sp8_ep8_nvfp4.json
+2026-12-31 22:29:52.512 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/5090/magi2_5090_8gpu_sp8_ep8_nvfp4.json
+2026-12-31 22:29:52.513 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/5090/magi2_5090_8gpu_sp8_ep8_nvfp4.json
+2026-12-31 22:29:52.514 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/5090/magi2_5090_8gpu_sp8_ep8_nvfp4.json
+2026-12-31 22:29:53.586 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:53.586 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:53.589 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:53.589 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:53.601 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:53.602 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:53.602 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:53.605 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:57.539 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:57.613 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:57.645 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:57.665 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:57.682 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:57.700 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:57.747 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:57.747 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+usage: infer.py [-h] --model_cls
+                {yingmusic,yue2,seedvc,bagel,cosmos3,depth_anything3,dreamzero,ernie_image,fastwam,flux2,hidream_o1_image,hunyuan3d,hunyuan_image3,hunyuan_video_1.5,ideogram,infinitetalk,lingbot_va,lingbot_video,lingbot_world,lingbot_world_fast,matrix_game4,longcat_image,longcat_video_avatar,ltx2,ltx2_5,magi2,magi2-preview,minimax_h3,minimax_h3_animate,minimax_h3_replace,minimax_h3_subject_replace,minimax_h3_remake,minimax_h3_image,minimax_h3_causal,moss_image,motus,neopp,qwen_image,qwen_image_21,realtimewam,relayvsr_x2,relayvsr_x4,seedvr2,seko_talk,seko_talk_ar,taomate_h3,streamrender_h3,solarrenderer,swiftvr,tbdub,wan2.1,wan2.1_sf,wan2.1_realtime,wan2.1_vace,wan2.2,wan2.2_animate,wan2.2_animate2_distilled,wan2.2_moe,wan2.2_moe_vace,wan2.2_s2v,wan21_edenlive,wan21_edenlive_ar,wan22_edenlive,wan22_edenlive_ar,wan_dancer,worldmirror,worldplay_ar,worldplay_bi,worldplay_distill,z_image}
+                [--task TASK] --model_path MODEL_PATH --config_json
+                CONFIG_JSON [--model-variant MODEL_VARIANT]
+infer.py: error: dit quantization settings do not match ${FP8}/base/model.safetensors.index.json (scheme='fp8-triton')
+usage: infer.py [-h] --model_cls
+                {yingmusic,yue2,seedvc,bagel,cosmos3,depth_anything3,dreamzero,ernie_image,fastwam,flux2,hidream_o1_image,hunyuan3d,hunyuan_image3,hunyuan_video_1.5,ideogram,infinitetalk,lingbot_va,lingbot_video,lingbot_world,lingbot_world_fast,matrix_game4,longcat_image,longcat_video_avatar,ltx2,ltx2_5,magi2,magi2-preview,minimax_h3,minimax_h3_animate,minimax_h3_replace,minimax_h3_subject_replace,minimax_h3_remake,minimax_h3_image,minimax_h3_causal,moss_image,motus,neopp,qwen_image,qwen_image_21,realtimewam,relayvsr_x2,relayvsr_x4,seedvr2,seko_talk,seko_talk_ar,taomate_h3,streamrender_h3,solarrenderer,swiftvr,tbdub,wan2.1,wan2.1_sf,wan2.1_realtime,wan2.1_vace,wan2.2,wan2.2_animate,wan2.2_animate2_distilled,wan2.2_moe,wan2.2_moe_vace,wan2.2_s2v,wan21_edenlive,wan21_edenlive_ar,wan22_edenlive,wan22_edenlive_ar,wan_dancer,worldmirror,worldplay_ar,worldplay_bi,worldplay_distill,z_image}
+                [--task TASK] --model_path MODEL_PATH --config_json
+                CONFIG_JSON [--model-variant MODEL_VARIANT]
+infer.py: error: dit quantization settings do not match ${FP8}/base/model.safetensors.index.json (scheme='fp8-triton')
+usage: infer.py [-h] --model_cls
+                {yingmusic,yue2,seedvc,bagel,cosmos3,depth_anything3,dreamzero,ernie_image,fastwam,flux2,hidream_o1_image,hunyuan3d,hunyuan_image3,hunyuan_video_1.5,ideogram,infinitetalk,lingbot_va,lingbot_video,lingbot_world,lingbot_world_fast,matrix_game4,longcat_image,longcat_video_avatar,ltx2,ltx2_5,magi2,magi2-preview,minimax_h3,minimax_h3_animate,minimax_h3_replace,minimax_h3_subject_replace,minimax_h3_remake,minimax_h3_image,minimax_h3_causal,moss_image,motus,neopp,qwen_image,qwen_image_21,realtimewam,relayvsr_x2,relayvsr_x4,seedvr2,seko_talk,seko_talk_ar,taomate_h3,streamrender_h3,solarrenderer,swiftvr,tbdub,wan2.1,wan2.1_sf,wan2.1_realtime,wan2.1_vace,wan2.2,wan2.2_animate,wan2.2_animate2_distilled,wan2.2_moe,wan2.2_moe_vace,wan2.2_s2v,wan21_edenlive,wan21_edenlive_ar,wan22_edenlive,wan22_edenlive_ar,wan_dancer,worldmirror,worldplay_ar,worldplay_bi,worldplay_distill,z_image}
+                [--task TASK] --model_path MODEL_PATH --config_json
+                CONFIG_JSON [--model-variant MODEL_VARIANT]
+infer.py: error: dit quantization settings do not match ${FP8}/base/model.safetensors.index.json (scheme='fp8-triton')
+usage: infer.py [-h] --model_cls
+                {yingmusic,yue2,seedvc,bagel,cosmos3,depth_anything3,dreamzero,ernie_image,fastwam,flux2,hidream_o1_image,hunyuan3d,hunyuan_image3,hunyuan_video_1.5,ideogram,infinitetalk,lingbot_va,lingbot_video,lingbot_world,lingbot_world_fast,matrix_game4,longcat_image,longcat_video_avatar,ltx2,ltx2_5,magi2,magi2-preview,minimax_h3,minimax_h3_animate,minimax_h3_replace,minimax_h3_subject_replace,minimax_h3_remake,minimax_h3_image,minimax_h3_causal,moss_image,motus,neopp,qwen_image,qwen_image_21,realtimewam,relayvsr_x2,relayvsr_x4,seedvr2,seko_talk,seko_talk_ar,taomate_h3,streamrender_h3,solarrenderer,swiftvr,tbdub,wan2.1,wan2.1_sf,wan2.1_realtime,wan2.1_vace,wan2.2,wan2.2_animate,wan2.2_animate2_distilled,wan2.2_moe,wan2.2_moe_vace,wan2.2_s2v,wan21_edenlive,wan21_edenlive_ar,wan22_edenlive,wan22_edenlive_ar,wan_dancer,worldmirror,worldplay_ar,worldplay_bi,worldplay_distill,z_image}
+                [--task TASK] --model_path MODEL_PATH --config_json
+                CONFIG_JSON [--model-variant MODEL_VARIANT]
+infer.py: error: dit quantization settings do not match ${FP8}/base/model.safetensors.index.json (scheme='fp8-triton')
+usage: infer.py [-h] --model_cls
+                {yingmusic,yue2,seedvc,bagel,cosmos3,depth_anything3,dreamzero,ernie_image,fastwam,flux2,hidream_o1_image,hunyuan3d,hunyuan_image3,hunyuan_video_1.5,ideogram,infinitetalk,lingbot_va,lingbot_video,lingbot_world,lingbot_world_fast,matrix_game4,longcat_image,longcat_video_avatar,ltx2,ltx2_5,magi2,magi2-preview,minimax_h3,minimax_h3_animate,minimax_h3_replace,minimax_h3_subject_replace,minimax_h3_remake,minimax_h3_image,minimax_h3_causal,moss_image,motus,neopp,qwen_image,qwen_image_21,realtimewam,relayvsr_x2,relayvsr_x4,seedvr2,seko_talk,seko_talk_ar,taomate_h3,streamrender_h3,solarrenderer,swiftvr,tbdub,wan2.1,wan2.1_sf,wan2.1_realtime,wan2.1_vace,wan2.2,wan2.2_animate,wan2.2_animate2_distilled,wan2.2_moe,wan2.2_moe_vace,wan2.2_s2v,wan21_edenlive,wan21_edenlive_ar,wan22_edenlive,wan22_edenlive_ar,wan_dancer,worldmirror,worldplay_ar,worldplay_bi,worldplay_distill,z_image}
+                [--task TASK] --model_path MODEL_PATH --config_json
+                CONFIG_JSON [--model-variant MODEL_VARIANT]
+infer.py: error: dit quantization settings do not match ${FP8}/base/model.safetensors.index.json (scheme='fp8-triton')
+usage: infer.py [-h] --model_cls
+                {yingmusic,yue2,seedvc,bagel,cosmos3,depth_anything3,dreamzero,ernie_image,fastwam,flux2,hidream_o1_image,hunyuan3d,hunyuan_image3,hunyuan_video_1.5,ideogram,infinitetalk,lingbot_va,lingbot_video,lingbot_world,lingbot_world_fast,matrix_game4,longcat_image,longcat_video_avatar,ltx2,ltx2_5,magi2,magi2-preview,minimax_h3,minimax_h3_animate,minimax_h3_replace,minimax_h3_subject_replace,minimax_h3_remake,minimax_h3_image,minimax_h3_causal,moss_image,motus,neopp,qwen_image,qwen_image_21,realtimewam,relayvsr_x2,relayvsr_x4,seedvr2,seko_talk,seko_talk_ar,taomate_h3,streamrender_h3,solarrenderer,swiftvr,tbdub,wan2.1,wan2.1_sf,wan2.1_realtime,wan2.1_vace,wan2.2,wan2.2_animate,wan2.2_animate2_distilled,wan2.2_moe,wan2.2_moe_vace,wan2.2_s2v,wan21_edenlive,wan21_edenlive_ar,wan22_edenlive,wan22_edenlive_ar,wan_dancer,worldmirror,worldplay_ar,worldplay_bi,worldplay_distill,z_image}
+                [--task TASK] --model_path MODEL_PATH --config_json
+                CONFIG_JSON [--model-variant MODEL_VARIANT]
+infer.py: error: dit quantization settings do not match ${FP8}/base/model.safetensors.index.json (scheme='fp8-triton')
+usage: infer.py [-h] --model_cls
+                {yingmusic,yue2,seedvc,bagel,cosmos3,depth_anything3,dreamzero,ernie_image,fastwam,flux2,hidream_o1_image,hunyuan3d,hunyuan_image3,hunyuan_video_1.5,ideogram,infinitetalk,lingbot_va,lingbot_video,lingbot_world,lingbot_world_fast,matrix_game4,longcat_image,longcat_video_avatar,ltx2,ltx2_5,magi2,magi2-preview,minimax_h3,minimax_h3_animate,minimax_h3_replace,minimax_h3_subject_replace,minimax_h3_remake,minimax_h3_image,minimax_h3_causal,moss_image,motus,neopp,qwen_image,qwen_image_21,realtimewam,relayvsr_x2,relayvsr_x4,seedvr2,seko_talk,seko_talk_ar,taomate_h3,streamrender_h3,solarrenderer,swiftvr,tbdub,wan2.1,wan2.1_sf,wan2.1_realtime,wan2.1_vace,wan2.2,wan2.2_animate,wan2.2_animate2_distilled,wan2.2_moe,wan2.2_moe_vace,wan2.2_s2v,wan21_edenlive,wan21_edenlive_ar,wan22_edenlive,wan22_edenlive_ar,wan_dancer,worldmirror,worldplay_ar,worldplay_bi,worldplay_distill,z_image}
+                [--task TASK] --model_path MODEL_PATH --config_json
+                CONFIG_JSON [--model-variant MODEL_VARIANT]
+infer.py: error: dit quantization settings do not match ${FP8}/base/model.safetensors.index.json (scheme='fp8-triton')
+usage: infer.py [-h] --model_cls
+                {yingmusic,yue2,seedvc,bagel,cosmos3,depth_anything3,dreamzero,ernie_image,fastwam,flux2,hidream_o1_image,hunyuan3d,hunyuan_image3,hunyuan_video_1.5,ideogram,infinitetalk,lingbot_va,lingbot_video,lingbot_world,lingbot_world_fast,matrix_game4,longcat_image,longcat_video_avatar,ltx2,ltx2_5,magi2,magi2-preview,minimax_h3,minimax_h3_animate,minimax_h3_replace,minimax_h3_subject_replace,minimax_h3_remake,minimax_h3_image,minimax_h3_causal,moss_image,motus,neopp,qwen_image,qwen_image_21,realtimewam,relayvsr_x2,relayvsr_x4,seedvr2,seko_talk,seko_talk_ar,taomate_h3,streamrender_h3,solarrenderer,swiftvr,tbdub,wan2.1,wan2.1_sf,wan2.1_realtime,wan2.1_vace,wan2.2,wan2.2_animate,wan2.2_animate2_distilled,wan2.2_moe,wan2.2_moe_vace,wan2.2_s2v,wan21_edenlive,wan21_edenlive_ar,wan22_edenlive,wan22_edenlive_ar,wan_dancer,worldmirror,worldplay_ar,worldplay_bi,worldplay_distill,z_image}
+                [--task TASK] --model_path MODEL_PATH --config_json
+                CONFIG_JSON [--model-variant MODEL_VARIANT]
+infer.py: error: dit quantization settings do not match ${FP8}/base/model.safetensors.index.json (scheme='fp8-triton')
+W1231 22:29:58.152000 82080 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 82099 closing signal SIGTERM
+W1231 22:29:58.153000 82080 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 82100 closing signal SIGTERM
+W1231 22:29:58.153000 82080 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 82101 closing signal SIGTERM
+W1231 22:29:58.154000 82080 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 82102 closing signal SIGTERM
+W1231 22:29:58.154000 82080 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 82103 closing signal SIGTERM
+W1231 22:29:58.155000 82080 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 82104 closing signal SIGTERM
+W1231 22:29:58.156000 82080 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 82105 closing signal SIGTERM
+E1231 22:29:58.398000 82080 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 2) local_rank: 0 (pid: 82098) of binary: ${WORK}/env/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1142, in <module>
+    main()
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+lightx2v.infer FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-31_22:29:58
+  host      : <node>
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 82099)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 82099
+[2]:
+  time      : 2026-12-31_22:29:58
+  host      : <node>
+  rank      : 2 (local_rank: 2)
+  exitcode  : -15 (pid: 82100)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 82100
+[3]:
+  time      : 2026-12-31_22:29:58
+  host      : <node>
+  rank      : 3 (local_rank: 3)
+  exitcode  : 2 (pid: 82101) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2026-12-31_22:29:58
+  host      : <node>
+  rank      : 4 (local_rank: 4)
+  exitcode  : -15 (pid: 82102)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 82102
+[5]:
+  time      : 2026-12-31_22:29:58
+  host      : <node>
+  rank      : 5 (local_rank: 5)
+  exitcode  : -15 (pid: 82103)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 82103
+[6]:
+  time      : 2026-12-31_22:29:58
+  host      : <node>
+  rank      : 6 (local_rank: 6)
+  exitcode  : -15 (pid: 82104)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 82104
+[7]:
+  time      : 2026-12-31_22:29:58
+  host      : <node>
+  rank      : 7 (local_rank: 7)
+  exitcode  : -15 (pid: 82105)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 82105
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-31_22:29:58
+  host      : <node>
+  rank      : 0 (local_rank: 0)
+  exitcode  : 2 (pid: 82098) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

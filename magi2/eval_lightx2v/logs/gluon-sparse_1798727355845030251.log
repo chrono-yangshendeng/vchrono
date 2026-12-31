@@ -1,0 +1,249 @@
+2026-12-31 22:29:32.457 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:32.457 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:32.459 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:29:32.459 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:29:32.460 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:32.460 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:32.460 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:32.461 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:32.461 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:32.461 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:32.462 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:32.462 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:29:32.462 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:32.462 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:29:32.462 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:29:32.463 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:29:32.463 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:32.463 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:29:32.463 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:32.463 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:29:32.463 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:32.464 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:29:32.464 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:32.464 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:29:32.464 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:29:32.465 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:29:32.466 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:29:32.466 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:29:32.466 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:29:32.466 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:29:32.466 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:29:32.467 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+2026-12-31 22:29:33.973 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:33.976 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:33.977 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:29:33.977 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:29:33.979 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:29:33.979 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:29:33.980 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:33.982 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:33.983 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:29:33.984 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:29:33.985 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:29:33.985 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:29:34.005 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.008 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:29:34.009 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:29:34.018 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.021 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:29:34.021 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:29:34.026 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.028 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.029 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:29:34.030 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:29:34.031 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:29:34.031 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:29:34.603 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.616 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.620 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.632 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.639 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:29:34.640 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:29:34.640 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:29:34.641 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.652 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:29:34.653 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:29:34.653 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:29:34.654 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.657 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:29:34.657 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:29:34.658 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:29:34.667 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.670 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.670 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:29:34.670 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:29:34.671 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:29:34.672 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.679 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:29:34.679 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:29:34.679 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:29:34.683 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.684 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.685 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.694 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.707 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:29:34.707 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:29:34.708 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:29:34.721 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:29:34.721 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:29:34.721 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:29:34.721 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:29:34.722 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:29:34.722 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:29:34.722 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.736 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:29:34.736 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank4]:W1231 22:29:35.446000 81778 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank5]:W1231 22:29:35.472000 81779 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank6]:W1231 22:29:35.474000 81780 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank7]:W1231 22:29:35.496000 81781 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank2]:W1231 22:29:35.503000 81776 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank0]:W1231 22:29:35.556000 81774 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank1]:W1231 22:29:35.580000 81775 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank3]:W1231 22:29:35.583000 81777 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank4]:W1231 22:29:36.668000 81778 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank5]:W1231 22:29:36.706000 81779 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank6]:W1231 22:29:36.707000 81780 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank7]:W1231 22:29:36.718000 81781 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank2]:W1231 22:29:36.734000 81776 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank0]:W1231 22:29:36.783000 81774 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank1]:W1231 22:29:36.788000 81775 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank3]:W1231 22:29:36.791000 81777 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+{'gpu': 'NVIDIA L20A', 'major': 10, 'minor': 0, 'sms': 148, 'cuda': '13.2', 'torch': '2.15.0+cu132', 'mode': 'gluon-sparse', 'rank': 0, 'fa4_signature': '(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, qv: Optional[torch.Tensor] = None, gather_kv_indices: Optional[torch.Tensor] = None, softmax_scale: Optional[float] = None, causal: bool = False, window_size: Tuple[Optional[int], Optional[int]] = (None, None), learnable_sink: Optional[torch.Tensor] = None, softcap: float = 0.0, num_splits: int = 1, pack_gqa: Optional[bool] = None, deterministic: bool = False, score_mod: Optional[Callable] = None, score_mod_bwd: Optional[Callable] = None, mask_mod: Optional[Callable] = None, aux_tensors: Optional[list] = None, aux_scalars: Optional[tuple] = None, block_sparse_tensors: Optional[flash_attn.cute.block_sparsity.BlockSparseTensorsTorch] = None, block_sparse_tensors_bwd: Optional[flash_attn.cute.block_sparsity.BlockSparseTensorsTorch] = None, return_lse: bool = False, gather_bwd_recompute_p: bool = False, gather_bwd_token_chunk: Optional[int] = None)'}
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+LLVM ERROR: Cannot select: intrinsic %llvm.nvvm.wgmma.commit_group.sync.aligned
+LLVM ERROR: Cannot select: intrinsic %llvm.nvvm.wgmma.commit_group.sync.aligned
+LLVM ERROR: Cannot select: intrinsic %llvm.nvvm.wgmma.commit_group.sync.aligned
+LLVM ERROR: Cannot select: intrinsic %llvm.nvvm.wgmma.commit_group.sync.aligned
+LLVM ERROR: Cannot select: intrinsic %llvm.nvvm.wgmma.commit_group.sync.aligned
+LLVM ERROR: Cannot select: intrinsic %llvm.nvvm.wgmma.commit_group.sync.aligned
+LLVM ERROR: Cannot select: intrinsic %llvm.nvvm.wgmma.commit_group.sync.aligned
+LLVM ERROR: Cannot select: intrinsic %llvm.nvvm.wgmma.commit_group.sync.aligned
+W1231 22:29:42.516000 81763 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 81774 closing signal SIGTERM
+W1231 22:29:42.517000 81763 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 81775 closing signal SIGTERM
+W1231 22:29:42.518000 81763 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 81776 closing signal SIGTERM
+W1231 22:29:42.518000 81763 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 81777 closing signal SIGTERM
+W1231 22:29:42.518000 81763 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 81780 closing signal SIGTERM
+W1231 22:29:42.518000 81763 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 81781 closing signal SIGTERM
+E1231 22:29:43.398000 81763 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: -6) local_rank: 4 (pid: 81778) of binary: ${WORK}/env/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1142, in <module>
+    main()
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+======================================================
+${WORK}/run/probe.py FAILED
+------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-31_22:29:42
+  host      : <node>
+  rank      : 5 (local_rank: 5)
+  exitcode  : -6 (pid: 81779)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 81779
+[2]:
+  time      : 2026-12-31_22:29:43
+  host      : <node>
+  rank      : 0 (local_rank: 0)
+  exitcode  : -6 (pid: 81774)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 81774
+[3]:
+  time      : 2026-12-31_22:29:43
+  host      : <node>
+  rank      : 1 (local_rank: 1)
+  exitcode  : -6 (pid: 81775)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 81775
+[4]:
+  time      : 2026-12-31_22:29:43
+  host      : <node>
+  rank      : 2 (local_rank: 2)
+  exitcode  : -6 (pid: 81776)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 81776
+[5]:
+  time      : 2026-12-31_22:29:43
+  host      : <node>
+  rank      : 3 (local_rank: 3)
+  exitcode  : -6 (pid: 81777)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 81777
+[6]:
+  time      : 2026-12-31_22:29:43
+  host      : <node>
+  rank      : 6 (local_rank: 6)
+  exitcode  : -6 (pid: 81780)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 81780
+[7]:
+  time      : 2026-12-31_22:29:43
+  host      : <node>
+  rank      : 7 (local_rank: 7)
+  exitcode  : -6 (pid: 81781)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 81781
+------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-31_22:29:42
+  host      : <node>
+  rank      : 4 (local_rank: 4)
+  exitcode  : -6 (pid: 81778)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 81778
+======================================================

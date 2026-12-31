@@ -1,0 +1,39 @@
+{
+  "gpu": "NVIDIA L20A",
+  "major": 10,
+  "minor": 0,
+  "sms": 148,
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "mode": "gates",
+  "rank": 0,
+  "fa4_signature": "(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, qv: Optional[torch.Tensor] = None, gather_kv_indices: Optional[torch.Tensor] = None, softmax_scale: Optional[float] = None, causal: bool = False, window_size: Tuple[Optional[int], Optional[int]] = (None, None), learnable_sink: Optional[torch.Tensor] = None, softcap: float = 0.0, num_splits: int = 1, pack_gqa: Optional[bool] = None, deterministic: bool = False, score_mod: Optional[Callable] = None, score_mod_bwd: Optional[Callable] = None, mask_mod: Optional[Callable] = None, aux_tensors: Optional[list] = None, aux_scalars: Optional[tuple] = None, block_sparse_tensors: Optional[flash_attn.cute.block_sparsity.BlockSparseTensorsTorch] = None, block_sparse_tensors_bwd: Optional[flash_attn.cute.block_sparsity.BlockSparseTensorsTorch] = None, return_lse: bool = False, gather_bwd_recompute_p: bool = False, gather_bwd_token_chunk: Optional[int] = None)",
+  "fa3": {
+    "cos": 0.9999986886978149,
+    "relative_l2": 0.0016569095896556973,
+    "max_error": 0.00047479569911956787,
+    "finite": true
+  },
+  "gluon_supported": false,
+  "negotiation": [
+    false,
+    false
+  ],
+  "dense": {
+    "error": "ValueError",
+    "reason": "Unsupported CUDA architecture: sm100"
+  },
+  "sparse": {
+    "error": "ValueError",
+    "reason": "Sparse Sage2 requires 1–1048576 valid tokens, a 132-SM Hopper GPU and contiguous BF16 MAGI-2 Q/K/V with 8 query heads, 1 KV head, head dim 128 and sinks"
+  },
+  "reduced_fp8": "SM90 or SM120 is required, but the current CUDA capability is SM100",
+  "nvfp4_attn": {
+    "error": "ValueError",
+    "reason": "MAGI-2 NVFP4 attention requires SM120 and head_dim=128"
+  },
+  "nvfp4_moe": {
+    "error": "ValueError",
+    "reason": "MAGI-2 NVFP4 ranked experts require SM120"
+  }
+}

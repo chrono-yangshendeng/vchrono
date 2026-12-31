@@ -1,0 +1,336 @@
+{
+  "gpu": "NVIDIA L20A",
+  "major": 10,
+  "minor": 0,
+  "sms": 148,
+  "cuda": "13.2",
+  "torch": "2.15.0+cu132",
+  "mode": "port",
+  "rank": 3,
+  "fa4_signature": "(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, qv: Optional[torch.Tensor] = None, gather_kv_indices: Optional[torch.Tensor] = None, softmax_scale: Optional[float] = None, causal: bool = False, window_size: Tuple[Optional[int], Optional[int]] = (None, None), learnable_sink: Optional[torch.Tensor] = None, softcap: float = 0.0, num_splits: int = 1, pack_gqa: Optional[bool] = None, deterministic: bool = False, score_mod: Optional[Callable] = None, score_mod_bwd: Optional[Callable] = None, mask_mod: Optional[Callable] = None, aux_tensors: Optional[list] = None, aux_scalars: Optional[tuple] = None, block_sparse_tensors: Optional[flash_attn.cute.block_sparsity.BlockSparseTensorsTorch] = None, block_sparse_tensors_bwd: Optional[flash_attn.cute.block_sparsity.BlockSparseTensorsTorch] = None, return_lse: bool = False, gather_bwd_recompute_p: bool = False, gather_bwd_token_chunk: Optional[int] = None)",
+  "fa4": {
+    "cos": 0.999995768070221,
+    "relative_l2": 0.0029115634970366955,
+    "max_error": 0.0008382350206375122,
+    "finite": true
+  },
+  "dense_port": {
+    "cos": 0.999254047870636,
+    "relative_l2": 0.03861861303448677,
+    "max_error": 0.008483752608299255,
+    "finite": true
+  },
+  "sparse_full": {
+    "cos": 0.999254047870636,
+    "relative_l2": 0.03861861303448677,
+    "max_error": 0.008483752608299255,
+    "finite": true
+  },
+  "selector": {
+    "ok": true,
+    "cases": [
+      {
+        "lengths": [
+          18200,
+          431,
+          647,
+          1800,
+          5200
+        ],
+        "ratio": 0.8,
+        "keep": 42,
+        "nk": 206,
+        "pinned_per_span": [
+          [
+            1,
+            143
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            9,
+            42
+          ]
+        ],
+        "min_hits": 19,
+        "pinned": [
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          164,
+          165,
+          171,
+          178,
+          185,
+          191,
+          197,
+          204,
+          205
+        ]
+      },
+      {
+        "lengths": [
+          18200,
+          431,
+          647,
+          1800,
+          5200
+        ],
+        "ratio": 0.9,
+        "keep": 21,
+        "nk": 206,
+        "pinned_per_span": [
+          [
+            1,
+            143
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            5,
+            42
+          ]
+        ],
+        "min_hits": 15,
+        "pinned": [
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          158,
+          164,
+          177,
+          191,
+          204,
+          205
+        ]
+      },
+      {
+        "lengths": [
+          18200,
+          431,
+          647,
+          1800,
+          5200
+        ],
+        "ratio": 0.95,
+        "keep": 11,
+        "nk": 206,
+        "pinned_per_span": [
+          [
+            1,
+            143
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            1,
+            15
+          ],
+          [
+            2,
+            42
+          ]
+        ],
+        "min_hits": 11,
+        "pinned": [
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          184,
+          205
+        ]
+      },
+      {
+        "lengths": [
+          3600,
+          420,
+          610,
+          200
+        ],
+        "ratio": 0.8,
+        "keep": 8,
+        "nk": 38,
+        "pinned_per_span": [
+          [
+            0,
+            29
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "min_hits": 8,
+        "pinned": [
+          29,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ]
+      },
+      {
+        "lengths": [
+          3600,
+          420,
+          610,
+          200
+        ],
+        "ratio": 0.9,
+        "keep": 4,
+        "nk": 38,
+        "pinned_per_span": [
+          [
+            0,
+            29
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "min_hits": 4,
+        "pinned": [
+          31,
+          33,
+          36,
+          37
+        ]
+      },
+      {
+        "lengths": [
+          3600,
+          420,
+          610,
+          200
+        ],
+        "ratio": 0.95,
+        "keep": 2,
+        "nk": 38,
+        "pinned_per_span": [
+          [
+            0,
+            29
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "min_hits": 2,
+        "pinned": [
+          34,
+          37
+        ]
+      }
+    ]
+  },
+  "pruned_oracle": {
+    "cos": 0.9993371963500977,
+    "relative_l2": 0.036401476711034775,
+    "max_error": 0.05048048496246338,
+    "finite": true,
+    "calls": {
+      "fa4": 1,
+      "dense": 1,
+      "sparse": 2
+    },
+    "masks": [
+      {
+        "n": 3077,
+        "nk": 25,
+        "keep": 5,
+        "pinned": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "min_hits": 4,
+        "bad_entries": 0,
+        "checked_lists": 136,
+        "calls": 1
+      }
+    ],
+    "waves": []
+  },
+  "forced_exchange": {
+    "forced_rows": 1152,
+    "cos": 1.0000001192092896,
+    "relative_l2": 0.0,
+    "max_error": 0.0,
+    "finite": true
+  }
+}

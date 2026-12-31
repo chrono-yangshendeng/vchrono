@@ -1,0 +1,1483 @@
+===============================================================================
+LightX2V Base Environment Variables Summary:
+-------------------------------------------------------------------------------
+lightx2v_path: ${LIGHTX}
+model_path: ${FP8}
+-------------------------------------------------------------------------------
+Model Inference Data Type: BF16
+Sensitive Layer Data Type: None
+Performance Profiling Debug Level: 2
+===============================================================================
+2026-12-31 22:39:32.183 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_fp8_sage_attn2_triton.json
+2026-12-31 22:39:32.185 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_fp8_sage_attn2_triton.json
+2026-12-31 22:39:32.186 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_fp8_sage_attn2_triton.json
+2026-12-31 22:39:32.187 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_fp8_sage_attn2_triton.json
+2026-12-31 22:39:32.188 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_fp8_sage_attn2_triton.json
+2026-12-31 22:39:32.189 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_fp8_sage_attn2_triton.json
+2026-12-31 22:39:32.190 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_fp8_sage_attn2_triton.json
+2026-12-31 22:39:32.192 +08:00 | INFO     | lightx2v.models.runners.config:build_startup_config:45 - Loading some config from ${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_fp8_sage_attn2_triton.json
+2026-12-31 22:39:33.252 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:39:33.254 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:39:33.254 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:39:33.264 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:39:33.267 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:39:33.274 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:39:33.290 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:39:33.294 +08:00 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-12-31 22:39:36.316 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:39:36.397 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:39:36.461 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:39:36.475 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:39:36.611 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:39:36.654 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:39:36.690 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:39:36.744 +08:00 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-12-31 22:39:44.393 +08:00 | INFO     | lightx2v.utils.config_logging:print_config:13 - Startup config:
+{
+    "model_cls": "magi2",
+    "attn_type": "sage_attn2_triton",
+    "sage2_load_balance": true,
+    "use_turbo_vae": true,
+    "vae_decode_parallel": true,
+    "text_encoder_cpu_offload": true,
+    "vae_cpu_offload": true,
+    "cpu_offload": true,
+    "offload_granularity": "block",
+    "cpu_offload_block_contiguous": false,
+    "pre_post_resident": true,
+    "first_block_resident": true,
+    "pin_cpu_weights": true,
+    "use_compile": true,
+    "warmup": true,
+    "enable_cfg": false,
+    "audio_latent_fps": 43.06640625,
+    "time_pos_fps": 5.0,
+    "task": "t2av",
+    "model_path": "${FP8}",
+    "config_json": "${LIGHTX}/configs/magi2/h100/magi2_h100_8gpu_sp8_ep8_fp8_sage_attn2_triton.json",
+    "dit_quantized": true,
+    "dit_quant_scheme": "fp8-triton",
+    "text_encoder_quantized": true,
+    "text_encoder_quant_scheme": "fp8-triton",
+    "offload_resident_blocks": 25,
+    "parallel": {
+        "cfg_p_size": 1,
+        "seq_p_size": 8,
+        "seq_p_attn_type": "ulysses",
+        "ep_size": 8,
+        "overlap_ep": true
+    },
+    "request_defaults": {
+        "seed": 42,
+        "seconds": 10.0,
+        "resolution": "720p",
+        "fps": 25.0,
+        "aspect_ratio": "16:9",
+        "size": [],
+        "infer_steps": 16,
+        "progressive_resolution": false,
+        "video_shift": 7.0,
+        "audio_shift": 3.0,
+        "generate_audio": true,
+        "video_decoder": "turbo",
+        "reference_groups": []
+    },
+    "token_chunk_size": 32768,
+    "share_moe_input_quant": true,
+    "base_ckpt": "${FP8}/base",
+    "audio_latent_stats_path": "${FP8}/base/audio_latent_stats.safetensors",
+    "text_encoder_ckpt": "${FP8}/text_encoder",
+    "video_vae_ckpt": "${FP8}/vae/Wan2.2_VAE.pth",
+    "audio_vae_ckpt": "${FP8}/ear_vae",
+    "turbo_vae_ckpt": "${FP8}/turbo_vae",
+    "device_mesh": "DeviceMesh((cfg_p=1, seq_p=8), 'cuda', stride=((), 1))",
+    "tensor_parallel": false,
+    "seq_parallel": true,
+    "cfg_parallel": false,
+    "pipefusion_parallel": false
+}
+2026-12-31 22:39:44.400 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:39:44.400 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:39:44.400 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:39:44.400 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:39:44.400 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:39:44.401 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:39:44.401 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:39:44.401 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:39:44.403 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:39:44.403 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:39:44.403 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:39:44.403 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:39:44.404 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:39:44.404 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+2026-12-31 22:39:44.411 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:24 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-12-31 22:39:44.411 +08:00 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:32 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+spas_sage_attn is not installed.
+2026-12-31 22:39:45.527 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:45.527 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:45.527 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:45.530 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:39:45.530 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:39:45.530 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:39:45.531 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:39:45.531 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:39:45.531 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:39:45.535 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:45.538 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:39:45.538 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:39:45.551 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:45.552 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:45.552 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:45.554 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:39:45.554 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:39:45.555 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:39:45.555 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:39:45.556 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:39:45.556 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:39:45.605 +08:00 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:31 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:45.608 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:8 - flash_attn2 not found, please install flash_attn2 first
+2026-12-31 22:39:45.608 +08:00 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:16 - flash_attn3 not found, please install flash_attn3 first
+2026-12-31 22:39:46.157 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.157 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.157 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.165 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.197 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:39:46.197 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:39:46.197 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:39:46.198 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:39:46.198 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:39:46.198 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:39:46.198 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:39:46.198 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:39:46.198 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:39:46.201 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.202 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.202 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:39:46.202 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.203 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:39:46.203 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:39:46.213 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.213 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.214 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.218 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.239 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:39:46.239 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:39:46.240 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:39:46.240 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:39:46.240 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:39:46.241 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:39:46.241 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.244 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:39:46.245 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:39:46.245 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:39:46.255 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.256 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.260 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-12-31 22:39:46.277 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:43 - sageattn3 not found, please install sageattention first
+2026-12-31 22:39:46.278 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:49 - sageattn3_sparse not found, please install sageattention sparse first
+2026-12-31 22:39:46.278 +08:00 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:58 - sageattention not found, please install sageattention first
+2026-12-31 22:39:46.293 +08:00 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:19 - sageattn3_sparse not found, please install sageattn3_sparse first
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank4]:W1231 22:39:47.020000 84061 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank6]:W1231 22:39:47.023000 84063 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank7]:W1231 22:39:47.025000 84064 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+${WORK}/env/lib/python3.12/site-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+[rank3]:W1231 22:39:47.050000 84060 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank1]:W1231 22:39:47.075000 84058 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank2]:W1231 22:39:47.075000 84059 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank5]:W1231 22:39:47.093000 84062 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank0]:W1231 22:39:47.107000 84057 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank6]:W1231 22:39:48.258000 84063 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank4]:W1231 22:39:48.258000 84061 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank3]:W1231 22:39:48.258000 84060 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank7]:W1231 22:39:48.260000 84064 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank2]:W1231 22:39:48.303000 84059 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank0]:W1231 22:39:48.321000 84057 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank1]:W1231 22:39:48.322000 84058 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank5]:W1231 22:39:48.327000 84062 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+2026-12-31 22:39:49.229 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=6] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:39:49.229 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=7] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:39:49.229 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=4] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:39:49.237 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=3] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:39:49.239 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0, 1, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20, 22, 24, 26, 27, 29, 31, 32, 34, 36, 38, 39]
+2026-12-31 22:39:49.239 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0, 1, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20, 22, 24, 26, 27, 29, 31, 32, 34, 36, 38, 39]
+2026-12-31 22:39:49.239 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0, 1, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20, 22, 24, 26, 27, 29, 31, 32, 34, 36, 38, 39]
+2026-12-31 22:39:49.246 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0, 1, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20, 22, 24, 26, 27, 29, 31, 32, 34, 36, 38, 39]
+2026-12-31 22:39:49.257 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=2] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:39:49.267 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0, 1, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20, 22, 24, 26, 27, 29, 31, 32, 34, 36, 38, 39]
+2026-12-31 22:39:49.277 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=1] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:39:49.281 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=5] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:39:49.286 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0, 1, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20, 22, 24, 26, 27, 29, 31, 32, 34, 36, 38, 39]
+2026-12-31 22:39:49.290 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0, 1, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20, 22, 24, 26, 27, 29, 31, 32, 34, 36, 38, 39]
+2026-12-31 22:39:49.305 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:_init_parallel_groups:132 - [magi2 rank=0] topology: world=8, cfg=1, sp=8, ep=8
+2026-12-31 22:39:49.314 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_plan_residency:204 - [magi2] magi2 block offload: pre/post resident=True, resident blocks=[0, 1, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20, 22, 24, 26, 27, 29, 31, 32, 34, 36, 38, 39]
+2026-12-31 22:39:59.849 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 10/42 units (blocks.8) from ${FP8}/base in 10.5s
+2026-12-31 22:40:16.435 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 20/42 units (blocks.18) from ${FP8}/base in 27.1s
+2026-12-31 22:40:30.511 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 30/42 units (blocks.28) from ${FP8}/base in 41.2s
+2026-12-31 22:40:35.698 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:253 - [magi2] loaded magi2 (ep=8): 72.01 GiB (gpu=44.18 GiB, cpu=27.84 GiB)
+2026-12-31 22:40:35.921 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2OffloadTransformerInfer
+2026-12-31 22:40:37.058 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${FP8}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:40:37.058 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level2_Log Load models cost 47.800819 seconds
+2026-12-31 22:40:37.518 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:253 - [magi2] loaded magi2 (ep=8): 72.01 GiB (gpu=44.18 GiB, cpu=27.84 GiB)
+2026-12-31 22:40:37.664 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:253 - [magi2] loaded magi2 (ep=8): 72.01 GiB (gpu=44.18 GiB, cpu=27.84 GiB)
+2026-12-31 22:40:37.763 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2OffloadTransformerInfer
+2026-12-31 22:40:37.899 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2OffloadTransformerInfer
+2026-12-31 22:40:38.964 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${FP8}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:40:38.964 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level2_Log Load models cost 49.687253 seconds
+2026-12-31 22:40:39.080 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${FP8}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:40:39.080 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level2_Log Load models cost 49.798839 seconds
+2026-12-31 22:40:42.008 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:253 - [magi2] loaded magi2 (ep=8): 72.01 GiB (gpu=44.18 GiB, cpu=27.84 GiB)
+2026-12-31 22:40:42.151 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:253 - [magi2] loaded magi2 (ep=8): 72.01 GiB (gpu=44.18 GiB, cpu=27.84 GiB)
+2026-12-31 22:40:42.231 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2OffloadTransformerInfer
+2026-12-31 22:40:42.378 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2OffloadTransformerInfer
+2026-12-31 22:40:42.427 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 40/42 units (blocks.38) from ${FP8}/base in 53.1s
+2026-12-31 22:40:42.763 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:253 - [magi2] loaded magi2 (ep=8): 72.01 GiB (gpu=44.18 GiB, cpu=27.84 GiB)
+2026-12-31 22:40:42.787 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:253 - [magi2] loaded magi2 (ep=8): 72.01 GiB (gpu=44.18 GiB, cpu=27.84 GiB)
+2026-12-31 22:40:42.967 +08:00 | INFO     | lightx2v.models.networks.magi2.checkpoint_io:stream_magi2_units:701 - [magi2] loaded 42/42 units (post_adapter) from ${FP8}/base in 53.6s
+2026-12-31 22:40:42.971 +08:00 | INFO     | lightx2v.models.networks.magi2.base_model:_init_weights_impl:253 - [magi2] loaded magi2 (ep=8): 72.01 GiB (gpu=44.18 GiB, cpu=27.84 GiB)
+2026-12-31 22:40:42.980 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2OffloadTransformerInfer
+2026-12-31 22:40:43.017 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2OffloadTransformerInfer
+2026-12-31 22:40:43.213 +08:00 | INFO     | lightx2v.common.transformer_infer.transformer_infer:init_compile:18 - [Compile] Using torch.compile (backend=default) for Magi2OffloadTransformerInfer
+2026-12-31 22:40:43.214 +08:00 | INFO     | lightx2v.models.networks.magi2.infer.transformer_infer:__init__:346 - [magi2] attention=sage_attn2_triton
+2026-12-31 22:40:43.322 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${FP8}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:40:43.323 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level2_Log Load models cost 54.093375 seconds
+2026-12-31 22:40:43.470 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${FP8}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:40:43.470 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level2_Log Load models cost 54.240149 seconds
+2026-12-31 22:40:44.029 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${FP8}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:40:44.030 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level2_Log Load models cost 54.800015 seconds
+2026-12-31 22:40:44.068 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${FP8}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:40:44.069 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level2_Log Load models cost 54.831772 seconds
+2026-12-31 22:40:56.690 +08:00 | INFO     | lightx2v.models.input_encoders.hf.magi2.joint_qwen35_encoder:_load_rank0_model:306 - [magi2] loaded multimodal Qwen3.5-27B encoder on rank 0 (62/64 active layers + visual tower, cpu_offload=True, fp8-triton linears=387)
+2026-12-31 22:40:57.792 +08:00 | INFO     | lightx2v.models.video_encoders.hf.magi2.turbo_vae:load_magi2_turbo_vae:763 - [magi2] loaded TurboVAE from ${FP8}/turbo_vae (dtype=torch.bfloat16, compile=True)
+2026-12-31 22:40:57.793 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level2_Log Load models cost 68.487662 seconds
+2026-12-31 22:40:57.808 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:40:57.808 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:40:57.808 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:40:57.808 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:40:57.808 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:40:57.808 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:40:57.808 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:40:57.808 +08:00 | INFO     | lightx2v.models.runners.magi2.base_magi2_runner:warmup:261 - [Warmup] Starting magi2 warmup...
+2026-12-31 22:40:57.810 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:40:57.810 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:40:57.810 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:40:57.810 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:40:57.811 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:40:57.811 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:40:57.811 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+2026-12-31 22:40:57.811 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:run_warmup:551 - [Warmup] magi2 round 1/2: task=t2av seconds=5.0 fps=12.5 resolution=540p aspect_ratio=16:9 size=[512, 896]
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+2026-12-31 22:40:59.319 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log Run Text Encoder cost 1.507279 seconds
+2026-12-31 22:40:59.320 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log Run VAE Encoder cost 0.000410 seconds
+2026-12-31 22:40:59.320 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level2_Log Run Encoders cost 1.508447 seconds
+2026-12-31 22:40:59.330 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:40:59.331 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:40:59.332 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log step_pre cost 0.000134 seconds
+2026-12-31 22:40:59.334 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log Run Text Encoder cost 1.523890 seconds
+2026-12-31 22:40:59.334 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log Run Text Encoder cost 1.524172 seconds
+2026-12-31 22:40:59.334 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log Run Text Encoder cost 1.523424 seconds
+2026-12-31 22:40:59.334 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log Run Text Encoder cost 1.523023 seconds
+2026-12-31 22:40:59.334 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log Run Text Encoder cost 1.523660 seconds
+2026-12-31 22:40:59.334 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log Run Text Encoder cost 1.523161 seconds
+2026-12-31 22:40:59.334 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log Run Text Encoder cost 1.522614 seconds
+2026-12-31 22:40:59.336 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log Run VAE Encoder cost 0.000714 seconds
+2026-12-31 22:40:59.336 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log Run VAE Encoder cost 0.001644 seconds
+2026-12-31 22:40:59.336 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log Run VAE Encoder cost 0.001480 seconds
+2026-12-31 22:40:59.336 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log Run VAE Encoder cost 0.001078 seconds
+2026-12-31 22:40:59.336 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log Run VAE Encoder cost 0.000909 seconds
+2026-12-31 22:40:59.336 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log Run VAE Encoder cost 0.001277 seconds
+2026-12-31 22:40:59.336 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log Run VAE Encoder cost 0.000624 seconds
+2026-12-31 22:40:59.336 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level2_Log Run Encoders cost 1.525369 seconds
+2026-12-31 22:40:59.337 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level2_Log Run Encoders cost 1.526305 seconds
+2026-12-31 22:40:59.337 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level2_Log Run Encoders cost 1.526784 seconds
+2026-12-31 22:40:59.337 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level2_Log Run Encoders cost 1.525826 seconds
+2026-12-31 22:40:59.337 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level2_Log Run Encoders cost 1.526599 seconds
+2026-12-31 22:40:59.337 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level2_Log Run Encoders cost 1.526513 seconds
+2026-12-31 22:40:59.338 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level2_Log Run Encoders cost 1.525807 seconds
+2026-12-31 22:40:59.395 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:40:59.396 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:40:59.396 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:40:59.397 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:40:59.398 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:40:59.399 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:40:59.399 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:424 - [magi2] 896x512 at 12.5 fps, 17 video / 224 audio / 10 text (30698 valid, 30704 padded tokens), steps=1, seed=0
+2026-12-31 22:40:59.399 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:40:59.399 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:40:59.399 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:40:59.399 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:40:59.399 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:40:59.399 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:40:59.400 +08:00 | INFO     | lightx2v.models.runners.magi2.magi2_runner:_denoise:442 - ==> step_index: 1 / 1
+2026-12-31 22:40:59.400 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log step_pre cost 0.000155 seconds
+2026-12-31 22:40:59.400 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log step_pre cost 0.000148 seconds
+2026-12-31 22:40:59.400 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log step_pre cost 0.000150 seconds
+2026-12-31 22:40:59.400 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log step_pre cost 0.000156 seconds
+2026-12-31 22:40:59.401 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log step_pre cost 0.000167 seconds
+2026-12-31 22:40:59.401 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log step_pre cost 0.000157 seconds
+2026-12-31 22:40:59.401 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log step_pre cost 0.000162 seconds
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+${PYTHON}/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+2026-12-31 22:41:13.494 +08:00 | WARNING  | lightx2v.models.networks.magi2.sage2_dispatch:_warn_fallback:32 - [magi2] sage_attn2_triton unavailable (unsupported GPU, kernel or tensor layout on at least one rank). Using sage_attn2 with sage2_load_balance=False.
+2026-12-31 22:41:13.494 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log 🚀 infer_main cost 14.092793 seconds
+2026-12-31 22:41:13.494 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log 🚀 infer_main cost 14.093101 seconds
+2026-12-31 22:41:13.494 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log 🚀 infer_main cost 14.093441 seconds
+2026-12-31 22:41:13.494 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log 🚀 infer_main cost 14.092980 seconds
+2026-12-31 22:41:13.494 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log 🚀 infer_main cost 14.092603 seconds
+2026-12-31 22:41:13.494 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log 🚀 infer_main cost 14.092459 seconds
+2026-12-31 22:41:13.495 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log 🚀 infer_main cost 14.093390 seconds
+2026-12-31 22:41:13.495 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log 🚀 infer_main cost 14.162758 seconds
+2026-12-31 22:41:13.495 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log Run Dit every step cost 14.095791 seconds
+2026-12-31 22:41:13.495 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log Run Dit every step cost 14.096304 seconds
+2026-12-31 22:41:13.495 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log Run Dit every step cost 14.098835 seconds
+2026-12-31 22:41:13.495 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log Run Dit every step cost 14.098335 seconds
+2026-12-31 22:41:13.496 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log Run Dit every step cost 14.099043 seconds
+2026-12-31 22:41:13.496 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log Run Dit every step cost 14.096633 seconds
+2026-12-31 22:41:13.496 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log Run Dit every step cost 14.100334 seconds
+2026-12-31 22:41:13.496 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log Run Dit every step cost 14.165380 seconds
+2026-12-31 22:41:13.496 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level2_Log Run DiT cost 14.097420 seconds
+2026-12-31 22:41:13.498 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log Warmup cost 15.689154 seconds
+2026-12-31 22:41:13.498 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 5 - Level1_Log Total Cost cost 89.104245 seconds
+2026-12-31 22:41:13.497 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level2_Log Run DiT cost 14.097832 seconds
+2026-12-31 22:41:13.497 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level2_Log Run DiT cost 14.100347 seconds
+2026-12-31 22:41:13.497 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level2_Log Run DiT cost 14.099841 seconds
+2026-12-31 22:41:13.497 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level2_Log Run DiT cost 14.100553 seconds
+2026-12-31 22:41:13.497 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level2_Log Run DiT cost 14.098088 seconds
+2026-12-31 22:41:13.497 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level2_Log Run DiT cost 14.101763 seconds
+2026-12-31 22:41:13.498 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level2_Log Run DiT cost 14.166789 seconds
+2026-12-31 22:41:13.500 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log Warmup cost 15.691076 seconds
+2026-12-31 22:41:13.500 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log Warmup cost 15.691850 seconds
+2026-12-31 22:41:13.500 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log Warmup cost 15.690945 seconds
+2026-12-31 22:41:13.501 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log Warmup cost 15.691402 seconds
+2026-12-31 22:41:13.501 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log Warmup cost 15.691163 seconds
+2026-12-31 22:41:13.501 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log Warmup cost 15.692703 seconds
+2026-12-31 22:41:13.501 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log Warmup cost 15.691690 seconds
+2026-12-31 22:41:13.502 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 2 - Level1_Log Total Cost cost 89.108096 seconds
+2026-12-31 22:41:13.502 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 6 - Level1_Log Total Cost cost 89.108243 seconds
+2026-12-31 22:41:13.502 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 3 - Level1_Log Total Cost cost 89.108213 seconds
+2026-12-31 22:41:13.502 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 7 - Level1_Log Total Cost cost 89.108625 seconds
+2026-12-31 22:41:13.502 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 1 - Level1_Log Total Cost cost 89.108610 seconds
+2026-12-31 22:41:13.502 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 4 - Level1_Log Total Cost cost 89.109046 seconds
+2026-12-31 22:41:13.503 +08:00 | INFO     | lightx2v.utils.profiler:__exit__:182 - [Profile] Rank 0 - Level1_Log Total Cost cost 89.109192 seconds
+2026-12-31 22:41:14.678 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank7]:   File "<frozen runpy>", line 88, in _run_code
+[rank7]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank7]:     main()
+[rank7]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank7]:     runner = build_runner(startup_config)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank7]:     runner.init_modules()
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 83, in init_modules
+[rank7]:     self.warmup()
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 266, in warmup
+[rank7]:     self.run_warmup()
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 556, in run_warmup
+[rank7]:     self._run_generation(info, override_steps=self._WARMUP_STEP_COUNT)
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 332, in _run_generation
+[rank7]:     video_grid_5d, dit_start, dit_end = self._denoise(text_embeds, cond, fps=fps, seed=seed, skip_steps=skip_steps)
+[rank7]:                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 452, in _denoise
+[rank7]:     pred_v, pred_a = self.model.infer(
+[rank7]:                      ^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank7]:     return func(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 114, in infer
+[rank7]:     return self._run_with_residency(run_once)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 439, in _run_with_residency
+[rank7]:     return fn()
+[rank7]:            ^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 111, in run_once
+[rank7]:     streams = self.transformer_infer.infer(self.transformer_weights, pre_out)
+[rank7]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 303, in infer
+[rank7]:     return self.infer_func(block_weights, pre_infer_out)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank7]:     return func(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 181, in infer_with_blocks_offload
+[rank7]:     return self._run_two_family_offload(block_weights, pre_infer_out.streams, self._block_args(pre_infer_out))
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 142, in _run_two_family_offload
+[rank7]:     state = self.run_block(block_idx, blocks[block_idx], state, *step_args)
+[rank7]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/common/transformer_infer/transformer_infer.py", line 53, in run_block
+[rank7]:     return self.get_compiled_block(block_idx, block)(*args)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1265, in compile_wrapper
+[rank7]:     result = fn(*args, **kwargs)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 113, in _infer_mm_block
+[rank7]:     def _infer_mm_block(self, block, *args):
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank7]:     return fn(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank7]:     return compiled_fn(full_args)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2610, in __call__
+[rank7]:     return self.compiled_fn(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1204, in runtime_wrapper
+[rank7]:     result = _codegen_runtime_wrapper(
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 830, in __call__
+[rank7]:     return self.current_callable(inputs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${WORK}/torchinductor/mo/cmoy44xwwrgu6elzo6f67ue5iazq4osojyajcc2exb42dmbtjmgn.py", line 110, in call
+[rank7]:     buf6 = torch.ops.lightx2v.magi2_sink_attn_qkv.default(buf4, buf5, arg15_1, arg16_1, arg17_1, arg4_1, reinterpret_tensor(arg14_1, (8, ), (1, ), 56), 30698, 3, 64, 8, 128, 1e-06, 0.08838834764831845, 1, 'sage_attn2_triton', seq_p_quant_scheme=None, sp_head_chunk=0, scale_candidates=127, sage2_load_balance=True, sage2_sparsity=0.8, sparse_blocks=None)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank7]:     return self._op(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank7]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank7]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+[rank7]:     return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank7]:     return disable_fn(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank7]:     return fn(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 492, in __torch_dispatch__
+[rank7]:     res = func(*args, **kwargs)
+[rank7]:           ^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank7]:     return self._op(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+[rank7]:     result = self._backend_fns[device_type](*args, **kwargs)
+[rank7]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank7]:     return disable_fn(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank7]:     return fn(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+[rank7]:     return fn(*args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2796, in magi2_sink_attn_qkv_op
+[rank7]:     out = _run_sage_with_sinks(q, k, v, sinks_arg, used_tokens, softmax_scale, sp_group, use_triton=attn_type == "sage_attn2_triton", load_balance=sage2_load_balance)
+[rank7]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+[rank7]:     out, lse = get_magi2_sage_attn2().apply_with_lse(
+[rank7]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+[rank7]:     return method(self, *args, **kwargs)
+[rank7]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+[rank7]:     output, lse = sageattn(
+[rank7]:                   ^^^^^^^^^
+[rank7]:   File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+[rank7]:     raise ValueError(f"Unsupported CUDA architecture: {arch}")
+[rank7]: ValueError: Unsupported CUDA architecture: sm100
+2026-12-31 22:41:14.712 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank6]:   File "<frozen runpy>", line 88, in _run_code
+[rank6]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank6]:     main()
+[rank6]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank6]:     runner = build_runner(startup_config)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank6]:     runner.init_modules()
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 83, in init_modules
+[rank6]:     self.warmup()
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 266, in warmup
+[rank6]:     self.run_warmup()
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 556, in run_warmup
+[rank6]:     self._run_generation(info, override_steps=self._WARMUP_STEP_COUNT)
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 332, in _run_generation
+[rank6]:     video_grid_5d, dit_start, dit_end = self._denoise(text_embeds, cond, fps=fps, seed=seed, skip_steps=skip_steps)
+[rank6]:                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 452, in _denoise
+[rank6]:     pred_v, pred_a = self.model.infer(
+[rank6]:                      ^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank6]:     return func(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 114, in infer
+[rank6]:     return self._run_with_residency(run_once)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 439, in _run_with_residency
+[rank6]:     return fn()
+[rank6]:            ^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 111, in run_once
+[rank6]:     streams = self.transformer_infer.infer(self.transformer_weights, pre_out)
+[rank6]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 303, in infer
+[rank6]:     return self.infer_func(block_weights, pre_infer_out)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank6]:     return func(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 181, in infer_with_blocks_offload
+[rank6]:     return self._run_two_family_offload(block_weights, pre_infer_out.streams, self._block_args(pre_infer_out))
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 142, in _run_two_family_offload
+[rank6]:     state = self.run_block(block_idx, blocks[block_idx], state, *step_args)
+[rank6]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/common/transformer_infer/transformer_infer.py", line 53, in run_block
+[rank6]:     return self.get_compiled_block(block_idx, block)(*args)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1265, in compile_wrapper
+[rank6]:     result = fn(*args, **kwargs)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 113, in _infer_mm_block
+[rank6]:     def _infer_mm_block(self, block, *args):
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank6]:     return fn(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank6]:     return compiled_fn(full_args)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2610, in __call__
+[rank6]:     return self.compiled_fn(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1204, in runtime_wrapper
+[rank6]:     result = _codegen_runtime_wrapper(
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 830, in __call__
+[rank6]:     return self.current_callable(inputs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${WORK}/torchinductor/fs/cfseqgocefawqefiyi6n7o3nzkiclvevldtsx2lddtv2f26hzqkn.py", line 110, in call
+[rank6]:     buf6 = torch.ops.lightx2v.magi2_sink_attn_qkv.default(buf4, buf5, arg15_1, arg16_1, arg17_1, arg4_1, reinterpret_tensor(arg14_1, (8, ), (1, ), 48), 30698, 3, 64, 8, 128, 1e-06, 0.08838834764831845, 1, 'sage_attn2_triton', seq_p_quant_scheme=None, sp_head_chunk=0, scale_candidates=127, sage2_load_balance=True, sage2_sparsity=0.8, sparse_blocks=None)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank6]:     return self._op(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank6]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank6]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+[rank6]:     return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank6]:     return disable_fn(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank6]:     return fn(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 492, in __torch_dispatch__
+[rank6]:     res = func(*args, **kwargs)
+[rank6]:           ^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank6]:     return self._op(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+[rank6]:     result = self._backend_fns[device_type](*args, **kwargs)
+[rank6]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank6]:     return disable_fn(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank6]:     return fn(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+[rank6]:     return fn(*args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2796, in magi2_sink_attn_qkv_op
+[rank6]:     out = _run_sage_with_sinks(q, k, v, sinks_arg, used_tokens, softmax_scale, sp_group, use_triton=attn_type == "sage_attn2_triton", load_balance=sage2_load_balance)
+[rank6]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+[rank6]:     out, lse = get_magi2_sage_attn2().apply_with_lse(
+[rank6]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+[rank6]:     return method(self, *args, **kwargs)
+[rank6]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+[rank6]:     output, lse = sageattn(
+[rank6]:                   ^^^^^^^^^
+[rank6]:   File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+[rank6]:     raise ValueError(f"Unsupported CUDA architecture: {arch}")
+[rank6]: ValueError: Unsupported CUDA architecture: sm100
+2026-12-31 22:41:14.719 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank3]:   File "<frozen runpy>", line 88, in _run_code
+[rank3]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank3]:     main()
+[rank3]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank3]:     runner = build_runner(startup_config)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank3]:     runner.init_modules()
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 83, in init_modules
+[rank3]:     self.warmup()
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 266, in warmup
+[rank3]:     self.run_warmup()
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 556, in run_warmup
+[rank3]:     self._run_generation(info, override_steps=self._WARMUP_STEP_COUNT)
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 332, in _run_generation
+[rank3]:     video_grid_5d, dit_start, dit_end = self._denoise(text_embeds, cond, fps=fps, seed=seed, skip_steps=skip_steps)
+[rank3]:                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 452, in _denoise
+[rank3]:     pred_v, pred_a = self.model.infer(
+[rank3]:                      ^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank3]:     return func(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 114, in infer
+[rank3]:     return self._run_with_residency(run_once)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 439, in _run_with_residency
+[rank3]:     return fn()
+[rank3]:            ^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 111, in run_once
+[rank3]:     streams = self.transformer_infer.infer(self.transformer_weights, pre_out)
+[rank3]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 303, in infer
+[rank3]:     return self.infer_func(block_weights, pre_infer_out)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank3]:     return func(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 181, in infer_with_blocks_offload
+[rank3]:     return self._run_two_family_offload(block_weights, pre_infer_out.streams, self._block_args(pre_infer_out))
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 142, in _run_two_family_offload
+[rank3]:     state = self.run_block(block_idx, blocks[block_idx], state, *step_args)
+[rank3]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/common/transformer_infer/transformer_infer.py", line 53, in run_block
+[rank3]:     return self.get_compiled_block(block_idx, block)(*args)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1265, in compile_wrapper
+[rank3]:     result = fn(*args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 113, in _infer_mm_block
+[rank3]:     def _infer_mm_block(self, block, *args):
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank3]:     return fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank3]:     return compiled_fn(full_args)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2610, in __call__
+[rank3]:     return self.compiled_fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1204, in runtime_wrapper
+[rank3]:     result = _codegen_runtime_wrapper(
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 830, in __call__
+[rank3]:     return self.current_callable(inputs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${WORK}/torchinductor/vz/cvzbllujkc34diftmzfz23l7twlqolw7mg7xluv5zgwgyybnhlsy.py", line 110, in call
+[rank3]:     buf6 = torch.ops.lightx2v.magi2_sink_attn_qkv.default(buf4, buf5, arg15_1, arg16_1, arg17_1, arg4_1, reinterpret_tensor(arg14_1, (8, ), (1, ), 24), 30698, 3, 64, 8, 128, 1e-06, 0.08838834764831845, 1, 'sage_attn2_triton', seq_p_quant_scheme=None, sp_head_chunk=0, scale_candidates=127, sage2_load_balance=True, sage2_sparsity=0.8, sparse_blocks=None)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank3]:     return self._op(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank3]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank3]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+[rank3]:     return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank3]:     return disable_fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank3]:     return fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 492, in __torch_dispatch__
+[rank3]:     res = func(*args, **kwargs)
+[rank3]:           ^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank3]:     return self._op(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+[rank3]:     result = self._backend_fns[device_type](*args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank3]:     return disable_fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank3]:     return fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+[rank3]:     return fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2796, in magi2_sink_attn_qkv_op
+[rank3]:     out = _run_sage_with_sinks(q, k, v, sinks_arg, used_tokens, softmax_scale, sp_group, use_triton=attn_type == "sage_attn2_triton", load_balance=sage2_load_balance)
+[rank3]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+[rank3]:     out, lse = get_magi2_sage_attn2().apply_with_lse(
+[rank3]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+[rank3]:     return method(self, *args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+[rank3]:     output, lse = sageattn(
+[rank3]:                   ^^^^^^^^^
+[rank3]:   File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+[rank3]:     raise ValueError(f"Unsupported CUDA architecture: {arch}")
+[rank3]: ValueError: Unsupported CUDA architecture: sm100
+2026-12-31 22:41:14.734 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank5]:   File "<frozen runpy>", line 88, in _run_code
+[rank5]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank5]:     main()
+[rank5]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank5]:     runner = build_runner(startup_config)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank5]:     runner.init_modules()
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 83, in init_modules
+[rank5]:     self.warmup()
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 266, in warmup
+[rank5]:     self.run_warmup()
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 556, in run_warmup
+[rank5]:     self._run_generation(info, override_steps=self._WARMUP_STEP_COUNT)
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 332, in _run_generation
+[rank5]:     video_grid_5d, dit_start, dit_end = self._denoise(text_embeds, cond, fps=fps, seed=seed, skip_steps=skip_steps)
+[rank5]:                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 452, in _denoise
+[rank5]:     pred_v, pred_a = self.model.infer(
+[rank5]:                      ^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank5]:     return func(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 114, in infer
+[rank5]:     return self._run_with_residency(run_once)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 439, in _run_with_residency
+[rank5]:     return fn()
+[rank5]:            ^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 111, in run_once
+[rank5]:     streams = self.transformer_infer.infer(self.transformer_weights, pre_out)
+[rank5]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 303, in infer
+[rank5]:     return self.infer_func(block_weights, pre_infer_out)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank5]:     return func(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 181, in infer_with_blocks_offload
+[rank5]:     return self._run_two_family_offload(block_weights, pre_infer_out.streams, self._block_args(pre_infer_out))
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 142, in _run_two_family_offload
+[rank5]:     state = self.run_block(block_idx, blocks[block_idx], state, *step_args)
+[rank5]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/common/transformer_infer/transformer_infer.py", line 53, in run_block
+[rank5]:     return self.get_compiled_block(block_idx, block)(*args)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1265, in compile_wrapper
+[rank5]:     result = fn(*args, **kwargs)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 113, in _infer_mm_block
+[rank5]:     def _infer_mm_block(self, block, *args):
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank5]:     return fn(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank5]:     return compiled_fn(full_args)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2610, in __call__
+[rank5]:     return self.compiled_fn(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1204, in runtime_wrapper
+[rank5]:     result = _codegen_runtime_wrapper(
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 830, in __call__
+[rank5]:     return self.current_callable(inputs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${WORK}/torchinductor/ni/cnis63ua24dfycc6jdrr375szifq2yyxwz5agix5tfpp3pavbx5g.py", line 110, in call
+[rank5]:     buf6 = torch.ops.lightx2v.magi2_sink_attn_qkv.default(buf4, buf5, arg15_1, arg16_1, arg17_1, arg4_1, reinterpret_tensor(arg14_1, (8, ), (1, ), 40), 30698, 3, 64, 8, 128, 1e-06, 0.08838834764831845, 1, 'sage_attn2_triton', seq_p_quant_scheme=None, sp_head_chunk=0, scale_candidates=127, sage2_load_balance=True, sage2_sparsity=0.8, sparse_blocks=None)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank5]:     return self._op(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank5]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank5]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+[rank5]:     return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank5]:     return disable_fn(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank5]:     return fn(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 492, in __torch_dispatch__
+[rank5]:     res = func(*args, **kwargs)
+[rank5]:           ^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank5]:     return self._op(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+[rank5]:     result = self._backend_fns[device_type](*args, **kwargs)
+[rank5]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank5]:     return disable_fn(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank5]:     return fn(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+[rank5]:     return fn(*args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2796, in magi2_sink_attn_qkv_op
+[rank5]:     out = _run_sage_with_sinks(q, k, v, sinks_arg, used_tokens, softmax_scale, sp_group, use_triton=attn_type == "sage_attn2_triton", load_balance=sage2_load_balance)
+[rank5]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+[rank5]:     out, lse = get_magi2_sage_attn2().apply_with_lse(
+[rank5]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+[rank5]:     return method(self, *args, **kwargs)
+[rank5]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+[rank5]:     output, lse = sageattn(
+[rank5]:                   ^^^^^^^^^
+[rank5]:   File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+[rank5]:     raise ValueError(f"Unsupported CUDA architecture: {arch}")
+[rank5]: ValueError: Unsupported CUDA architecture: sm100
+2026-12-31 22:41:14.740 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+2026-12-31 22:41:14.740 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank2]:   File "<frozen runpy>", line 88, in _run_code
+[rank2]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank2]:     main()
+[rank2]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank2]:     runner = build_runner(startup_config)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank2]:     runner.init_modules()
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 83, in init_modules
+[rank2]:     self.warmup()
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 266, in warmup
+[rank2]:     self.run_warmup()
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 556, in run_warmup
+[rank2]:     self._run_generation(info, override_steps=self._WARMUP_STEP_COUNT)
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 332, in _run_generation
+[rank2]:     video_grid_5d, dit_start, dit_end = self._denoise(text_embeds, cond, fps=fps, seed=seed, skip_steps=skip_steps)
+[rank2]:                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 452, in _denoise
+[rank2]:     pred_v, pred_a = self.model.infer(
+[rank2]:                      ^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank2]:     return func(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 114, in infer
+[rank2]:     return self._run_with_residency(run_once)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 439, in _run_with_residency
+[rank2]:     return fn()
+[rank2]:            ^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 111, in run_once
+[rank2]:     streams = self.transformer_infer.infer(self.transformer_weights, pre_out)
+[rank2]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 303, in infer
+[rank2]:     return self.infer_func(block_weights, pre_infer_out)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank2]:     return func(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 181, in infer_with_blocks_offload
+[rank2]:     return self._run_two_family_offload(block_weights, pre_infer_out.streams, self._block_args(pre_infer_out))
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 142, in _run_two_family_offload
+[rank2]:     state = self.run_block(block_idx, blocks[block_idx], state, *step_args)
+[rank2]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/common/transformer_infer/transformer_infer.py", line 53, in run_block
+[rank2]:     return self.get_compiled_block(block_idx, block)(*args)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1265, in compile_wrapper
+[rank2]:     result = fn(*args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 113, in _infer_mm_block
+[rank2]:     def _infer_mm_block(self, block, *args):
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank2]:     return fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank2]:     return compiled_fn(full_args)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2610, in __call__
+[rank2]:     return self.compiled_fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1204, in runtime_wrapper
+[rank2]:     result = _codegen_runtime_wrapper(
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 830, in __call__
+[rank2]:     return self.current_callable(inputs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${WORK}/torchinductor/pp/cppltxuhlw7fbeu7qaqf6k3vznsn3un3pklrpqm7kdhuvpyfv3nm.py", line 110, in call
+[rank2]:     buf6 = torch.ops.lightx2v.magi2_sink_attn_qkv.default(buf4, buf5, arg15_1, arg16_1, arg17_1, arg4_1, reinterpret_tensor(arg14_1, (8, ), (1, ), 16), 30698, 3, 64, 8, 128, 1e-06, 0.08838834764831845, 1, 'sage_attn2_triton', seq_p_quant_scheme=None, sp_head_chunk=0, scale_candidates=127, sage2_load_balance=True, sage2_sparsity=0.8, sparse_blocks=None)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank2]:     return self._op(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank2]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank2]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+[rank2]:     return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank2]:     return disable_fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank2]:     return fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 492, in __torch_dispatch__
+[rank2]:     res = func(*args, **kwargs)
+[rank2]:           ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank2]:     return self._op(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+[rank2]:     result = self._backend_fns[device_type](*args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank2]:     return disable_fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank2]:     return fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+[rank2]:     return fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2796, in magi2_sink_attn_qkv_op
+[rank2]:     out = _run_sage_with_sinks(q, k, v, sinks_arg, used_tokens, softmax_scale, sp_group, use_triton=attn_type == "sage_attn2_triton", load_balance=sage2_load_balance)
+[rank2]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+[rank2]:     out, lse = get_magi2_sage_attn2().apply_with_lse(
+[rank2]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+[rank2]:     return method(self, *args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+[rank2]:     output, lse = sageattn(
+[rank2]:                   ^^^^^^^^^
+[rank2]:   File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+[rank2]:     raise ValueError(f"Unsupported CUDA architecture: {arch}")
+[rank2]: ValueError: Unsupported CUDA architecture: sm100
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank4]:   File "<frozen runpy>", line 88, in _run_code
+[rank4]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank4]:     main()
+[rank4]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank4]:     runner = build_runner(startup_config)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank4]:     runner.init_modules()
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 83, in init_modules
+[rank4]:     self.warmup()
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 266, in warmup
+[rank4]:     self.run_warmup()
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 556, in run_warmup
+[rank4]:     self._run_generation(info, override_steps=self._WARMUP_STEP_COUNT)
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 332, in _run_generation
+[rank4]:     video_grid_5d, dit_start, dit_end = self._denoise(text_embeds, cond, fps=fps, seed=seed, skip_steps=skip_steps)
+[rank4]:                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 452, in _denoise
+[rank4]:     pred_v, pred_a = self.model.infer(
+[rank4]:                      ^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank4]:     return func(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 114, in infer
+[rank4]:     return self._run_with_residency(run_once)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 439, in _run_with_residency
+[rank4]:     return fn()
+[rank4]:            ^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 111, in run_once
+[rank4]:     streams = self.transformer_infer.infer(self.transformer_weights, pre_out)
+[rank4]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 303, in infer
+[rank4]:     return self.infer_func(block_weights, pre_infer_out)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank4]:     return func(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 181, in infer_with_blocks_offload
+[rank4]:     return self._run_two_family_offload(block_weights, pre_infer_out.streams, self._block_args(pre_infer_out))
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 142, in _run_two_family_offload
+[rank4]:     state = self.run_block(block_idx, blocks[block_idx], state, *step_args)
+[rank4]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/common/transformer_infer/transformer_infer.py", line 53, in run_block
+[rank4]:     return self.get_compiled_block(block_idx, block)(*args)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1265, in compile_wrapper
+[rank4]:     result = fn(*args, **kwargs)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 113, in _infer_mm_block
+[rank4]:     def _infer_mm_block(self, block, *args):
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank4]:     return fn(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank4]:     return compiled_fn(full_args)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2610, in __call__
+[rank4]:     return self.compiled_fn(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1204, in runtime_wrapper
+[rank4]:     result = _codegen_runtime_wrapper(
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 830, in __call__
+[rank4]:     return self.current_callable(inputs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${WORK}/torchinductor/xr/cxrs2nb7kiwbbgd77owlyargaktajvu25dgbwwyyrloz7sqmuov7.py", line 110, in call
+[rank4]:     buf6 = torch.ops.lightx2v.magi2_sink_attn_qkv.default(buf4, buf5, arg15_1, arg16_1, arg17_1, arg4_1, reinterpret_tensor(arg14_1, (8, ), (1, ), 32), 30698, 3, 64, 8, 128, 1e-06, 0.08838834764831845, 1, 'sage_attn2_triton', seq_p_quant_scheme=None, sp_head_chunk=0, scale_candidates=127, sage2_load_balance=True, sage2_sparsity=0.8, sparse_blocks=None)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank4]:     return self._op(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank4]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank4]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+[rank4]:     return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank4]:     return disable_fn(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank4]:     return fn(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 492, in __torch_dispatch__
+[rank4]:     res = func(*args, **kwargs)
+[rank4]:           ^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank4]:     return self._op(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+[rank4]:     result = self._backend_fns[device_type](*args, **kwargs)
+[rank4]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank4]:     return disable_fn(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank4]:     return fn(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+[rank4]:     return fn(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2796, in magi2_sink_attn_qkv_op
+[rank4]:     out = _run_sage_with_sinks(q, k, v, sinks_arg, used_tokens, softmax_scale, sp_group, use_triton=attn_type == "sage_attn2_triton", load_balance=sage2_load_balance)
+[rank4]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+[rank4]:     out, lse = get_magi2_sage_attn2().apply_with_lse(
+[rank4]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+[rank4]:     return method(self, *args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+[rank4]:     output, lse = sageattn(
+[rank4]:                   ^^^^^^^^^
+[rank4]:   File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+[rank4]:     raise ValueError(f"Unsupported CUDA architecture: {arch}")
+[rank4]: ValueError: Unsupported CUDA architecture: sm100
+2026-12-31 22:41:14.747 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank1]:     main()
+[rank1]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank1]:     runner = build_runner(startup_config)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank1]:     runner.init_modules()
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 83, in init_modules
+[rank1]:     self.warmup()
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 266, in warmup
+[rank1]:     self.run_warmup()
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 556, in run_warmup
+[rank1]:     self._run_generation(info, override_steps=self._WARMUP_STEP_COUNT)
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 332, in _run_generation
+[rank1]:     video_grid_5d, dit_start, dit_end = self._denoise(text_embeds, cond, fps=fps, seed=seed, skip_steps=skip_steps)
+[rank1]:                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 452, in _denoise
+[rank1]:     pred_v, pred_a = self.model.infer(
+[rank1]:                      ^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 114, in infer
+[rank1]:     return self._run_with_residency(run_once)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 439, in _run_with_residency
+[rank1]:     return fn()
+[rank1]:            ^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 111, in run_once
+[rank1]:     streams = self.transformer_infer.infer(self.transformer_weights, pre_out)
+[rank1]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 303, in infer
+[rank1]:     return self.infer_func(block_weights, pre_infer_out)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 181, in infer_with_blocks_offload
+[rank1]:     return self._run_two_family_offload(block_weights, pre_infer_out.streams, self._block_args(pre_infer_out))
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 142, in _run_two_family_offload
+[rank1]:     state = self.run_block(block_idx, blocks[block_idx], state, *step_args)
+[rank1]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/common/transformer_infer/transformer_infer.py", line 53, in run_block
+[rank1]:     return self.get_compiled_block(block_idx, block)(*args)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1265, in compile_wrapper
+[rank1]:     result = fn(*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 113, in _infer_mm_block
+[rank1]:     def _infer_mm_block(self, block, *args):
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank1]:     return compiled_fn(full_args)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2610, in __call__
+[rank1]:     return self.compiled_fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1204, in runtime_wrapper
+[rank1]:     result = _codegen_runtime_wrapper(
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 830, in __call__
+[rank1]:     return self.current_callable(inputs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${WORK}/torchinductor/ac/cacktegmeaoqzavi4el42i5q3pf3xcy6qf3sttm4lzlxph3l4l3o.py", line 110, in call
+[rank1]:     buf6 = torch.ops.lightx2v.magi2_sink_attn_qkv.default(buf4, buf5, arg15_1, arg16_1, arg17_1, arg4_1, reinterpret_tensor(arg14_1, (8, ), (1, ), 8), 30698, 3, 64, 8, 128, 1e-06, 0.08838834764831845, 1, 'sage_attn2_triton', seq_p_quant_scheme=None, sp_head_chunk=0, scale_candidates=127, sage2_load_balance=True, sage2_sparsity=0.8, sparse_blocks=None)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank1]:     return self._op(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank1]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank1]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+[rank1]:     return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank1]:     return disable_fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 492, in __torch_dispatch__
+[rank1]:     res = func(*args, **kwargs)
+[rank1]:           ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank1]:     return self._op(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+[rank1]:     result = self._backend_fns[device_type](*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank1]:     return disable_fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2796, in magi2_sink_attn_qkv_op
+[rank1]:     out = _run_sage_with_sinks(q, k, v, sinks_arg, used_tokens, softmax_scale, sp_group, use_triton=attn_type == "sage_attn2_triton", load_balance=sage2_load_balance)
+[rank1]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+[rank1]:     out, lse = get_magi2_sage_attn2().apply_with_lse(
+[rank1]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+[rank1]:     return method(self, *args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+[rank1]:     output, lse = sageattn(
+[rank1]:                   ^^^^^^^^^
+[rank1]:   File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+[rank1]:     raise ValueError(f"Unsupported CUDA architecture: {arch}")
+[rank1]: ValueError: Unsupported CUDA architecture: sm100
+2026-12-31 22:41:14.757 +08:00 | INFO     | __main__:main:44 - Distributed process group cleaned up
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "${LIGHTX}/lightx2v/infer.py", line 48, in <module>
+[rank0]:     main()
+[rank0]:   File "${LIGHTX}/lightx2v/infer.py", line 32, in main
+[rank0]:     runner = build_runner(startup_config)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/runner_factory.py", line 19, in build_runner
+[rank0]:     runner.init_modules()
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/base_runner.py", line 83, in init_modules
+[rank0]:     self.warmup()
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/magi2/base_magi2_runner.py", line 266, in warmup
+[rank0]:     self.run_warmup()
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 556, in run_warmup
+[rank0]:     self._run_generation(info, override_steps=self._WARMUP_STEP_COUNT)
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 332, in _run_generation
+[rank0]:     video_grid_5d, dit_start, dit_end = self._denoise(text_embeds, cond, fps=fps, seed=seed, skip_steps=skip_steps)
+[rank0]:                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/runners/magi2/magi2_runner.py", line 452, in _denoise
+[rank0]:     pred_v, pred_a = self.model.infer(
+[rank0]:                      ^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 114, in infer
+[rank0]:     return self._run_with_residency(run_once)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/base_model.py", line 439, in _run_with_residency
+[rank0]:     return fn()
+[rank0]:            ^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/model.py", line 111, in run_once
+[rank0]:     streams = self.transformer_infer.infer(self.transformer_weights, pre_out)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 303, in infer
+[rank0]:     return self.infer_func(block_weights, pre_infer_out)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 181, in infer_with_blocks_offload
+[rank0]:     return self._run_two_family_offload(block_weights, pre_infer_out.streams, self._block_args(pre_infer_out))
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/offload/transformer_infer.py", line 142, in _run_two_family_offload
+[rank0]:     state = self.run_block(block_idx, blocks[block_idx], state, *step_args)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/common/transformer_infer/transformer_infer.py", line 53, in run_block
+[rank0]:     return self.get_compiled_block(block_idx, block)(*args)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1265, in compile_wrapper
+[rank0]:     result = fn(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/infer/transformer_infer.py", line 113, in _infer_mm_block
+[rank0]:     def _infer_mm_block(self, block, *args):
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank0]:     return compiled_fn(full_args)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2610, in __call__
+[rank0]:     return self.compiled_fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1204, in runtime_wrapper
+[rank0]:     result = _codegen_runtime_wrapper(
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 830, in __call__
+[rank0]:     return self.current_callable(inputs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${WORK}/torchinductor/rm/crmqv5qfk5upqnsptvd3onzvoalisabrnxfq4klga3ueuxugexrs.py", line 110, in call
+[rank0]:     buf6 = torch.ops.lightx2v.magi2_sink_attn_qkv.default(buf4, buf5, arg15_1, arg16_1, arg17_1, arg4_1, reinterpret_tensor(arg14_1, (8, ), (1, ), 0), 30698, 3, 64, 8, 128, 1e-06, 0.08838834764831845, 1, 'sage_attn2_triton', seq_p_quant_scheme=None, sp_head_chunk=0, scale_candidates=127, sage2_load_balance=True, sage2_sparsity=0.8, sparse_blocks=None)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank0]:     return self._op(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+[rank0]:     result = redispatch_no_grad(keyset, args, keyword_only_args)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+[rank0]:     result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 925, in redispatch
+[rank0]:     return pyobj_dispatcher.redispatch(keyset, *args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank0]:     return disable_fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 492, in __torch_dispatch__
+[rank0]:     res = func(*args, **kwargs)
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+[rank0]:     return self._op(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 442, in backend_impl
+[rank0]:     result = self._backend_fns[device_type](*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+[rank0]:     return disable_fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${PYTHON}/lib/python3.12/site-packages/torch/_library/custom_ops.py", line 503, in wrapped_fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2796, in magi2_sink_attn_qkv_op
+[rank0]:     out = _run_sage_with_sinks(q, k, v, sinks_arg, used_tokens, softmax_scale, sp_group, use_triton=attn_type == "sage_attn2_triton", load_balance=sage2_load_balance)
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/models/networks/magi2/kernels.py", line 2690, in _run_sage_with_sinks
+[rank0]:     out, lse = get_magi2_sage_attn2().apply_with_lse(
+[rank0]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/common/workload_stats.py", line 38, in call
+[rank0]:     return method(self, *args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "${LIGHTX}/lightx2v/common/ops/attn/sage_attn.py", line 154, in apply_with_lse
+[rank0]:     output, lse = sageattn(
+[rank0]:                   ^^^^^^^^^
+[rank0]:   File "${WORK}/sage/sageattention/core.py", line 163, in sageattn
+[rank0]:     raise ValueError(f"Unsupported CUDA architecture: {arch}")
+[rank0]: ValueError: Unsupported CUDA architecture: sm100
+W1231 22:41:52.285000 84046 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 84057 closing signal SIGTERM
+W1231 22:41:52.286000 84046 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 84058 closing signal SIGTERM
+W1231 22:41:52.286000 84046 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 84059 closing signal SIGTERM
+W1231 22:41:52.286000 84046 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 84060 closing signal SIGTERM
+W1231 22:41:52.287000 84046 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 84061 closing signal SIGTERM
+W1231 22:41:52.287000 84046 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 84063 closing signal SIGTERM
+W1231 22:41:52.287000 84046 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 84064 closing signal SIGTERM
+E1231 22:41:56.772000 84046 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 5 (pid: 84062) of binary: ${WORK}/env/bin/python
+Traceback (most recent call last):
+  File "${WORK}/env/bin/torchrun", line 3, in <module>
+    main()
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "${PYTHON}/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+lightx2v.infer FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-31_22:41:56
+  host      : <node>
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 84057) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-31_22:41:56
+  host      : <node>
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 84058) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-12-31_22:41:56
+  host      : <node>
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 84059) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2026-12-31_22:41:56
+  host      : <node>
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 84060) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2026-12-31_22:41:56
+  host      : <node>
+  rank      : 4 (local_rank: 4)
+  exitcode  : 1 (pid: 84061) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2026-12-31_22:41:56
+  host      : <node>
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 84063) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[7]:
+  time      : 2026-12-31_22:41:56
+  host      : <node>
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 84064) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-31_22:41:52
+  host      : <node>
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 84062) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

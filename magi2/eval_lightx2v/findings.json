@@ -1,0 +1,44 @@
+{
+  "lead": "生成 10 秒穿窗镜头，稀疏 80% 用 70.41 秒，95% 用 43.51 秒。后者在雨幕、手部和长镜头出现明显伪影。成绩来自 SM100 移植版，原版并未跑出可比成片。",
+  "stats": [
+    ["80% · 10 秒热复测", "2.98×", "对 FP8 Dense，单步 3.07×"],
+    ["95% · 10 秒热复测", "4.82×", "对 FP8 Dense，单步 5.13×"],
+    ["80% → 95% · LPIPS", "0.443 → 0.546", "12 题对 BF16，低为近"],
+    ["完成范围", "111 条", "8 卡 · 不含预热 · 中断"]
+  ],
+  "decisions": [
+    "先看同权重。FP8 Dense Sage2 生成 10 秒需 209.91 秒，比 BF16 FA4 的 139.49 秒慢。以 BF16 为整栈基线，80% / 90% / 95% 的端到端加速分别为 1.98× / 2.65× / 3.21×。",
+    "交付优先保真：共同八题以同一 LightX2V BF16 为参考，Protect104 和 D3+S5 的 LPIPS 中位数为 0.210 和 0.229，80% 已达 0.462。可先选前两者试片，或保留 BF16 复核。",
+    "显存紧张时可先试 80%。10 秒约 96.13 GiB/卡，与 SGLang D0+S7 耗时只差 0.35 秒；不能凭一对请求分胜负。90% 适合挑选分镜，95% 仅作快速预览。三档峰值基本相同。",
+    "四卡只有历史系统。没有 LightX2V 的 4→8 扩展效率、长于 15 秒的时延、FP8 FA、Wave 自动调度或 Progressive 移植版成绩。原版两类 NVFP4 算子在 SM100 上均明确拒绝执行。"
+  ],
+  "audit": [
+    ["原版 · H100 BF16", "锁页失败，未加载完成", "BF：仅首层常驻。pin_memory=True 触发 cuMemHostAlloc invalid argument，不能解释成 HBM 不足。"],
+    ["原版 · 5090 BF16", "专家权重锁页失败", "RB：全局关闭锁页仍有 16 层专家 down 权重调用 pin_memory()。"],
+    ["原版 · 通用 BF16 / H100 FP8 FA3", "回退到 PyTorch 参考注意力", "RES / FA：FA3 缺少接口且上游要求设备主版本 9。分别常驻 40 / 25 层，观察回退 15 秒后主动停止。"],
+    ["原版 · H100 FP8 Dense Sage2", "协商降级后报 Unsupported CUDA architecture: sm100", "DS：退至外部 SageAttention 2.2.0 并关闭 Wave。不能把后端名当作内核调用证据。"],
+    ["原版 · H100 FP8 Sparse", "明确拒绝非 132 SM 的 Hopper", "SP：要求 SM90、132 SM、SP8。原版未静默降级到 Dense。"],
+    ["原版 · 5090 FP8 / NVFP4", "DiT 量化索引不匹配", "RF / NV 的 CLI 用的是标准 fp8-triton 权重。区分首次格式错误与下方独立硬件探针。"],
+    ["原版 · Progressive", "预热报 sm100 不支持", "PG：原版脚本、原始 10 秒提示，未进入 540p 16 步草稿和 720p 4 步细化，不能报告收益。"],
+    ["探针 · Gluon Dense / Sparse", "两者均在 LLVM 指令选择阶段终止", "原版消费者调用 nvvm.wgmma.commit_group.sync.aligned。只放开 132 SM 判断不足以在 SM100 运行。"],
+    ["探针 · NVFP4 Attention / MoE", "两者均要求 SM120", "注意力 D=128、打包 E2M1 专家分开调用，8 秩均拒绝。缩量程 FP8 仅支持 SM90/120。这是此实现的限制，不是 B200 缺少 FP4。"],
+    ["移植 · 硬件和并行", "8× B200-R，驱动报 NVIDIA L20A，SM100 / 148 SM", "单卡 183,359 MiB，NV18。单请求，TP1、Ulysses SP8、EP8、CFG1。40 层 DiT 常驻，文本与 VAE 按需卸载。"],
+    ["移植 · 注意力", "FA4 加 LSE sink，或新 Triton 消费内核", "保留上游 INT8 QK、FP8 PV、Smooth-K、排序与分段校正。每个 Q192 用三个 Q64 程序，KV128。FA3 仅是原配置入口名。"],
+    ["探针 · 数值与 Wave", "强制迁移 1,152 个查询行，最大差 0", "8 秩最小余弦：FA4 0.999996，Dense 和全保留 0.999225，80% 对相同掩码参考 0.999311。仅验证算子和传输，不是自动均衡提速。"],
+    ["实测 · 保护范围", "69 次稀疏请求，2,354,872,320 张选块表", "保证块全部命中。实际三段输入的音文块均覆盖；独立压力测试在 38 块只留 2 块时，音频覆盖 0/4，文本 1/6。首帧不是独立参考段。"],
+    ["中断 · 数据边界", "18 个会话有归零记录，最后一个无事后读数", "原实例 END，Pod Terminated。仅取完整采样窗口内、已校验音视频的 19 条 Dense 正式请求与 1 条预热。未完成的 P11 10 秒排除。"]
+  ],
+  "commands": [
+    "准备：参见 README.md，校验只读权重、转换 FP8、在共享机器上取得独占登记并确认八卡全空闲后才允许启动。以下均在实验目录运行。",
+    "python supervise.py --stock BF RB RES --timeout 1200",
+    "python supervise.py --probe gluon-dense gluon-sparse --timeout 260",
+    "python supervise.py --stock NV RF SP DS FA PG --timeout 1200",
+    "python supervise.py --probe gates --timeout 360",
+    "python port.py",
+    "export LIGHTX=\"$WORK/sm100\"",
+    "python supervise.py --probe port --timeout 600",
+    "检查八秩数值通过后：python supervise.py --groups B S80 S90 S95 T",
+    "中断位置：T / P11 10s；其后尚未实测的命令与重新登记要求见 README.md。",
+    "本地：python records.py && python charts.py && python tables.py && python build.py && python verify.py && python test_web.py"
+  ]
+}

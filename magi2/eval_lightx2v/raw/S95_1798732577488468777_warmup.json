@@ -1,0 +1,444 @@
+{
+  "id": "S95_1798732577488468777_warmup",
+  "group": "S95",
+  "n": 8,
+  "scene": "warmup",
+  "sec": 2,
+  "target": 720,
+  "role": "warmup",
+  "task": "t2av",
+  "fps": 25.0,
+  "seed": 11,
+  "steps": 2,
+  "progressive": false,
+  "reference": null,
+  "run": "S95_1798732577488468777",
+  "prompt_sha256": "7668366fc00ec49f2a197c7f99cd1d79468112a5515887d44a44ad91ffc9a0e2",
+  "ranks": [
+    {
+      "rank": 0,
+      "start_ns": 462648183428190,
+      "end_ns": 462661422836812,
+      "time_s": 13.239408622,
+      "encode_s": 1.541719863,
+      "denoise_s": 8.696864588,
+      "bridge_s": 0.0,
+      "decode_s": 2.281374779,
+      "mux_s": 0.719449392,
+      "steps_s": [
+        8.26269162,
+        0.429706815
+      ],
+      "phases_ns": [
+        [
+          462649725148053,
+          462658422012641
+        ]
+      ],
+      "lengths": {
+        "46899": [
+          46800,
+          87,
+          12
+        ]
+      },
+      "allocated_gib": 84.40576219558716,
+      "calls": {
+        "sparse": 80,
+        "experts_torch.float8_e4m3fn": 144
+      },
+      "masks": [
+        {
+          "n": 46899,
+          "nk": 367,
+          "keep": 19,
+          "pinned": [
+            365,
+            366
+          ],
+          "min_hits": 2,
+          "bad_entries": 0,
+          "checked_lists": 156800,
+          "calls": 80
+        }
+      ],
+      "waves": []
+    },
+    {
+      "rank": 1,
+      "start_ns": 462648183425682,
+      "end_ns": 462661058798936,
+      "time_s": 12.875373254,
+      "encode_s": 1.562315741,
+      "denoise_s": 8.676316796,
+      "bridge_s": 0.0,
+      "decode_s": 0.775260961,
+      "mux_s": 1.861479756,
+      "steps_s": [
+        8.211918739,
+        0.429924783
+      ],
+      "phases_ns": [
+        [
+          462649745741423,
+          462658422058219
+        ]
+      ],
+      "lengths": {
+        "46899": [
+          46800,
+          87,
+          12
+        ]
+      },
+      "allocated_gib": 85.641122341156,
+      "calls": {
+        "sparse": 80,
+        "experts_torch.float8_e4m3fn": 144
+      },
+      "masks": [
+        {
+          "n": 46899,
+          "nk": 367,
+          "keep": 19,
+          "pinned": [
+            365,
+            366
+          ],
+          "min_hits": 2,
+          "bad_entries": 0,
+          "checked_lists": 156800,
+          "calls": 80
+        }
+      ],
+      "waves": []
+    },
+    {
+      "rank": 2,
+      "start_ns": 462648183422326,
+      "end_ns": 462661056157297,
+      "time_s": 12.872734971,
+      "encode_s": 1.561616698,
+      "denoise_s": 8.677009196,
+      "bridge_s": 0.0,
+      "decode_s": 0.27089858,
+      "mux_s": 2.363210497,
+      "steps_s": [
+        8.213098472,
+        0.430220034
+      ],
+      "phases_ns": [
+        [
+          462649745039024,
+          462658422048220
+        ]
+      ],
+      "lengths": {
+        "46899": [
+          46800,
+          87,
+          12
+        ]
+      },
+      "allocated_gib": 74.87980556488037,
+      "calls": {
+        "sparse": 80,
+        "experts_torch.float8_e4m3fn": 144
+      },
+      "masks": [
+        {
+          "n": 46899,
+          "nk": 367,
+          "keep": 19,
+          "pinned": [
+            365,
+            366
+          ],
+          "min_hits": 2,
+          "bad_entries": 0,
+          "checked_lists": 156800,
+          "calls": 80
+        }
+      ],
+      "waves": []
+    },
+    {
+      "rank": 3,
+      "start_ns": 462648183425977,
+      "end_ns": 462660985526832,
+      "time_s": 12.802100855,
+      "encode_s": 1.561615055,
+      "denoise_s": 8.676957205,
+      "bridge_s": 0.0,
+      "decode_s": 0.279548401,
+      "mux_s": 2.283980194,
+      "steps_s": [
+        8.212411059,
+        0.428669401
+      ],
+      "phases_ns": [
+        [
+          462649745041032,
+          462658421998237
+        ]
+      ],
+      "lengths": {
+        "46899": [
+          46800,
+          87,
+          12
+        ]
+      },
+      "allocated_gib": 74.87980556488037,
+      "calls": {
+        "sparse": 80,
+        "experts_torch.float8_e4m3fn": 144
+      },
+      "masks": [
+        {
+          "n": 46899,
+          "nk": 367,
+          "keep": 19,
+          "pinned": [
+            365,
+            366
+          ],
+          "min_hits": 2,
+          "bad_entries": 0,
+          "checked_lists": 156800,
+          "calls": 80
+        }
+      ],
+      "waves": []
+    },
+    {
+      "rank": 4,
+      "start_ns": 462648183423945,
+      "end_ns": 462660956290152,
+      "time_s": 12.772866207,
+      "encode_s": 1.560071517,
+      "denoise_s": 8.678482193,
+      "bridge_s": 0.0,
+      "decode_s": 0.255762824,
+      "mux_s": 2.278549673,
+      "steps_s": [
+        8.21268706,
+        0.429224077
+      ],
+      "phases_ns": [
+        [
+          462649743495462,
+          462658421977655
+        ]
+      ],
+      "lengths": {
+        "46899": [
+          46800,
+          87,
+          12
+        ]
+      },
+      "allocated_gib": 74.87980556488037,
+      "calls": {
+        "sparse": 80,
+        "experts_torch.float8_e4m3fn": 144
+      },
+      "masks": [
+        {
+          "n": 46899,
+          "nk": 367,
+          "keep": 19,
+          "pinned": [
+            365,
+            366
+          ],
+          "min_hits": 2,
+          "bad_entries": 0,
+          "checked_lists": 156800,
+          "calls": 80
+        }
+      ],
+      "waves": []
+    },
+    {
+      "rank": 5,
+      "start_ns": 462648183427876,
+      "end_ns": 462661088606825,
+      "time_s": 12.905178949,
+      "encode_s": 1.561460115,
+      "denoise_s": 8.677147737,
+      "bridge_s": 0.0,
+      "decode_s": 0.282644588,
+      "mux_s": 2.383926509,
+      "steps_s": [
+        8.212147147,
+        0.429049767
+      ],
+      "phases_ns": [
+        [
+          462649744887991,
+          462658422035728
+        ]
+      ],
+      "lengths": {
+        "46899": [
+          46800,
+          87,
+          12
+        ]
+      },
+      "allocated_gib": 74.87980556488037,
+      "calls": {
+        "sparse": 80,
+        "experts_torch.float8_e4m3fn": 144
+      },
+      "masks": [
+        {
+          "n": 46899,
+          "nk": 367,
+          "keep": 19,
+          "pinned": [
+            365,
+            366
+          ],
+          "min_hits": 2,
+          "bad_entries": 0,
+          "checked_lists": 156800,
+          "calls": 80
+        }
+      ],
+      "waves": []
+    },
+    {
+      "rank": 6,
+      "start_ns": 462648183426639,
+      "end_ns": 462660998507182,
+      "time_s": 12.815080543,
+      "encode_s": 1.561326859,
+      "denoise_s": 8.677185266,
+      "bridge_s": 0.0,
+      "decode_s": 0.269253387,
+      "mux_s": 2.307315031,
+      "steps_s": [
+        8.212898489,
+        0.429472337
+      ],
+      "phases_ns": [
+        [
+          462649744753498,
+          462658421938764
+        ]
+      ],
+      "lengths": {
+        "46899": [
+          46800,
+          87,
+          12
+        ]
+      },
+      "allocated_gib": 74.87980556488037,
+      "calls": {
+        "sparse": 80,
+        "experts_torch.float8_e4m3fn": 144
+      },
+      "masks": [
+        {
+          "n": 46899,
+          "nk": 367,
+          "keep": 19,
+          "pinned": [
+            365,
+            366
+          ],
+          "min_hits": 2,
+          "bad_entries": 0,
+          "checked_lists": 156800,
+          "calls": 80
+        }
+      ],
+      "waves": []
+    },
+    {
+      "rank": 7,
+      "start_ns": 462648183427527,
+      "end_ns": 462661094715446,
+      "time_s": 12.911287919,
+      "encode_s": 1.560118312,
+      "denoise_s": 8.678488632,
+      "bridge_s": 0.0,
+      "decode_s": 0.234293006,
+      "mux_s": 2.438387969,
+      "steps_s": [
+        8.212503432,
+        0.428853451
+      ],
+      "phases_ns": [
+        [
+          462649743545839,
+          462658422034471
+        ]
+      ],
+      "lengths": {
+        "46899": [
+          46800,
+          87,
+          12
+        ]
+      },
+      "allocated_gib": 74.87980604171753,
+      "calls": {
+        "sparse": 80,
+        "experts_torch.float8_e4m3fn": 144
+      },
+      "masks": [
+        {
+          "n": 46899,
+          "nk": 367,
+          "keep": 19,
+          "pinned": [
+            365,
+            366
+          ],
+          "min_hits": 2,
+          "bad_entries": 0,
+          "checked_lists": 156800,
+          "calls": 80
+        }
+      ],
+      "waves": []
+    }
+  ],
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "2.000000",
+      "nb_read_frames": "50"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "2.020136",
+      "nb_read_frames": "87"
+    },
+    "sha256": "d89aec8040470c356c8acc4ea044d86dac0d26039133a517063ae9b0f6aa986d",
+    "bytes": 1717554,
+    "crf": 18.0
+  },
+  "runner_stages": {
+    "text_encoder": 1.5266634320141748,
+    "conditions_and_setup": 0.015816933009773493,
+    "dit": 8.694491097994614,
+    "video_decode": 0.8521378519944847,
+    "audio_decode": 1.4295612850110047
+  }
+}
