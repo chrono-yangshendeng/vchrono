@@ -29,7 +29,10 @@ if __name__ == "__main__":
             if not complete(j):
                 execute(j["group"], [j])
     # Only launch in the CPU supervisor environment, after the GPU lock is released.
-    from metrics import score
+    from metrics import OUT, score
 
+    # A clean replay may run the controls before postprocess.py has scored H4.
+    OUT.mkdir(exist_ok=True)
+    score(job("H4", SCALE, 5, 768))
     for j in rows:
         score(j)

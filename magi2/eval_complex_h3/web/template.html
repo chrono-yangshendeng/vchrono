@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>复杂运镜评测 · MAGI-2 与 MiniMax H3</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+  <div class="bar shell">
+    <a class="brand" href="#perf" aria-label="vchrono 性能实验">
+      <svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 6h7l7 17 7-17h7L19 29h-6Z" fill="currentColor"/><path d="M12 3h8l-4 9Z" fill="var(--teal)"/></svg>vchrono
+    </a>
+    <nav aria-label="报告章节">
+      <a href="#perf">性能曲线</a><a href="#watch">同步看样</a><a href="#loss">退化边界</a><a href="#records">实测明细</a>
+    </nav>
+    <a href="https://github.com/chrono-yangshendeng/vchrono/tree/main/magi2/eval_complex_h3" class="repo" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </div>
+</header>
+<main class="shell">
+  <section id="perf" aria-label="性能曲线">
+    <div class="intro">
+      <div><p class="eyebrow">复杂镜头与音画评测　/　4 × NVIDIA GB200</p>
+        <h1>MAGI-2 <span>与</span> MiniMax H3</h1><p class="lede" id="lead"></p></div>
+      <div id="sceneStrip" aria-label="主样例时长"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="panel">
+      <div class="panelHead"><div><h2 id="axisTitle">视频时长与生成耗时</h2><p id="axisNote"></p></div>
+        <div id="axisSwitch"></div>
+      </div>
+      <div class="tools">
+        <label>指标<select id="metric"></select></label>
+        <label>统一单价 · USD/GPU·h<input id="price" type="number" value="5" min="0" max="9999" step=".25"></label>
+        <label class="check"><input type="checkbox" id="history" checked>历史实测</label>
+        <label class="check"><input type="checkbox" id="published" checked>外部参考</label>
+      </div>
+      <div class="chartGrid">
+        <div><div id="chart" class="chart"></div><div id="legend" class="legend"></div></div>
+        <div><h3 id="rankingTitle"></h3><div id="rankings"></div></div>
+      </div>
+      <p class="fine" id="chartNote"></p>
+    </div>
+    <div class="split">
+      <article class="panel"><h2>核对历史基线</h2><div id="matched"></div></article>
+      <article class="panel"><h2>画质与速度分开看</h2><div id="takeaway"></div><a class="textlink" href="#watch">打开同一场景对照 →</a></article>
+    </div>
+  </section>
+  <section id="watch" hidden>
+    <div class="intro"><div><p class="eyebrow">画面 / 动作 / 声音</p><h1>同步看样</h1></div>
+      <div class="tools"><button id="blind" aria-pressed="false">开始遮标评审</button><button id="exportVotes" hidden>导出评审</button></div>
+    </div>
+    <div class="panel stage">
+      <div class="tools">
+        <label>场景<select id="scene"></select></label>
+        <label>时长<select id="clipLen"><option value="5">5 秒</option><option value="10">10 秒 · 深度组</option><option id="longClip" value="15" disabled>15 秒 · 仅本地原片</option></select></label>
+        <label id="pairField" hidden>评审组合<select id="pair">
+          <option value="M,H4">两模型 BF16</option><option value="MD3,HS">两模型加速档</option>
+          <option value="M,MD3">MAGI-2 原版与 Mixed</option><option value="M,MW">MAGI-2 原版与 W4A4</option><option value="H4,HS">H3 原版与加速</option>
+        </select></label>
+        <label>播放速度<select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+        <label id="originalField" class="check"><input type="checkbox" id="original">本地原片</label>
+        <button id="nextScene" class="push">下一场 →</button>
+      </div>
+      <p id="goal"></p>
+      <div class="videos">
+        <div><div class="vidHead"><b>A</b><select aria-label="左侧版本" id="modelA"></select><button data-audio="0">听 A</button></div>
+          <video id="va" preload="metadata" playsinline muted aria-label="视频 A"></video></div>
+        <div><div class="vidHead"><b>B</b><select aria-label="右侧版本" id="modelB"></select><button data-audio="1">听 B</button></div>
+          <video id="vb" preload="metadata" playsinline muted aria-label="视频 B"></video></div>
+      </div>
+      <div class="transport"><button id="play" class="primary">播放</button><button id="restart">回到开头</button>
+        <input type="range" aria-label="同步进度" id="seek" min="0" max="5" step=".01" value="0"><output id="stamp">0.00 / 5s</output>
+        <button id="mute" aria-pressed="true">静音</button>
+      </div>
+      <p id="mediaError" class="alert" role="status" hidden></p>
+      <div id="cues" class="cues"></div>
+      <p class="fine">时间点为提示词目标。内嵌预览统一至 640×360 / 25 fps，仅供同步播放。画质指标取自 CRF 18 原片。有完整素材目录时可选本地原片，查看额外的精度、消融与 15 秒样片。</p>
+      <div id="voteBox" hidden>
+        <h3>选择较好的一侧</h3><div id="voteRows"></div>
+        <div class="tools"><button class="primary" id="vote" disabled>记分并切换场景</button><span id="voteCount" role="status"></span></div>
+      </div>
+    </div>
+    <div id="unmasked">
+      <div class="split"><article class="panel"><h2>该场景的抽检记录</h2><div id="sceneNotes"></div></article>
+        <article class="panel"><h2>声音与动作触点</h2><div id="soundNotes"></div></article></div>
+      <div class="panel" id="panelVerdicts"><div class="panelHead"><h2>逐场对照</h2><span id="wtl"></span></div><div id="judgments" class="scroll"></div></div>
+    </div>
+  </section>
+  <section id="loss" hidden>
+    <div class="intro"><div><p class="eyebrow">同模型 · 同场景 · 同种子</p><h1>有损退化边界</h1>
+      <p class="lede">每条加速片只与自己的 BF16 基线比较。相似度反映输出偏离程度，不代表跨模型审美高低。</p></div></div>
+    <div class="panel">
+      <div class="panelHead"><h2>相对 BF16 的变化</h2>
+        <div class="tools"><label>时长<select id="ablationLen"><option value="5">5 秒</option><option value="10">10 秒</option><option value="15">15 秒</option></select></label>
+          <label>配置<select id="ablationGroup"></select></label></div>
+      </div>
+      <div class="scroll" id="lossTable"></div><p class="fine" id="gateSummary"></p>
+    </div>
+    <div class="split"><article class="panel"><h2>单变量消融 · 10 秒</h2>
+      <div id="sweepSwitch"></div><div class="scroll" id="sweep"></div></article>
+      <article class="panel"><h2>复核规则与局限</h2><div id="limits"></div></article></div>
+    <div class="panel" id="framePanel" hidden>
+      <div class="panelHead"><h2>关键帧复核</h2><div id="frameSwitch"></div></div>
+      <p class="meta" id="frameCaption"></p>
+      <a id="frameLink" target="_blank" rel="noreferrer" aria-label="打开大图"><img id="frameImage" loading="lazy" alt=""></a>
+    </div>
+    <div class="panel"><h2>运动不一定来自运镜</h2><p>光流包含相机、主体、雨滴和伪影。仿射拟合只保留内点率不低于 40% 的帧对，也不是相机真值。近静止段为连续帧平均亮度差小于 1/255 的最长区间，不等于丢帧。</p>
+      <div id="motionTable" class="scroll"></div></div>
+  </section>
+  <section id="records" hidden>
+    <div class="intro"><div><p class="eyebrow">计时范围 / 采样 / 复现</p><h1>实测明细</h1><p class="lede" id="scope"></p></div>
+      <a class="button" id="downloadCsv" href="measurements.csv" download="measurements.csv">下载全表 CSV</a></div>
+    <div class="panel">
+      <div class="tools">
+        <label>数据来源<select id="sourceFilter"></select></label>
+        <label>版本<select id="profileFilter"></select></label>
+        <label>查找场景或 ID<input id="search" type="search" placeholder="如 P02、U4、720"></label>
+        <span id="count" class="push"></span>
+      </div>
+      <div id="recordsTable" class="scroll"></div>
+      <p class="fine">峰值为单卡计时段峰值；功耗为活跃卡平均。外部列为管线计时与 PyTorch 已分配显存。空白为未提供，未补点。下载 CSV 使用固定示例价。</p>
+    </div>
+    <div class="panel"><h2>运行配置与证据</h2><div id="repro"></div></div>
+  </section>
+  <noscript>交互报告需要 JavaScript。也可以直接打开 measurements.csv、prompts/README.md 或 raw/。</noscript>
+</main>
+<footer class="shell">vchrono　/　固定 seed 42　·　单请求　·　冷启与预热另记　·　<a id="methods" href="README.md" target="_blank" rel="noreferrer">方法与复现</a></footer>
+<!-- VIDEOS -->
+<script type="application/json" id="dataset">__DATA__</script>
+<script>/* LOGIC */</script>
+</body>
+</html>

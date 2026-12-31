@@ -1,0 +1,50 @@
+[
+  {
+    "id": "H1_P02_5s_768",
+    "group": "H1",
+    "scene": "P02",
+    "seconds": 5,
+    "requested_short_edge": 768,
+    "seed": 42,
+    "model": "h3",
+    "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+    "image": null,
+    "image_sha256": null,
+    "purposes": [
+      "historical-geometry",
+      "supplement"
+    ]
+  },
+  {
+    "id": "H2_P02_5s_768",
+    "group": "H2",
+    "scene": "P02",
+    "seconds": 5,
+    "requested_short_edge": 768,
+    "seed": 42,
+    "model": "h3",
+    "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+    "image": null,
+    "image_sha256": null,
+    "purposes": [
+      "historical-geometry",
+      "supplement"
+    ]
+  },
+  {
+    "id": "HF_P02_5s_768",
+    "group": "HF",
+    "scene": "P02",
+    "seconds": 5,
+    "requested_short_edge": 768,
+    "seed": 42,
+    "model": "h3",
+    "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+    "image": null,
+    "image_sha256": null,
+    "purposes": [
+      "historical-geometry",
+      "supplement"
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "id": "M_P10_5s_720",
+  "group": "M",
+  "scene": "P10",
+  "seconds": 5,
+  "requested_short_edge": 720,
+  "seed": 42,
+  "model": "magi",
+  "prompt_sha256": "b1ac533cea3e40055878379ebb4cd08a674c649fbf5adddf2259b6292b44af9f",
+  "image": null,
+  "image_sha256": null,
+  "purposes": [
+    "panel"
+  ],
+  "utc": "2026-12-30T20:08:43.494+00:00",
+  "config": {
+    "label": "MAGI-2 · BF16 R20",
+    "gpus": 4,
+    "tp": 1,
+    "sp": 4,
+    "ulysses": 4,
+    "ring": 1,
+    "dp": 1,
+    "ep": 4,
+    "batch": 1,
+    "concurrency": 1,
+    "precision": "bf16",
+    "attention": "fa",
+    "steps": 16,
+    "engine": "vllm-omni",
+    "weights": "sand-ai/MAGI-2",
+    "cache_dit": null,
+    "pipeline": {
+      "model_class_name": "Magi2VideoPipeline",
+      "enable_distributed_layerwise_offload": true,
+      "dlo_use_allgather": false,
+      "dlo_resident_layers": 20,
+      "pin_cpu_memory": true,
+      "enforce_eager": true,
+      "custom_pipeline_args": {
+        "magi2_dlo_retain_resident": true,
+        "magi2_dlo_striped": true
+      }
+    },
+    "parallel": {
+      "tensor_parallel_size": 1,
+      "sequence_parallel_size": 4,
+      "ulysses_degree": 4,
+      "text_encoder_tp_size": 4,
+      "vae_patch_parallel_size": 4,
+      "ulysses_a2a_backend": "copy_engine"
+    }
+  },
+  "e2e_s": 133.83994137099944,
+  "fps": 0.9414230065353405,
+  "per_gpu_fps": 0.23535575163383513,
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "start_time": "0.000000",
+      "duration": "5.040000",
+      "nb_frames": "126",
+      "nb_read_frames": "126"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "5.038730",
+      "nb_frames": "218",
+      "nb_read_frames": "217"
+    },
+    "bytes": 2149129,
+    "sha256": "82fff54745d1cf6e84bcbe5b7e715fb0403880c9f2a1e653deebee64db8f26af"
+  },
+  "nvml": {
+    "period_ms": 100,
+    "samples": 1331,
+    "mean_gap_ms": 100.53847426902223,
+    "max_gap_ms": 547.723603900522,
+    "per_rank_peak_gib": [
+      161.5283203125,
+      160.6416015625,
+      160.6416015625,
+      159.5771484375
+    ],
+    "peak_gib": 161.5283203125,
+    "per_rank_w": [
+      879.2067520661158,
+      883.6315942900075,
+      875.7306506386176,
+      873.8413914350112
+    ],
+    "mean_w": 878.102597107438,
+    "trace": "M_P10_5s_720.csv.gz",
+    "trace_sha256": "a3e50f06ad4c36e9b3745dafd6f1cb380f8f09d99cf4d5de6c74e9c3d00d31b8"
+  },
+  "boundary": "synchronized forward through local MP4 mux; excludes shared copy",
+  "initialization": "init_M_1798659259",
+  "pipeline_s": 133.267901660176,
+  "mux_s": 0.5720397108234465,
+  "generated_frames": 126,
+  "generated_samples": 223232
+}

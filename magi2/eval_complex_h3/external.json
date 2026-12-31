@@ -1,0 +1,19 @@
+{
+  "note": "Published measurements only. 10 s 1280×720, 250 frames, 16 steps, seed 42. Offline pipeline timing excludes mux, network and loading. Peak is max PyTorch allocation, NOT NVML. Power was not reported. Do not connect these as a controlled scaling experiment.",
+  "sources": {
+    "sg": {
+      "url": "https://github.com/sgl-project/sglang/blob/4775d5672993396156efed5e87f1d007e8715b3a/docs/cookbook/diffusion/SandAI/MAGI-2.mdx#6-check-speed-and-quality",
+      "protocol": "NVIDIA T2VA, airport departure board, MAGI-2 Base 3cd23d8b, 1 observation after shorter request. BF16 with partial layer streaming."
+    },
+    "om": {
+      "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "protocol": "Expert precision on B300, native BF16, cafe, development weights. One offline observation after a 2-step warmup, dense attention and encoded prompt."
+    }
+  },
+  "points": [
+    {"source":"sg","gpu":"B300","n":4,"label":"BF16 · SGLang","pipeline_s":229.79,"allocated_gib":214.75},
+    {"source":"om","gpu":"B300","n":8,"label":"BF16 · Omni Native","pipeline_s":116.05,"allocated_gib":166.98},
+    {"source":"sg","gpu":"H200","n":4,"label":"BF16 · SGLang","pipeline_s":518.42,"allocated_gib":84.88},
+    {"source":"sg","gpu":"H200","n":8,"label":"BF16 · SGLang","pipeline_s":269.03,"allocated_gib":103.45}
+  ]
+}

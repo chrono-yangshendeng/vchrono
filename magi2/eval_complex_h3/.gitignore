@@ -17,6 +17,10 @@
 /sheets/*
 !/sheets/P02_10s.png
 !/sheets/P10_10s.png
+!/sheets/diagnostic.png
+!/sheets/recheck.png
+!/sheets/edge_10s.png
+!/sheets/edge_15s.png
 /pilot/native/
 /pilot/masters/
 /pilot/clips/

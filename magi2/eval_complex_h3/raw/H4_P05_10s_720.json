@@ -1,0 +1,92 @@
+{
+  "id": "H4_P05_10s_720",
+  "group": "H4",
+  "scene": "P05",
+  "seconds": 10,
+  "requested_short_edge": 720,
+  "seed": 42,
+  "model": "h3",
+  "prompt_sha256": "ad5adefd06cc5723edb9cc2066f2355a3ec343f17f8058b292d61ab2ec0d89ff",
+  "image": null,
+  "image_sha256": null,
+  "purposes": [
+    "deep"
+  ],
+  "utc": "2026-12-30T22:44:55.108+00:00",
+  "config": {
+    "label": "H3 · BF16 U4",
+    "gpus": 4,
+    "tp": 1,
+    "sp": 4,
+    "ulysses": 4,
+    "ring": 1,
+    "dp": 1,
+    "ep": null,
+    "batch": 1,
+    "concurrency": 1,
+    "precision": "bf16",
+    "attention": "fa",
+    "steps": 49,
+    "engine": "sglang",
+    "weights": "MiniMaxAI/MiniMax-H3",
+    "cache_dit": null
+  },
+  "e2e_s": 78.93801173381507,
+  "fps": 3.078364841762348,
+  "per_gpu_fps": 0.769591210440587,
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 704,
+      "avg_frame_rate": "24/1",
+      "start_time": "0.000000",
+      "duration": "10.125000",
+      "nb_frames": "243",
+      "nb_read_frames": "243"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "32000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "10.125000",
+      "nb_frames": "318",
+      "nb_read_frames": "317"
+    },
+    "bytes": 5866304,
+    "sha256": "46295de22644199697ed2cf1da5234814f0284a26b7e9aa2b2a5231e8992656a",
+    "x264": {
+      "rc": "crf",
+      "crf": 18.0,
+      "bframes": 3
+    }
+  },
+  "nvml": {
+    "period_ms": 100,
+    "samples": 789,
+    "mean_gap_ms": 100.00000350374663,
+    "max_gap_ms": 100.05650389939547,
+    "per_rank_peak_gib": [
+      73.2431640625,
+      72.9814453125,
+      72.9814453125,
+      72.9814453125
+    ],
+    "peak_gib": 73.2431640625,
+    "per_rank_w": [
+      1157.1171204055768,
+      1165.063442332066,
+      1156.2461482889735,
+      1157.0430177439798
+    ],
+    "mean_w": 1158.867432192649,
+    "trace": "H4_P05_10s_720.csv.gz",
+    "trace_sha256": "8225fcfec740405f01b7d3c36f23bccb1743c2c95635e67b28c0becafceb0f8b"
+  },
+  "initialization": "init_H4_1798670257",
+  "boundary": "POST to completed MP4; excludes download"
+}

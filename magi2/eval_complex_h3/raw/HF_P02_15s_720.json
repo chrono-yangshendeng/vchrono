@@ -1,0 +1,92 @@
+{
+  "id": "HF_P02_15s_720",
+  "group": "HF",
+  "scene": "P02",
+  "seconds": 15,
+  "requested_short_edge": 720,
+  "seed": 42,
+  "model": "h3",
+  "prompt_sha256": "7e557a008f733acafbc20bbf4899a298c2567b10e7b22509bb03fef7529a748d",
+  "image": null,
+  "image_sha256": null,
+  "purposes": [
+    "scaling"
+  ],
+  "utc": "2026-12-31T00:21:57.073+00:00",
+  "config": {
+    "label": "H3 · MXFP8",
+    "gpus": 4,
+    "tp": 1,
+    "sp": 4,
+    "ulysses": 4,
+    "ring": 1,
+    "dp": 1,
+    "ep": null,
+    "batch": 1,
+    "concurrency": 1,
+    "precision": "mxfp8",
+    "attention": "fa",
+    "steps": 49,
+    "engine": "sglang",
+    "weights": "MiniMaxAI/MiniMax-H3",
+    "cache_dit": null
+  },
+  "e2e_s": 139.47470711404458,
+  "fps": 2.5954526629979062,
+  "per_gpu_fps": 0.6488631657494766,
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 704,
+      "avg_frame_rate": "24/1",
+      "start_time": "0.000000",
+      "duration": "15.083333",
+      "nb_frames": "362",
+      "nb_read_frames": "362"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "32000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "15.075000",
+      "nb_frames": "473",
+      "nb_read_frames": "472"
+    },
+    "bytes": 14004355,
+    "sha256": "88c68c581bac538685a60fb0e7f75a1260bd862e2f477cfb2a298949df648a90",
+    "x264": {
+      "rc": "crf",
+      "crf": 18.0,
+      "bframes": 3
+    }
+  },
+  "nvml": {
+    "period_ms": 100,
+    "samples": 1394,
+    "mean_gap_ms": 100.08560838689259,
+    "max_gap_ms": 219.255582196638,
+    "per_rank_peak_gib": [
+      58.6572265625,
+      58.2958984375,
+      58.2958984375,
+      58.2958984375
+    ],
+    "peak_gib": 58.6572265625,
+    "per_rank_w": [
+      1150.1768393113343,
+      1158.4515150645625,
+      1153.4369978479197,
+      1154.9246671449066
+    ],
+    "mean_w": 1154.2475048421807,
+    "trace": "HF_P02_15s_720.csv.gz",
+    "trace_sha256": "4ec384be12e8552516a6603f6cafb3ec07980270ec76bdd17bd01207978274f0"
+  },
+  "initialization": "init_HF_1798676421",
+  "boundary": "POST to completed MP4; excludes download"
+}

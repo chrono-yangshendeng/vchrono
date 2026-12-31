@@ -1,0 +1,103 @@
+{
+  "id": "HS_P02_5s_720",
+  "group": "HS",
+  "scene": "P02",
+  "seconds": 5,
+  "requested_short_edge": 720,
+  "seed": 42,
+  "model": "h3",
+  "prompt_sha256": "c8296a8a29d6a1fd5a008944bf0f28013ca7e20203f4c852f85fbf5ef0852e1a",
+  "image": null,
+  "image_sha256": null,
+  "purposes": [
+    "scaling",
+    "panel"
+  ],
+  "utc": "2026-12-30T22:58:59.256+00:00",
+  "config": {
+    "label": "H3 · SubBlock + Cache-DiT",
+    "gpus": 4,
+    "tp": 1,
+    "sp": 4,
+    "ulysses": 4,
+    "ring": 1,
+    "dp": 1,
+    "ep": null,
+    "batch": 1,
+    "concurrency": 1,
+    "precision": "bf16",
+    "attention": "subblock_sparse_attn",
+    "steps": 49,
+    "engine": "sglang",
+    "weights": "MiniMaxAI/MiniMax-H3",
+    "cache_dit": {
+      "Fn_compute_blocks": 1,
+      "Bn_compute_blocks": 0,
+      "max_warmup_steps": 4,
+      "residual_diff_threshold": 0.12,
+      "max_continuous_cached_steps": 2
+    },
+    "attention_config": {
+      "sparsity": 0.75,
+      "skip_first_steps": 10
+    }
+  },
+  "e2e_s": 10.917599490843713,
+  "fps": 11.357808106442754,
+  "per_gpu_fps": 2.8394520266106884,
+  "streams": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 704,
+      "avg_frame_rate": "24/1",
+      "start_time": "0.000000",
+      "duration": "5.166667",
+      "nb_frames": "124",
+      "nb_read_frames": "124"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "32000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "5.175000",
+      "nb_frames": "163",
+      "nb_read_frames": "162"
+    },
+    "bytes": 4630074,
+    "sha256": "8dbf1c24a2462bcf76fa2bbc982088239b214f2924bea7ca3560550acfbedc2c",
+    "x264": {
+      "rc": "crf",
+      "crf": 18.0,
+      "bframes": 3
+    }
+  },
+  "nvml": {
+    "period_ms": 100,
+    "samples": 110,
+    "mean_gap_ms": 99.99998915650019,
+    "max_gap_ms": 100.04037781618536,
+    "per_rank_peak_gib": [
+      71.7216796875,
+      71.3603515625,
+      71.3603515625,
+      71.3603515625
+    ],
+    "peak_gib": 71.7216796875,
+    "per_rank_w": [
+      1077.148809090909,
+      1096.9011545454546,
+      1094.1283454545455,
+      1091.4963181818182
+    ],
+    "mean_w": 1089.9186568181817,
+    "trace": "HS_P02_5s_720.csv.gz",
+    "trace_sha256": "d3c15732d4117befd47af5a0dc4219c9d2fd8dd2c587544fe87b4cf2644dd1c2"
+  },
+  "initialization": "init_HS_1798671539",
+  "boundary": "POST to completed MP4; excludes download"
+}

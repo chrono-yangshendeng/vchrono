@@ -1,0 +1,206 @@
+{
+  "interpretation": "Log markers, including startup and warmup; a marker is not a per-request kernel trace.",
+  "H1": {
+    "attention": {
+      "fa": 4
+    },
+    "h3_online_adaln": {
+      "824 pages x 9.25 MiB": 2
+    },
+    "h3_encoder_gb": {
+      "48.09": 2
+    },
+    "h3_steps": {
+      "49": 12
+    }
+  },
+  "H2": {
+    "attention": {
+      "fa": 4
+    },
+    "h3_online_adaln": {
+      "824 pages x 9.25 MiB": 2
+    },
+    "h3_encoder_gb": {
+      "24.66": 2
+    },
+    "h3_steps": {
+      "49": 12
+    }
+  },
+  "H4": {
+    "attention": {
+      "fa": 2
+    },
+    "h3_online_adaln": {
+      "824 pages x 9.25 MiB": 1
+    },
+    "h3_encoder_gb": {
+      "12.95": 1
+    },
+    "h3_steps": {
+      "49": 42
+    }
+  },
+  "HF": {
+    "attention": {
+      "fa": 4
+    },
+    "h3_online_adaln": {
+      "824 pages x 9.25 MiB": 2
+    },
+    "h3_encoder_gb": {
+      "12.95": 2
+    },
+    "h3_steps": {
+      "49": 12
+    },
+    "h3_weight_quant": {
+      "mxfp8": 2
+    }
+  },
+  "HS": {
+    "cache_transformer": {
+      "steps=49, Fn=1, Bn=0, rdt=0.120": 1
+    },
+    "subblock": {
+      "SubBlock heterogeneous BSA active": 42
+    },
+    "attention": {
+      "subblock_sparse_attn": 2,
+      "fa": 1
+    },
+    "h3_online_adaln": {
+      "824 pages x 9.25 MiB": 1
+    },
+    "h3_encoder_gb": {
+      "12.95": 1
+    },
+    "h3_steps": {
+      "49": 42
+    }
+  },
+  "M": {
+    "dlo_retained": {
+      "retain_resident_storage=True": 1
+    },
+    "bf16_saved": {
+      "M_P02_5s_720": 1,
+      "M_P02_10s_720": 1,
+      "M_P02_15s_720": 1,
+      "M_P01_5s_720": 1,
+      "M_P03_5s_720": 1,
+      "M_P04_5s_720": 1,
+      "M_P05_5s_720": 1,
+      "M_P06_5s_720": 1,
+      "M_P07_5s_720": 1,
+      "M_P08_5s_720": 1,
+      "M_P09_5s_720": 1,
+      "M_P10_5s_720": 1,
+      "M_P11_5s_720": 1,
+      "M_P12_5s_720": 1,
+      "M_P05_10s_720": 1,
+      "M_P10_10s_720": 1,
+      "M_P11_10s_720": 1,
+      "M_P10_15s_720": 1
+    }
+  },
+  "MD2": {
+    "sol_active": {
+      "cute_sm100": 1
+    },
+    "cache_mask": {
+      "11 compute steps, 5 cache steps, policy=static": 1
+    },
+    "cache_transformer": {
+      "steps=16, Fn=2, Bn=2, rdt=0.080": 1
+    },
+    "magi_tier": {
+      "nvfp4_cost": 1
+    },
+    "attention": {
+      "sol_attn": 1,
+      "fa": 1
+    }
+  },
+  "MD3": {
+    "sol_active": {
+      "cute_sm100": 1
+    },
+    "sol_fallback": {
+      "short_seq": 1
+    },
+    "sol_length_gate": {
+      "valid=58363 < min_seq_len=65536": 1
+    },
+    "cache_mask": {
+      "11 compute steps, 5 cache steps, policy=static": 2,
+      "12 compute steps, 4 cache steps, policy=static": 1,
+      "10 compute steps, 6 cache steps, policy=static": 1
+    },
+    "cache_transformer": {
+      "steps=16, Fn=2, Bn=2, rdt=0.080": 4
+    },
+    "magi_tier": {
+      "nvfp4_cost": 1
+    },
+    "attention": {
+      "sol_attn": 1,
+      "fa": 1
+    }
+  },
+  "MD4": {
+    "sol_active": {
+      "cute_sm100": 1
+    },
+    "cache_mask": {
+      "11 compute steps, 5 cache steps, policy=static": 1
+    },
+    "cache_transformer": {
+      "steps=16, Fn=2, Bn=2, rdt=0.080": 1
+    },
+    "magi_tier": {
+      "nvfp4_cost": 1
+    },
+    "attention": {
+      "sol_attn": 1,
+      "fa": 1
+    }
+  },
+  "MF": {
+    "magi_tier": {
+      "fp8_experts_fast": 1
+    },
+    "attention": {
+      "fa": 1
+    }
+  },
+  "MN": {
+    "cache_mask": {
+      "11 compute steps, 5 cache steps, policy=static": 1
+    },
+    "cache_transformer": {
+      "steps=16, Fn=2, Bn=2, rdt=0.080": 1
+    },
+    "magi_tier": {
+      "nvfp4_cost": 1
+    },
+    "attention": {
+      "fa": 1
+    }
+  },
+  "MW": {
+    "cache_mask": {
+      "11 compute steps, 5 cache steps, policy=static": 1
+    },
+    "cache_transformer": {
+      "steps=16, Fn=2, Bn=2, rdt=0.080": 1
+    },
+    "magi_tier": {
+      "nvfp4_w4a4": 1
+    },
+    "attention": {
+      "fa": 1
+    }
+  }
+}
