@@ -1,0 +1,452 @@
+{
+  "engines": {
+    "MAGI-2": "7d76568cc97cae2c9788b4173a9a31cbf7e2f91c",
+    "Sana": "a95ad62f8ef298a4fab78476f7258751d7c3516e",
+    "vllm-omni": "1588450c5eb89ad5d6827d4c22f6a9ae36e339a9",
+    "sglang": "4775d5672993396156efed5e87f1d007e8715b3a"
+  },
+  "prompts": {
+    "P01_5": {
+      "text": "# global_caption\n\ncore_caption:A fast full 360-degree orbit around a stationary street drummer.\nformat_and_structure:5-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:A circular rooftop at sunset. A white tower behind the drummer, a green crane to her right, a blue arch behind camera. Wind lifts paper streamers.\nsubject_description:One adult drummer in a saffron coat, white stripe across her back, red drum strapped at her waist. She faces the same compass direction throughout.\naudio_baseline:Wind below the drum, distant traffic. Three distinct attacks; no music bed.\n\n# timeline_segments\n\n## 00:00.0-00:01.5\nscene_action:She strikes the rim without turning her feet. The accented beat is at 00:00.7.\ncamera_movement:Start face-on at eye level. Race clockwise from 0 to 110 degrees at a constant two-metre radius.\naudio_events:At 00:00.7: a dry rim click.\n\n## 00:01.5-00:03.6\nscene_action:Her right heel stamps; the white stripe fills the middle as her face disappears. The accented beat is at 00:02.5.\ncamera_movement:Arc behind her through 180 to 260 degrees. The blue arch crosses behind, horizon level.\naudio_events:At 00:02.5: one bassy foot stomp on timber.\n\n## 00:03.6-00:05.0\nscene_action:Her face reappears. She lands both sticks together and holds. The accented beat is at 00:04.5.\ncamera_movement:Complete the 360 degrees and brake at the exact starting view, white tower behind her again.\naudio_events:At 00:04.5: a single loud unison drum hit with a decaying echo.",
+      "sha256": "d0fc5dc410fc39fe6f5cdd187751d6caa178e934892623dc333620ca330a80c7",
+      "seed": 41
+    },
+    "P01_10": {
+      "text": "# global_caption\n\ncore_caption:A fast full 360-degree orbit around a stationary street drummer.\nformat_and_structure:10-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:A circular rooftop at sunset. A white tower behind the drummer, a green crane to her right, a blue arch behind camera. Wind lifts paper streamers.\nsubject_description:One adult drummer in a saffron coat, white stripe across her back, red drum strapped at her waist. She faces the same compass direction throughout.\naudio_baseline:Wind below the drum, distant traffic. Three distinct attacks; no music bed.\n\n# timeline_segments\n\n## 00:00.0-00:03.0\nscene_action:She strikes the rim without turning her feet. The accented beat is at 00:01.4.\ncamera_movement:Start face-on at eye level. Race clockwise from 0 to 110 degrees at a constant two-metre radius.\naudio_events:At 00:01.4: a dry rim click.\n\n## 00:03.0-00:07.2\nscene_action:Her right heel stamps; the white stripe fills the middle as her face disappears. The accented beat is at 00:05.0.\ncamera_movement:Arc behind her through 180 to 260 degrees. The blue arch crosses behind, horizon level.\naudio_events:At 00:05.0: one bassy foot stomp on timber.\n\n## 00:07.2-00:10.0\nscene_action:Her face reappears. She lands both sticks together and holds. The accented beat is at 00:09.0.\ncamera_movement:Complete the 360 degrees and brake at the exact starting view, white tower behind her again.\naudio_events:At 00:09.0: a single loud unison drum hit with a decaying echo.",
+      "sha256": "4fdc15c3aad56278f25e16feafd671f8479dae62dae17fcdfb6655a2d13c5add",
+      "seed": 41
+    },
+    "P02_5": {
+      "text": "# global_caption\n\ncore_caption:A fast FPV flight through one open square window to follow a passing cyclist down a lane.\nformat_and_structure:5-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Daylight in a shadowed brick loft. A chipped turquoise window frame opens onto a sunlit cobbled lane, striped awning on the right, stone arch ahead.\nsubject_description:One adult courier in a lemon-yellow jacket and black helmet rides a red bicycle with a silver bell and one white rear pannier. Wheels stay on the road.\naudio_baseline:Rising air rush, interior reverb changing to exterior street ambience. No voices.\n\n# timeline_segments\n\n## 00:00.0-00:01.4\nscene_action:A hanging brass ring rattles as the bike passes outside from left to right. The accented beat is at 00:00.8.\ncamera_movement:Dive forward from deep inside the loft just above a table towards the centre of the open window.\naudio_events:At 00:00.8: a short bright ring rattling near the lens.\n\n## 00:01.4-00:02.5\nscene_action:The turquoise sill passes directly beneath the lens; loose papers lift in the wake. The accented beat is at 00:01.9.\ncamera_movement:Fly cleanly through the opening. All four edges expand out of frame; bank right and drop behind the rider.\naudio_events:At 00:01.9: a sharp rushing gust as room echo gives way to open air.\n\n## 00:02.5-00:03.8\nscene_action:The rider presses the bell with his thumb; the white pannier bounces over cobbles. The accented beat is at 00:03.1.\ncamera_movement:Accelerate to within a metre of his rear wheel, level the horizon, pass the striped awning on the right.\naudio_events:At 00:03.1: a double bicycle bell ding over freewheel ticks.\n\n## 00:03.8-00:05.0\nscene_action:Both wheels roll over a metal drain as he enters the arch and emerges in sunlight. The accented beat is at 00:04.3.\ncamera_movement:Follow him under the arch and climb above his left shoulder into the next street.\naudio_events:At 00:04.3: two tight tyre clacks reverberating under stone.",
+      "sha256": "1c1340325be5d3000f099514f238cd8eefca934e6bc9e5b488277f2557a376ab",
+      "seed": 42
+    },
+    "P02_10": {
+      "text": "# global_caption\n\ncore_caption:A fast FPV flight through one open square window to follow a passing cyclist down a lane.\nformat_and_structure:10-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Daylight in a shadowed brick loft. A chipped turquoise window frame opens onto a sunlit cobbled lane, striped awning on the right, stone arch ahead.\nsubject_description:One adult courier in a lemon-yellow jacket and black helmet rides a red bicycle with a silver bell and one white rear pannier. Wheels stay on the road.\naudio_baseline:Rising air rush, interior reverb changing to exterior street ambience. No voices.\n\n# timeline_segments\n\n## 00:00.0-00:02.8\nscene_action:A hanging brass ring rattles as the bike passes outside from left to right. The accented beat is at 00:01.6.\ncamera_movement:Dive forward from deep inside the loft just above a table towards the centre of the open window.\naudio_events:At 00:01.6: a short bright ring rattling near the lens.\n\n## 00:02.8-00:05.0\nscene_action:The turquoise sill passes directly beneath the lens; loose papers lift in the wake. The accented beat is at 00:03.8.\ncamera_movement:Fly cleanly through the opening. All four edges expand out of frame; bank right and drop behind the rider.\naudio_events:At 00:03.8: a sharp rushing gust as room echo gives way to open air.\n\n## 00:05.0-00:07.6\nscene_action:The rider presses the bell with his thumb; the white pannier bounces over cobbles. The accented beat is at 00:06.2.\ncamera_movement:Accelerate to within a metre of his rear wheel, level the horizon, pass the striped awning on the right.\naudio_events:At 00:06.2: a double bicycle bell ding over freewheel ticks.\n\n## 00:07.6-00:10.0\nscene_action:Both wheels roll over a metal drain as he enters the arch and emerges in sunlight. The accented beat is at 00:08.6.\ncamera_movement:Follow him under the arch and climb above his left shoulder into the next street.\naudio_events:At 00:08.6: two tight tyre clacks reverberating under stone.",
+      "sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918",
+      "seed": 42
+    },
+    "P03_5": {
+      "text": "# global_caption\n\ncore_caption:An uninterrupted vertigo dolly zoom: the woman stays the same size while the corridor stretches behind her.\nformat_and_structure:5-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Symmetric railway concourse, alternating white columns and dark arches, large round clock on the far wall, reflective floor.\nsubject_description:A still adult woman in a navy uniform and mustard beret holds a mechanical ticket punch at chest height. Her head remains a quarter of frame height.\naudio_baseline:Distant station rumble, clock ticks and close dry mechanisms.\n\n# timeline_segments\n\n## 00:00.0-00:01.5\nscene_action:She raises the punch and locks its lever. The accented beat is at 00:00.9.\ncamera_movement:Start eight metres away on a long lens. Glide straight forward as focal length decreases in exact compensation.\naudio_events:At 00:00.9: one metallic catch locking.\n\n## 00:01.5-00:03.5\nscene_action:She punches one hole without taking a step. The accented beat is at 00:02.6.\ncamera_movement:Dolly to two metres, zoom out to wide angle; hold her face size and position while the background clock shrinks and columns spread.\naudio_events:At 00:02.6: a crisp paper punch.\n\n## 00:03.5-00:05.0\nscene_action:A paper disc drops and she closes the tool. The accented beat is at 00:04.2.\ncamera_movement:Finish close and wide; hold on the transformed perspective without reframing.\naudio_events:At 00:04.2: a soft lever snap over ticking.",
+      "sha256": "7401bce95e4f71247c2178e792a7b432db102e28f78169e3da3d6c784198a224",
+      "seed": 43
+    },
+    "P03_10": {
+      "text": "# global_caption\n\ncore_caption:An uninterrupted vertigo dolly zoom: the woman stays the same size while the corridor stretches behind her.\nformat_and_structure:10-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Symmetric railway concourse, alternating white columns and dark arches, large round clock on the far wall, reflective floor.\nsubject_description:A still adult woman in a navy uniform and mustard beret holds a mechanical ticket punch at chest height. Her head remains a quarter of frame height.\naudio_baseline:Distant station rumble, clock ticks and close dry mechanisms.\n\n# timeline_segments\n\n## 00:00.0-00:03.0\nscene_action:She raises the punch and locks its lever. The accented beat is at 00:01.8.\ncamera_movement:Start eight metres away on a long lens. Glide straight forward as focal length decreases in exact compensation.\naudio_events:At 00:01.8: one metallic catch locking.\n\n## 00:03.0-00:07.0\nscene_action:She punches one hole without taking a step. The accented beat is at 00:05.2.\ncamera_movement:Dolly to two metres, zoom out to wide angle; hold her face size and position while the background clock shrinks and columns spread.\naudio_events:At 00:05.2: a crisp paper punch.\n\n## 00:07.0-00:10.0\nscene_action:A paper disc drops and she closes the tool. The accented beat is at 00:08.4.\ncamera_movement:Finish close and wide; hold on the transformed perspective without reframing.\naudio_events:At 00:08.4: a soft lever snap over ticking.",
+      "sha256": "b42c504535d2b8af9c6ae60f4e3498886a2195bda38ecc4f2a961a2c427a19a9",
+      "seed": 43
+    },
+    "P04_5": {
+      "text": "# global_caption\n\ncore_caption:Three pedestrians cross in layers and reveal the same people after total occlusion.\nformat_and_structure:5-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Glass station platform with one dark square pillar, painted white line, soft winter daylight and long floor reflections.\nsubject_description:Three adults only: red-coat woman carrying a round yellow case going right, tall blue-coat man with a black umbrella going left, green-jacket violinist behind them.\naudio_baseline:Platform air, shoes on tile and a short isolated violin note.\n\n# timeline_segments\n\n## 00:00.0-00:01.4\nscene_action:Red walks right, blue left, green lifts the bow. The yellow case bumps the red coat. The accented beat is at 00:00.6.\ncamera_movement:Track right, three distinct depth planes in one waist-wide shot.\naudio_events:At 00:00.6: a hollow case bump on the left.\n\n## 00:01.4-00:03.1\nscene_action:The nearer blue coat fully covers red. Both pass the pillar, briefly hiding the violinist. The umbrella tip touches the tile. The accented beat is at 00:02.3.\ncamera_movement:Move past the pillar so it wipes across the middle of the frame, never cutting.\naudio_events:At 00:02.3: a sharp tap on tile.\n\n## 00:03.1-00:05.0\nscene_action:Red reappears on the right with her yellow case, blue on the left with his umbrella. Green draws the bow. The accented beat is at 00:04.1.\ncamera_movement:Arc sideways to open a clean gap between them, revealing the same musician in the centre.\naudio_events:At 00:04.1: one clear sustained violin A from centre.",
+      "sha256": "c99cade34841e738727f3541f1584ff991f27201c9908aca6b724178ac33a391",
+      "seed": 44
+    },
+    "P04_10": {
+      "text": "# global_caption\n\ncore_caption:Three pedestrians cross in layers and reveal the same people after total occlusion.\nformat_and_structure:10-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Glass station platform with one dark square pillar, painted white line, soft winter daylight and long floor reflections.\nsubject_description:Three adults only: red-coat woman carrying a round yellow case going right, tall blue-coat man with a black umbrella going left, green-jacket violinist behind them.\naudio_baseline:Platform air, shoes on tile and a short isolated violin note.\n\n# timeline_segments\n\n## 00:00.0-00:02.8\nscene_action:Red walks right, blue left, green lifts the bow. The yellow case bumps the red coat. The accented beat is at 00:01.2.\ncamera_movement:Track right, three distinct depth planes in one waist-wide shot.\naudio_events:At 00:01.2: a hollow case bump on the left.\n\n## 00:02.8-00:06.2\nscene_action:The nearer blue coat fully covers red. Both pass the pillar, briefly hiding the violinist. The umbrella tip touches the tile. The accented beat is at 00:04.6.\ncamera_movement:Move past the pillar so it wipes across the middle of the frame, never cutting.\naudio_events:At 00:04.6: a sharp tap on tile.\n\n## 00:06.2-00:10.0\nscene_action:Red reappears on the right with her yellow case, blue on the left with his umbrella. Green draws the bow. The accented beat is at 00:08.2.\ncamera_movement:Arc sideways to open a clean gap between them, revealing the same musician in the centre.\naudio_events:At 00:08.2: one clear sustained violin A from centre.",
+      "sha256": "0cdb51dfc7cf4fc3876935c98a180ee6f55a696b6bfb0bde25d3c3b122cedae3",
+      "seed": 44
+    },
+    "P05_5": {
+      "text": "# global_caption\n\ncore_caption:A thrown sheet of water shatters a thin breakaway glass and quenches a small flame in one close tracking shot.\nformat_and_structure:5-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Dark controlled effects stage, black slate tabletop, stainless tray with a thin empty goblet and a burning tea light just beyond its stem. Strong amber side light.\nsubject_description:A single blue cup on the left tips forward. The clear goblet and the tiny flame to its right are distinct and initially still. No people in view.\naudio_baseline:Quiet studio air; separate slosh, glass crack, hiss and trailing drips.\n\n# timeline_segments\n\n## 00:00.0-00:01.4\nscene_action:Water rolls over the blue lip as a continuous transparent arc leaving the cup. The accented beat is at 00:00.8.\ncamera_movement:Begin level with the rim. Slide rapidly right beside the falling sheet of water.\naudio_events:At 00:00.8: a close rushing slosh.\n\n## 00:01.4-00:02.5\nscene_action:Water strikes the goblet. It tips onto the steel rim and breaks into separate angular shards. The accented beat is at 00:02.0.\ncamera_movement:Dip down to tray level, following the impact; hold the candle in the right of frame.\naudio_events:At 00:02.0: a bright crack followed by a cascade of small glass tinkles.\n\n## 00:02.5-00:03.7\nscene_action:Spray bends the flame away, then extinguishes it completely. A silver smoke thread curls upward. The accented beat is at 00:03.0.\ncamera_movement:Swing around the tray by ninety degrees, focus from droplets to the dark wick.\naudio_events:At 00:03.0: one short sizzle that stops abruptly.\n\n## 00:03.7-00:05.0\nscene_action:Shards come to rest in a spreading puddle. A last drop lands; the wick stays dark. The accented beat is at 00:04.4.\ncamera_movement:Lift into a steep view of the radial ripples and motionless fragments.\naudio_events:At 00:04.4: one distinct drop pattering into water.",
+      "sha256": "37f39e0f588d5d3f677c783dee4b9591a7518e60f7d4812a47a86105a21235e6",
+      "seed": 45
+    },
+    "P05_10": {
+      "text": "# global_caption\n\ncore_caption:A thrown sheet of water shatters a thin breakaway glass and quenches a small flame in one close tracking shot.\nformat_and_structure:10-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Dark controlled effects stage, black slate tabletop, stainless tray with a thin empty goblet and a burning tea light just beyond its stem. Strong amber side light.\nsubject_description:A single blue cup on the left tips forward. The clear goblet and the tiny flame to its right are distinct and initially still. No people in view.\naudio_baseline:Quiet studio air; separate slosh, glass crack, hiss and trailing drips.\n\n# timeline_segments\n\n## 00:00.0-00:02.8\nscene_action:Water rolls over the blue lip as a continuous transparent arc leaving the cup. The accented beat is at 00:01.6.\ncamera_movement:Begin level with the rim. Slide rapidly right beside the falling sheet of water.\naudio_events:At 00:01.6: a close rushing slosh.\n\n## 00:02.8-00:05.0\nscene_action:Water strikes the goblet. It tips onto the steel rim and breaks into separate angular shards. The accented beat is at 00:04.0.\ncamera_movement:Dip down to tray level, following the impact; hold the candle in the right of frame.\naudio_events:At 00:04.0: a bright crack followed by a cascade of small glass tinkles.\n\n## 00:05.0-00:07.4\nscene_action:Spray bends the flame away, then extinguishes it completely. A silver smoke thread curls upward. The accented beat is at 00:06.0.\ncamera_movement:Swing around the tray by ninety degrees, focus from droplets to the dark wick.\naudio_events:At 00:06.0: one short sizzle that stops abruptly.\n\n## 00:07.4-00:10.0\nscene_action:Shards come to rest in a spreading puddle. A last drop lands; the wick stays dark. The accented beat is at 00:08.8.\ncamera_movement:Lift into a steep view of the radial ripples and motionless fragments.\naudio_events:At 00:08.8: one distinct drop pattering into water.",
+      "sha256": "5e90629c80d5e5688750524bbe73d95feae374df07c58a258843c638eb388cd4",
+      "seed": 45
+    },
+    "P06_5": {
+      "text": "# global_caption\n\ncore_caption:A rain-soaked rush-hour crossing, two dense streams of pedestrians and a single messenger moving against them.\nformat_and_structure:5-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Night intersection with white zebra stripes, reflected amber bus lights and steady windblown rain. A blue streetlight anchors the far kerb.\nsubject_description:At least twelve adults under dark umbrellas. One silver raincoat, orange backpack and transparent umbrella belong to the same messenger.\naudio_baseline:Continuous rain, distant receding siren left to right, many shoes and a crossing signal.\n\n# timeline_segments\n\n## 00:00.0-00:01.3\nscene_action:Opposing rows step off the kerbs as the signal changes. The messenger advances towards us. The accented beat is at 00:00.5.\ncamera_movement:Backpedal just above the stripes with the messenger near centre.\naudio_events:At 00:00.5: a short electronic crossing chirp.\n\n## 00:01.3-00:03.2\nscene_action:A black umbrella wipes across the entire messenger. A boot hits a deep puddle and flings a fan of spray. The accented beat is at 00:02.2.\ncamera_movement:Weave left between umbrellas, skim the puddle, keep the bus moving in the far distance.\naudio_events:At 00:02.2: a loud wet splash close to camera.\n\n## 00:03.2-00:05.0\nscene_action:The silver coat reappears. The messenger folds the clear umbrella, orange backpack visible. The accented beat is at 00:04.2.\ncamera_movement:Rise above shoulder height and pan right to follow the same messenger out of the crowd.\naudio_events:At 00:04.2: a springy umbrella snap above the rain.",
+      "sha256": "5dda0cde839451669a35ed9c56180bdc5a961ac3c97e4cf4baf9d6bb568c10f0",
+      "seed": 46
+    },
+    "P06_10": {
+      "text": "# global_caption\n\ncore_caption:A rain-soaked rush-hour crossing, two dense streams of pedestrians and a single messenger moving against them.\nformat_and_structure:10-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Night intersection with white zebra stripes, reflected amber bus lights and steady windblown rain. A blue streetlight anchors the far kerb.\nsubject_description:At least twelve adults under dark umbrellas. One silver raincoat, orange backpack and transparent umbrella belong to the same messenger.\naudio_baseline:Continuous rain, distant receding siren left to right, many shoes and a crossing signal.\n\n# timeline_segments\n\n## 00:00.0-00:02.6\nscene_action:Opposing rows step off the kerbs as the signal changes. The messenger advances towards us. The accented beat is at 00:01.0.\ncamera_movement:Backpedal just above the stripes with the messenger near centre.\naudio_events:At 00:01.0: a short electronic crossing chirp.\n\n## 00:02.6-00:06.4\nscene_action:A black umbrella wipes across the entire messenger. A boot hits a deep puddle and flings a fan of spray. The accented beat is at 00:04.4.\ncamera_movement:Weave left between umbrellas, skim the puddle, keep the bus moving in the far distance.\naudio_events:At 00:04.4: a loud wet splash close to camera.\n\n## 00:06.4-00:10.0\nscene_action:The silver coat reappears. The messenger folds the clear umbrella, orange backpack visible. The accented beat is at 00:08.4.\ncamera_movement:Rise above shoulder height and pan right to follow the same messenger out of the crowd.\naudio_events:At 00:08.4: a springy umbrella snap above the rain.",
+      "sha256": "496127866a1fd457718efbba8f587217b59c10c7dec832cea27f882f924a63c7",
+      "seed": 46
+    },
+    "P07_5": {
+      "text": "# global_caption\n\ncore_caption:A lateral travelling shot reads the same short code in luminous tubing and on a paper ticket.\nformat_and_structure:5-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Blue-hour cinema kiosk. A red neon sign reads exactly 'LUNA 27'. A cream ticket below the glass reads exactly 'LUNA 27' in heavy black capitals. No other text.\nsubject_description:A dark green metal shutter, a round stamp, and a white-gloved adult ticket clerk holding the ticket flat, print towards camera.\naudio_baseline:Neon transformer buzz, roller movement, near paper rustle. No dialogue.\n\n# timeline_segments\n\n## 00:00.0-00:01.5\nscene_action:The entire neon inscription lights up at once and remains steady. The accented beat is at 00:00.6.\ncamera_movement:Travel right parallel to the sign; keep all seven characters including the space in frame.\naudio_events:At 00:00.6: one relay click, then a continuous low buzz.\n\n## 00:01.5-00:03.2\nscene_action:The clerk slides the matching ticket into the light beneath the sign. The accented beat is at 00:02.5.\ncamera_movement:Crane down while moving right, rack focus from neon to paper without reversing the inscription.\naudio_events:At 00:02.5: a quick paper scrape.\n\n## 00:03.2-00:05.0\nscene_action:A stamp lands beside the print. The ticket remains flat and clearly reads 'LUNA 27'. The accented beat is at 00:04.0.\ncamera_movement:Push closer and drift diagonally across the legible letters, then hold all of them sharp.\naudio_events:At 00:04.0: a single padded stamp thump.",
+      "sha256": "9d22ec9701a7d38a9ab1518edde79b7e516b835035c21d837c82e91ead687909",
+      "seed": 47
+    },
+    "P07_10": {
+      "text": "# global_caption\n\ncore_caption:A lateral travelling shot reads the same short code in luminous tubing and on a paper ticket.\nformat_and_structure:10-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Blue-hour cinema kiosk. A red neon sign reads exactly 'LUNA 27'. A cream ticket below the glass reads exactly 'LUNA 27' in heavy black capitals. No other text.\nsubject_description:A dark green metal shutter, a round stamp, and a white-gloved adult ticket clerk holding the ticket flat, print towards camera.\naudio_baseline:Neon transformer buzz, roller movement, near paper rustle. No dialogue.\n\n# timeline_segments\n\n## 00:00.0-00:03.0\nscene_action:The entire neon inscription lights up at once and remains steady. The accented beat is at 00:01.2.\ncamera_movement:Travel right parallel to the sign; keep all seven characters including the space in frame.\naudio_events:At 00:01.2: one relay click, then a continuous low buzz.\n\n## 00:03.0-00:06.4\nscene_action:The clerk slides the matching ticket into the light beneath the sign. The accented beat is at 00:05.0.\ncamera_movement:Crane down while moving right, rack focus from neon to paper without reversing the inscription.\naudio_events:At 00:05.0: a quick paper scrape.\n\n## 00:06.4-00:10.0\nscene_action:A stamp lands beside the print. The ticket remains flat and clearly reads 'LUNA 27'. The accented beat is at 00:08.0.\ncamera_movement:Push closer and drift diagonally across the legible letters, then hold all of them sharp.\naudio_events:At 00:08.0: a single padded stamp thump.",
+      "sha256": "32dd44518ebaef4af59c776c4ea3683ff65ade7336f952a7abcea116b0f701ba",
+      "seed": 47
+    },
+    "P08_5": {
+      "text": "# global_caption\n\ncore_caption:One continuous macro view of a pianist's right hand crossing the thumb under the middle finger.\nformat_and_structure:5-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Sunlit ivory and black piano keys, dark wooden rim and soft reflections. Key groups of two and three are visible throughout.\nsubject_description:One adult right hand with five distinct fingers, a slim silver band on the ring finger, short nails and a dark blue cuff.\naudio_baseline:Quiet room, four unaccompanied ascending piano notes with soft keybed noise. No backing track.\n\n# timeline_segments\n\n## 00:00.0-00:01.1\nscene_action:The thumb depresses middle C, the white key just left of two black keys. The accented beat is at 00:00.6.\ncamera_movement:Macro from above the right shoulder, slide right along the keyboard.\naudio_events:At 00:00.6: isolated middle C.\n\n## 00:01.1-00:02.1\nscene_action:The thumb releases as the index presses the adjacent white D. The accented beat is at 00:01.6.\ncamera_movement:Keep fingertips and moving key fronts in focus from a lower angle.\naudio_events:At 00:01.6: one higher D at the key depression.\n\n## 00:02.1-00:03.2\nscene_action:Middle finger plays E while the thumb curls under the palm towards F. The accented beat is at 00:02.6.\ncamera_movement:Arc down along the key front so the crossing is visible.\naudio_events:At 00:02.6: a clean E.\n\n## 00:03.2-00:05.0\nscene_action:The thumb emerges past the middle finger onto F, then all keys rise. The accented beat is at 00:03.9.\ncamera_movement:Track right a final key width and tilt up to show all five fingers.\naudio_events:At 00:03.9: a clear F ringing out into the room.",
+      "sha256": "04ebb28b656fb3f85f1b3bfd033fe340fa71bb10e9ffed75630a43d783115b24",
+      "seed": 48
+    },
+    "P08_10": {
+      "text": "# global_caption\n\ncore_caption:One continuous macro view of a pianist's right hand crossing the thumb under the middle finger.\nformat_and_structure:10-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Sunlit ivory and black piano keys, dark wooden rim and soft reflections. Key groups of two and three are visible throughout.\nsubject_description:One adult right hand with five distinct fingers, a slim silver band on the ring finger, short nails and a dark blue cuff.\naudio_baseline:Quiet room, four unaccompanied ascending piano notes with soft keybed noise. No backing track.\n\n# timeline_segments\n\n## 00:00.0-00:02.2\nscene_action:The thumb depresses middle C, the white key just left of two black keys. The accented beat is at 00:01.2.\ncamera_movement:Macro from above the right shoulder, slide right along the keyboard.\naudio_events:At 00:01.2: isolated middle C.\n\n## 00:02.2-00:04.2\nscene_action:The thumb releases as the index presses the adjacent white D. The accented beat is at 00:03.2.\ncamera_movement:Keep fingertips and moving key fronts in focus from a lower angle.\naudio_events:At 00:03.2: one higher D at the key depression.\n\n## 00:04.2-00:06.4\nscene_action:Middle finger plays E while the thumb curls under the palm towards F. The accented beat is at 00:05.2.\ncamera_movement:Arc down along the key front so the crossing is visible.\naudio_events:At 00:05.2: a clean E.\n\n## 00:06.4-00:10.0\nscene_action:The thumb emerges past the middle finger onto F, then all keys rise. The accented beat is at 00:07.8.\ncamera_movement:Track right a final key width and tilt up to show all five fingers.\naudio_events:At 00:07.8: a clear F ringing out into the room.",
+      "sha256": "360a4f666814188d53032e5d6a7d37227fab6e6faa2fa46e88be3eb3a7a0f2f4",
+      "seed": 48
+    },
+    "P09_5": {
+      "text": "# global_caption\n\ncore_caption:Rapid alternate English dialogue in one moving two-shot, with a door slam and a cup strike.\nformat_and_structure:5-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:A narrow recording booth, oak door at left and a metal cup on a desk at right; faces lit by a warm practical lamp.\nsubject_description:Two adults only: a low-voiced man with a short beard on the left and a woman with a black bob and bright voice on the right. Only the speaking mouth moves.\naudio_baseline:Dry close English speech, distinct left and right voices. No music, narration or subtitles.\n\n# timeline_segments\n\n## 00:00.0-00:01.0\nscene_action:The woman calls \"Max!\" and the man swings the door shut. The accented beat is at 00:00.7.\ncamera_movement:Truck left; keep both mouths visible in three-quarter view.\naudio_events:At 00:00.7: right woman calls \"Max!\" then the door slams on the left.\n\n## 00:01.0-00:02.0\nscene_action:He turns, asking \"The map?\" with closed lips on the M. The accented beat is at 00:01.4.\ncamera_movement:Push close to his face, hers still visible behind.\naudio_events:At 00:01.4: left man asks sharply, \"The map?\".\n\n## 00:02.0-00:03.0\nscene_action:She points at his jacket and replies \"Back pocket!\" The accented beat is at 00:02.4.\ncamera_movement:Slide right to her face, his lips closed.\naudio_events:At 00:02.4: right woman answers quickly, \"Back pocket!\".\n\n## 00:03.0-00:03.8\nscene_action:He taps the metal cup with a key. The accented beat is at 00:03.4.\ncamera_movement:Tilt down briefly to include the tap and return to both mouths.\naudio_events:At 00:03.4: one high ringing cup strike.\n\n## 00:03.8-00:05.0\nscene_action:He says \"Move!\" as she nods silently. The accented beat is at 00:04.2.\ncamera_movement:Back through the doorway, both faces in view.\naudio_events:At 00:04.2: left man says \"Move!\" then only footsteps.",
+      "sha256": "1fd99775e962f72795a35535ee1f10bf6ef3e01fc307bd75b5b218754654c690",
+      "seed": 49
+    },
+    "P09_10": {
+      "text": "# global_caption\n\ncore_caption:Rapid alternate English dialogue in one moving two-shot, with a door slam and a cup strike.\nformat_and_structure:10-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:A narrow recording booth, oak door at left and a metal cup on a desk at right; faces lit by a warm practical lamp.\nsubject_description:Two adults only: a low-voiced man with a short beard on the left and a woman with a black bob and bright voice on the right. Only the speaking mouth moves.\naudio_baseline:Dry close English speech, distinct left and right voices. No music, narration or subtitles.\n\n# timeline_segments\n\n## 00:00.0-00:02.0\nscene_action:The woman calls \"Max!\" and the man swings the door shut. The accented beat is at 00:01.4.\ncamera_movement:Truck left; keep both mouths visible in three-quarter view.\naudio_events:At 00:01.4: right woman calls \"Max!\" then the door slams on the left.\n\n## 00:02.0-00:04.0\nscene_action:He turns, asking \"The map?\" with closed lips on the M. The accented beat is at 00:02.8.\ncamera_movement:Push close to his face, hers still visible behind.\naudio_events:At 00:02.8: left man asks sharply, \"The map?\".\n\n## 00:04.0-00:06.0\nscene_action:She points at his jacket and replies \"Back pocket!\" The accented beat is at 00:04.8.\ncamera_movement:Slide right to her face, his lips closed.\naudio_events:At 00:04.8: right woman answers quickly, \"Back pocket!\".\n\n## 00:06.0-00:07.6\nscene_action:He taps the metal cup with a key. The accented beat is at 00:06.8.\ncamera_movement:Tilt down briefly to include the tap and return to both mouths.\naudio_events:At 00:06.8: one high ringing cup strike.\n\n## 00:07.6-00:10.0\nscene_action:He says \"Move!\" as she nods silently. The accented beat is at 00:08.4.\ncamera_movement:Back through the doorway, both faces in view.\naudio_events:At 00:08.4: left man says \"Move!\" then only footsteps.",
+      "sha256": "87ce5cf8aba377db55217306359190c57761348c5e2212ee30bda2b2030e824d",
+      "seed": 49
+    },
+    "P10_5": {
+      "text": "# global_caption\n\ncore_caption:Two adults trade fast Mandarin lines across a rehearsal table, punctuated by cup and drum hits.\nformat_and_structure:5-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Small bright rehearsal room. A white cup beside a wood spoon on the left and a red hand drum on the right. A door behind them.\nsubject_description:Left: woman with round glasses, high clear voice. Right: man with curly hair, lower voice. Both faces unobscured; only the current speaker articulates.\naudio_baseline:Near dry Mandarin voices from their positions; keep impacts separate and loud. No music bed, narrator, captions or subtitles.\n\n# timeline_segments\n\n## 00:00.0-00:01.0\nscene_action:The woman asks “准备好没？” and taps the cup once. The accented beat is at 00:00.8.\ncamera_movement:Glide left across the two faces, keep the white cup in view.\naudio_events:At 00:00.8: woman asks “准备好没？” then a single high porcelain ping.\n\n## 00:01.0-00:02.0\nscene_action:The man replies “没问题！” and hits the red drum once. The accented beat is at 00:01.7.\ncamera_movement:Reverse the glide to the right, showing his mouth and palm.\naudio_events:At 00:01.7: man replies “没问题！” then one resonant low drum beat.\n\n## 00:02.0-00:03.0\nscene_action:The woman clearly says “慢半拍。” and lifts one finger. The accented beat is at 00:02.4.\ncamera_movement:Push in on her lips, the man listens without speaking.\naudio_events:At 00:02.4: woman stresses each syllable of “慢半拍。”.\n\n## 00:03.0-00:04.0\nscene_action:The man answers “马上来！” and strikes the drum again. The accented beat is at 00:03.6.\ncamera_movement:Arc right onto his mouth and the descending hand.\naudio_events:At 00:03.6: man calls “马上来！” then a second low drum beat.\n\n## 00:04.0-00:05.0\nscene_action:The door swings shut behind them. Both turn towards it, mouths closed. The accented beat is at 00:04.5.\ncamera_movement:Pull into a wider two-shot, door centred behind their shoulders.\naudio_events:At 00:04.5: one loud door slam from behind them followed by room decay.",
+      "sha256": "b1ac533cea3e40055878379ebb4cd08a674c649fbf5adddf2259b6292b44af9f",
+      "seed": 50
+    },
+    "P10_10": {
+      "text": "# global_caption\n\ncore_caption:Two adults trade fast Mandarin lines across a rehearsal table, punctuated by cup and drum hits.\nformat_and_structure:10-second continuous single take, real-time motion, no cuts or speed ramps.\naesthetics_and_lighting:Naturalistic live action, crisp short-exposure detail, physical lighting, no overlays.\nenvironment_and_props:Small bright rehearsal room. A white cup beside a wood spoon on the left and a red hand drum on the right. A door behind them.\nsubject_description:Left: woman with round glasses, high clear voice. Right: man with curly hair, lower voice. Both faces unobscured; only the current speaker articulates.\naudio_baseline:Near dry Mandarin voices from their positions; keep impacts separate and loud. No music bed, narrator, captions or subtitles.\n\n# timeline_segments\n\n## 00:00.0-00:02.0\nscene_action:The woman asks “准备好没？” and taps the cup once. The accented beat is at 00:01.6.\ncamera_movement:Glide left across the two faces, keep the white cup in view.\naudio_events:At 00:01.6: woman asks “准备好没？” then a single high porcelain ping.\n\n## 00:02.0-00:04.0\nscene_action:The man replies “没问题！” and hits the red drum once. The accented beat is at 00:03.4.\ncamera_movement:Reverse the glide to the right, showing his mouth and palm.\naudio_events:At 00:03.4: man replies “没问题！” then one resonant low drum beat.\n\n## 00:04.0-00:06.0\nscene_action:The woman clearly says “慢半拍。” and lifts one finger. The accented beat is at 00:04.8.\ncamera_movement:Push in on her lips, the man listens without speaking.\naudio_events:At 00:04.8: woman stresses each syllable of “慢半拍。”.\n\n## 00:06.0-00:08.0\nscene_action:The man answers “马上来！” and strikes the drum again. The accented beat is at 00:07.2.\ncamera_movement:Arc right onto his mouth and the descending hand.\naudio_events:At 00:07.2: man calls “马上来！” then a second low drum beat.\n\n## 00:08.0-00:10.0\nscene_action:The door swings shut behind them. Both turn towards it, mouths closed. The accented beat is at 00:09.0.\ncamera_movement:Pull into a wider two-shot, door centred behind their shoulders.\naudio_events:At 00:09.0: one loud door slam from behind them followed by room decay.",
+      "sha256": "a631415e60a47157ef22594252352890a5590875247a3bc2ad1a8fe16a76cf11",
+      "seed": 50
+    }
+  },
+  "manifest": {
+    "base": {
+      "repo_id": "sand-ai/MAGI-2",
+      "revision": "b2622a9d6c127c66ca73d28a73fdd7050f9e171c",
+      "elapsed_s": 383.15
+    },
+    "text_encoder": {
+      "repo_id": "Qwen/Qwen3.5-27B",
+      "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+      "elapsed_s": 166.28
+    },
+    "turbo_vae": {
+      "repo_id": "sand-ai/MAGI-2-TurboVAED",
+      "revision": "e71461270f40d2d3f0105961213ba959e06d668b",
+      "elapsed_s": 12.46
+    },
+    "vae": {
+      "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
+      "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+      "elapsed_s": 25.91
+    },
+    "ear_vae": {
+      "repo_id": "earlab/EAR_VAE",
+      "revision": "5950873f1bca6d105fb873af8b68f43b05380093",
+      "elapsed_s": 26.36
+    },
+    "total_elapsed_s": 383.15
+  },
+  "files": {
+    "base/model-00012-of-00041.safetensors": [
+      26514411392,
+      "629654ccef9d9107b43268e277e52f08415903d72db8f0dc929d4ae930655976"
+    ],
+    "base/model-00014-of-00041.safetensors": [
+      26514411392,
+      "2c2241b0468e85f2427a5bc2aabf23c8b6daac3118a5c1d3affd316f57f7ef67"
+    ],
+    "base/model-00013-of-00041.safetensors": [
+      26514411392,
+      "1f4832f902685b11b845109c0856e438cd230f6b5264cb5fc7dde656310ab586"
+    ],
+    "base/model-00015-of-00041.safetensors": [
+      26514411392,
+      "48c00ba3a4b4f77e1145813ca1573461d38539c56207093c58855d2c11b17690"
+    ],
+    "base/model-00016-of-00041.safetensors": [
+      26514411392,
+      "a808564fad90e83eec7d7103c4c16b468904c374f34df1576039a8296f549468"
+    ],
+    "base/model-00020-of-00041.safetensors": [
+      26514411392,
+      "5771d09ee9f698542cc10bba91be0e9ab9e39e5147306fefa46784e44f857335"
+    ],
+    "base/model-00018-of-00041.safetensors": [
+      26514411392,
+      "6e4947d31e61bbfa9882243f03f69cde78bc75e33825b932a58f7d3b4d6add3a"
+    ],
+    "base/model-00017-of-00041.safetensors": [
+      26514411392,
+      "98a5b20caf857903a7b1fd20e7bd28b30b0d33af8de3ab45140cf65616173f96"
+    ],
+    "base/model-00019-of-00041.safetensors": [
+      26514411392,
+      "898e45d1a66284954d54ea61f69affadc95fe4d4e3ffb8aa71c88fa1befefa1b"
+    ],
+    "base/model-00021-of-00041.safetensors": [
+      26514411392,
+      "b1d898892957d5fb2d41a98f66772f713afb34f7ef156d2392b9e1ff41a8cfa5"
+    ],
+    "base/model-00022-of-00041.safetensors": [
+      26514411392,
+      "99b7c099ba880f398b4f243425eefda00ba463722efa4ef76f02ac7abc57a260"
+    ],
+    "base/model-00023-of-00041.safetensors": [
+      26514411392,
+      "8b07f43d1b7b166004baec297066a7e811a709875f5944e7d9a941b29c6688d9"
+    ],
+    "base/model-00024-of-00041.safetensors": [
+      26514411392,
+      "a70085eda57673121a92edbb3bffde413a82aa2c628e309850311921ceaaaffb"
+    ],
+    "base/model-00028-of-00041.safetensors": [
+      26514411392,
+      "767f682965e4067b2e8a515217c3b3a870a75ee35a751be4d2cb0e9eb9ded5f8"
+    ],
+    "base/model-00026-of-00041.safetensors": [
+      26514411392,
+      "48ddd05b2fbf096b0bcc176ff95aab3728f09771e0e4941da8bc6eb69760f6b1"
+    ],
+    "base/model-00027-of-00041.safetensors": [
+      26514411392,
+      "527b4d12a632be01990194ca8c03e46b76474add159a93a4f768801b97c9407b"
+    ],
+    "base/model-00025-of-00041.safetensors": [
+      26514411392,
+      "361aa59887556ffdb649e99ace15b57c09adc1bdf6d3a6e216b8128315c77c3a"
+    ],
+    "base/model-00029-of-00041.safetensors": [
+      26514411392,
+      "d8d5dcd568d4411206dceb541becf106a4885d682e7aa12f4e8ab6ed9401fedc"
+    ],
+    "base/model-00030-of-00041.safetensors": [
+      26514411392,
+      "60364fcc30597132093d448cf7fc2429caf947e9f40af8563eda747f8a21407d"
+    ],
+    "base/model-00031-of-00041.safetensors": [
+      26514411392,
+      "3d44cdebac3e6212b205c613af28e5cf5805d5a3b6c92b87442304d3b91f6bd0"
+    ],
+    "base/model-00033-of-00041.safetensors": [
+      26514411392,
+      "2d557bf8135deb47c95eac2e9a8e6b0565f1ddf586d7967ce5cf7b4c443aaf67"
+    ],
+    "base/model-00032-of-00041.safetensors": [
+      26514411392,
+      "b6bc2bc09909508e150d5e2d0735e384179c2be4db2a5afc257deef56372b1c0"
+    ],
+    "base/model-00034-of-00041.safetensors": [
+      26514411392,
+      "a4342e8a80fdea9d70f7b2550d28e2231d54bed73d2e5b48d55c273c3b736b56"
+    ],
+    "base/model-00036-of-00041.safetensors": [
+      26514411392,
+      "277cbe7d3608cb8fefd94181d2d9adf8a2c19a18b509a6b0ecb3571b4ed5bfdd"
+    ],
+    "base/model-00035-of-00041.safetensors": [
+      26514411392,
+      "91db5ad66821ee42644fb62b30c740194f564a9ab0b66386fe9cac142d2acbfe"
+    ],
+    "base/model-00037-of-00041.safetensors": [
+      26514411392,
+      "96c2db6077dc33bec1ad78114843ccc357b7068d2b198e2b26d91d96eb6f3ee6"
+    ],
+    "base/model-00039-of-00041.safetensors": [
+      26514411392,
+      "582f63f0738be07971efbc7338d9945cdf0e8e0da9896dd60f567d00278e6422"
+    ],
+    "base/model-00038-of-00041.safetensors": [
+      26514411392,
+      "39fd36d720abdf9a02aea2331736c9727eb9833d94ca9bf129d67dc76b21d17a"
+    ],
+    "base/model-00006-of-00041.safetensors": [
+      26514411376,
+      "7b43ba237ab4187a99dc86a5dabda735d11e0256388bf51088522c457b97934f"
+    ],
+    "base/model-00007-of-00041.safetensors": [
+      26514411376,
+      "9c04e9a0fdd57656f9d47529aa05c134e7896b55665a8ba36f4b346ddbc8aaa0"
+    ],
+    "base/model-00005-of-00041.safetensors": [
+      26514411376,
+      "0a5f044267f808db5f14473050cf8f856d6c700cde36bbb0c3dbce2277149175"
+    ],
+    "base/model-00008-of-00041.safetensors": [
+      26514411376,
+      "d09839330c5fbab6847e19f74fa948dda2ad8596eff7c05b9a45af7b070f15bd"
+    ],
+    "base/model-00004-of-00041.safetensors": [
+      26514411376,
+      "04f2eaf18f97c4c8f2812b36354095e8fa98287ef6e96fdb206c07747e128709"
+    ],
+    "base/model-00009-of-00041.safetensors": [
+      26514411376,
+      "34082e2f55554952edeff8e8549715be8bad502c456a405e8758140207fe4806"
+    ],
+    "base/model-00010-of-00041.safetensors": [
+      26514411376,
+      "0c29b43ab3ab784b322f96bcbaf8fb04be6a9dd92ba2a768dc7554af227c7d54"
+    ],
+    "base/model-00011-of-00041.safetensors": [
+      26514411376,
+      "cde35e53667d7efe4b6a958328beb6bb0661e234c53d873dd586b2be5c49144c"
+    ],
+    "text_encoder/model.safetensors-00008-of-00011.safetensors": [
+      5368714128,
+      "fe60dbb9d25354c4eb2a9a59d9b1afd07741c8bebab5870f5eea6eadb4cf9a06"
+    ],
+    "text_encoder/model.safetensors-00010-of-00011.safetensors": [
+      5347749200,
+      "146745698b9f21940e2982beb1816a0eef3b80d77ab9cd884695b9a08c2697eb"
+    ],
+    "text_encoder/model.safetensors-00009-of-00011.safetensors": [
+      5347745520,
+      "71a153d882242734a1fc7e000734727f00f6ec8ca70b044f5e44fcf97736ef8f"
+    ],
+    "text_encoder/model.safetensors-00003-of-00011.safetensors": [
+      5347741504,
+      "8aca03689ad0717fb91455809a6670eecca818bea8c0b6bd3a591a8807cc3223"
+    ],
+    "text_encoder/model.safetensors-00004-of-00011.safetensors": [
+      5347741504,
+      "20f539430c60fa611b3522b8408749a080b63f1fe034e551a6539ef864ca079a"
+    ],
+    "text_encoder/model.safetensors-00005-of-00011.safetensors": [
+      5347741504,
+      "57a0c074c654f05fc2d6b5112eeec387ac04986e928e42f502993e69aa03a49d"
+    ],
+    "text_encoder/model.safetensors-00006-of-00011.safetensors": [
+      5347741504,
+      "cfa4e6fbfc600854ef6c8e5465d0a1e43832a64b5e539f1e880333e3b1086703"
+    ],
+    "text_encoder/model.safetensors-00007-of-00011.safetensors": [
+      5347741496,
+      "d426963325b2319cb9e1442bc8b89b9a7748a8f7a907aa4041c11531cda6b014"
+    ],
+    "text_encoder/model.safetensors-00002-of-00011.safetensors": [
+      5347741440,
+      "890ef00c920b01c1c02755088c8d8ca5cdd6a1faa2a9a729eecd00857648b411"
+    ],
+    "text_encoder/model.safetensors-00001-of-00011.safetensors": [
+      5263851872,
+      "9019228d172c87d5603266c2d56672d119e838facffa164de803a1ebf0d716d2"
+    ],
+    "vae/Wan2.2_VAE.pth": [
+      2818839170,
+      "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36"
+    ],
+    "base/model-00040-of-00041.safetensors": [
+      2510443464,
+      "96dd022fc6e11f237ce0857c3b911c34f3fa194a71132631689aa30ae4aea076"
+    ],
+    "base/model-00041-of-00041.safetensors": [
+      2510443464,
+      "8c7d0943572c5342144c823095bfa9393d6b8f3f92b4a91c512c17cce64a1d31"
+    ],
+    "base/model-00003-of-00041.safetensors": [
+      2510443448,
+      "ab03c6a54ce9eb0d812ff8899c60be8b12219daeeb2d82be00bcb0ce30c785d2"
+    ],
+    "base/model-00002-of-00041.safetensors": [
+      2510443448,
+      "56e4450beb8f4b3e6557d8bd791945977d178065ef368b8be893febd6e49dd44"
+    ],
+    "text_encoder/model.safetensors-00011-of-00011.safetensors": [
+      2148512760,
+      "d947ce7483c4109b55039f1359f4494d22390cf123568100abd89816802f097d"
+    ],
+    "ear_vae/pretrained_weight/ear_vae_44k.pyt": [
+      591453838,
+      "0362dc7e96566869747dbe079b0a6d71c090b0a3a5d5077779e7be17c096d9d5"
+    ],
+    "base/model-00001-of-00041.safetensors": [
+      525632368,
+      "71c00972272b8f7b0265216e2f48e9947ca7a6f970ef94448f4fdb435c3a8286"
+    ],
+    "turbo_vae/model.safetensors": [
+      428501176,
+      "7cb0c2478cbfa51d34634a290cbb17b4f8225708370d0f21d3f468d20c542b94"
+    ],
+    "text_encoder/tokenizer.json": [
+      12807982,
+      "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    ],
+    "text_encoder/vocab.json": [
+      6722759,
+      "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    ],
+    "text_encoder/merges.txt": [
+      3353259,
+      "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+    ],
+    "text_encoder/model.safetensors.index.json": [
+      126601,
+      "b3737e9d00bda0e37f0b873629d98bf9b407bef35735b9193c23d9844bcc96a6"
+    ],
+    "text_encoder/README.md": [
+      92447,
+      "124ef747361dc6c19e6fa6c804676ff7d7919133a5260fa5ee4f7826b5b02b63"
+    ],
+    "base/model.safetensors.index.json": [
+      70790,
+      "9a10c0bb5fc9893bfae40dce971632261c4e367a4c229ae6131db92abe13db7c"
+    ],
+    "base/LICENSE": [
+      25277,
+      "c00b2ca0614dfd10165748d87413e9c9fabf2675a17f5ffdb4651f6beb459616"
+    ],
+    "turbo_vae/LICENSE": [
+      25277,
+      "c00b2ca0614dfd10165748d87413e9c9fabf2675a17f5ffdb4651f6beb459616"
+    ],
+    "text_encoder/tokenizer_config.json": [
+      16710,
+      "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    ],
+    "text_encoder/LICENSE": [
+      11343,
+      "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+    ],
+    "base/NOTICE": [
+      10186,
+      "5393a1cec9500eb22ad139e1afaa8aa385286247438d76f1f43a0f87bf9d02c4"
+    ],
+    "turbo_vae/NOTICE": [
+      10186,
+      "5393a1cec9500eb22ad139e1afaa8aa385286247438d76f1f43a0f87bf9d02c4"
+    ],
+    "text_encoder/chat_template.jinja": [
+      7756,
+      "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    ],
+    "base/README.md": [
+      5379,
+      "a761da8e5e2ad1b80e88bdc188fab21e84c582ffa3fe811a553f1d753b6b5409"
+    ],
+    "text_encoder/config.json": [
+      4134,
+      "f8d190c5b89c1521220f935d2567a587d6e291ed69066a45a106560b05a2174c"
+    ],
+    "turbo_vae/README.md": [
+      2256,
+      "96f7cd1b738b1cf30f485b991c27de0188765349b42413898a47c97588f6269d"
+    ],
+    "base/config.json": [
+      770,
+      "0cfe996fb700ef6d06817647d205a61f510d694aeaf301327d222cf0b418f478"
+    ],
+    "manifest.json": [
+      723,
+      "e57bd72c3fff8f62538b41cedc0c9c91810164ce77e44de4b8e957056adaf103"
+    ],
+    "turbo_vae/config.json": [
+      700,
+      "5d0a43babc4e07a02409e407d58dac17b53fbab8f963fa9da981eaa2e5925c90"
+    ],
+    "base/audio_latent_stats.safetensors": [
+      672,
+      "5a8b278f115f7dc8e4ef2a3a6b3e49037e380383d6c8f2d9e715eaa44098ff2d"
+    ],
+    "text_encoder/preprocessor_config.json": [
+      390,
+      "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    ],
+    "text_encoder/video_preprocessor_config.json": [
+      385,
+      "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    ],
+    "text_encoder/generation_config.json": [
+      244,
+      "303aba891d66ab63908a7b3cc9163bcb835fdf8b9f6301c73216f3f1eb3992dd"
+    ]
+  }
+}

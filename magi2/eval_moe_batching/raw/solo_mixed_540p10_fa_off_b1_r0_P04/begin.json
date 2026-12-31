@@ -1,0 +1,30 @@
+{
+  "start": 1213640.419218562,
+  "utc": 1798739050.3481572,
+  "job": {
+    "id": "solo_mixed_540p10_fa_off_b1_r0_P04",
+    "dir": "raw/solo_mixed_540p10_fa_off_b1_r0_P04",
+    "kind": "solo",
+    "group": "mixed_540p10_fa_off",
+    "res": 540,
+    "seconds": 10,
+    "precision": "mixed",
+    "sol": false,
+    "s5": false,
+    "kv": false,
+    "steps": 16,
+    "b": 1,
+    "prompts": [
+      "P04"
+    ],
+    "repeat": 0,
+    "latents": true
+  },
+  "requests": [
+    {
+      "scene": "P04",
+      "seed": 44,
+      "sha256": "0cdb51dfc7cf4fc3876935c98a180ee6f55a696b6bfb0bde25d3c3b122cedae3"
+    }
+  ]
+}

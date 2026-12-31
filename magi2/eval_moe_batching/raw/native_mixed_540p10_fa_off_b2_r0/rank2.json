@@ -1,0 +1,27 @@
+{
+  "stages_s": {
+    "Magi2BaseReferenceStage": 0.00938695203512907,
+    "Magi2BaseTextEncodingStage": 1.0365798480343074,
+    "Magi2BasePreparationStage": 0.03791891201399267,
+    "Magi2BaseDenoisingStage": 9.13537312601693,
+    "Magi2BaseDecodingStage": 0.2775513690430671
+  },
+  "steps": [],
+  "sol": {
+    "sparse_calls": 0,
+    "dense_calls": 0,
+    "fallback_reasons": {},
+    "last_backend": "fa"
+  },
+  "kv": [],
+  "tokens_per_forward": [
+    58364,
+    58364,
+    58244,
+    58244
+  ],
+  "layout": null,
+  "peak_allocated": 115528587264,
+  "peak_reserved": 116400324608,
+  "profile_error": null
+}

@@ -1,0 +1,30 @@
+{
+  "start": 1213491.595535849,
+  "utc": 1798738901.5244741,
+  "job": {
+    "id": "profile_mixed_540p10_fa_off_b1_r0",
+    "dir": "raw/profile_mixed_540p10_fa_off_b1_r0",
+    "kind": "profile",
+    "group": "mixed_540p10_fa_off",
+    "res": 540,
+    "seconds": 10,
+    "precision": "mixed",
+    "sol": false,
+    "s5": false,
+    "kv": false,
+    "steps": 16,
+    "b": 1,
+    "prompts": [
+      "P02"
+    ],
+    "repeat": 0,
+    "latents": false
+  },
+  "requests": [
+    {
+      "scene": "P02",
+      "seed": 42,
+      "sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918"
+    }
+  ]
+}

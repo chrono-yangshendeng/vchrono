@@ -1,0 +1,110 @@
+{
+  "P02": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 896,
+      "height": 512,
+      "avg_frame_rate": "25/2",
+      "start_time": "0.000000",
+      "duration": "10.000000",
+      "nb_frames": "125",
+      "nb_read_frames": "125"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "10.007800",
+      "nb_frames": "432",
+      "nb_read_frames": "431"
+    },
+    "crf": 18,
+    "bytes": 3379807,
+    "sha256": "50cc5662a1e4e91a441fc05750b8c753afa9a74ba86607c312cd461955fd2fe5"
+  },
+  "P01": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 896,
+      "height": 512,
+      "avg_frame_rate": "25/2",
+      "start_time": "0.000000",
+      "duration": "10.000000",
+      "nb_frames": "125",
+      "nb_read_frames": "125"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "10.007800",
+      "nb_frames": "432",
+      "nb_read_frames": "431"
+    },
+    "crf": 18,
+    "bytes": 2373534,
+    "sha256": "da9196729c1c40da87d3244c95d9ebf001fe388402e1392aa9db109c5329443e"
+  },
+  "P04": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 896,
+      "height": 512,
+      "avg_frame_rate": "25/2",
+      "start_time": "0.000000",
+      "duration": "10.000000",
+      "nb_frames": "125",
+      "nb_read_frames": "125"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "10.007800",
+      "nb_frames": "432",
+      "nb_read_frames": "431"
+    },
+    "crf": 18,
+    "bytes": 1806205,
+    "sha256": "1b17bc5d181fb8961c8b9c711c32d5adeb8f4b265a21fad43be7c262541ce1fc"
+  },
+  "P07": {
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 896,
+      "height": 512,
+      "avg_frame_rate": "25/2",
+      "start_time": "0.000000",
+      "duration": "10.000000",
+      "nb_frames": "125",
+      "nb_read_frames": "125"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "44100",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "10.007800",
+      "nb_frames": "432",
+      "nb_read_frames": "431"
+    },
+    "crf": 18,
+    "bytes": 1632577,
+    "sha256": "35688cd4d6904f355415c2e26f365b1aa5f80de5b3d86acfd1d16f9dfd2ce329"
+  }
+}

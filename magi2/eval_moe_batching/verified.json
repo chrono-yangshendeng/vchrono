@@ -1,0 +1,128 @@
+{
+  "batches": 9,
+  "clips": 18,
+  "frames": 2250,
+  "nvml": 4354,
+  "latent_pairs": [
+    {
+      "scene": "P02",
+      "left": "solo_mixed_540p10_fa_off_b1_r0_P02",
+      "right": "packed_mixed_540p10_fa_off_b2_r0",
+      "sha256": [
+        {
+          "video": "428384d7d50777759f6ef07fd8caa1836b08b5e1c36bcb5b030d8be36b30b8a0",
+          "audio": "316a46d2a0a920d84db076cdd07e236e71ea45a1d35fabde57437b633a1e01f3"
+        },
+        {
+          "video": "9f037b5e80ec8cf15233e91f8096573460df7685efbc6412b97d53240fac90f3",
+          "audio": "25cf9488ac533787b99df91bf9dcec243139023fab7a98544f403b5c7aa233b1"
+        }
+      ]
+    },
+    {
+      "scene": "P02",
+      "left": "solo_mixed_540p10_fa_off_b1_r0_P02",
+      "right": "packed_mixed_540p10_fa_off_b4_r0",
+      "sha256": [
+        {
+          "video": "428384d7d50777759f6ef07fd8caa1836b08b5e1c36bcb5b030d8be36b30b8a0",
+          "audio": "316a46d2a0a920d84db076cdd07e236e71ea45a1d35fabde57437b633a1e01f3"
+        },
+        {
+          "video": "1a9e4d1dcb9eaff8552078f7efcb929155534d82e6958195541af647847aa0e2",
+          "audio": "d067e9a1729d3c1a3c9958c09d8cb6f16d32590b7dc284353f9e46ae91a4799e"
+        }
+      ]
+    },
+    {
+      "scene": "P01",
+      "left": "solo_mixed_540p10_fa_off_b1_r0_P01",
+      "right": "packed_mixed_540p10_fa_off_b2_r0",
+      "sha256": [
+        {
+          "video": "b3df04f0f553b3b2f494688e28fd716297d2c54061dfa4a98af3d2e71c3d487f",
+          "audio": "2fce5516ff2cc90b4831a1de350ed4b35b006f3b83a9ad1ec689ec7588e7d49b"
+        },
+        {
+          "video": "d55ca1ba0102682419320e0097e003bf40fb786c173f2fc9561901d16a6dfa51",
+          "audio": "e0872f8a0807bae97c79003181c35ef091a624d9e4e0bccf65e6f1a86716ae92"
+        }
+      ]
+    },
+    {
+      "scene": "P01",
+      "left": "solo_mixed_540p10_fa_off_b1_r0_P01",
+      "right": "packed_mixed_540p10_fa_off_b4_r0",
+      "sha256": [
+        {
+          "video": "b3df04f0f553b3b2f494688e28fd716297d2c54061dfa4a98af3d2e71c3d487f",
+          "audio": "2fce5516ff2cc90b4831a1de350ed4b35b006f3b83a9ad1ec689ec7588e7d49b"
+        },
+        {
+          "video": "c87d0b2eeb7f4a35a7ff168700f00341da4854b609350de721dd61b15897f571",
+          "audio": "385af8f0a2bec6f62726efaf8e56a24f8df5ce195206a87169e226e6ea1a0fdf"
+        }
+      ]
+    },
+    {
+      "scene": "P04",
+      "left": "solo_mixed_540p10_fa_off_b1_r0_P04",
+      "right": "packed_mixed_540p10_fa_off_b4_r0",
+      "sha256": [
+        {
+          "video": "2361b788f075334bdb1d8633c808bfc472db1d252c4e9158dd7ef8edd6774cf7",
+          "audio": "48affd51653560e04bd0c60ad386b4c74b33dcb8ea6dee3d462b2f7624a935f9"
+        },
+        {
+          "video": "3566600c9bfd88e47d98f7001ab2be16eaec9aa95e336f5cb9b9d24048f18563",
+          "audio": "a22456ff39551ee53839c89f2d3e451d9d7bb38e22d4cb68032e9c2da44ced8f"
+        }
+      ]
+    },
+    {
+      "scene": "P07",
+      "left": "solo_mixed_540p10_fa_off_b1_r0_P07",
+      "right": "packed_mixed_540p10_fa_off_b4_r0",
+      "sha256": [
+        {
+          "video": "d7296635c260e5b4ae91ca1638246e3ddf6cd26c9ddd137de0ebff8701948f17",
+          "audio": "6d46d9188fd38391bcf69860b37e49de25491549c5c86e725956e3fb2758d5ab"
+        },
+        {
+          "video": "1e6118b97d9fb1cc8f617e5ba07cfad34322c32a1631191805f9d1a8f5deb36d",
+          "audio": "44757782e982e39d28e09ca2ed754ed8e0f352cd2bce4c85afd3e9c1641be05b"
+        }
+      ]
+    },
+    {
+      "scene": "P02",
+      "left": "packed_mixed_540p10_fa_off_b2_r0",
+      "right": "perturb_mixed_540p10_fa_off_b2_r0",
+      "sha256": [
+        {
+          "video": "9f037b5e80ec8cf15233e91f8096573460df7685efbc6412b97d53240fac90f3",
+          "audio": "25cf9488ac533787b99df91bf9dcec243139023fab7a98544f403b5c7aa233b1"
+        },
+        {
+          "video": "9f037b5e80ec8cf15233e91f8096573460df7685efbc6412b97d53240fac90f3",
+          "audio": "25cf9488ac533787b99df91bf9dcec243139023fab7a98544f403b5c7aa233b1"
+        }
+      ]
+    },
+    {
+      "scene": "P02",
+      "left": "packed_mixed_540p10_fa_off_b4_r0",
+      "right": "perturb_mixed_540p10_fa_off_b4_r0",
+      "sha256": [
+        {
+          "video": "1a9e4d1dcb9eaff8552078f7efcb929155534d82e6958195541af647847aa0e2",
+          "audio": "d067e9a1729d3c1a3c9958c09d8cb6f16d32590b7dc284353f9e46ae91a4799e"
+        },
+        {
+          "video": "1a9e4d1dcb9eaff8552078f7efcb929155534d82e6958195541af647847aa0e2",
+          "audio": "d067e9a1729d3c1a3c9958c09d8cb6f16d32590b7dc284353f9e46ae91a4799e"
+        }
+      ]
+    }
+  ]
+}

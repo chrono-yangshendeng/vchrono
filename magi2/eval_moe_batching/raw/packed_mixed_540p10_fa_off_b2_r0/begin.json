@@ -1,0 +1,36 @@
+{
+  "start": 1213690.334266669,
+  "utc": 1798739100.2632055,
+  "job": {
+    "id": "packed_mixed_540p10_fa_off_b2_r0",
+    "dir": "raw/packed_mixed_540p10_fa_off_b2_r0",
+    "kind": "packed",
+    "group": "mixed_540p10_fa_off",
+    "res": 540,
+    "seconds": 10,
+    "precision": "mixed",
+    "sol": false,
+    "s5": false,
+    "kv": false,
+    "steps": 16,
+    "b": 2,
+    "prompts": [
+      "P02",
+      "P01"
+    ],
+    "repeat": 0,
+    "latents": true
+  },
+  "requests": [
+    {
+      "scene": "P02",
+      "seed": 42,
+      "sha256": "1536c09048bf24a136ccc7f6635c466225d730374b36ae46f76f5fd19902b918"
+    },
+    {
+      "scene": "P01",
+      "seed": 41,
+      "sha256": "4fdc15c3aad56278f25e16feafd671f8479dae62dae17fcdfb6655a2d13c5add"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "profile_mixed_540p10_fa_off_b1_r0",
+    "rank": 0,
+    "step": 4,
+    "events": 4579,
+    "calls": {
+      "other": 2958,
+      "mHC": 320,
+      "IPC/peer copy": 720,
+      "FA4": 40,
+      "NCCL": 73,
+      "router": 36,
+      "W4A4 FC1": 144,
+      "W4A4 FC2": 144,
+      "W4A16": 72
+    },
+    "kernel_ms": {
+      "other": 333.8996330000007,
+      "mHC": 52.44557800000003,
+      "IPC/peer copy": 86.84855300000001,
+      "FA4": 672.2868330000001,
+      "NCCL": 77.372065,
+      "router": 16.030155000000008,
+      "W4A4 FC1": 154.48537799999994,
+      "W4A4 FC2": 49.044362,
+      "W4A16": 16.637356
+    },
+    "routed_gemm_ms": 220.16709599999993,
+    "trace": "raw/profile_mixed_540p10_fa_off_b1_r0/kernels.json.gz"
+  }
+]

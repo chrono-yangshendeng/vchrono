@@ -1,0 +1,30 @@
+{
+  "start": 1213665.53701067,
+  "utc": 1798739075.4659498,
+  "job": {
+    "id": "solo_mixed_540p10_fa_off_b1_r0_P07",
+    "dir": "raw/solo_mixed_540p10_fa_off_b1_r0_P07",
+    "kind": "solo",
+    "group": "mixed_540p10_fa_off",
+    "res": 540,
+    "seconds": 10,
+    "precision": "mixed",
+    "sol": false,
+    "s5": false,
+    "kv": false,
+    "steps": 16,
+    "b": 1,
+    "prompts": [
+      "P07"
+    ],
+    "repeat": 0,
+    "latents": true
+  },
+  "requests": [
+    {
+      "scene": "P07",
+      "seed": 47,
+      "sha256": "32dd44518ebaef4af59c776c4ea3683ff65ade7336f952a7abcea116b0f701ba"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "load_s": 109.11044349288568,
+  "dynamic": false,
+  "batching_mode": "dynamic",
+  "batching_max_size": 8,
+  "pipeline": "Magi2BasePipeline",
+  "layers": 40,
+  "ep": 4,
+  "sp": 4,
+  "expert_layers": 36,
+  "heads": 4,
+  "per_head": 256,
+  "precision": "mixed",
+  "kv_offload": false,
+  "pin_cpu_memory": false,
+  "peak_allocated": 108936141824,
+  "resident_allocated": 103143118336
+}

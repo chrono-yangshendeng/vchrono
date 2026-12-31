@@ -1,0 +1,26 @@
+{
+  "oom": false,
+  "errors": [],
+  "job": {
+    "id": "perturb_mixed_540p10_sol_s5_b2_r0",
+    "dir": "raw/perturb_mixed_540p10_sol_s5_b2_r0",
+    "kind": "perturb",
+    "group": "mixed_540p10_sol_s5",
+    "res": 540,
+    "seconds": 10,
+    "precision": "mixed",
+    "sol": true,
+    "s5": true,
+    "kv": false,
+    "steps": 16,
+    "b": 2,
+    "prompts": [
+      "P02",
+      "P01"
+    ],
+    "repeat": 0,
+    "latents": true
+  },
+  "session": "mixed_s0_20261231_174216",
+  "end": 1214063.707942812
+}

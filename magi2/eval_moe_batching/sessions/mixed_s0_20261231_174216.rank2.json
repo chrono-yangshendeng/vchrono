@@ -1,0 +1,24 @@
+{
+  "storage_bytes": {
+    "non_routed": 37146248752,
+    "expert_metadata": 7248199824,
+    "expert_codes": 57982058496
+  },
+  "allocated": 102376571392,
+  "reserved": 102580092928,
+  "free_total": [
+    90852294656,
+    197897617408
+  ],
+  "load_peak_allocated": 108936141824,
+  "device": "NVIDIA GB200",
+  "capability": [
+    10,
+    0
+  ],
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "python": "3.12.13",
+  "flashinfer": "0.7.8",
+  "fa4": "4.0.0b33"
+}

@@ -1,0 +1,8 @@
+/raw/*/*.mp4
+/raw/*/P*.npz
+/warm/
+/logs/
+/weights/
+/test-artifacts/
+/transfer/
+/.venv/

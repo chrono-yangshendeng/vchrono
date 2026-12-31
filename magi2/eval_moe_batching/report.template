@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data:; connect-src 'none'">
+<title>MAGI-2 · 多请求 In-Step Batching</title>
+<style>
+:root{--ink:#102940;--muted:#53687d;--line:#d8e1e7;--accent:#006d68;color-scheme:light}
+*{box-sizing:border-box}
+body{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;margin:0;color:var(--ink);background:#fafcfd}
+header,main,footer,.nav{width:min(1216px,94%);margin:auto}
+header{padding:45px 0 14px}
+header small,.kicker{letter-spacing:.08em;color:var(--accent);font-weight:650}
+h1{font-size:clamp(25px,3.4vw,44px);line-height:1.25;margin:12px 0}
+h2,h3{line-height:1.35;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(20px,2.1vw,28px)}h3{font-size:19px}
+p{margin:.4em 0 .8em}
+.muted,.hint,small,footer{color:var(--muted)}.hint,small,footer{font-size:14px}
+nav{position:sticky;top:0;z-index:3;background:#fafcfded;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav,.controls,.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav{flex-wrap:nowrap;overflow:auto;gap:28px}
+button,select,input,a{font:inherit;font-size:14px;color:inherit}
+button,select,input,.actions a{min-height:39px;padding:7px 12px;background:white;border:1px solid #b8c9d4;border-radius:7px;text-decoration:none}
+select{max-width:100%}button,a{cursor:pointer}
+button:hover,.actions a:hover{border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:3px solid #3682ef;outline-offset:3px}
+.nav button{white-space:nowrap;background:none;border:none;border-radius:0;padding:13px 0;font-weight:600;border-bottom:3px solid transparent}
+.nav [aria-selected=true]{border-color:var(--accent);color:var(--accent)}
+.controls{margin:16px 0;gap:10px}.controls label{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-size:14px;max-width:100%}
+input{width:95px;color:var(--ink)}input:invalid{border-color:#bc3333}
+section{margin:26px 0}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,26px);margin:18px 0}
+.notice{background:#fff4e7;color:#793808;border-radius:6px;padding:12px 17px;font-size:15px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:16px 0;margin-top:22px;gap:16px}
+.summary>div+div{border-left:1px solid var(--line);padding-left:24px}
+.summary b{display:block;font:650 clamp(23px,3vw,34px)/1.35 ui-monospace,monospace;color:var(--accent);margin:4px 0}
+.summary span{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;line-height:1.42;font-variant-numeric:tabular-nums}
+.scroll{max-width:100%;overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}
+th,td{padding:11px 12px;text-align:right;border-bottom:1px solid #e6edf2;background:white}
+th{position:sticky;top:0;background:#eef3f7;font-size:13px;color:var(--muted);z-index:2}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+th:first-child{z-index:3}
+tr:hover td{background:#f0f7fa}
+td.em{font-weight:650;color:var(--accent)}
+.chart{display:block;width:100%;padding:0;border:0;background:white;border-radius:8px;margin:15px 0 3px}
+.chart img,.strip{display:block;width:100%;height:auto;cursor:zoom-in}
+dialog{padding:12px;border:none;border-radius:12px;max-width:96%;width:max-content;max-height:96%;overflow:auto}
+dialog::backdrop{background:#071828a8}dialog img{display:block;max-width:none;width:auto}
+dialog button{position:sticky;top:0;left:0;margin-bottom:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pair>*{min-width:0}
+video{display:block;width:100%;border-radius:8px;background:#071828}
+.chips button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.bar{display:flex;align-items:center;gap:8px;min-width:110px}
+.bar i{display:block;height:8px;border-radius:2px;background:#417eb9;min-width:1px}
+.bar b{margin-left:auto}
+.bar.track i{background:var(--accent)}.bar.h3 i{background:#7959a4}
+.rows{display:grid;gap:6px;margin-bottom:12px}.stackrow{display:grid;grid-template-columns:34px 1fr 71px;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stack{display:flex;height:16px;border-radius:3px;overflow:hidden}
+.stackrow>span:last-child{text-align:right}.stack i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted);margin:14px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+details{padding:12px 0}summary{cursor:pointer;color:var(--accent);font-weight:600}
+footer{padding:15px 0 35px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+header{padding:22px 0 8px}header small{font-size:12px;letter-spacing:.02em}.nav{gap:9px;justify-content:space-between}.nav button{font-size:13px}.summary,.pair{grid-template-columns:1fr}.summary{gap:10px}
+.summary>div+div{padding:12px 0 0;border-left:none;border-top:1px solid var(--line)}
+.summary b{display:inline;margin-right:12px}.summary small{display:block}
+.scroll th:first-child,.scroll td:first-child{max-width:144px;white-space:normal;overflow-wrap:anywhere}
+td,th{padding:10px 8px}.controls label{flex-wrap:wrap;gap:4px}.controls{gap:8px}section{margin-top:18px}
+}
+</style>
+</head>
+<body>
+<header>
+<small>MAGI-2 BASE　/　TRACK C　/　4 × GB200 · U4=EP4</small>
+<h1>多请求合批能省下多少算力？</h1>
+<p class="muted">同一去噪步合并路由，逐请求隔离注意力。原始观测、理论上限和历史成本分别列示。</p>
+<div id="coverage" class="notice"></div>
+<div class="summary" id="summary"></div>
+</header>
+<nav><div class="nav" role="tablist" aria-label="报告视图">
+<button data-tab="scale">批处理曲线</button><button data-tab="operators">算子与专家</button>
+<button data-tab="quality">音画隔离</button><button data-tab="cost">跨系统成本</button>
+<button data-tab="records">逐条证据</button>
+</div></nav>
+<main>
+<section id="scale">
+<h2>看吞吐，也看等待时间</h2>
+<p id="sourceNote" class="muted"></p>
+<div class="panel">
+<div class="controls"><label>口径<select id="series"></select></label><label>场景<select id="case"></select></label></div>
+<div id="curve"></div>
+<p class="hint">B 是独立用户数，CFG 关闭。每卡产出 = B × 请求片长 × 3,600 ÷ (4 × 墙钟)。热复测取第二轮；延迟分位数取两轮合并的经验逆 CDF。单轮小样本不可当线上 P95。</p>
+<div id="bounds"></div></div>
+<div class="panel" data-chart="03"></div>
+<div class="panel" data-chart="04"></div>
+<div class="panel" data-chart="05"></div>
+</section>
+<section id="operators" hidden>
+<h2>找出单步关键路径</h2>
+<div class="panel">
+<div class="controls"><label>实测批次<select id="batch"></select></label></div>
+<div id="stage"></div><div class="legend" id="legend"></div><div class="rows" id="timeline"></div>
+<p class="hint">每行均取该步最长 rank，悬停查看毫秒数。分母是该批最慢的一步。已重叠的共享分支计入其他，避免与通信重复。路由专家路径包含排布和反排布，不能当作纯矩阵乘。</p>
+</div>
+<div class="panel" data-chart="01"></div>
+<div class="panel">
+<h3>路由长尾与 HBM 理论拐点</h3>
+<div class="controls"><label>剖析任务<select id="profile"></select></label><label>Euler 步<select id="step"><option value="4">第 5 步</option><option value="1">第 2 步</option></select></label></div>
+<div id="profileSummary"></div><div id="expertTable"></div>
+<p class="hint">以每个专家的 6MDI FLOP、D=512、I=2048、8 TB/s 和密集峰值计算。只计权重的一次必需读流量，M* = 权重字节 × 峰值 / (6DI × 带宽)。这不是 HBM 硬件计数器读数。</p>
+<div id="kernelTable"></div></div>
+<div class="panel" data-chart="02"></div>
+</section>
+<section id="quality" hidden>
+<h2>改变批大小，与只改变邻居，是两个问题</h2>
+<p class="muted">混装 P02、P01、P04、P07，种子分别为 42、41、44、47。反事实试验保持目标 P02 不变，只把其他请求的种子加 10,000。</p>
+<p class="notice">FA4 固定 B2 或 B4，扰动邻居后目标潜变量和成片逐位相同。改变 B 时，6 对画面的 LPIPS 为 0.0894–0.2106，仍有可见构图差异。</p>
+<div class="panel"><div class="controls chips" id="scene"></div>
+<div id="player"><video id="movie" controls playsinline muted preload="metadata"></video><audio id="track" preload="metadata"></audio>
+<div class="controls"><label>独立音轨<select id="sound"><option value="0">B=1</option><option value="1">B=2</option><option value="2">B=4</option><option value="-1">静音</option></select></label>
+<button data-seek="1.12">1.12 s</button><button data-seek="4.88">4.88 s</button><button data-seek="8.4">8.40 s</button>
+<div class="actions"><a id="movieDownload">下载三音轨 MP4</a></div></div></div>
+<p class="hint" id="inspection"></p><button class="chart" id="photo" aria-label="查看原尺寸关键帧"><img id="sheet" alt="原生视频关键帧并排对照"></button>
+</div>
+<div class="panel"><h3>同种子，B1 对照 B2 / B4</h3><div id="pairs"></div>
+<h3 style="margin-top:24px">同样的 B，替换相邻请求噪声</h3><div id="neighbors"></div>
+<p class="hint" id="qnote"></p>
+<p class="hint">视频：全部原生帧的 YUV PSNR / SSIM 与 Alex LPIPS v0.1。音频：44.1 kHz 双声道，不作时间平移；STFT 取 40 ms Hann 窗、10 ms 步长。潜变量逐 token 取通道向量范数。关键帧抽查不能证明任意输入都无串扰。</p>
+</div>
+</section>
+<section id="cost" hidden>
+<h2>把 GPU 秒换算成同一档单价</h2>
+<p id="dpnote" class="notice"></p>
+<div class="panel">
+<div class="controls"><label>USD / GPU-h<input id="price" type="number" min="0" max="1000" value="4" step="any"></label>
+<button data-price="4">$4</button><button data-price="6">$6</button>
+<label>样本<select id="costFilter"><option value="short">核心对照</option><option value="10">10 s · 720 档</option><option value="5">5 s · 720 档</option><option value="540">540 档</option><option value="h3">H3 并发流</option><option value="all">全部数据</option></select></label>
+<label>排序<select id="sort"><option value="gpu_s_min">算力单耗</option><option value="latency_s">请求均值</option><option value="video_s_gpu_h">单卡吞吐</option></select></label></div>
+<div id="costTable"></div>
+<p class="hint">物理单耗 = GPU 数 × 墙钟 × 60 ÷ 请求视频总秒。价格 = 物理单耗 × 单价 ÷ 3,600。H3 的 704、768 档是 24 fps；MAGI-2 的 720、540 档分别为 25 和 12.5 fps。LPIPS 参考不同，只能同组比较；鼠标悬停行可查来源。</p></div>
+<div class="panel" data-chart="06"></div>
+</section>
+<section id="records" hidden>
+<h2>复核与导出</h2>
+<div class="panel"><div id="evidence"></div><p class="hint">起点为准备好的请求进入管线，终点为最后一个 MP4 封装完成。单请求延迟到各自封装结束。含条件编码、去噪、解码及写出，不含模型加载、另行预热、ffprobe、评分和文件回传。</p><div id="allRows"></div></div>
+<div class="panel"><h3>导出 CSV</h3><div class="actions" id="exports"></div></div>
+<div class="panel"><h3>运行口径</h3>
+<p>DiT 40 层常驻，36 层 MoE，16 个头，每头 256 专家，top-8。每卡 4 头，按头切 EP。文本逐层卸载，禁用大规模 CPU 锁页。Mixed 前两步 W4A16，后续视频 W4A4、音文 W4A16。固定全局输入尺度，微块动态量化。精度与原生整块最大值实现不同。</p>
+<p>每条请求保留自己的种子、时空坐标和音视频轨迹。Q/K 共用请求边界；Sol 独立块调度，D3 前三步稠密，最小序列 32,768。S5 固定跳过视频中间层，缓存回读时音文仍按请求隔离。共享路由不等于实测 HBM 只读一次。</p>
+<p>固定 W4A4 全局乘数 64，名义范围 ±42。首轮 FA4 第 5 次更新，144 个卡层中 2 个视频激活峰值超过 42，存在截断风险。它不是未经改动的原生 Mixed 基线。</p>
+<p class="hint">SGLang 4775d567 · Omni 1588450c · PyTorch 2.15.0+cu132 · FlashInfer 0.7.8 · FA4 4.0.0b33 · NVIDIA GB200 189,471 MiB。算力单价为示例。详细源码审计和重跑说明见同目录 audit.md、README.md。</p></div>
+</section>
+</main>
+<footer>MAGI-2 · Track C　/　数据、图表、样片与 CSV 内嵌，可离线使用。点击图表放大查看。</footer>
+<dialog id="zoom"><button id="close">关闭大图</button><img id="large" alt="原始大图"></dialog>
+<script type="application/json" id="dataset">{{DATA}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), D=JSON.parse($('dataset').textContent);
+const fmt=(x,n=2)=>x==null||x===''?'—':x==='inf'?'∞':Number(x).toFixed(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count=x=>Number(x).toLocaleString('en-US'),sum=(xs,f)=>xs.reduce((s,x)=>s+f(x),0);
+function options(id,pairs){$(id).replaceChildren(...pairs.map(([val,label])=>new Option(label,val)))}
+function table(id,headers,rows,em=-1,titles=[]){
+ $(id).innerHTML=rows.length?'<div class="scroll" tabindex="0"><table><thead><tr>'+headers.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+
+ rows.map((r,j)=>`<tr title="${esc(titles[j]||'')}">${r.map((cell,i)=>`<td class="${i===em?'em':''}">${typeof cell==='object'&&cell!==null?cell.html:esc(cell??'—')}</td>`).join('')}</tr>`).join('')+
+ '</tbody></table></div>':'<p class="hint">该条件暂无完成且已校验的观测。</p>';
+}
+const baseline=D.initial.find(x=>x.b===1);
+const peak=D.initial.filter(x=>x.gain).sort((a,b)=>b.gain-a.gain)[0];
+const first=D.profiles.cases.mixed_540p10_fa['4'];
+const cards=[['540p FA4 · B1 专家路径',fmt(baseline.moe_ms/baseline.step_ms*100,1)+'%',fmt(baseline.moe_ms,1)+' ms / 步，含排布和合并'],
+ ['第 5 次更新 · 低于 W4A4 拐点',fmt(first.all.below_pct,2)+'%',fmt(first.all.below_assignments_pct,2)+'% 的路由分配；不是耗时比例'],
+ ['540p FA4 · 单轮最高每卡增益',fmt(peak.gain,3)+'×',`B${peak.b} · ${fmt(peak.video_s_gpu_h,1)} video-s / GPU-h`]];
+$('summary').innerHTML=cards.map(([title,val,hint])=>`<div><small>${title}</small><b>${val}</b><span>${hint}</span></div>`).join('');
+$('coverage').textContent=`已校验 ${D.measurements.length} 个 16 步批次、${sum(D.measurements,r=>r.b)} 支成片。`+
+ (D.scaling.length?`完成 ${D.scaling.length} 组同形状复测。`:'弹性实例被抢占。当前只有 540 档单轮，B8、720 档和 FP8 未测；已完成 B4 不是显存上限。')+
+ (D.dp.length?'已观测到双副本重叠区间。':'尚无 GB200 双副本结果。');
+$('sourceNote').textContent=D.scaling.length?'首轮与复测分列；不同形状、精度或注意力配置不互相补点。':'只有 FA4 关闭缓存的 B1、B2、B4 可作同组比较。Sol D3 + S5 的 B2 是首次启用稀疏后端，单列展示。';
+function tab(name){
+ document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==name);
+ document.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-selected',el.dataset.tab===name));
+ if(name!=='quality'){$('movie').pause();$('track').pause()}
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('role','tab');b.onclick=()=>tab(b.dataset.tab)});
+tab('scale');
+const mediaTitles={'01':'单步算子','02':'专家路由','03':'相对耗时','04':'延迟与吞吐','05':'能耗与显存','06':'同价成本对照'};
+function zoom(src){$('large').src=src;$('zoom').showModal();$('zoom').scrollTo(0,0)}
+$('close').onclick=()=>$('zoom').close();
+document.querySelectorAll('[data-chart]').forEach(p=>{
+ const key=p.dataset.chart,button=document.createElement('button'),img=new Image;
+ button.className='chart';img.src=D.charts[key];img.alt=mediaTitles[key];img.loading='lazy';
+ button.append(img);button.onclick=()=>zoom(img.src);p.append(button);
+});
+const cases=x=>[x.precision==='mixed'?'NVFP4 Mixed':'FP8',`${x.res}p ${x.seconds}s`,x.sol?'Sol D3':'FA4',x.s5?'S5':'Off',x.kv?'Lean':''].filter(Boolean).join(' · ');
+options('series',D.scaling.length?[['scaling','同形状热复测'],['initial','隔离检查单轮']]:[['initial','隔离检查单轮']]);
+function showSeries(){
+ const byGroup=new Map(D[$('series').value].map(x=>[x.group,cases(x)]));options('case',[...byGroup]);curve();
+}
+function curve(){
+ const data=D[$('series').value].filter(x=>x.group===$('case').value);
+ const hot=$('series').value==='scaling';
+ table('curve',['B',...(hot?['首轮 s']:[]),'墙钟 s','P50 s','P95 s','视频秒 / GPU-h','增益 ×','步 ms','专家 ms','专家比','Attn 比','GiB','W / 卡','kJ / 视频秒'],
+ data.map(x=>[x.b,...(hot?[fmt(x.first_s)]:[]),fmt(x.wall_s),fmt(x.both_p50_s),fmt(x.both_p95_s),fmt(x.video_s_gpu_h,1),fmt(x.gain,3),fmt(x.step_ms,1),fmt(x.moe_ms,1),fmt(x.moe_ratio,3),fmt(x.attn_ratio,3),fmt(x.peak_gib),fmt(x.mean_w,1),fmt(x.kj_s)]),hot?5:4);
+ const hit=D.limits.find(x=>x.group===$('case').value);
+ $('bounds').textContent=hit&&hit.largest&&$('series').value==='scaling'?`最高完成并复测 B=${hit.largest}；${hit.first_oom?'首个 OOM B='+hit.first_oom:'未命中 OOM'}`:'无相邻 OOM 证据，不推断 B_max。';
+}
+$('series').onchange=showSeries;$('case').onchange=curve;showSeries();
+const ops=[['attn_ms','Attention','#2661ad'],['ulysses_ms','Ulysses','#7eacd6'],['router_ms','Router','#cb641f'],['ep_ms','EP','#a1441e'],['moe_ms','Routed','#007e77'],['aux_ms','Shared 等','#839caf'],['other_ms','其他','#b5c5d2']];
+$('legend').innerHTML=ops.map(([key,title,c])=>`<span><i style="background:${c}"></i>${title}</span>`).join('');
+options('batch',D.measurements.map(x=>[x.id,x.id]));$('batch').value=baseline.id;
+function timing(){
+ const id=$('batch').value,item=D.measurements.find(x=>x.id===id),steps=D.steps.filter(s=>s.id===id);
+ const m=Math.max(...steps.map(s=>+s.step_ms));
+ $('stage').textContent=`${cases(item)} · B${item.b} · ${count(item.tokens)} token · ${item.sol_calls} 次 Sol · ${item.cached_calls} 次 KV 回放`;
+ $('timeline').innerHTML=steps.map(s=>`<div class="stackrow"><span>${+s.step+1}</span><div class="stack">${ops.map(([k,t,c])=>`<i title="${t} ${fmt(s[k])} ms" style="width:${100*s[k]/m}%;background:${c}"></i>`).join('')}</div><span>${fmt(s.step_ms,0)} ms</span></div>`).join('');
+}
+$('batch').onchange=timing;timing();
+options('profile',Object.keys(D.profiles.cases).map(k=>[k,k]));
+function expert(){
+ const tag=$('profile').value,profile=D.profiles.cases[tag][$('step').value],x=profile.all;
+ $('profileSummary').textContent=`共 ${count(x.n)} 个专家槽，最大 / 中位数 ${fmt(x.max_over_p50,1)}×。分组内按 Roofline 工作量分配测得时间，低负载约占 ${fmt(profile.model_pct)}%（模型估计）。`;
+ const views=[['全序列',x],...Object.entries(profile.by_modality).filter(([k])=>k!=='all')];
+ table('expertTable',['范围','算术','P10','P25','P50','P75','P90','P99','Max','零 token','M*','低于 M*','分配占比'],
+ views.map(([k,p])=>[k,p.format,...['p10','p25','p50','p75','p90','p99','max'].map(q=>count(p[q])),fmt(p.zero_pct)+'%',fmt(p.ridge,1),fmt(p.below_pct)+'%',fmt(p.below_assignments_pct)+'%']),4);
+ const kin=D.kernels.find(y=>y.id.includes(tag+'_off'));
+ if(kin)table('kernelTable',['Rank 0 · 第 5 步','事件数','累计 kernel ms'],Object.entries(kin.kernel_ms).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,kin.calls[k],fmt(v,3)]));
+}
+$('profile').onchange=$('step').onchange=expert;expert();
+const v=$('movie'),a=$('track');let scene='P02';
+function sync(){if(a.readyState>0&&Math.abs(v.currentTime-a.currentTime)>.06)a.currentTime=v.currentTime;a.playbackRate=v.playbackRate}
+function play(){if($('sound').value!=='-1'&&!v.paused){sync();a.play().catch(()=>{})}}
+function sound(){
+ a.pause();v.muted=true;
+ if($('sound').value!=='-1'){a.src=D.clips[scene].audio[+$('sound').value];a.onloadedmetadata=()=>{sync();play()}}else a.removeAttribute('src');
+}
+v.onplay=play;v.onpause=()=>a.pause();v.onseeking=sync;v.ontimeupdate=sync;v.onratechange=sync;
+v.onvolumechange=()=>{if(!v.muted){a.pause();$('sound').value='-1'}};
+$('sound').onchange=sound;
+function choose(id){
+ v.pause();a.pause();scene=id;
+ document.querySelectorAll('[data-scene]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.scene===scene));
+ $('player').hidden=!D.clips[id];$('inspection').textContent=D.scene_notes[id]||'固定分块数值对照';
+ if(D.clips[id]){v.src=D.clips[id].video;$('movieDownload').href=v.src;$('movieDownload').download=id+'.mp4';sound()}
+ $('sheet').src=D.photos[id];$('photo').onclick=()=>zoom($('sheet').src);
+}
+Object.keys(D.photos).forEach(id=>{const b=document.createElement('button');b.dataset.scene=id;b.textContent=id;b.onclick=()=>choose(id);$('scene').append(b)});
+document.querySelectorAll('[data-seek]').forEach(b=>b.onclick=()=>{v.pause();v.currentTime=+b.dataset.seek});
+choose(scene);
+for(const [rel,tableId] of [['solo','pairs'],['neighbor','neighbors']]){
+ const q=D.quality.scores.filter(s=>s.relation===rel);
+ table(tableId,['对照','PSNR dB','SSIM','LPIPS','PCM cos','STFT cos','视频 L1 均 / 峰','视频 L2 均 / 峰','音频 L2 均 / 峰','双潜变量逐位相等'],
+ q.map(s=>[`${s.scene} · B${s.right.match(/_b(\d+)_/)[1]} ${s.right.includes('sol_s5')?'Sol S5':'FA4'}${s.right.includes('stable')?' 固定块':''}`,fmt(s.psnr_db),fmt(s.ssim,4),fmt(s.lpips,4),fmt(s.pcm_cos,4),fmt(s.stft_cos,4),
+ ...[[s.video,'l1'],[s.video,'l2'],[s.audio,'l2']].map(([u,k])=>`${fmt(u[k+'_mean'],3)} / ${fmt(u[k+'_max'],3)}`),s.audio.bit_equal&&s.video.bit_equal?'是':'否']),3);
+}
+$('qnote').textContent=D.quality.unavailable.length?'Sol+S5 的邻居对照被抢占，本表不替它给出结论。':'结论仅限这些输入和形状。';
+$('dpnote').textContent=D.dp.length?D.dp.map(x=>`${x.wave}：${x.requests} 个请求，重叠 ${fmt(x.overlap_pct,1)}%，${fmt(x.cluster_s_h,1)} video-s/h`).join(' · '):'没有把单节点吞吐乘二。表中的双副本历史数据来自 B200；GB200 双节点、相较 H3 的同规格降本倍数尚未实测。';
+function costs(){
+ const key=$('costFilter').value,sort=$('sort').value,price=$('price').valueAsNumber;
+ const data=D.cost.filter(x=>key==='all'||(key==='h3'&&x.sample==='InferenceX')||(key==='540'&&x.shape.includes('512'))||
+  (key==='short'&&!x.engine.startsWith('Initial')&&(x.sec===10||x.dp>1||x.label.includes('C4')||x.engine.startsWith('Track C')))||
+  (+key===x.sec&&/720|704/.test(x.shape))).sort((x,y)=>(x[sort]-y[sort])*(sort==='video_s_gpu_h'?-1:1));
+ const max=Math.max(...data.map(x=>x.gpu_s_min));
+ table('costTable',['档位','引擎 / 硬件','画布 / fps','s','卡','DP','B','GPU-s / min','USD / min','均值 s','P50 s','P95 s','视频秒 / GPU-h','LPIPS','参考'],
+ data.map(x=>[x.label,x.engine,x.shape,x.sec,x.n,x.dp,x.b,{html:`<span class="bar ${x.model==='MiniMax H3'?'h3':x.engine.startsWith('Track C')?'track':''}"><i style="width:${Math.round(60*x.gpu_s_min/max)}px"></i><b>${fmt(x.gpu_s_min,0)}</b></span>`},
+ Number.isFinite(price)&&$('price').checkValidity()?fmt(price*x.gpu_s_min/3600):'—',fmt(x.latency_s),fmt(x.p50),fmt(x.p95),fmt(x.video_s_gpu_h,1),fmt(x.lpips,3),x.reference||'—']),8,data.map(p=>p.source+' · '+p.boundary));
+}
+document.querySelectorAll('[data-price]').forEach(b=>b.onclick=()=>{$('price').value=b.dataset.price;costs()});
+$('costFilter').onchange=$('sort').onchange=$('price').oninput=costs;costs();
+$('evidence').textContent=`${count(sum(D.measurements,x=>x.frames))} 帧 · ${count(sum(D.measurements,x=>x.samples))} 次四卡采样 · 最大单步闭合误差 ${fmt(Math.max(...D.measurements.map(x=>x.max_closure_pct)),4)}%`;
+table('allRows',['原始记录 ID','B','帧','墙钟 s','编码','去噪','解码','封装','fps/GPU','W/卡','峰值 GiB','RSS GiB','最长间隔 ms'],
+ D.measurements.map(x=>[x.id,x.b,x.frames,...['wall_s','encode_s','denoise_s','decode_s','mux_s','fps_gpu','mean_w','peak_gib','rss_gib','gap_max_ms'].map(k=>fmt(x[k]))]),3);
+for(const [name,url] of Object.entries(D.exports)){const link=document.createElement('a');link.download=name;link.href=url;link.textContent=name;$('exports').append(link)}
+</script>
+</body>
+</html>

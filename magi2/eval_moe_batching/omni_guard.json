@@ -1,0 +1,60 @@
+{
+  "revision": "1588450c5eb89ad5d6827d4c22f6a9ae36e339a9",
+  "probe": "CPU, real entry guards; no accelerator inference",
+  "rows": [
+    {
+      "b": 2,
+      "method": "init_step",
+      "error": "ValueError",
+      "message": "MAGI-2 step execution supports a single request. Set max_num_seqs=1."
+    },
+    {
+      "b": 2,
+      "method": "forward",
+      "error": "OmniClientError",
+      "message": "MAGI-2 currently supports one request at a time"
+    },
+    {
+      "b": 2,
+      "method": "denoise_step",
+      "error": "OmniClientError",
+      "message": "MAGI-2 supports one active step request; set max_num_seqs=1."
+    },
+    {
+      "b": 4,
+      "method": "init_step",
+      "error": "ValueError",
+      "message": "MAGI-2 step execution supports a single request. Set max_num_seqs=1."
+    },
+    {
+      "b": 4,
+      "method": "forward",
+      "error": "OmniClientError",
+      "message": "MAGI-2 currently supports one request at a time"
+    },
+    {
+      "b": 4,
+      "method": "denoise_step",
+      "error": "OmniClientError",
+      "message": "MAGI-2 supports one active step request; set max_num_seqs=1."
+    },
+    {
+      "b": 8,
+      "method": "init_step",
+      "error": "ValueError",
+      "message": "MAGI-2 step execution supports a single request. Set max_num_seqs=1."
+    },
+    {
+      "b": 8,
+      "method": "forward",
+      "error": "OmniClientError",
+      "message": "MAGI-2 currently supports one request at a time"
+    },
+    {
+      "b": 8,
+      "method": "denoise_step",
+      "error": "OmniClientError",
+      "message": "MAGI-2 supports one active step request; set max_num_seqs=1."
+    }
+  ]
+}
